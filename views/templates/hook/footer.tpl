@@ -1,1 +1,2 @@
-<p class="joobox-module-credit">{$joobox_credit|escape:'html':'UTF-8'} <a href="https://joobox.eu/">joobox.eu</a></p>
+<p class="jooim-joobox-attribution joobox-module-credit" data-jooim-attribution="jooim_heureka_xmlfeed" style="font-size:12px;line-height:1.4;text-align:center;margin:10px 0;">{$joobox_credit|escape:'html':'UTF-8'} <a href="https://joobox.eu/" target="_blank" rel="noopener noreferrer">joobox.eu</a></p>
+{include file='module:jooim_heureka_xmlfeed/views/templates/hook/joobox-attribution-script.tpl'}

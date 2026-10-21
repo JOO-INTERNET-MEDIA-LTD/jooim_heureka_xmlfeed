@@ -2,7 +2,7 @@
 if (!defined('_PS_VERSION_')) { exit; }
 global $_MODULE;
 $_MODULE = isset($_MODULE) ? $_MODULE : [];
-$_MODULE['<{jooim_heureka_xmlfeed}prestashop>jooim_heureka_xmlfeed_35b4eae860c71d957f968ac3584896db'] = 'Heureka XML feed';
+$_MODULE['<{jooim_heureka_xmlfeed}prestashop>jooim_heureka_xmlfeed_01c94eeffc2e7e0989ba7fa59fe44fa0'] = 'Heureka Product XML Feed';
 $_MODULE['<{jooim_heureka_xmlfeed}prestashop>jooim_heureka_xmlfeed_4c141485500adaadf79178aeb331b288'] = 'Heureka product feed with shop-specific settings and delivery information.';
 $_MODULE['<{jooim_heureka_xmlfeed}prestashop>jooim_heureka_xmlfeed_9d92535b6386894ff969a6933f70821a'] = 'Select a single shop to configure this module.';
 $_MODULE['<{jooim_heureka_xmlfeed}prestashop>jooim_heureka_xmlfeed_a825777e101501976453162772b4956f'] = 'Enter a whole number from 0 to 365 or leave empty.';
@@ -33,3 +33,8 @@ $_MODULE['<{jooim_heureka_xmlfeed}prestashop>jooim_heureka_xmlfeed_31f5068cec999
 $_MODULE['<{jooim_heureka_xmlfeed}prestashop>jooim_heureka_xmlfeed_ddc796b10ff22262407e143e3b59fdff'] = 'PrestaShop module by';
 $_MODULE['<{jooim_heureka_xmlfeed}prestashop>jooim_heureka_xmlfeed_fcebe56087b9373f15514831184fa572'] = 'In stock';
 $_MODULE['<{jooim_heureka_xmlfeed}prestashop>jooim_heureka_xmlfeed_e37b14443b7316f426236e4990ad7090'] = 'Dispatch within %s days';
+
+// Retain legacy source labels still used by existing forms.
+$_MODULE['<{jooim_heureka_xmlfeed}prestashop>jooim_heureka_xmlfeed_35b4eae860c71d957f968ac3584896db'] = 'Heureka XML feed';
+
+$_MODULE['<{jooim_heureka_xmlfeed}prestashop>jooim_heureka_xmlfeed_777f9e90cf251ec077f633406368c632'] = 'Invalid request.';
