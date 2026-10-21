@@ -15,7 +15,7 @@ class Jooim_Heureka_Xmlfeed extends Module
         $this->bootstrap = true;
         $this->ps_versions_compliancy = ['min' => '8.0.0', 'max' => '9.99.99'];
         parent::__construct();
-        $this->displayName = $this->l('Heureka XML feed');
+        $this->displayName = $this->l('Heureka Product XML Feed');
         $this->description = $this->l('Heureka product feed with shop-specific settings and delivery information.');
     }
     public function install()
@@ -39,6 +39,18 @@ class Jooim_Heureka_Xmlfeed extends Module
     }
     public function getContent()
     {
+        require_once __DIR__.'/classes/PortfolioAdmin.php';
+        if (Shop::getContext() !== Shop::CONTEXT_SHOP) {
+            return JooimPortfolioAdmin::render($this, $this->portfolioContent(), $this->context, isset($this->_path) ? $this->_path : '/modules/'.$this->name.'/');
+        }
+        if (!JooimPortfolioAdmin::authorize($this, array('saveHeureka','checkHeureka'), $this->context)) {
+            return $this->displayError($this->l('Invalid request.'));
+        }
+        return JooimPortfolioAdmin::render($this, $this->portfolioContent(), $this->context, isset($this->_path) ? $this->_path : '/modules/'.$this->name.'/');
+    }
+
+    private function portfolioContent()
+    {
         if (Shop::getContext() !== Shop::CONTEXT_SHOP) {
             return $this->displayWarning($this->l('Select a single shop to configure this module.'));
         }
@@ -56,9 +68,9 @@ class Jooim_Heureka_Xmlfeed extends Module
         $url = $this->context->link->getModuleLink($this->name, 'feed', [], true);
         $latest = $this->setting('LATEST');
         $status = !$latest ? $this->l('No successful update check yet.') : (version_compare($latest, $this->version, '>') ? $this->l('A new module version is available.') : $this->l('The module is up to date.'));
-        return $message . '<div class="panel"><h2>' . $this->e($this->displayName) . '</h2><form method="post" action="' . $this->e($action) . '"><label>' . $this->e($this->l('Delivery days')) . '</label><input class="form-control" type="number" min="0" max="365" name="delivery_days" value="' . $this->e($this->setting('DAYS')) . '"><p>' . $this->e($this->l('Leave empty to omit DELIVERY_DATE. A configured value is also displayed on product pages. Products without stock are excluded.')) . '</p><button class="btn btn-primary" name="saveHeureka" value="1">' . $this->e($this->l('Save')) . '</button></form><p>' . $this->e($this->l('Feed URL')) . ': <a href="' . $this->e($url) . '">' . $this->e($url) . '</a></p></div>'
-            . '<div class="panel"><h3>' . $this->e($this->l('Joobox support for this module')) . '</h3><p>' . $this->e($this->l('This free GitHub module is provided without individual technical support. Installation, configuration, production testing, updates and troubleshooting are available to customers of Joobox PrestaShop Cloud or another paid service expressly agreed with JOO INTERNET MEDIA LTD.')) . '</p><a class="btn btn-primary" href="https://joobox.eu/">' . $this->e($this->l('Get Joobox support')) . '</a> <a class="btn btn-default" href="' . self::REPOSITORY . '">GitHub</a></div>'
-            . '<div class="panel"><h3>' . $this->e($this->l('Update check')) . '</h3><p>' . $this->e($this->l('Current module version')) . ': ' . $this->version . '</p><p>' . $this->e($this->l('Latest version on GitHub')) . ': ' . $this->e($latest ?: $this->l('Unknown')) . '</p><p>' . $this->e($this->l('Last checked')) . ': ' . $this->e($this->setting('CHECKED') ?: $this->l('Never')) . ' UTC</p><strong>' . $this->e($this->l('Update status')) . ': ' . $this->e($status) . '</strong><p>' . $this->e($this->l('For PrestaShop installation, do not use GitHub automatic Source code ZIP. Use only the installation ZIP file from the release assets.')) . '</p><form method="post" action="' . $this->e($action) . '"><button class="btn btn-default" name="checkHeureka" value="1">' . $this->e($this->l('Check now')) . '</button></form></div>';
+        return $message . '<div class="panel"><h3>' . $this->e($this->l('Joobox support for this module')) . '</h3><p>' . $this->e($this->l('This free GitHub module is provided without individual technical support. Installation, configuration, production testing, updates and troubleshooting are available to customers of Joobox PrestaShop Cloud or another paid service expressly agreed with JOO INTERNET MEDIA LTD.')) . '</p><a class="btn btn-primary" href="https://support.joobox.eu" target="_blank" rel="noopener noreferrer">' . $this->e($this->l('Get Joobox support')) . '</a> <a class="btn btn-default" href="' . self::REPOSITORY . '">GitHub</a></div>'
+            . '<div class="panel"><h3>' . $this->e($this->l('Update check')) . '</h3><p>' . $this->e($this->l('Current module version')) . ': ' . $this->version . '</p><p>' . $this->e($this->l('Latest version on GitHub')) . ': ' . $this->e($latest ?: $this->l('Unknown')) . '</p><p>' . $this->e($this->l('Last checked')) . ': ' . $this->e($this->setting('CHECKED') ?: $this->l('Never')) . ' UTC</p><strong>' . $this->e($this->l('Update status')) . ': ' . $this->e($status) . '</strong><p>' . $this->e($this->l('For PrestaShop installation, do not use GitHub automatic Source code ZIP. Use only the installation ZIP file from the release assets.')) . '</p><form method="post" action="' . $this->e($action) . '"><button class="btn btn-default" name="checkHeureka" value="1">' . $this->e($this->l('Check now')) . '</button></form></div>'
+            . '<div class="panel"><h2>' . $this->e($this->displayName) . '</h2><form method="post" action="' . $this->e($action) . '"><label>' . $this->e($this->l('Delivery days')) . '</label><input class="form-control" type="number" min="0" max="365" name="delivery_days" value="' . $this->e($this->setting('DAYS')) . '"><p>' . $this->e($this->l('Leave empty to omit DELIVERY_DATE. A configured value is also displayed on product pages. Products without stock are excluded.')) . '</p><button class="btn btn-primary" name="saveHeureka" value="1">' . $this->e($this->l('Save')) . '</button></form><p>' . $this->e($this->l('Feed URL')) . ': <a href="' . $this->e($url) . '">' . $this->e($url) . '</a></p></div>';
     }
     private function checkUpdate()
     {

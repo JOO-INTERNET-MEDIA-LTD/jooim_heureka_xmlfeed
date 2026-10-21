@@ -17,7 +17,7 @@ $_MODULE['<{jooim_heureka_xmlfeed}prestashop>jooim_heureka_xmlfeed_ddc796b10ff22
 $_MODULE['<{jooim_heureka_xmlfeed}prestashop>jooim_heureka_xmlfeed_fcebe56087b9373f15514831184fa572'] = 'Op Lager';
 $_MODULE['<{jooim_heureka_xmlfeed}prestashop>jooim_heureka_xmlfeed_e37b14443b7316f426236e4990ad7090'] = 'Versand bannent %s Deeg';
 $_MODULE['<{jooim_heureka_xmlfeed}prestashop>jooim_heureka_xmlfeed_cec9fe2e8385351c48ae1d772a83e406'] = 'Dëse gratis GitHub-Modul gëtt ouni individuell technesch Ënnerstëtzung geliwwert. Installatioun, Konfiguratioun, Tester an der Produktioun, Updates a Problemléisung si fir Cliente vu Joobox PrestaShop Cloud oder engem anere bezuelte Service disponibel, deen ausdrécklech mat JOO INTERNET MEDIA LTD ofgemaach gouf.';
-$_MODULE['<{jooim_heureka_xmlfeed}prestashop>jooim_heureka_xmlfeed_35b4eae860c71d957f968ac3584896db'] = 'Heureka XML feed';
+$_MODULE['<{jooim_heureka_xmlfeed}prestashop>jooim_heureka_xmlfeed_01c94eeffc2e7e0989ba7fa59fe44fa0'] = 'Heureka XML feed';
 $_MODULE['<{jooim_heureka_xmlfeed}prestashop>jooim_heureka_xmlfeed_4c141485500adaadf79178aeb331b288'] = 'Heureka-Feed mat Astellunge pro Buttek a Versandzäiten.';
 $_MODULE['<{jooim_heureka_xmlfeed}prestashop>jooim_heureka_xmlfeed_9d92535b6386894ff969a6933f70821a'] = 'Wielt een eenzege Buttek fir de Modul ze konfiguréieren.';
 $_MODULE['<{jooim_heureka_xmlfeed}prestashop>jooim_heureka_xmlfeed_a825777e101501976453162772b4956f'] = 'Gitt eng ganz Zuel vun 0 bis 365 an oder loosst eidel.';
@@ -33,3 +33,8 @@ $_MODULE['<{jooim_heureka_xmlfeed}prestashop>jooim_heureka_xmlfeed_4983a31862dad
 $_MODULE['<{jooim_heureka_xmlfeed}prestashop>jooim_heureka_xmlfeed_c61908b9e3bea5d734111574ee703b46'] = 'Update-Kontroll net disponibel.';
 $_MODULE['<{jooim_heureka_xmlfeed}prestashop>jooim_heureka_xmlfeed_6dabfef1a6d991cdeac77c8c63682d43'] = 'GitHub huet keng publizéiert Versioun geliwwert. Dat viregt erfollegräicht Resultat gëtt bäibehalen.';
 $_MODULE['<{jooim_heureka_xmlfeed}prestashop>jooim_heureka_xmlfeed_31f5068cec999cae1fa507be0ffb7d8c'] = 'Update-Kontroll ofgeschloss.';
+
+// Retain legacy source labels still used by existing forms.
+$_MODULE['<{jooim_heureka_xmlfeed}prestashop>jooim_heureka_xmlfeed_35b4eae860c71d957f968ac3584896db'] = 'Heureka XML feed';
+
+$_MODULE['<{jooim_heureka_xmlfeed}prestashop>jooim_heureka_xmlfeed_777f9e90cf251ec077f633406368c632'] = 'Ongülteg Ufro.';

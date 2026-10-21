@@ -17,7 +17,7 @@ $_MODULE['<{jooim_heureka_xmlfeed}prestashop>jooim_heureka_xmlfeed_ddc796b10ff22
 $_MODULE['<{jooim_heureka_xmlfeed}prestashop>jooim_heureka_xmlfeed_fcebe56087b9373f15514831184fa572'] = 'W magazynie';
 $_MODULE['<{jooim_heureka_xmlfeed}prestashop>jooim_heureka_xmlfeed_e37b14443b7316f426236e4990ad7090'] = 'Wysyłka w ciągu %s dni';
 $_MODULE['<{jooim_heureka_xmlfeed}prestashop>jooim_heureka_xmlfeed_cec9fe2e8385351c48ae1d772a83e406'] = 'Ten bezpłatny moduł GitHub jest udostępniany bez indywidualnego wsparcia technicznego. Instalacja, konfiguracja, testowanie w środowisku produkcyjnym, aktualizacje i rozwiązywanie problemów są dostępne dla klientów Joobox PrestaShop Cloud lub innej płatnej usługi wyraźnie uzgodnionej z JOO INTERNET MEDIA LTD.';
-$_MODULE['<{jooim_heureka_xmlfeed}prestashop>jooim_heureka_xmlfeed_35b4eae860c71d957f968ac3584896db'] = 'Heureka XML feed';
+$_MODULE['<{jooim_heureka_xmlfeed}prestashop>jooim_heureka_xmlfeed_01c94eeffc2e7e0989ba7fa59fe44fa0'] = 'Heureka XML feed';
 $_MODULE['<{jooim_heureka_xmlfeed}prestashop>jooim_heureka_xmlfeed_4c141485500adaadf79178aeb331b288'] = 'Kanał Heureka z ustawieniami sklepu i terminem wysyłki.';
 $_MODULE['<{jooim_heureka_xmlfeed}prestashop>jooim_heureka_xmlfeed_9d92535b6386894ff969a6933f70821a'] = 'Wybierz jeden sklep, aby skonfigurować moduł.';
 $_MODULE['<{jooim_heureka_xmlfeed}prestashop>jooim_heureka_xmlfeed_a825777e101501976453162772b4956f'] = 'Wpisz liczbę całkowitą od 0 do 365 lub pozostaw puste.';
@@ -33,3 +33,8 @@ $_MODULE['<{jooim_heureka_xmlfeed}prestashop>jooim_heureka_xmlfeed_4983a31862dad
 $_MODULE['<{jooim_heureka_xmlfeed}prestashop>jooim_heureka_xmlfeed_c61908b9e3bea5d734111574ee703b46'] = 'Kontrola aktualizacji niedostępna.';
 $_MODULE['<{jooim_heureka_xmlfeed}prestashop>jooim_heureka_xmlfeed_6dabfef1a6d991cdeac77c8c63682d43'] = 'GitHub nie udostępnił opublikowanego wydania. Poprzedni udany wynik zostaje zachowany.';
 $_MODULE['<{jooim_heureka_xmlfeed}prestashop>jooim_heureka_xmlfeed_31f5068cec999cae1fa507be0ffb7d8c'] = 'Kontrola aktualizacji zakończona.';
+
+// Retain legacy source labels still used by existing forms.
+$_MODULE['<{jooim_heureka_xmlfeed}prestashop>jooim_heureka_xmlfeed_35b4eae860c71d957f968ac3584896db'] = 'Heureka XML feed';
+
+$_MODULE['<{jooim_heureka_xmlfeed}prestashop>jooim_heureka_xmlfeed_777f9e90cf251ec077f633406368c632'] = 'Nieprawidłowe żądanie.';

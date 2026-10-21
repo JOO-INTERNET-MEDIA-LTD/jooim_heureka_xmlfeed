@@ -1,0 +1,45 @@
+Joobox Module License 1.0
+
+MIT-derived custom license with mandatory online-store footer attribution.
+This license is not the standard MIT License.
+
+Copyright (c) 2026 JOO INTERNET MEDIA LTD (https://joobox.eu/)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+Mandatory frontend footer attribution
+
+When the Software, including a modified or derivative version, is used to
+operate an online store, each such store must retain a visible, clickable
+link in the footer of its public-facing HTML pages that have a footer.
+The link must use the anchor text "joobox.eu" and point to
+"https://joobox.eu/".
+
+The attribution link must not be removed, hidden, made unreadable, or
+disabled. Styling may be adapted to the store's theme, provided the link
+remains visible, readable, and clickable. This requirement applies to every
+store using the Software in a multishop installation.
+
+Anyone distributing the Software, including a modified or derivative
+version, must retain this attribution condition with the license and must
+not remove or disable the frontend footer attribution functionality.
+
+This license applies to copies distributed under these terms. It does not
+change the license terms of earlier copies distributed under the standard
+MIT License.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

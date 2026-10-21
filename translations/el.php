@@ -17,7 +17,7 @@ $_MODULE['<{jooim_heureka_xmlfeed}prestashop>jooim_heureka_xmlfeed_ddc796b10ff22
 $_MODULE['<{jooim_heureka_xmlfeed}prestashop>jooim_heureka_xmlfeed_fcebe56087b9373f15514831184fa572'] = 'Σε απόθεμα';
 $_MODULE['<{jooim_heureka_xmlfeed}prestashop>jooim_heureka_xmlfeed_e37b14443b7316f426236e4990ad7090'] = 'Αποστολή εντός %s ημερών';
 $_MODULE['<{jooim_heureka_xmlfeed}prestashop>jooim_heureka_xmlfeed_cec9fe2e8385351c48ae1d772a83e406'] = 'Αυτή η δωρεάν μονάδα GitHub παρέχεται χωρίς ατομική τεχνική υποστήριξη. Η εγκατάσταση, η ρύθμιση, οι δοκιμές σε παραγωγή, οι ενημερώσεις και η αντιμετώπιση προβλημάτων είναι διαθέσιμες στους πελάτες του Joobox PrestaShop Cloud ή άλλης υπηρεσίας επί πληρωμή που έχει συμφωνηθεί ρητά με την JOO INTERNET MEDIA LTD.';
-$_MODULE['<{jooim_heureka_xmlfeed}prestashop>jooim_heureka_xmlfeed_35b4eae860c71d957f968ac3584896db'] = 'Heureka XML feed';
+$_MODULE['<{jooim_heureka_xmlfeed}prestashop>jooim_heureka_xmlfeed_01c94eeffc2e7e0989ba7fa59fe44fa0'] = 'Heureka XML feed';
 $_MODULE['<{jooim_heureka_xmlfeed}prestashop>jooim_heureka_xmlfeed_4c141485500adaadf79178aeb331b288'] = 'Ροή Heureka με ρυθμίσεις ανά κατάστημα και χρόνους αποστολής.';
 $_MODULE['<{jooim_heureka_xmlfeed}prestashop>jooim_heureka_xmlfeed_9d92535b6386894ff969a6933f70821a'] = 'Επιλέξτε ένα μόνο κατάστημα για τη ρύθμιση της μονάδας.';
 $_MODULE['<{jooim_heureka_xmlfeed}prestashop>jooim_heureka_xmlfeed_a825777e101501976453162772b4956f'] = 'Εισαγάγετε ακέραιο από 0 έως 365 ή αφήστε κενό.';
@@ -33,3 +33,8 @@ $_MODULE['<{jooim_heureka_xmlfeed}prestashop>jooim_heureka_xmlfeed_4983a31862dad
 $_MODULE['<{jooim_heureka_xmlfeed}prestashop>jooim_heureka_xmlfeed_c61908b9e3bea5d734111574ee703b46'] = 'Ο έλεγχος ενημερώσεων δεν είναι διαθέσιμος.';
 $_MODULE['<{jooim_heureka_xmlfeed}prestashop>jooim_heureka_xmlfeed_6dabfef1a6d991cdeac77c8c63682d43'] = 'Το GitHub δεν παρείχε δημοσιευμένη έκδοση. Διατηρείται το προηγούμενο επιτυχές αποτέλεσμα.';
 $_MODULE['<{jooim_heureka_xmlfeed}prestashop>jooim_heureka_xmlfeed_31f5068cec999cae1fa507be0ffb7d8c'] = 'Ο έλεγχος ενημερώσεων ολοκληρώθηκε.';
+
+// Retain legacy source labels still used by existing forms.
+$_MODULE['<{jooim_heureka_xmlfeed}prestashop>jooim_heureka_xmlfeed_35b4eae860c71d957f968ac3584896db'] = 'Heureka XML feed';
+
+$_MODULE['<{jooim_heureka_xmlfeed}prestashop>jooim_heureka_xmlfeed_777f9e90cf251ec077f633406368c632'] = 'Μη έγκυρο αίτημα.';

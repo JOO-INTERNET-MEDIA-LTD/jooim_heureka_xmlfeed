@@ -1,86 +1,58 @@
-# Heureka XML feed for PrestaShop
+# Heureka Product XML Feed
 
-Standalone Heureka product feed module by **JOO INTERNET MEDIA LTD**.
+Exports in-stock products and variants as the basic Heureka product XML feed and optionally shows configured dispatch days on product pages.
 
-- Module name: `jooim_heureka_xmlfeed`
-- Version: `1.00.00`
-- Target platform: PrestaShop **8.x and 9.x**
-- Source language: English
-- Multistore: separate configuration and catalog per shop
+| | |
+| --- | --- |
+| Module | `jooim_heureka_xmlfeed` |
+| Source version | `1.00.00` |
+| Target platforms | PrestaShop 8.x and 9.x; staging validation required |
+| Author | JOO INTERNET MEDIA LTD |
 
-## Features
+## Features and scope
 
-- Export active, orderable, visible, in-stock physical products and combinations.
-- Include stable item IDs, variant names and URLs, images, VAT-inclusive public prices, manufacturer, category paths, EAN and variant parameters.
-- Configure dispatch time separately for each shop.
-- Display configured dispatch information on product pages.
-- Add Joobox support links and a frontend credit linking to https://joobox.eu/.
-- Manually check the latest published GitHub release from module settings.
+The feed controller reads current shop catalog through JooboxHeurekaCatalog and generates SHOP/SHOPITEM XML through XmlWriter/Generator. Public prices, default shop currency, product language, variant identifiers and stock come from native APIs. No feed cache or streaming pipeline is present.
 
-This module exports the basic Heureka product feed only. Google, Meta, Zboží.cz and the separate Heureka availability feed are not included. Configure shipping in your Heureka merchant account; this version does not export shipping prices or import category taxonomies.
+## Requirements and compatibility
+
+Use a PHP version supported by your selected PrestaShop release. The full PHP/core version matrix has not been certified. No token or API credentials are needed to generate XML. Register the displayed feed URL in the corresponding Heureka merchant account.
 
 ## Installation
 
-1. Download the installation ZIP and its SHA-256 file from the release assets, when a release is published.
-2. Verify the checksum and upload the installation ZIP through the PrestaShop module manager.
-3. Install the module and open its configuration page.
-4. In multistore mode, select one specific shop before configuring it.
-5. Copy the generated feed URL to your Heureka merchant account and validate the feed there.
+1. Back up shop files/database and use staging first.
+2. Download an approved installation ZIP and its SHA256 from the release assets.
+3. Verify the checksum and upload the ZIP through Module Manager.
+4. Install and select the intended shop before configuration.
+5. Test the module’s actual workflow and theme hooks before production.
 
-**Do not install GitHub's automatic “Source code ZIP”.** Use the installation ZIP from release assets. Its root directory must be `jooim_heureka_xmlfeed/`.
+Do not install GitHub’s automatic **Source code ZIP**. The archive must contain one `jooim_heureka_xmlfeed/` root with its module entry point.
 
-The feed endpoint is `/module/jooim_heureka_xmlfeed/feed`. Use the URL displayed in the configuration page so that the correct shop domain, language and URL routing are included. Products use the selected shop context; request parameters cannot select another shop.
+## Configuration and usage
 
-Use EUR and Slovak product content for Heureka SK, or CZK and Czech product content for Heureka CZ. The module does not translate your catalog or change the shop's base currency.
-
-## Dispatch time and DELIVERY_DATE
-
-Leave **Delivery days** empty to omit `DELIVERY_DATE`. This is the default.
-
-- `0`: in stock.
-- `1–365`: number of days until dispatch.
-
-When configured, the same value is shown for in-stock products through the `displayProductAdditionalInfo` hook. Heureka's delivery field describes dispatch time, rather than the courier's transit time. Product-page information must be accurate and consistent with the feed, as required by the [official Heureka specification](https://sluzby.heureka.cz/napoveda/xml-feed/).
-
-Verify the product hook in your theme, including AJAX combination changes. If your theme does not display the hook, keep the setting empty until product availability is displayed correctly. Out-of-stock products are excluded from this version's feed.
-
-## Multistore
-
-Settings are stored using explicit shop and shop-group context. Configuration in all-shops or group context is disabled. Each shop's feed uses its own catalog, stock and default currency. Product prices use the public customer context, with customer-specific prices disabled.
-
-The feed is generated on demand. It does not require cron or a token. There is no feed cache or streaming implementation; measure execution time and memory on staging for large catalogs.
+JOOHEUREKA_DAYS is empty by default, which omits DELIVERY_DATE. Explicit values are integer 0–365; zero means in stock. JOOHEUREKA_LATEST and CHECKED store update metadata. Configuration uses explicit shop/group context; all-shops/group writes are rejected. Feed URL is public and tokenless. Product display is omitted for no stock or empty delivery setting.
 
 ## Languages
 
-Translation catalogs cover all interface texts in English, French, German, Polish, Czech, Slovak, Spanish, Italian, Portuguese, Dutch, Luxembourgish, Danish, Swedish, Norwegian/Bokmål, Finnish, Ukrainian, Bulgarian, Croatian, Estonian, Greek, Hungarian, Irish, Latvian, Lithuanian, Maltese, Romanian and Slovenian.
+English source uses the module’s existing PrestaShop translation mechanism. Bundled language coverage varies by module and installed shop languages. Belgian locales use French/Dutch/German variants; Canadian locales use English/French variants. New wording may use English fallback where a locale is incomplete. Native-speaker review is not claimed.
 
-Belgian users use the appropriate French, Dutch or German catalog; Canadian users use English or French. Install the corresponding language in PrestaShop. Interface translations do not translate product content. Native-language review of the translations remains pending.
+## Troubleshooting and known limitations
 
-## Support and updates
+Memory/runtime grow with catalog size. Market-compatible currency and language, VAT/public prices, XML merchant validation and theme combination updates require staging. No shipping-price configuration or availability feed is implemented.
+
+Check the selected shop, configured credentials/options, assigned hooks, PHP extensions and PrestaShop cache first. Redact access URLs, secrets and customer data before sharing diagnostic output.
+
+## Updates, uninstall and recovery
+
+Apply reviewed installation packages on staging, retain a backup and recheck hooks/translations afterward. Source versions and existing releases are independent for each module. No automatic release or remote installation is performed.
+
+Deletes DAYS/LATEST/CHECKED configuration; no custom feed database tables are created.
+
+For rollback, restore matching module files and the corresponding configuration/database backup when necessary.
+
+## License and support
+
+See [LICENSE](LICENSE) for the actual terms. This is Joobox Module License 1.0, a custom MIT-derived license with mandatory frontend attribution, not the standard MIT License.
 
 This free GitHub module is provided without individual technical support. Installation, configuration, production testing, updates and troubleshooting are available to customers of Joobox PrestaShop Cloud or another paid service expressly agreed with JOO INTERNET MEDIA LTD.
 
-- [Get Joobox support](https://joobox.eu/)
-- [GitHub repository](https://github.com/JOO-INTERNET-MEDIA-LTD/jooim_heureka_xmlfeed)
-
-Update checks are manual and display the installed version, last successfully retrieved release version and last attempt time in UTC. If no published release is available, the module reports that state. It never installs updates automatically.
-
-## Development and validation
-
-Run the standalone contract tests from the repository root:
-
-```sh
-php tests/feed.php
-php tests/module.php
-php tests/catalog.php
-```
-
-Local checks passed on PHP 8.4: PHP syntax, XML structure and escaping, dispatch values, configuration isolation, catalog API arguments, translation coverage, ZIP layout and SHA-256.
-
-**PrestaShop 8/9 integration tests, real database and theme tests, Heureka merchant validation and PHPStan have not been run.** The required environment was unavailable. The module declares compatibility with these PrestaShop versions; staging acceptance is required before production use.
-
-Develop changes on feature branches and submit pull requests into `main`.
-
-## Local artifacts
-
-`docs/` contains detailed local project documentation and `dist/` contains installation ZIPs and SHA-256 files. Both directories are excluded by `.gitignore` and are not part of the GitHub source tree. This README is the public repository overview.
+[Get Joobox support](https://support.joobox.eu) · [GitHub repository](https://github.com/JOO-INTERNET-MEDIA-LTD/jooim_heureka_xmlfeed)

@@ -2,3 +2,13 @@
 /dist/
 /vendor/
 .env*
+
+/AGENTS.md
+/.tools/
+.DS_Store
+__pycache__/
+*.py[cod]
+.env
+.env.*
+*.pem
+*.key
