@@ -1,0 +1,6 @@
+/* Heureka-specific section spacing; shared PortfolioAdmin rules stay unchanged. */
+.jooim-portfolio-admin .jooim-heureka-settings h3{margin-top:28px!important;scroll-margin-top:80px}
+.jooim-portfolio-admin .jooim-heureka-settings input[type=number]{max-width:160px}
+.jooim-portfolio-admin .jooim-heureka-settings input[name=EXPORT_DIR]{max-width:560px}
+.jooim-portfolio-admin .jooim-heureka-settings [data-jh-copy]{margin:12px 12px 0 0}
+.jooim-portfolio-admin .jooim-heureka-settings [data-jh-copy-status]{display:inline-block;margin-top:12px}

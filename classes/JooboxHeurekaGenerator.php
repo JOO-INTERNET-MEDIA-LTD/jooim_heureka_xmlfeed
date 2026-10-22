@@ -5,12 +5,24 @@ class JooboxHeurekaGenerator extends JooboxHeurekaXmlWriter
 {
     public function generate(array $items, array $options = [])
     {
-        $xml = '<?xml version="1.0" encoding="UTF-8"?>' . "
-";
-        $xml .= $this->openTagLn('SHOP', 0);
+        return implode('', iterator_to_array($this->chunks($items), false));
+    }
+    public function writeStream($items, $handle)
+    {
+        $count = 0;
+        foreach ($this->chunks($items) as $chunk) {
+            JooboxHeurekaStorage::write($handle, $chunk);
+            if (strpos($chunk, '<SHOPITEM>') !== false) { ++$count; }
+        }
+        return $count;
+    }
+    private function chunks($items)
+    {
+        yield '<?xml version="1.0" encoding="UTF-8"?>' . "\n" . $this->openTagLn('SHOP', 0);
 
         foreach ($items as $item) {
-            $xml .= $this->openTagLn('SHOPITEM', 1);
+            $item += ['additional_images' => [], 'brand' => '', 'category_external_path' => '', 'ean' => '', 'item_group_id' => '', 'delivery_days' => null, 'shipping' => [], 'accessories' => []];
+            $xml = $this->openTagLn('SHOPITEM', 1);
             $xml .= $this->xmlNodeLn('ITEM_ID', $item['id'], 2);
             $xml .= $this->xmlCdataNodeLn('PRODUCTNAME', $item['title'], 2);
             $xml .= $this->xmlCdataNodeLn('PRODUCT', $item['title'], 2);
@@ -43,14 +55,13 @@ class JooboxHeurekaGenerator extends JooboxHeurekaXmlWriter
             }
 
             foreach ((array) $item['accessories'] as $accessory) {
-                $xml .= $this->xmlNodeLn('ACCESSORIES', $accessory, 2);
+                $xml .= $this->xmlNodeLn('ACCESSORY', $accessory, 2);
             }
 
             $xml .= $this->closeTagLn('SHOPITEM', 1);
+            yield $xml;
         }
 
-        $xml .= $this->closeTagLn('SHOP', 0);
-
-        return $xml;
+        yield $this->closeTagLn('SHOP', 0);
     }
 }
