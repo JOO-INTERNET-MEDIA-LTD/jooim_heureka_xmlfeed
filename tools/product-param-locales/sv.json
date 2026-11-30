@@ -1,0 +1,5 @@
+{
+  "messages": {
+    "hq:product_match": "Av väljer den äldre källan för PRODUCT; på väljer optimerat PRODUCTNAME som källa. Båda genomgår sedan obligatorisk rensning endast av PRODUCT för tydlig dekoration, HTML/entiteter, blanktecken och XML-kontrolltecken. Rensningen ändrar inte PRODUCTNAME eller sparade godkännanden. Osäkra tekniska symboler behålls för granskning; kontrollera diagnostik när rensat PRODUCT inte längre innehåller exakt PRODUCTNAME. PARAM kombinerar befintliga produktegenskaper och variantattribut, där variantvärden har företräde vid namnkonflikter; namnprinciper ändrar inte dessa parametrar. Spara och generera igen."
+  }
+}

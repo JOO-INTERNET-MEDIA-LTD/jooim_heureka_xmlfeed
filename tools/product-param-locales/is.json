@@ -1,0 +1,5 @@
+{
+  "messages": {
+    "hq:product_match": "Óvirkt velur eldri upprunann fyrir PRODUCT; virkt velur fínstillt PRODUCTNAME sem uppruna. Bæði fara síðan í gegnum skylduhreinsun aðeins á PRODUCT á augljósu skrauti, HTML/einingum, bilstöfum og XML-stýristöfum. Þessi hreinsun breytir hvorki PRODUCTNAME né vistuðum samþykktum. Óviss tæknitákn haldast til yfirferðar; athugaðu greiningar þegar hreinsað PRODUCT inniheldur ekki lengur nákvæmlega PRODUCTNAME. PARAM sameinar fyrirliggjandi vörueiginleika og afbrigðiseigindir, þar sem gildi afbrigða hafa forgang við heitaárekstra; heitareglur breyta ekki þessum stikum. Vistaðu og myndaðu aftur."
+  }
+}

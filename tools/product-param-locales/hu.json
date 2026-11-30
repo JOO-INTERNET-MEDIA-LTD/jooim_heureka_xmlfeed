@@ -1,0 +1,5 @@
+{
+  "messages": {
+    "hq:product_match": "Kikapcsolva a PRODUCT korábbi forrását választja; bekapcsolva az optimalizált PRODUCTNAME lesz a forrása. Ezután mindkét esetben kötelező, kizárólag a PRODUCT mezőt érintő tisztítás távolítja el az egyértelmű díszítőelemeket, HTML-t/entitásokat, felesleges szóközöket és XML-vezérlőkaraktereket. A tisztítás nem módosítja a PRODUCTNAME értékét vagy a mentett jóváhagyásokat. A bizonytalan jelentésű műszaki szimbólumok megmaradnak ellenőrzésre; nézze meg a diagnosztikát, ha a tisztított PRODUCT már nem tartalmazza a pontos PRODUCTNAME értéket. A PARAM egyesíti a meglévő termékjellemzőket és változatattribútumokat; névütközéskor a változat értékei élveznek elsőbbséget. A névképzési szabályok nem módosítják ezeket a paramétereket. Mentse és generálja újra."
+  }
+}

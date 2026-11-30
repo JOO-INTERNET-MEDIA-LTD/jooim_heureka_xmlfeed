@@ -1,0 +1,1374 @@
+{
+  "language": "et",
+  "title": "Juhend",
+  "settings": "Seaded",
+  "scope": "",
+  "examples": "",
+  "sections": [
+    {
+      "id": "configuration",
+      "title": "Seaded",
+      "text": ""
+    }
+  ],
+  "configuration": {
+    "schema": 2,
+    "groups": [
+      {
+        "id": "general",
+        "title": "Üldseaded",
+        "fields": [
+          {
+            "name": "ENABLED",
+            "label": "Luba Heureka XML Feed",
+            "type": "switch",
+            "default": true,
+            "meaning": "field:ENABLED",
+            "text": "Lubage avalik voo avaldamine. Väljas säilitab failid ja seaded, kuid keelab avaldamise. Muid poemooduleid ei keelata.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "SK_ENABLED",
+            "label": "Luba Heureka.sk",
+            "type": "switch",
+            "default": null,
+            "meaning": "field:SK_ENABLED",
+            "text": "Lubage Slovakkia turg. EUR peab poes aktiivne olema. Algul lubatud, kui poe vaikevaluuta on EUR. Väljas peidab SK-spetsiifilise seadistuse ja keelab selle voo.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "CZ_ENABLED",
+            "label": "Luba Heureka.cz",
+            "type": "switch",
+            "default": null,
+            "meaning": "field:CZ_ENABLED",
+            "text": "Lubage Tšehhi turg. CZK peab poes aktiivne olema. Algul lubatud, kui poe vaikevaluuta on CZK. Väljas peidab CZ-spetsiifilise seadistuse ja keelab selle voo.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "SK_LANG",
+            "label": "Heureka.sk keel",
+            "type": "select",
+            "default": null,
+            "meaning": "field:SK_LANG",
+            "text": "Valige selle turu tootetekstidele aktiivne poekeel. Vaikimisi kasutatakse poe vaikekeelt; automaattõlget ei tehta.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "CZ_LANG",
+            "label": "Heureka.cz keel",
+            "type": "select",
+            "default": null,
+            "meaning": "field:CZ_LANG",
+            "text": "Valige selle turu tootetekstidele aktiivne poekeel. Vaikimisi kasutatakse poe vaikekeelt; automaattõlget ei tehta.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "LEGACY_MARKET",
+            "label": "Algse voo URL-i turg",
+            "type": "select",
+            "default": null,
+            "meaning": "field:LEGACY_MARKET",
+            "options": [
+              {
+                "value": "sk",
+                "label": "Heureka.sk",
+                "meaning": "option:LEGACY_MARKET:sk",
+                "text": "Kasutage vana URL-i jaoks SK hetktõmmist.",
+                "text_language": "et"
+              },
+              {
+                "value": "cz",
+                "label": "Heureka.cz",
+                "meaning": "option:LEGACY_MARKET:cz",
+                "text": "Kasutage vana URL-i jaoks CZ hetktõmmist.",
+                "text_language": "et"
+              }
+            ],
+            "text": "Kui mõlemad turud on lubatud, valige, kumba kasutab vana URL ilma market= parameetrita. Ühe lubatud turu korral valitakse see automaatselt. Eelistage turgu selgelt määravaid URL-e.",
+            "text_language": "et"
+          }
+        ]
+      },
+      {
+        "id": "products",
+        "title": "Tooted ja saadavus",
+        "fields": [
+          {
+            "name": "ONLY_STOCK",
+            "label": "Ekspordi ainult laos olevad tooted",
+            "type": "switch",
+            "default": true,
+            "meaning": "field:ONLY_STOCK",
+            "text": "Sees välistab mittesaadaolevad tooted. Väljas lubab neid järeltellimuse seadete kohaselt. Kontrollige tegelikku laoseisu ja poe tellimisreegleid.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "BACKORDER",
+            "label": "Kaasa järeltellitavad tooted",
+            "type": "switch",
+            "default": false,
+            "meaning": "field:BACKORDER",
+            "text": "Toimib ainult siis, kui ainult laos olevate toodete eksport on väljas, poe enda järeltellimused lubatud ja järeltellimuse tarneprognoos positiivne. See lüliti ei luba poes tellimist.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "IN_STOCK_DAYS",
+            "label": "Tarnepäevad – Laos",
+            "type": "number",
+            "default": "0",
+            "meaning": "field:IN_STOCK_DAYS",
+            "text": "Täispäevad 0–365; 0 tähendab laos. Tühi jätab DELIVERY_DATE välja. Olemasolevad paigaldused võivad säilitada varasema tarneväärtuse.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "OUT_STOCK_DAYS",
+            "label": "Tarnepäevad – Järeltellimus",
+            "type": "number",
+            "default": "7",
+            "meaning": "field:OUT_STOCK_DAYS",
+            "text": "Täispäevad 0–365. Järeltellimuste eksport nõuab vähemalt üht päeva. Sisestage realistlik täitmisprognoos, mitte reklaamilubadus.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "SK_QUALITY[policy]",
+            "label": "Heureka.sk — Tootenimede optimeerimine",
+            "type": "select",
+            "default": "legacy",
+            "meaning": "hq:policy",
+            "quality_extension": true,
+            "options": [
+              {
+                "value": "legacy",
+                "label": "Senine käitumine",
+                "meaning": "hq:legacy",
+                "text": "Säilitab tootja eesliite, tootenime ja senise kombinatsiooniatribuutide järjekorra. See on ühilduvuse vaikevalik; valikuline normaliseerimine ja EAN-kontrollid jäävad sõltumatuks.",
+                "text_language": "et"
+              },
+              {
+                "value": "product",
+                "label": "Ainult tootenimi",
+                "meaning": "hq:product",
+                "text": "Kasutab lokaliseeritud tootenime senise tootja eesliite reegliga, atribuute lisamata. Variantidel võivad siis olla samad nimed; lubage duplikaatide diagnostika.",
+                "text_language": "et"
+              },
+              {
+                "value": "all",
+                "label": "Tootenimi ja kõik atribuudid",
+                "meaning": "hq:all",
+                "text": "Lisab kõik erinevad tegelikud kombinatsiooniatribuutide väärtused atribuudirühmade ID-de püsivas järjekorras. Alusnimes juba täielikult esindatud väärtusi ei korrata. Toote omadused ei ole kombinatsiooniatribuudid.",
+                "text_language": "et"
+              },
+              {
+                "value": "selected",
+                "label": "Tootenimi ja valitud atribuudirühmad",
+                "meaning": "hq:selected",
+                "text": "Lisab ainult valitud atribuudirühmade ID-de väärtused selle turu keeles. Valige variantide eristamiseks piisavalt rühmi. Generaator ei saa puuduvaid lähteomadusi taastada.",
+                "text_language": "et"
+              },
+              {
+                "value": "approved",
+                "label": "Kasuta minu kinnitatud voonimesid",
+                "meaning": "hq:approved",
+                "text": "Kasutab eraldi kinnitatud vastendust selle poe, turu, keele, toote ja kombinatsiooni jaoks. Puuduvate, keelatud, kinnitamata või aegunud vastenduste korral kasutatakse varureeglit. Imporditud nimesid ei kinnitata automaatselt.",
+                "text_language": "et"
+              }
+            ],
+            "text": "Valige PRODUCTNAME koostamise viis selle turu ja valitud keele jaoks. Senine käitumine säilitab varasema väljundi. Muud reeglid ei mõtle kunagi atribuute välja. Rakendamiseks salvestage ja genereerige uuesti.",
+            "text_language": "et"
+          },
+          {
+            "name": "SK_QUALITY[fallback]",
+            "label": "Heureka.sk — Varunimereegel",
+            "type": "select",
+            "default": "all",
+            "meaning": "hq:fallback",
+            "quality_extension": true,
+            "options": [
+              {
+                "value": "legacy",
+                "label": "Senine käitumine",
+                "meaning": "hq:legacy",
+                "text": "Säilitab tootja eesliite, tootenime ja senise kombinatsiooniatribuutide järjekorra. See on ühilduvuse vaikevalik; valikuline normaliseerimine ja EAN-kontrollid jäävad sõltumatuks.",
+                "text_language": "et"
+              },
+              {
+                "value": "product",
+                "label": "Ainult tootenimi",
+                "meaning": "hq:product",
+                "text": "Kasutab lokaliseeritud tootenime senise tootja eesliite reegliga, atribuute lisamata. Variantidel võivad siis olla samad nimed; lubage duplikaatide diagnostika.",
+                "text_language": "et"
+              },
+              {
+                "value": "all",
+                "label": "Tootenimi ja kõik atribuudid",
+                "meaning": "hq:all",
+                "text": "Lisab kõik erinevad tegelikud kombinatsiooniatribuutide väärtused atribuudirühmade ID-de püsivas järjekorras. Alusnimes juba täielikult esindatud väärtusi ei korrata. Toote omadused ei ole kombinatsiooniatribuudid.",
+                "text_language": "et"
+              },
+              {
+                "value": "selected",
+                "label": "Tootenimi ja valitud atribuudirühmad",
+                "meaning": "hq:selected",
+                "text": "Lisab ainult valitud atribuudirühmade ID-de väärtused selle turu keeles. Valige variantide eristamiseks piisavalt rühmi. Generaator ei saa puuduvaid lähteomadusi taastada.",
+                "text_language": "et"
+              }
+            ],
+            "text": "Valige tavaline nimereegel, mida kasutatakse sobiva kinnitatud nime puudumisel. Varureegel ei kasuta kunagi teise poe, keele ega turu vastendust.",
+            "text_language": "et"
+          },
+          {
+            "name": "SK_QUALITY[groups]",
+            "label": "Heureka.sk — Valitud atribuudirühmad",
+            "type": "select",
+            "default": [],
+            "meaning": "hq:groups",
+            "quality_extension": true,
+            "text": "Valige ID järgi üks või mitu tegelikku PrestaShopi atribuudirühma. Sildid ja väärtused vastavad valitud turu keelele. Nõutav valitud rühmade reeglite puhul. Rühmad, mis variante ei erista, võivad põhjustada korduvaid nimesid.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "SK_QUALITY[normalize]",
+            "label": "Heureka.sk — Normaliseeri XML-i tootenimed",
+            "type": "switch",
+            "default": false,
+            "meaning": "hq:normalize",
+            "quality_extension": true,
+            "text": "Väljas säilitab senise vormingu. Sees eemaldab vigased XML-märgid ja normaliseerib tühikud. Eemaldab kõik lõpus olevad tühikud, punktid, komad, semikoolonid ja koolonid, sealhulgas lühendite viimase punkti (lit. → lit). Sisemised kirjavahemärgid, kümnendarvud, mudelikoodid ja diakriitikud säilivad. Salvestage ja genereerige voog uuesti.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "SK_QUALITY[ean_checksum]",
+            "label": "Heureka.sk — Kontrolli EAN-13 kontrollnumbreid",
+            "type": "switch",
+            "default": false,
+            "meaning": "hq:ean",
+            "quality_extension": true,
+            "text": "Väljas säilitab senise 13-kohalise numbrikoodi reegli. Sees kontrollib lisaks EAN-13 kontrollnumbrit. Vigastest mittetühjadest koodidest teatatakse ja nende EAN-element jäetakse välja; toode säilib. Algusnullid säilivad. Kontrollnumbreid ei parandata ja kehtivus ei tõesta koodi kuulumist tootele.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "SK_QUALITY[duplicates]",
+            "label": "Heureka.sk — Tuvasta korduvad tootenimed",
+            "type": "switch",
+            "default": false,
+            "meaning": "hq:duplicates",
+            "quality_extension": true,
+            "text": "Sees võrdleb lõplikke PRODUCTNAME väärtusi volitatud genereerimisel kettapõhise sortimisega. Teatab sama toote variantidest, eri toodetest ja ebapiisavatest nimeatribuutidest. Tooteid ei eemaldata. Väljas keelab duplikaadianalüüsi; muud lubatud kvaliteedikontrollid teatavad probleemidest edasi.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "SK_QUALITY[product_match]",
+            "label": "Heureka.sk — Kasuta optimeeritud nime PRODUCT väljas",
+            "type": "switch",
+            "default": false,
+            "meaning": "hq:product_match",
+            "quality_extension": true,
+            "text": "Väljas valib PRODUCT jaoks senise allika; sees valib allikaks optimeeritud PRODUCTNAME. Mõlemal juhul järgneb kohustuslik ainult PRODUCT puhastamine selgetest kaunistustest, HTML-ist/olemitest, liigsetest tühikutest ja XML-i juhtmärkidest. Puhastamine ei muuda PRODUCTNAME väärtust ega salvestatud kinnitusi. Ebaselged tehnilised sümbolid jäetakse ülevaatuseks alles; kontrollige diagnostikat, kui puhastatud PRODUCT ei sisalda enam täpset PRODUCTNAME väärtust. PARAM ühendab olemasolevad toote omadused ja variandi atribuudid, nimekonfliktide korral on variandi väärtustel eelis; nimereeglid neid parameetreid ei muuda. Salvestage ja genereerige uuesti.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "CZ_QUALITY[policy]",
+            "label": "Heureka.cz — Tootenimede optimeerimine",
+            "type": "select",
+            "default": "legacy",
+            "meaning": "hq:policy",
+            "quality_extension": true,
+            "options": [
+              {
+                "value": "legacy",
+                "label": "Senine käitumine",
+                "meaning": "hq:legacy",
+                "text": "Säilitab tootja eesliite, tootenime ja senise kombinatsiooniatribuutide järjekorra. See on ühilduvuse vaikevalik; valikuline normaliseerimine ja EAN-kontrollid jäävad sõltumatuks.",
+                "text_language": "et"
+              },
+              {
+                "value": "product",
+                "label": "Ainult tootenimi",
+                "meaning": "hq:product",
+                "text": "Kasutab lokaliseeritud tootenime senise tootja eesliite reegliga, atribuute lisamata. Variantidel võivad siis olla samad nimed; lubage duplikaatide diagnostika.",
+                "text_language": "et"
+              },
+              {
+                "value": "all",
+                "label": "Tootenimi ja kõik atribuudid",
+                "meaning": "hq:all",
+                "text": "Lisab kõik erinevad tegelikud kombinatsiooniatribuutide väärtused atribuudirühmade ID-de püsivas järjekorras. Alusnimes juba täielikult esindatud väärtusi ei korrata. Toote omadused ei ole kombinatsiooniatribuudid.",
+                "text_language": "et"
+              },
+              {
+                "value": "selected",
+                "label": "Tootenimi ja valitud atribuudirühmad",
+                "meaning": "hq:selected",
+                "text": "Lisab ainult valitud atribuudirühmade ID-de väärtused selle turu keeles. Valige variantide eristamiseks piisavalt rühmi. Generaator ei saa puuduvaid lähteomadusi taastada.",
+                "text_language": "et"
+              },
+              {
+                "value": "approved",
+                "label": "Kasuta minu kinnitatud voonimesid",
+                "meaning": "hq:approved",
+                "text": "Kasutab eraldi kinnitatud vastendust selle poe, turu, keele, toote ja kombinatsiooni jaoks. Puuduvate, keelatud, kinnitamata või aegunud vastenduste korral kasutatakse varureeglit. Imporditud nimesid ei kinnitata automaatselt.",
+                "text_language": "et"
+              }
+            ],
+            "text": "Valige PRODUCTNAME koostamise viis selle turu ja valitud keele jaoks. Senine käitumine säilitab varasema väljundi. Muud reeglid ei mõtle kunagi atribuute välja. Rakendamiseks salvestage ja genereerige uuesti.",
+            "text_language": "et"
+          },
+          {
+            "name": "CZ_QUALITY[fallback]",
+            "label": "Heureka.cz — Varunimereegel",
+            "type": "select",
+            "default": "all",
+            "meaning": "hq:fallback",
+            "quality_extension": true,
+            "options": [
+              {
+                "value": "legacy",
+                "label": "Senine käitumine",
+                "meaning": "hq:legacy",
+                "text": "Säilitab tootja eesliite, tootenime ja senise kombinatsiooniatribuutide järjekorra. See on ühilduvuse vaikevalik; valikuline normaliseerimine ja EAN-kontrollid jäävad sõltumatuks.",
+                "text_language": "et"
+              },
+              {
+                "value": "product",
+                "label": "Ainult tootenimi",
+                "meaning": "hq:product",
+                "text": "Kasutab lokaliseeritud tootenime senise tootja eesliite reegliga, atribuute lisamata. Variantidel võivad siis olla samad nimed; lubage duplikaatide diagnostika.",
+                "text_language": "et"
+              },
+              {
+                "value": "all",
+                "label": "Tootenimi ja kõik atribuudid",
+                "meaning": "hq:all",
+                "text": "Lisab kõik erinevad tegelikud kombinatsiooniatribuutide väärtused atribuudirühmade ID-de püsivas järjekorras. Alusnimes juba täielikult esindatud väärtusi ei korrata. Toote omadused ei ole kombinatsiooniatribuudid.",
+                "text_language": "et"
+              },
+              {
+                "value": "selected",
+                "label": "Tootenimi ja valitud atribuudirühmad",
+                "meaning": "hq:selected",
+                "text": "Lisab ainult valitud atribuudirühmade ID-de väärtused selle turu keeles. Valige variantide eristamiseks piisavalt rühmi. Generaator ei saa puuduvaid lähteomadusi taastada.",
+                "text_language": "et"
+              }
+            ],
+            "text": "Valige tavaline nimereegel, mida kasutatakse sobiva kinnitatud nime puudumisel. Varureegel ei kasuta kunagi teise poe, keele ega turu vastendust.",
+            "text_language": "et"
+          },
+          {
+            "name": "CZ_QUALITY[groups]",
+            "label": "Heureka.cz — Valitud atribuudirühmad",
+            "type": "select",
+            "default": [],
+            "meaning": "hq:groups",
+            "quality_extension": true,
+            "text": "Valige ID järgi üks või mitu tegelikku PrestaShopi atribuudirühma. Sildid ja väärtused vastavad valitud turu keelele. Nõutav valitud rühmade reeglite puhul. Rühmad, mis variante ei erista, võivad põhjustada korduvaid nimesid.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "CZ_QUALITY[normalize]",
+            "label": "Heureka.cz — Normaliseeri XML-i tootenimed",
+            "type": "switch",
+            "default": false,
+            "meaning": "hq:normalize",
+            "quality_extension": true,
+            "text": "Väljas säilitab senise vormingu. Sees eemaldab vigased XML-märgid ja normaliseerib tühikud. Eemaldab kõik lõpus olevad tühikud, punktid, komad, semikoolonid ja koolonid, sealhulgas lühendite viimase punkti (lit. → lit). Sisemised kirjavahemärgid, kümnendarvud, mudelikoodid ja diakriitikud säilivad. Salvestage ja genereerige voog uuesti.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "CZ_QUALITY[ean_checksum]",
+            "label": "Heureka.cz — Kontrolli EAN-13 kontrollnumbreid",
+            "type": "switch",
+            "default": false,
+            "meaning": "hq:ean",
+            "quality_extension": true,
+            "text": "Väljas säilitab senise 13-kohalise numbrikoodi reegli. Sees kontrollib lisaks EAN-13 kontrollnumbrit. Vigastest mittetühjadest koodidest teatatakse ja nende EAN-element jäetakse välja; toode säilib. Algusnullid säilivad. Kontrollnumbreid ei parandata ja kehtivus ei tõesta koodi kuulumist tootele.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "CZ_QUALITY[duplicates]",
+            "label": "Heureka.cz — Tuvasta korduvad tootenimed",
+            "type": "switch",
+            "default": false,
+            "meaning": "hq:duplicates",
+            "quality_extension": true,
+            "text": "Sees võrdleb lõplikke PRODUCTNAME väärtusi volitatud genereerimisel kettapõhise sortimisega. Teatab sama toote variantidest, eri toodetest ja ebapiisavatest nimeatribuutidest. Tooteid ei eemaldata. Väljas keelab duplikaadianalüüsi; muud lubatud kvaliteedikontrollid teatavad probleemidest edasi.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "CZ_QUALITY[product_match]",
+            "label": "Heureka.cz — Kasuta optimeeritud nime PRODUCT väljas",
+            "type": "switch",
+            "default": false,
+            "meaning": "hq:product_match",
+            "quality_extension": true,
+            "text": "Väljas valib PRODUCT jaoks senise allika; sees valib allikaks optimeeritud PRODUCTNAME. Mõlemal juhul järgneb kohustuslik ainult PRODUCT puhastamine selgetest kaunistustest, HTML-ist/olemitest, liigsetest tühikutest ja XML-i juhtmärkidest. Puhastamine ei muuda PRODUCTNAME väärtust ega salvestatud kinnitusi. Ebaselged tehnilised sümbolid jäetakse ülevaatuseks alles; kontrollige diagnostikat, kui puhastatud PRODUCT ei sisalda enam täpset PRODUCTNAME väärtust. PARAM ühendab olemasolevad toote omadused ja variandi atribuudid, nimekonfliktide korral on variandi väärtustel eelis; nimereeglid neid parameetreid ei muuda. Salvestage ja genereerige uuesti.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "SK_CONTENT[fallback_brand]",
+            "label": "Heureka.sk — Kaubamärk, kui see kataloogis puudub",
+            "type": "text",
+            "default": "OEM",
+            "meaning": "content:brand",
+            "content_extension": true,
+            "text": "Kaubamärk, mida kasutatakse ainult siis, kui algne tootja ja kontrollitud vooasendus on tühjad. Vaikimisi OEM on kohatäitja, mitte kontrollitud tootja. Puuduvate kaubamärkide säilitamiseks jätke tühjaks. See muudab XML-i ja nime eesliidet, mitte kunagi kataloogi kaubamärke ega kategooriaid. Salvestage ja genereerige uuesti.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "SK_CONTENT[include_without_ean]",
+            "label": "Heureka.sk — Ekspordi kehtiva EAN-ita tooted",
+            "type": "switch",
+            "default": true,
+            "meaning": "content:ean",
+            "content_extension": true,
+            "text": "Sees ekspordib sobivad tooted ka siis, kui EAN puudub või on vigane, ning jätab EAN-elemendi välja. Väljas välistab need pärast valideerimist ja kontrollitud vooasendusi; välistuste CSV salvestab põhjuse. Vaikimisi sees. Ärge kunagi mõelge EAN-i välja ega kopeerige seda teiselt variandilt.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "SK_CONTENT[description_source]",
+            "label": "Heureka.sk — Kirjelduse allikas",
+            "type": "select",
+            "default": "smart",
+            "meaning": "content:description",
+            "content_extension": true,
+            "options": [
+              {
+                "value": "short",
+                "label": "Esmalt lühikirjeldus",
+                "meaning": "content:description",
+                "text": "Valige lühikirjelduse eelistus, täiskirjelduse eelistus või nutikas tekst. Lühi-/täisrežiim kasutab tühja korral teist algset kirjeldust. Nutikas kasutab täisteksti, kui lühitekst jääb alla seatud läve või võrdub nimega. HTML-plokkide piirid muutuvad tühikuteks; skriptid, stiilid ja sildid eemaldatakse. Kui mõlemad on tühjad, jääb varuvariandiks nimi ning sellest teatatakse.",
+                "text_language": "et"
+              },
+              {
+                "value": "full",
+                "label": "Esmalt täielik kirjeldus",
+                "meaning": "content:description",
+                "text": "Valige lühikirjelduse eelistus, täiskirjelduse eelistus või nutikas tekst. Lühi-/täisrežiim kasutab tühja korral teist algset kirjeldust. Nutikas kasutab täisteksti, kui lühitekst jääb alla seatud läve või võrdub nimega. HTML-plokkide piirid muutuvad tühikuteks; skriptid, stiilid ja sildid eemaldatakse. Kui mõlemad on tühjad, jääb varuvariandiks nimi ning sellest teatatakse.",
+                "text_language": "et"
+              },
+              {
+                "value": "smart",
+                "label": "Kasuta täielikku kirjeldust, kui lühitekst ei piisa",
+                "meaning": "content:description",
+                "text": "Valige lühikirjelduse eelistus, täiskirjelduse eelistus või nutikas tekst. Lühi-/täisrežiim kasutab tühja korral teist algset kirjeldust. Nutikas kasutab täisteksti, kui lühitekst jääb alla seatud läve või võrdub nimega. HTML-plokkide piirid muutuvad tühikuteks; skriptid, stiilid ja sildid eemaldatakse. Kui mõlemad on tühjad, jääb varuvariandiks nimi ning sellest teatatakse.",
+                "text_language": "et"
+              }
+            ],
+            "text": "Valige lühikirjelduse eelistus, täiskirjelduse eelistus või nutikas tekst. Lühi-/täisrežiim kasutab tühja korral teist algset kirjeldust. Nutikas kasutab täisteksti, kui lühitekst jääb alla seatud läve või võrdub nimega. HTML-plokkide piirid muutuvad tühikuteks; skriptid, stiilid ja sildid eemaldatakse. Kui mõlemad on tühjad, jääb varuvariandiks nimi ning sellest teatatakse.",
+            "text_language": "et"
+          },
+          {
+            "name": "SK_CONTENT[description_min]",
+            "label": "Heureka.sk — Kirjelduse miinimumpikkus diagnostikaks",
+            "type": "number",
+            "default": 40,
+            "meaning": "content:minimum",
+            "content_extension": true,
+            "text": "Kirjelduse hoiatuslävi: vaikimisi 40 märki, lubatud 0–1000. Ka nimega identne või tühi kirjeldus on ebapiisav. See on seadistatav kvaliteediheuristika, mitte Heureka üldreegel. Eraldi välistuslüliti otsustab, kas üksus välja jätta.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "SK_CONTENT[category_mode]",
+            "label": "Heureka.sk — Kategooria allikas",
+            "type": "select",
+            "default": "legacy",
+            "meaning": "content:category",
+            "content_extension": true,
+            "options": [
+              {
+                "value": "legacy",
+                "label": "Poe kategooriatee",
+                "meaning": "content:category",
+                "text": "Poe kategooriatee säilitab algse vaikekategooria hierarhia. Vastendus kasutab kontrollitud üksuseasendust, seejärel vastendatud vaikekategooriat, seejärel ühte üheselt vastendatud määratud kategooriat. Mitmetähenduslikud või puuduvad vastendused säilitavad algtee ja tekitavad diagnostika. Kategoorianimed ei muutu kunagi tootjateks. SK/CZ vastendused ja keeled on eraldi.",
+                "text_language": "et"
+              },
+              {
+                "value": "mapped",
+                "label": "Heureka kategooriate vastendamine",
+                "meaning": "content:category",
+                "text": "Poe kategooriatee säilitab algse vaikekategooria hierarhia. Vastendus kasutab kontrollitud üksuseasendust, seejärel vastendatud vaikekategooriat, seejärel ühte üheselt vastendatud määratud kategooriat. Mitmetähenduslikud või puuduvad vastendused säilitavad algtee ja tekitavad diagnostika. Kategoorianimed ei muutu kunagi tootjateks. SK/CZ vastendused ja keeled on eraldi.",
+                "text_language": "et"
+              }
+            ],
+            "text": "Poe kategooriatee säilitab algse vaikekategooria hierarhia. Vastendus kasutab kontrollitud üksuseasendust, seejärel vastendatud vaikekategooriat, seejärel ühte üheselt vastendatud määratud kategooriat. Mitmetähenduslikud või puuduvad vastendused säilitavad algtee ja tekitavad diagnostika. Kategoorianimed ei muutu kunagi tootjateks. SK/CZ vastendused ja keeled on eraldi.",
+            "text_language": "et"
+          },
+          {
+            "name": "SK_CONTENT[exclude_missing_category]",
+            "label": "Heureka.sk — Välista kategooriata tooted",
+            "type": "switch",
+            "default": false,
+            "meaning": "content:exclusions",
+            "content_extension": true,
+            "text": "Kõik välistuslülitid on vaikimisi väljas. Puuduva kategooria lüliti välistab ainult tühjad kategooriateed, mitte iga vastendamata või ühetasemelise kategooria. Kirjelduse lüliti järgib seadistatud diagnostikaläve. Puuduva kaubamärgi lüliti rakendub pärast OEM/kohandatud varuväärtust. Välistused mõjutavad ainult seda voogu, mitte poe toote aktiivsust. Salvestage, genereerige uuesti ja laadige alla välistatud üksuste CSV.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "SK_CONTENT[exclude_bad_description]",
+            "label": "Heureka.sk — Välista ebapiisava kirjeldusega tooted",
+            "type": "switch",
+            "default": false,
+            "meaning": "content:exclusions",
+            "content_extension": true,
+            "text": "Kõik välistuslülitid on vaikimisi väljas. Puuduva kategooria lüliti välistab ainult tühjad kategooriateed, mitte iga vastendamata või ühetasemelise kategooria. Kirjelduse lüliti järgib seadistatud diagnostikaläve. Puuduva kaubamärgi lüliti rakendub pärast OEM/kohandatud varuväärtust. Välistused mõjutavad ainult seda voogu, mitte poe toote aktiivsust. Salvestage, genereerige uuesti ja laadige alla välistatud üksuste CSV.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "SK_CONTENT[exclude_missing_brand]",
+            "label": "Heureka.sk — Välista kaubamärgita tooted",
+            "type": "switch",
+            "default": false,
+            "meaning": "content:exclusions",
+            "content_extension": true,
+            "text": "Kõik välistuslülitid on vaikimisi väljas. Puuduva kategooria lüliti välistab ainult tühjad kategooriateed, mitte iga vastendamata või ühetasemelise kategooria. Kirjelduse lüliti järgib seadistatud diagnostikaläve. Puuduva kaubamärgi lüliti rakendub pärast OEM/kohandatud varuväärtust. Välistused mõjutavad ainult seda voogu, mitte poe toote aktiivsust. Salvestage, genereerige uuesti ja laadige alla välistatud üksuste CSV.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "CZ_CONTENT[fallback_brand]",
+            "label": "Heureka.cz — Kaubamärk, kui see kataloogis puudub",
+            "type": "text",
+            "default": "OEM",
+            "meaning": "content:brand",
+            "content_extension": true,
+            "text": "Kaubamärk, mida kasutatakse ainult siis, kui algne tootja ja kontrollitud vooasendus on tühjad. Vaikimisi OEM on kohatäitja, mitte kontrollitud tootja. Puuduvate kaubamärkide säilitamiseks jätke tühjaks. See muudab XML-i ja nime eesliidet, mitte kunagi kataloogi kaubamärke ega kategooriaid. Salvestage ja genereerige uuesti.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "CZ_CONTENT[include_without_ean]",
+            "label": "Heureka.cz — Ekspordi kehtiva EAN-ita tooted",
+            "type": "switch",
+            "default": true,
+            "meaning": "content:ean",
+            "content_extension": true,
+            "text": "Sees ekspordib sobivad tooted ka siis, kui EAN puudub või on vigane, ning jätab EAN-elemendi välja. Väljas välistab need pärast valideerimist ja kontrollitud vooasendusi; välistuste CSV salvestab põhjuse. Vaikimisi sees. Ärge kunagi mõelge EAN-i välja ega kopeerige seda teiselt variandilt.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "CZ_CONTENT[description_source]",
+            "label": "Heureka.cz — Kirjelduse allikas",
+            "type": "select",
+            "default": "smart",
+            "meaning": "content:description",
+            "content_extension": true,
+            "options": [
+              {
+                "value": "short",
+                "label": "Esmalt lühikirjeldus",
+                "meaning": "content:description",
+                "text": "Valige lühikirjelduse eelistus, täiskirjelduse eelistus või nutikas tekst. Lühi-/täisrežiim kasutab tühja korral teist algset kirjeldust. Nutikas kasutab täisteksti, kui lühitekst jääb alla seatud läve või võrdub nimega. HTML-plokkide piirid muutuvad tühikuteks; skriptid, stiilid ja sildid eemaldatakse. Kui mõlemad on tühjad, jääb varuvariandiks nimi ning sellest teatatakse.",
+                "text_language": "et"
+              },
+              {
+                "value": "full",
+                "label": "Esmalt täielik kirjeldus",
+                "meaning": "content:description",
+                "text": "Valige lühikirjelduse eelistus, täiskirjelduse eelistus või nutikas tekst. Lühi-/täisrežiim kasutab tühja korral teist algset kirjeldust. Nutikas kasutab täisteksti, kui lühitekst jääb alla seatud läve või võrdub nimega. HTML-plokkide piirid muutuvad tühikuteks; skriptid, stiilid ja sildid eemaldatakse. Kui mõlemad on tühjad, jääb varuvariandiks nimi ning sellest teatatakse.",
+                "text_language": "et"
+              },
+              {
+                "value": "smart",
+                "label": "Kasuta täielikku kirjeldust, kui lühitekst ei piisa",
+                "meaning": "content:description",
+                "text": "Valige lühikirjelduse eelistus, täiskirjelduse eelistus või nutikas tekst. Lühi-/täisrežiim kasutab tühja korral teist algset kirjeldust. Nutikas kasutab täisteksti, kui lühitekst jääb alla seatud läve või võrdub nimega. HTML-plokkide piirid muutuvad tühikuteks; skriptid, stiilid ja sildid eemaldatakse. Kui mõlemad on tühjad, jääb varuvariandiks nimi ning sellest teatatakse.",
+                "text_language": "et"
+              }
+            ],
+            "text": "Valige lühikirjelduse eelistus, täiskirjelduse eelistus või nutikas tekst. Lühi-/täisrežiim kasutab tühja korral teist algset kirjeldust. Nutikas kasutab täisteksti, kui lühitekst jääb alla seatud läve või võrdub nimega. HTML-plokkide piirid muutuvad tühikuteks; skriptid, stiilid ja sildid eemaldatakse. Kui mõlemad on tühjad, jääb varuvariandiks nimi ning sellest teatatakse.",
+            "text_language": "et"
+          },
+          {
+            "name": "CZ_CONTENT[description_min]",
+            "label": "Heureka.cz — Kirjelduse miinimumpikkus diagnostikaks",
+            "type": "number",
+            "default": 40,
+            "meaning": "content:minimum",
+            "content_extension": true,
+            "text": "Kirjelduse hoiatuslävi: vaikimisi 40 märki, lubatud 0–1000. Ka nimega identne või tühi kirjeldus on ebapiisav. See on seadistatav kvaliteediheuristika, mitte Heureka üldreegel. Eraldi välistuslüliti otsustab, kas üksus välja jätta.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "CZ_CONTENT[category_mode]",
+            "label": "Heureka.cz — Kategooria allikas",
+            "type": "select",
+            "default": "legacy",
+            "meaning": "content:category",
+            "content_extension": true,
+            "options": [
+              {
+                "value": "legacy",
+                "label": "Poe kategooriatee",
+                "meaning": "content:category",
+                "text": "Poe kategooriatee säilitab algse vaikekategooria hierarhia. Vastendus kasutab kontrollitud üksuseasendust, seejärel vastendatud vaikekategooriat, seejärel ühte üheselt vastendatud määratud kategooriat. Mitmetähenduslikud või puuduvad vastendused säilitavad algtee ja tekitavad diagnostika. Kategoorianimed ei muutu kunagi tootjateks. SK/CZ vastendused ja keeled on eraldi.",
+                "text_language": "et"
+              },
+              {
+                "value": "mapped",
+                "label": "Heureka kategooriate vastendamine",
+                "meaning": "content:category",
+                "text": "Poe kategooriatee säilitab algse vaikekategooria hierarhia. Vastendus kasutab kontrollitud üksuseasendust, seejärel vastendatud vaikekategooriat, seejärel ühte üheselt vastendatud määratud kategooriat. Mitmetähenduslikud või puuduvad vastendused säilitavad algtee ja tekitavad diagnostika. Kategoorianimed ei muutu kunagi tootjateks. SK/CZ vastendused ja keeled on eraldi.",
+                "text_language": "et"
+              }
+            ],
+            "text": "Poe kategooriatee säilitab algse vaikekategooria hierarhia. Vastendus kasutab kontrollitud üksuseasendust, seejärel vastendatud vaikekategooriat, seejärel ühte üheselt vastendatud määratud kategooriat. Mitmetähenduslikud või puuduvad vastendused säilitavad algtee ja tekitavad diagnostika. Kategoorianimed ei muutu kunagi tootjateks. SK/CZ vastendused ja keeled on eraldi.",
+            "text_language": "et"
+          },
+          {
+            "name": "CZ_CONTENT[exclude_missing_category]",
+            "label": "Heureka.cz — Välista kategooriata tooted",
+            "type": "switch",
+            "default": false,
+            "meaning": "content:exclusions",
+            "content_extension": true,
+            "text": "Kõik välistuslülitid on vaikimisi väljas. Puuduva kategooria lüliti välistab ainult tühjad kategooriateed, mitte iga vastendamata või ühetasemelise kategooria. Kirjelduse lüliti järgib seadistatud diagnostikaläve. Puuduva kaubamärgi lüliti rakendub pärast OEM/kohandatud varuväärtust. Välistused mõjutavad ainult seda voogu, mitte poe toote aktiivsust. Salvestage, genereerige uuesti ja laadige alla välistatud üksuste CSV.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "CZ_CONTENT[exclude_bad_description]",
+            "label": "Heureka.cz — Välista ebapiisava kirjeldusega tooted",
+            "type": "switch",
+            "default": false,
+            "meaning": "content:exclusions",
+            "content_extension": true,
+            "text": "Kõik välistuslülitid on vaikimisi väljas. Puuduva kategooria lüliti välistab ainult tühjad kategooriateed, mitte iga vastendamata või ühetasemelise kategooria. Kirjelduse lüliti järgib seadistatud diagnostikaläve. Puuduva kaubamärgi lüliti rakendub pärast OEM/kohandatud varuväärtust. Välistused mõjutavad ainult seda voogu, mitte poe toote aktiivsust. Salvestage, genereerige uuesti ja laadige alla välistatud üksuste CSV.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "CZ_CONTENT[exclude_missing_brand]",
+            "label": "Heureka.cz — Välista kaubamärgita tooted",
+            "type": "switch",
+            "default": false,
+            "meaning": "content:exclusions",
+            "content_extension": true,
+            "text": "Kõik välistuslülitid on vaikimisi väljas. Puuduva kategooria lüliti välistab ainult tühjad kategooriateed, mitte iga vastendamata või ühetasemelise kategooria. Kirjelduse lüliti järgib seadistatud diagnostikaläve. Puuduva kaubamärgi lüliti rakendub pärast OEM/kohandatud varuväärtust. Välistused mõjutavad ainult seda voogu, mitte poe toote aktiivsust. Salvestage, genereerige uuesti ja laadige alla välistatud üksuste CSV.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "SK_SHIPPING[enabled]",
+            "label": "Heureka.sk — Ekspordi tarnehinnad",
+            "type": "switch",
+            "default": false,
+            "meaning": "shipping:enabled",
+            "shipping_extension": true,
+            "text": "Lubage selle turu DELIVERY hinnaeksport pärast vähemalt ühe poe vedaja vastendamist ametliku Heureka koodiga. Vaikimisi väljas. Hinnad arvutatakse PrestaShopi algsete tarnereeglitega, SK jaoks EUR ja CZ jaoks CZK valuutas. Salvestage ja genereerige uuesti; DELIVERY asendab Heureka halduses seadistatud tarnehinnad.\n\nAlgsed hinnapakkumised rakendavad vedaja kaalu-/hinnavahemikke, tasuta tarne lävesid, käitlustasusid, toote tarne lisatasusid, valuutateisendust ja maksureegleid. Kasutatakse ajutist anonüümset ostukorvi ostukorvi või tellimust salvestamata; kliendikupongid on välistatud. Sihtkoht on turu riik osariigi/piirkonna ja postiindeksita. Väliseid vedajamooduleid küsitletakse algse hinnapakkumise API kaudu; kättesaamatud/vigased pakkumised jäetakse välja ja salvestatakse privaatsesse diagnostilisse CSV-sse. Enne eksporti võrrelge kassaga postiindeksist/piirkonnast sõltuvaid hindu, väliseid mooduleid, miinimumkoguseid, makse ja tasuta tarnet.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "SK_SHIPPING[carriers][reference][code]",
+            "label": "Heureka.sk — Heureka vedajakood",
+            "type": "select",
+            "default": "",
+            "meaning": "shipping:mapping",
+            "shipping_extension": true,
+            "options": [
+              {
+                "value": "",
+                "label": "Ära ekspordi seda vedajat",
+                "meaning": "shipping:mapping",
+                "text": "Valige igale aktiivsele poe vedajale õige ametlik Heureka DELIVERY_ID; väljajätmiseks jätke vastendamata. Viited jäävad püsivaks, kui PrestaShop loob vedaja uue versiooni. Sobivuse määravad valitud turu riik, anonüümne kliendirühm, toote vedajapiirangud, mõõtmed, variandi kaal ja minimaalne tellimiskogus. Kui mitu teenust kasutavad sama koodi, eksportige üks kord madalaimad saadaolevad ettemaksu- ja lunamaksu koguhinnad. Vastendage ainult teenused, mis on tegelikult saadaval kogu sihtriigis; vastendusi ei oletata.",
+                "text_language": "et"
+              }
+            ],
+            "text": "Valige igale aktiivsele poe vedajale õige ametlik Heureka DELIVERY_ID; väljajätmiseks jätke vastendamata. Viited jäävad püsivaks, kui PrestaShop loob vedaja uue versiooni. Sobivuse määravad valitud turu riik, anonüümne kliendirühm, toote vedajapiirangud, mõõtmed, variandi kaal ja minimaalne tellimiskogus. Kui mitu teenust kasutavad sama koodi, eksportige üks kord madalaimad saadaolevad ettemaksu- ja lunamaksu koguhinnad. Vastendage ainult teenused, mis on tegelikult saadaval kogu sihtriigis; vastendusi ei oletata.",
+            "text_language": "et"
+          },
+          {
+            "name": "SK_SHIPPING[carriers][reference][cod]",
+            "label": "Heureka.sk — Lunamaksu lisatasu koos maksuga",
+            "type": "text",
+            "default": "",
+            "meaning": "shipping:cod",
+            "shipping_extension": true,
+            "text": "Valikuline kontrollitud lunamaksu lisatasu koos kohaldatava maksuga turu valuutas. Tühi tähendab, et lunamaks pole saadaval, ja jätab DELIVERY_PRICE_COD välja. Null kordab ettemakstud tarne hinda. Sisestage ainult lisatasu, mitte koguhinda; moodul lisab algse tarnekulu. Mittenegatiivsed väärtused kuni 999999.99, kuni kahe kümnendkohaga; koma on lubatud. Maksemoodulite tasudel puudub üldine PrestaShop API, seega võrrelge väärtust kassaga ja uuendage maksete reeglite muutumisel.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "CZ_SHIPPING[enabled]",
+            "label": "Heureka.cz — Ekspordi tarnehinnad",
+            "type": "switch",
+            "default": false,
+            "meaning": "shipping:enabled",
+            "shipping_extension": true,
+            "text": "Lubage selle turu DELIVERY hinnaeksport pärast vähemalt ühe poe vedaja vastendamist ametliku Heureka koodiga. Vaikimisi väljas. Hinnad arvutatakse PrestaShopi algsete tarnereeglitega, SK jaoks EUR ja CZ jaoks CZK valuutas. Salvestage ja genereerige uuesti; DELIVERY asendab Heureka halduses seadistatud tarnehinnad.\n\nAlgsed hinnapakkumised rakendavad vedaja kaalu-/hinnavahemikke, tasuta tarne lävesid, käitlustasusid, toote tarne lisatasusid, valuutateisendust ja maksureegleid. Kasutatakse ajutist anonüümset ostukorvi ostukorvi või tellimust salvestamata; kliendikupongid on välistatud. Sihtkoht on turu riik osariigi/piirkonna ja postiindeksita. Väliseid vedajamooduleid küsitletakse algse hinnapakkumise API kaudu; kättesaamatud/vigased pakkumised jäetakse välja ja salvestatakse privaatsesse diagnostilisse CSV-sse. Enne eksporti võrrelge kassaga postiindeksist/piirkonnast sõltuvaid hindu, väliseid mooduleid, miinimumkoguseid, makse ja tasuta tarnet.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "CZ_SHIPPING[carriers][reference][code]",
+            "label": "Heureka.cz — Heureka vedajakood",
+            "type": "select",
+            "default": "",
+            "meaning": "shipping:mapping",
+            "shipping_extension": true,
+            "options": [
+              {
+                "value": "",
+                "label": "Ära ekspordi seda vedajat",
+                "meaning": "shipping:mapping",
+                "text": "Valige igale aktiivsele poe vedajale õige ametlik Heureka DELIVERY_ID; väljajätmiseks jätke vastendamata. Viited jäävad püsivaks, kui PrestaShop loob vedaja uue versiooni. Sobivuse määravad valitud turu riik, anonüümne kliendirühm, toote vedajapiirangud, mõõtmed, variandi kaal ja minimaalne tellimiskogus. Kui mitu teenust kasutavad sama koodi, eksportige üks kord madalaimad saadaolevad ettemaksu- ja lunamaksu koguhinnad. Vastendage ainult teenused, mis on tegelikult saadaval kogu sihtriigis; vastendusi ei oletata.",
+                "text_language": "et"
+              }
+            ],
+            "text": "Valige igale aktiivsele poe vedajale õige ametlik Heureka DELIVERY_ID; väljajätmiseks jätke vastendamata. Viited jäävad püsivaks, kui PrestaShop loob vedaja uue versiooni. Sobivuse määravad valitud turu riik, anonüümne kliendirühm, toote vedajapiirangud, mõõtmed, variandi kaal ja minimaalne tellimiskogus. Kui mitu teenust kasutavad sama koodi, eksportige üks kord madalaimad saadaolevad ettemaksu- ja lunamaksu koguhinnad. Vastendage ainult teenused, mis on tegelikult saadaval kogu sihtriigis; vastendusi ei oletata.",
+            "text_language": "et"
+          },
+          {
+            "name": "CZ_SHIPPING[carriers][reference][cod]",
+            "label": "Heureka.cz — Lunamaksu lisatasu koos maksuga",
+            "type": "text",
+            "default": "",
+            "meaning": "shipping:cod",
+            "shipping_extension": true,
+            "text": "Valikuline kontrollitud lunamaksu lisatasu koos kohaldatava maksuga turu valuutas. Tühi tähendab, et lunamaks pole saadaval, ja jätab DELIVERY_PRICE_COD välja. Null kordab ettemakstud tarne hinda. Sisestage ainult lisatasu, mitte koguhinda; moodul lisab algse tarnekulu. Mittenegatiivsed väärtused kuni 999999.99, kuni kahe kümnendkohaga; koma on lubatud. Maksemoodulite tasudel puudub üldine PrestaShop API, seega võrrelge väärtust kassaga ja uuendage maksete reeglite muutumisel.",
+            "text_language": "et",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "export",
+        "title": "Eksport ja salvestus",
+        "fields": [
+          {
+            "name": "EXPORT_DIR",
+            "label": "XML-i ekspordikaust",
+            "type": "text",
+            "default": "jooimxml/jooim_heureka_xmlfeed",
+            "meaning": "field:EXPORT_DIR",
+            "text": "Suhteline ekspordikataloog poe juurkausta all, ilma täiendava mooduli alamkaustata. See on salvestuskoht, mitte avalik URL. Kopeerige täielik avalik SK/CZ URL kopeerimisikooniga. Avalik URL väljastab viimase kehtiva hetktõmmise ega käivita kunagi loomist.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "generateHeureka",
+            "label": "Loo voog",
+            "type": "action",
+            "default": null,
+            "meaning": "field:generateHeureka",
+            "text": "Valige SK, CZ või mõlemad lubatud turud. Looge pärast seadete salvestamist. Ebaõnnestunud loomine säilitab viimase kehtiva faili; kontrollige loomise olekut ja aega enne URL-i Heureka-le esitamist.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "quality_market",
+            "label": "Turg",
+            "type": "select",
+            "default": null,
+            "meaning": "hq:market",
+            "quality_extension": true,
+            "options": [
+              {
+                "value": "sk",
+                "label": "Heureka.sk",
+                "meaning": "hq:market",
+                "text": "Valige lubatud turg. Vastenduse keel on turu salvestatud keel; pood tuleb valitud haldusliidese kontekstist. Salvestage seaded enne eelvaadet, importi või genereerimist.",
+                "text_language": "et"
+              },
+              {
+                "value": "cz",
+                "label": "Heureka.cz",
+                "meaning": "hq:market",
+                "text": "Valige lubatud turg. Vastenduse keel on turu salvestatud keel; pood tuleb valitud haldusliidese kontekstist. Salvestage seaded enne eelvaadet, importi või genereerimist.",
+                "text_language": "et"
+              }
+            ],
+            "text": "Valige lubatud turg. Vastenduse keel on turu salvestatud keel; pood tuleb valitud haldusliidese kontekstist. Salvestage seaded enne eelvaadet, importi või genereerimist.",
+            "text_language": "et"
+          },
+          {
+            "name": "quality_product",
+            "label": "Toote ID",
+            "type": "text",
+            "default": "",
+            "meaning": "hq:identity",
+            "quality_extension": true,
+            "text": "Sisestage PrestaShopi algsed toote ja kombinatsiooni ID-d. Kombinatsiooni ID null on ainult lihttoote jaoks. Toode ja kombinatsioon peavad kuuluma valitud poodi. Kataloogikirjeid ei muudeta.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "quality_attribute",
+            "label": "Kombinatsiooni ID (lihttoote korral null)",
+            "type": "text",
+            "default": "0",
+            "meaning": "hq:identity",
+            "quality_extension": true,
+            "text": "Sisestage PrestaShopi algsed toote ja kombinatsiooni ID-d. Kombinatsiooni ID null on ainult lihttoote jaoks. Toode ja kombinatsioon peavad kuuluma valitud poodi. Kataloogikirjeid ei muudeta.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "quality_name",
+            "label": "Ainult voos kasutatav nimi",
+            "type": "text",
+            "default": "",
+            "meaning": "content:names",
+            "quality_extension": true,
+            "text": "Valikulised kohandatud nimed kehtivad ainult XML-is, mitte kunagi poe tootenimele. Salvestage mustand, vaadake eelvaadet, kinnitage ja valige turu jaoks oma kinnitatud voonimede kasutamine; kinnitamata või aegunud nimed kasutavad seadistatud varureeglit. Jätke see suletud jaotis vahele, kui tavapärased katalooginimed piisavad. Mõlema XML-i nimevälja uuendamiseks kasutage olemasolevat PRODUCT sünkroonimise lülitit.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "qualityAction:preview",
+            "label": "Tootenimede eelvaade",
+            "type": "action",
+            "default": null,
+            "meaning": "hq:preview",
+            "quality_extension": true,
+            "text": "Vaadake sobiva toote/kombinatsiooni salvestatud nimereegli eelvaadet XML-i avaldamata. Sisestatud pakutud nimi kuvatakse eraldi. Salvestage esmalt seaded. Kehtivate lao-/hinna-/pildireeglitega välistatud tooteid eelvaates ei näidata.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "qualityAction:save",
+            "label": "Salvesta nime mustand",
+            "type": "action",
+            "default": null,
+            "meaning": "hq:save",
+            "quality_extension": true,
+            "text": "Salvestage või asendage sisestatud identifikaatorite pakutud nimi. Olemasolev kinnitus eemaldatakse. Kontrollige vastendust, kinnitage see eraldi ning genereerige voog uuesti. PrestaShopi tootenimesid üle ei kirjutata.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "qualityAction:list",
+            "label": "Näita salvestatud voonimesid",
+            "type": "action",
+            "default": null,
+            "meaning": "hq:list",
+            "quality_extension": true,
+            "text": "Kuvab kuni 100 valitud turu ja keele vastendust. Varukoopia jaoks kasutage täielikku CSV eksporti. Muutmiseks sisestage toote/kombinatsiooni ID-d ja uus tekst ning salvestage ettepanek.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "qualityAction:approve",
+            "label": "Kinnita",
+            "type": "action",
+            "default": null,
+            "meaning": "hq:approve",
+            "quality_extension": true,
+            "text": "Kinnitage salvestatud ettepanek alles pärast nime võrdlemist tegeliku tootega. Kataloogi identifikaatoreid kontrollitakse uuesti; aegunud vastendused tuleb taas ettepanekutena salvestada. Kinnitus muudab voo kontrollsõrmejälge ja nõuab uuesti genereerimist.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "qualityAction:disable",
+            "label": "Keela",
+            "type": "action",
+            "default": null,
+            "meaning": "hq:disable",
+            "quality_extension": true,
+            "text": "Keelake salvestatud asendus või eemaldage selle vastendus, et pärast uuesti genereerimist taastada seadistatud varureegel. Eemaldatakse ainult mooduli vastendusandmed; toode ja eelmised privaatsed tõmmised säilivad.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "qualityAction:delete",
+            "label": "Eemalda vastendus",
+            "type": "action",
+            "default": null,
+            "meaning": "hq:disable",
+            "quality_extension": true,
+            "text": "Keelake salvestatud asendus või eemaldage selle vastendus, et pärast uuesti genereerimist taastada seadistatud varureegel. Eemaldatakse ainult mooduli vastendusandmed; toode ja eelmised privaatsed tõmmised säilivad.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "qualityAction:export",
+            "label": "Ekspordi vastenduste CSV",
+            "type": "action",
+            "default": null,
+            "meaning": "hq:export",
+            "quality_extension": true,
+            "text": "Laadige valitud poe, turu ja keele vastendused alla UTF-8 CSV-na. Arvutustabeli valemite eesliited neutraliseeritakse; veerg name_encoding säilitab nimed täpselt selle varukoopia uuesti importimisel. Import taastab ettepanekud, mitte kunagi kinnitused. Varukoopia taastamisel ärge eemaldage ega muutke veergu name_encoding.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "qualityAction:report",
+            "label": "Ekspordi diagnostiline CSV",
+            "type": "action",
+            "default": null,
+            "meaning": "hq:report",
+            "quality_extension": true,
+            "text": "Laadige alla viimase edukalt avaldatud tõmmise privaatne diagnostiline CSV, mitte lõpetamata katse oma. See sisaldab kataloogi identifikaatoreid, lõplikke nimesid ja tehnilisi põhjusekoode. Aruanded on saadaval ainult volitatud mooduliredaktoritele; vanad failid koristatakse edukal genereerimisel pärast ühepäevast ooteaega.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "quality_delimiter",
+            "label": "CSV eraldaja",
+            "type": "select",
+            "default": ",",
+            "meaning": "hq:delimiter",
+            "quality_extension": true,
+            "options": [
+              {
+                "value": ",",
+                "label": ",",
+                "meaning": "hq:delimiter",
+                "text": "Valige üleslaaditud UTF-8 CSV järgi sõnaselgelt koma, semikoolon või tabeldusmärk. UTF-8 BOM on lubatud. Nõutud veerud: id_product,id_product_attribute,id_shop,id_lang,market,override_name. Valikulised veerud on muu hulgas reference, combination_reference, ean, approval_status ja name_encoding. Nimed imporditakse alati kinnitamata ettepanekutena.",
+                "text_language": "et"
+              },
+              {
+                "value": ";",
+                "label": ";",
+                "meaning": "hq:delimiter",
+                "text": "Valige üleslaaditud UTF-8 CSV järgi sõnaselgelt koma, semikoolon või tabeldusmärk. UTF-8 BOM on lubatud. Nõutud veerud: id_product,id_product_attribute,id_shop,id_lang,market,override_name. Valikulised veerud on muu hulgas reference, combination_reference, ean, approval_status ja name_encoding. Nimed imporditakse alati kinnitamata ettepanekutena.",
+                "text_language": "et"
+              },
+              {
+                "value": "tab",
+                "label": "TAB",
+                "meaning": "hq:delimiter",
+                "text": "Valige üleslaaditud UTF-8 CSV järgi sõnaselgelt koma, semikoolon või tabeldusmärk. UTF-8 BOM on lubatud. Nõutud veerud: id_product,id_product_attribute,id_shop,id_lang,market,override_name. Valikulised veerud on muu hulgas reference, combination_reference, ean, approval_status ja name_encoding. Nimed imporditakse alati kinnitamata ettepanekutena.",
+                "text_language": "et"
+              }
+            ],
+            "text": "Valige üleslaaditud UTF-8 CSV järgi sõnaselgelt koma, semikoolon või tabeldusmärk. UTF-8 BOM on lubatud. Nõutud veerud: id_product,id_product_attribute,id_shop,id_lang,market,override_name. Valikulised veerud on muu hulgas reference, combination_reference, ean, approval_status ja name_encoding. Nimed imporditakse alati kinnitamata ettepanekutena.",
+            "text_language": "et"
+          },
+          {
+            "name": "quality_csv",
+            "label": "Impordi vastendused eelvaatega",
+            "type": "file",
+            "default": "",
+            "meaning": "hq:import_preview",
+            "quality_extension": true,
+            "text": "Laadige üles universaalne vastenduste CSV. Eelvaade teatab igast reast, puuduvatest identifikaatoritest, duplikaatidest, vigastest nimedest ning poe/keele mittevastavustest. Vastendusi veel ei muudeta. Kõik read peavad kontrolli läbima, enne kui ilmub impordi kinnitamise nupp.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "qualityAction:import_preview",
+            "label": "CSV impordi eelvaade",
+            "type": "action",
+            "default": null,
+            "meaning": "hq:import_preview",
+            "quality_extension": true,
+            "text": "Laadige üles universaalne vastenduste CSV. Eelvaade teatab igast reast, puuduvatest identifikaatoritest, duplikaatidest, vigastest nimedest ning poe/keele mittevastavustest. Vastendusi veel ei muudeta. Kõik read peavad kontrolli läbima, enne kui ilmub impordi kinnitamise nupp.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "qualityAction:import_commit",
+            "label": "Impordi ettepanekud",
+            "type": "action",
+            "default": null,
+            "meaning": "hq:import_commit",
+            "quality_extension": true,
+            "text": "Importige eelvaate read ainult ettepanekutena. Allkirjastatud eelvaade aegub 15 minuti pärast ning lükatakse tagasi vastenduste revisjonide või kataloogi identifikaatorite muutumisel. Kogu partii on üks tehing; vea järel tehke eelvaade uuesti.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "QUALITY_CSV_MAX_ROWS",
+            "label": "CSV suurim ridade arv",
+            "type": "number",
+            "default": 500,
+            "meaning": "hq:rows",
+            "quality_extension": true,
+            "text": "CSV impordi suurim ridade arv: vaikimisi 500; lubatud 1–5000. Päis ei lähe arvesse. Suuremad failid lükatakse tagasi, mitte ei impordita osaliselt. Salvestage piirang enne üleslaadimist.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "QUALITY_CSV_MAX_BYTES",
+            "label": "CSV suurim maht baitides",
+            "type": "number",
+            "default": 2097152,
+            "meaning": "hq:bytes",
+            "quality_extension": true,
+            "text": "CSV üleslaadimise suurim maht baitides: vaikimisi 2097152 (2 MiB); lubatud 1024–10485760. Kehtivad ka serveri üleslaadimis- ja POST-piirangud. Salvestage piirang enne üleslaadimist.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "content_category_sk",
+            "label": "Poe kategooria",
+            "type": "text",
+            "default": "",
+            "meaning": "content:mapping",
+            "content_extension": true,
+            "text": "Valige poe algne kategooria, sisestage/otsige ametlik Heureka tee ja salvestage või eemaldage selgesõnaliselt valitud turu vastendus. Kaasatud ametlik SK/CZ puu on kuupäevaga 2026-11-11. Käitamisel ei laadita suvalisi URL-e. Vastendamise lubamine toodete jaotises on vastenduse salvestamisest eraldi. Pärast turu keele muutmist salvestage vastendused uuesti selles keeles.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "content_path_sk",
+            "label": "Heureka kategooriatee",
+            "type": "text",
+            "default": "",
+            "meaning": "content:mapping",
+            "content_extension": true,
+            "text": "Valige poe algne kategooria, sisestage/otsige ametlik Heureka tee ja salvestage või eemaldage selgesõnaliselt valitud turu vastendus. Kaasatud ametlik SK/CZ puu on kuupäevaga 2026-11-11. Käitamisel ei laadita suvalisi URL-e. Vastendamise lubamine toodete jaotises on vastenduse salvestamisest eraldi. Pärast turu keele muutmist salvestage vastendused uuesti selles keeles.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "qualityAction:content:sk:category_save",
+            "label": "Salvesta kategooria vastendus",
+            "type": "action",
+            "default": null,
+            "meaning": "content:mapping",
+            "content_extension": true,
+            "text": "Valige poe algne kategooria, sisestage/otsige ametlik Heureka tee ja salvestage või eemaldage selgesõnaliselt valitud turu vastendus. Kaasatud ametlik SK/CZ puu on kuupäevaga 2026-11-11. Käitamisel ei laadita suvalisi URL-e. Vastendamise lubamine toodete jaotises on vastenduse salvestamisest eraldi. Pärast turu keele muutmist salvestage vastendused uuesti selles keeles.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "qualityAction:content:sk:category_remove",
+            "label": "Eemalda kategooria vastendus",
+            "type": "action",
+            "default": null,
+            "meaning": "content:mapping",
+            "content_extension": true,
+            "text": "Valige poe algne kategooria, sisestage/otsige ametlik Heureka tee ja salvestage või eemaldage selgesõnaliselt valitud turu vastendus. Kaasatud ametlik SK/CZ puu on kuupäevaga 2026-11-11. Käitamisel ei laadita suvalisi URL-e. Vastendamise lubamine toodete jaotises on vastenduse salvestamisest eraldi. Pärast turu keele muutmist salvestage vastendused uuesti selles keeles.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "qualityAction:excluded:sk",
+            "label": "Laadi alla välistatud toodete CSV",
+            "type": "action",
+            "default": null,
+            "meaning": "content:download",
+            "content_extension": true,
+            "text": "Pärast edukat genereerimist laadige valitud turu välistatud üksused alla ekspordi ja salvestuse jaotisest. Read määravad algse toote/kombinatsiooni ja ühe välistuspõhjuse: mitteaktiivne/pole tellitav, nähtavus, laoseis/järeltellimise reegel, hind/pilt, kehtiva EAN-i puudumine või lubatud sisuvälistused. Toote taseme rida kombinatsiooniga 0 võib esindada kõiki tagasilükatud toote variante. Aruanne on privaatne ja kuulub täpselt selle XML-tõmmise juurde; vanemad eemaldatakse pärast olemasolevat ühepäevast ooteaega. Ebaõnnestunud genereerimine säilitab eelmise XML-i/aruande paari.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "content_category_cz",
+            "label": "Poe kategooria",
+            "type": "text",
+            "default": "",
+            "meaning": "content:mapping",
+            "content_extension": true,
+            "text": "Valige poe algne kategooria, sisestage/otsige ametlik Heureka tee ja salvestage või eemaldage selgesõnaliselt valitud turu vastendus. Kaasatud ametlik SK/CZ puu on kuupäevaga 2026-11-11. Käitamisel ei laadita suvalisi URL-e. Vastendamise lubamine toodete jaotises on vastenduse salvestamisest eraldi. Pärast turu keele muutmist salvestage vastendused uuesti selles keeles.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "content_path_cz",
+            "label": "Heureka kategooriatee",
+            "type": "text",
+            "default": "",
+            "meaning": "content:mapping",
+            "content_extension": true,
+            "text": "Valige poe algne kategooria, sisestage/otsige ametlik Heureka tee ja salvestage või eemaldage selgesõnaliselt valitud turu vastendus. Kaasatud ametlik SK/CZ puu on kuupäevaga 2026-11-11. Käitamisel ei laadita suvalisi URL-e. Vastendamise lubamine toodete jaotises on vastenduse salvestamisest eraldi. Pärast turu keele muutmist salvestage vastendused uuesti selles keeles.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "qualityAction:content:cz:category_save",
+            "label": "Salvesta kategooria vastendus",
+            "type": "action",
+            "default": null,
+            "meaning": "content:mapping",
+            "content_extension": true,
+            "text": "Valige poe algne kategooria, sisestage/otsige ametlik Heureka tee ja salvestage või eemaldage selgesõnaliselt valitud turu vastendus. Kaasatud ametlik SK/CZ puu on kuupäevaga 2026-11-11. Käitamisel ei laadita suvalisi URL-e. Vastendamise lubamine toodete jaotises on vastenduse salvestamisest eraldi. Pärast turu keele muutmist salvestage vastendused uuesti selles keeles.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "qualityAction:content:cz:category_remove",
+            "label": "Eemalda kategooria vastendus",
+            "type": "action",
+            "default": null,
+            "meaning": "content:mapping",
+            "content_extension": true,
+            "text": "Valige poe algne kategooria, sisestage/otsige ametlik Heureka tee ja salvestage või eemaldage selgesõnaliselt valitud turu vastendus. Kaasatud ametlik SK/CZ puu on kuupäevaga 2026-11-11. Käitamisel ei laadita suvalisi URL-e. Vastendamise lubamine toodete jaotises on vastenduse salvestamisest eraldi. Pärast turu keele muutmist salvestage vastendused uuesti selles keeles.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "qualityAction:excluded:cz",
+            "label": "Laadi alla välistatud toodete CSV",
+            "type": "action",
+            "default": null,
+            "meaning": "content:download",
+            "content_extension": true,
+            "text": "Pärast edukat genereerimist laadige valitud turu välistatud üksused alla ekspordi ja salvestuse jaotisest. Read määravad algse toote/kombinatsiooni ja ühe välistuspõhjuse: mitteaktiivne/pole tellitav, nähtavus, laoseis/järeltellimise reegel, hind/pilt, kehtiva EAN-i puudumine või lubatud sisuvälistused. Toote taseme rida kombinatsiooniga 0 võib esindada kõiki tagasilükatud toote variante. Aruanne on privaatne ja kuulub täpselt selle XML-tõmmise juurde; vanemad eemaldatakse pärast olemasolevat ühepäevast ooteaega. Ebaõnnestunud genereerimine säilitab eelmise XML-i/aruande paari.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "content_market",
+            "label": "Turg",
+            "type": "select",
+            "default": "sk",
+            "meaning": "content:value",
+            "content_extension": true,
+            "options": [
+              {
+                "value": "sk",
+                "label": "Heureka.sk",
+                "meaning": "content:value",
+                "text": "Valige turg, algsed toote/kombinatsiooni ID-d, väli ja kontrollitud väärtus. Kombinatsioon 0 on lihttoodetele. Kategooria peab vastama valitud ametlikule puule; EAN peab läbima EAN-13 kontrollsumma kontrolli; kaubamärk on kuni 100 ja kirjeldus kuni 8000 märki. Algset kuuluvust kontrollitakse; lähteidentiteedi muutused muudavad salvestatud asenduse kehtetuks. Salvestamine/eemaldamine mõjutab ainult XML-i; kataloogiandmeid ei muudeta.",
+                "text_language": "et"
+              },
+              {
+                "value": "cz",
+                "label": "Heureka.cz",
+                "meaning": "content:value",
+                "text": "Valige turg, algsed toote/kombinatsiooni ID-d, väli ja kontrollitud väärtus. Kombinatsioon 0 on lihttoodetele. Kategooria peab vastama valitud ametlikule puule; EAN peab läbima EAN-13 kontrollsumma kontrolli; kaubamärk on kuni 100 ja kirjeldus kuni 8000 märki. Algset kuuluvust kontrollitakse; lähteidentiteedi muutused muudavad salvestatud asenduse kehtetuks. Salvestamine/eemaldamine mõjutab ainult XML-i; kataloogiandmeid ei muudeta.",
+                "text_language": "et"
+              }
+            ],
+            "text": "Valige turg, algsed toote/kombinatsiooni ID-d, väli ja kontrollitud väärtus. Kombinatsioon 0 on lihttoodetele. Kategooria peab vastama valitud ametlikule puule; EAN peab läbima EAN-13 kontrollsumma kontrolli; kaubamärk on kuni 100 ja kirjeldus kuni 8000 märki. Algset kuuluvust kontrollitakse; lähteidentiteedi muutused muudavad salvestatud asenduse kehtetuks. Salvestamine/eemaldamine mõjutab ainult XML-i; kataloogiandmeid ei muudeta.",
+            "text_language": "et"
+          },
+          {
+            "name": "content_product",
+            "label": "Toote ID",
+            "type": "text",
+            "default": "",
+            "meaning": "content:value",
+            "content_extension": true,
+            "text": "Valige turg, algsed toote/kombinatsiooni ID-d, väli ja kontrollitud väärtus. Kombinatsioon 0 on lihttoodetele. Kategooria peab vastama valitud ametlikule puule; EAN peab läbima EAN-13 kontrollsumma kontrolli; kaubamärk on kuni 100 ja kirjeldus kuni 8000 märki. Algset kuuluvust kontrollitakse; lähteidentiteedi muutused muudavad salvestatud asenduse kehtetuks. Salvestamine/eemaldamine mõjutab ainult XML-i; kataloogiandmeid ei muudeta.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "content_attribute",
+            "label": "Kombinatsiooni ID (lihttoote korral null)",
+            "type": "text",
+            "default": "0",
+            "meaning": "content:value",
+            "content_extension": true,
+            "text": "Valige turg, algsed toote/kombinatsiooni ID-d, väli ja kontrollitud väärtus. Kombinatsioon 0 on lihttoodetele. Kategooria peab vastama valitud ametlikule puule; EAN peab läbima EAN-13 kontrollsumma kontrolli; kaubamärk on kuni 100 ja kirjeldus kuni 8000 märki. Algset kuuluvust kontrollitakse; lähteidentiteedi muutused muudavad salvestatud asenduse kehtetuks. Salvestamine/eemaldamine mõjutab ainult XML-i; kataloogiandmeid ei muudeta.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "content_field",
+            "label": "Voo väli",
+            "type": "select",
+            "default": "category",
+            "meaning": "content:value",
+            "content_extension": true,
+            "options": [
+              {
+                "value": "category",
+                "label": "CATEGORYTEXT",
+                "meaning": "content:value",
+                "text": "Valige turg, algsed toote/kombinatsiooni ID-d, väli ja kontrollitud väärtus. Kombinatsioon 0 on lihttoodetele. Kategooria peab vastama valitud ametlikule puule; EAN peab läbima EAN-13 kontrollsumma kontrolli; kaubamärk on kuni 100 ja kirjeldus kuni 8000 märki. Algset kuuluvust kontrollitakse; lähteidentiteedi muutused muudavad salvestatud asenduse kehtetuks. Salvestamine/eemaldamine mõjutab ainult XML-i; kataloogiandmeid ei muudeta.",
+                "text_language": "et"
+              },
+              {
+                "value": "description",
+                "label": "DESCRIPTION",
+                "meaning": "content:value",
+                "text": "Valige turg, algsed toote/kombinatsiooni ID-d, väli ja kontrollitud väärtus. Kombinatsioon 0 on lihttoodetele. Kategooria peab vastama valitud ametlikule puule; EAN peab läbima EAN-13 kontrollsumma kontrolli; kaubamärk on kuni 100 ja kirjeldus kuni 8000 märki. Algset kuuluvust kontrollitakse; lähteidentiteedi muutused muudavad salvestatud asenduse kehtetuks. Salvestamine/eemaldamine mõjutab ainult XML-i; kataloogiandmeid ei muudeta.",
+                "text_language": "et"
+              },
+              {
+                "value": "ean",
+                "label": "EAN",
+                "meaning": "content:value",
+                "text": "Valige turg, algsed toote/kombinatsiooni ID-d, väli ja kontrollitud väärtus. Kombinatsioon 0 on lihttoodetele. Kategooria peab vastama valitud ametlikule puule; EAN peab läbima EAN-13 kontrollsumma kontrolli; kaubamärk on kuni 100 ja kirjeldus kuni 8000 märki. Algset kuuluvust kontrollitakse; lähteidentiteedi muutused muudavad salvestatud asenduse kehtetuks. Salvestamine/eemaldamine mõjutab ainult XML-i; kataloogiandmeid ei muudeta.",
+                "text_language": "et"
+              },
+              {
+                "value": "brand",
+                "label": "MANUFACTURER",
+                "meaning": "content:value",
+                "text": "Valige turg, algsed toote/kombinatsiooni ID-d, väli ja kontrollitud väärtus. Kombinatsioon 0 on lihttoodetele. Kategooria peab vastama valitud ametlikule puule; EAN peab läbima EAN-13 kontrollsumma kontrolli; kaubamärk on kuni 100 ja kirjeldus kuni 8000 märki. Algset kuuluvust kontrollitakse; lähteidentiteedi muutused muudavad salvestatud asenduse kehtetuks. Salvestamine/eemaldamine mõjutab ainult XML-i; kataloogiandmeid ei muudeta.",
+                "text_language": "et"
+              }
+            ],
+            "text": "Valige turg, algsed toote/kombinatsiooni ID-d, väli ja kontrollitud väärtus. Kombinatsioon 0 on lihttoodetele. Kategooria peab vastama valitud ametlikule puule; EAN peab läbima EAN-13 kontrollsumma kontrolli; kaubamärk on kuni 100 ja kirjeldus kuni 8000 märki. Algset kuuluvust kontrollitakse; lähteidentiteedi muutused muudavad salvestatud asenduse kehtetuks. Salvestamine/eemaldamine mõjutab ainult XML-i; kataloogiandmeid ei muudeta.",
+            "text_language": "et"
+          },
+          {
+            "name": "content_value",
+            "label": "Kontrollitud väärtus",
+            "type": "textarea",
+            "default": "",
+            "meaning": "content:value",
+            "content_extension": true,
+            "text": "Valige turg, algsed toote/kombinatsiooni ID-d, väli ja kontrollitud väärtus. Kombinatsioon 0 on lihttoodetele. Kategooria peab vastama valitud ametlikule puule; EAN peab läbima EAN-13 kontrollsumma kontrolli; kaubamärk on kuni 100 ja kirjeldus kuni 8000 märki. Algset kuuluvust kontrollitakse; lähteidentiteedi muutused muudavad salvestatud asenduse kehtetuks. Salvestamine/eemaldamine mõjutab ainult XML-i; kataloogiandmeid ei muudeta.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "content_csv",
+            "label": "Sisu CSV impordi eelvaade",
+            "type": "file",
+            "default": "",
+            "meaning": "content:csv",
+            "content_extension": true,
+            "text": "Sisu CSV kasutab scope,id,id_product_attribute,field,value,id_lang, valikulise value_encoding veeruga mooduli eksportidest. Scope on category või product; field on category, description, ean või brand. UTF-8/BOM ja komaeraldaja. Eelvaade kontrollib iga rida ja korduvat võtit enne selgesõnalist importi. Allkirjastatud eelvaade aegub 15 minutiga ning lükkab tagasi muudetud seaded või tooteidentiteedid. Partiid osaliselt ei salvestata.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "qualityAction:content:chosen:product_save",
+            "label": "Salvesta kontrollitud väärtus",
+            "type": "action",
+            "default": null,
+            "meaning": "content:value",
+            "content_extension": true,
+            "text": "Valige turg, algsed toote/kombinatsiooni ID-d, väli ja kontrollitud väärtus. Kombinatsioon 0 on lihttoodetele. Kategooria peab vastama valitud ametlikule puule; EAN peab läbima EAN-13 kontrollsumma kontrolli; kaubamärk on kuni 100 ja kirjeldus kuni 8000 märki. Algset kuuluvust kontrollitakse; lähteidentiteedi muutused muudavad salvestatud asenduse kehtetuks. Salvestamine/eemaldamine mõjutab ainult XML-i; kataloogiandmeid ei muudeta.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "qualityAction:content:chosen:product_remove",
+            "label": "Eemalda kontrollitud väärtus",
+            "type": "action",
+            "default": null,
+            "meaning": "content:value",
+            "content_extension": true,
+            "text": "Valige turg, algsed toote/kombinatsiooni ID-d, väli ja kontrollitud väärtus. Kombinatsioon 0 on lihttoodetele. Kategooria peab vastama valitud ametlikule puule; EAN peab läbima EAN-13 kontrollsumma kontrolli; kaubamärk on kuni 100 ja kirjeldus kuni 8000 märki. Algset kuuluvust kontrollitakse; lähteidentiteedi muutused muudavad salvestatud asenduse kehtetuks. Salvestamine/eemaldamine mõjutab ainult XML-i; kataloogiandmeid ei muudeta.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "qualityAction:content:chosen:list",
+            "label": "Näita kontrollitud väärtusi",
+            "type": "action",
+            "default": null,
+            "meaning": "content:value",
+            "content_extension": true,
+            "text": "Valige turg, algsed toote/kombinatsiooni ID-d, väli ja kontrollitud väärtus. Kombinatsioon 0 on lihttoodetele. Kategooria peab vastama valitud ametlikule puule; EAN peab läbima EAN-13 kontrollsumma kontrolli; kaubamärk on kuni 100 ja kirjeldus kuni 8000 märki. Algset kuuluvust kontrollitakse; lähteidentiteedi muutused muudavad salvestatud asenduse kehtetuks. Salvestamine/eemaldamine mõjutab ainult XML-i; kataloogiandmeid ei muudeta.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "qualityAction:content:chosen:export",
+            "label": "Ekspordi sisu vastenduste CSV",
+            "type": "action",
+            "default": null,
+            "meaning": "content:limits",
+            "content_extension": true,
+            "text": "Sisu vastendused on piiratud 1000 algse kategooriakirje ja 1000 toote/kombinatsioonikirjega turu kohta, seadistuse kogupiiranguga 1 MiB turu kohta. Impordi faili-/reapiirangud on ühised nimevastendustega. Eksport toetab arvutustabelikindlat kadudeta value_encoding väärtust. Liiga suured muudatused/import peatatakse enne seadete kirjutamist.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "qualityAction:content:chosen:import_preview",
+            "label": "Sisu CSV impordi eelvaade",
+            "type": "action",
+            "default": null,
+            "meaning": "content:csv",
+            "content_extension": true,
+            "text": "Sisu CSV kasutab scope,id,id_product_attribute,field,value,id_lang, valikulise value_encoding veeruga mooduli eksportidest. Scope on category või product; field on category, description, ean või brand. UTF-8/BOM ja komaeraldaja. Eelvaade kontrollib iga rida ja korduvat võtit enne selgesõnalist importi. Allkirjastatud eelvaade aegub 15 minutiga ning lükkab tagasi muudetud seaded või tooteidentiteedid. Partiid osaliselt ei salvestata.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "qualityAction:content:chosen:import_commit",
+            "label": "Impordi kontrollitud väärtused",
+            "type": "action",
+            "default": null,
+            "meaning": "content:csv",
+            "content_extension": true,
+            "text": "Sisu CSV kasutab scope,id,id_product_attribute,field,value,id_lang, valikulise value_encoding veeruga mooduli eksportidest. Scope on category või product; field on category, description, ean või brand. UTF-8/BOM ja komaeraldaja. Eelvaade kontrollib iga rida ja korduvat võtit enne selgesõnalist importi. Allkirjastatud eelvaade aegub 15 minutiga ning lükkab tagasi muudetud seaded või tooteidentiteedid. Partiid osaliselt ei salvestata.",
+            "text_language": "et",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "cron",
+        "title": "Cron ja turvalisus",
+        "fields": [
+          {
+            "name": "CRON_ENABLED",
+            "label": "Luba ajastatud loomine",
+            "type": "switch",
+            "default": false,
+            "meaning": "field:CRON_ENABLED",
+            "text": "Sees lubab loomise privaatse cron-URL-i kaudu; peate siiski majutuse ajastaja seadistama. Väljas keelab ajastatud loomise, mitte käsitsi loomise või olemasoleva kehtiva voo väljastamise.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "rotateHeureka",
+            "label": "Loo cron-token uuesti",
+            "type": "action",
+            "default": null,
+            "meaning": "field:rotateHeureka",
+            "text": "Muutke vana privaatne cron-URL kehtetuks ja kopeerige asendus majutuse ajastajasse. Avalikud SK/CZ voo-URL-id on eraldi; ärge saatke privaatset cron-URL-i Heureka-le.",
+            "text_language": "et",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "operations",
+        "title": "Toimingud",
+        "fields": [
+          {
+            "name": "@save",
+            "label": "Salvesta",
+            "type": "action",
+            "default": null,
+            "meaning": "save",
+            "text": "Salvesta rakendab praeguse vormi valitud poele; pelgalt lüliti või valiku muutmine ei salvesta. GA4 puhul salvestatakse Mõõtmine, Tellimused ja Täpsemalt koos; bänneri eraldi vormid salvestatakse sõltumatult.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "@updates",
+            "label": "Uuenduste kontroll",
+            "type": "action",
+            "default": null,
+            "meaning": "update",
+            "text": "Kontrollige uusima stabiilse GitHubi väljalaske metaandmeid. Koodi ei laadita alla ega paigaldata. Paigaldatud versioon, uusim versioon ja UTC kontrolliaeg on erinevad väärtused; pole saadaval ei tähenda ajakohast. Paigaldage ainult väljalaske paigaldus-ZIP koos selle SHA256-ga.",
+            "text_language": "et",
+            "options": []
+          }
+        ]
+      }
+    ],
+    "captions": {
+      "intro": "Leidke sama vahekaart ja seadistuse nimi nagu seadistusvormil. Iga kirje selgitab mõju, sisestatavat väärtust ja valikuid. Muutke ühe poe seadistusi ning kasutage seejärel vastava jaotise nuppu Salvesta.",
+      "default": "Vaikeväärtus",
+      "expected": "Mida sisestada / valida",
+      "choices": "Saadaolevad valikud",
+      "on": "Sees",
+      "off": "Väljas",
+      "empty": "Tühi",
+      "action": "Toiming; väärtust ei salvestata",
+      "dynamic": "Sõltub poest / valitud keelest"
+    },
+    "missing_translations": [],
+    "source_language": "en"
+  }
+}

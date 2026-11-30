@@ -1,0 +1,23 @@
+{
+  "labels": {
+    "Activate the shipping destination country.": "Activați țara de destinație a livrării.",
+    "COD surcharge including tax": "Suprataxă pentru ramburs cu taxe incluse",
+    "Do not export this carrier": "Nu exporta acest transportator",
+    "Export shipping prices": "Exportă prețurile de livrare",
+    "Heureka carrier code": "Cod de transportator Heureka",
+    "Invalid shipping settings.": "Setări de livrare nevalide.",
+    "Leave COD surcharge empty when cash on delivery is unavailable. Zero means COD costs the same as prepaid shipping. Enter only the verified surcharge in the market currency; the module adds shipping to it.": "Lăsați suprataxa goală când rambursul nu este disponibil. Zero înseamnă același cost ca livrarea plătită anticipat. Introduceți numai suprataxa verificată în moneda pieței; modulul adaugă livrarea la aceasta.",
+    "Leave a carrier unmapped to exclude it. Repeated Heureka codes are exported once with the lowest available prepaid and COD totals.": "Lăsați transportatorul neasociat pentru a-l exclude. Codurile Heureka repetate se exportă o singură dată cu cele mai mici totaluri disponibile pentru plata anticipată și ramburs.",
+    "Map shop carriers to official Heureka codes. Prices follow native shipping rules for the offer and its minimum order quantity. Save and regenerate. DELIVERY overrides shipping prices in Heureka administration.": "Asociați transportatorii magazinului cu codurile oficiale Heureka. Prețurile urmează regulile native pentru ofertă și cantitatea minimă de comandă. Salvați și regenerați. DELIVERY înlocuiește prețurile de livrare din administrarea Heureka.",
+    "Quotes use the market country without a customer address. Address-dependent carrier modules may be unavailable; check diagnostics. Customer coupons and personal discounts are not applied.": "Calculele folosesc țara pieței fără adresă de client. Modulele de transport dependente de adresă pot fi indisponibile; verificați diagnosticarea. Cupoanele clienților și reducerile personale nu se aplică.",
+    "Select at least one mapped carrier.": "Selectați cel puțin un transportator asociat.",
+    "Shipping prices for Heureka": "Prețuri de livrare pentru Heureka",
+    "Shipping quote unavailable.": "Calculul livrării nu este disponibil."
+  },
+  "messages": {
+    "shipping:enabled": "Activați exportul prețurilor DELIVERY pentru această piață după asocierea a cel puțin unui transportator al magazinului cu un cod oficial Heureka. Implicit dezactivat. Prețurile se calculează prin regulile native PrestaShop în EUR pentru SK sau CZK pentru CZ. Salvați și regenerați; DELIVERY înlocuiește prețurile de livrare configurate în administrarea Heureka.",
+    "shipping:mapping": "Pentru fiecare transportator activ, alegeți codul oficial Heureka DELIVERY_ID corect; lăsați-l neasociat pentru omitere. Referințele rămân stabile când PrestaShop creează o versiune nouă a transportatorului. Țara pieței selectate, grupul anonim de clienți, restricțiile de transport ale produsului, dimensiunile, greutatea variantei și cantitatea minimă de comandă determină eligibilitatea. Dacă mai multe servicii au același cod, exportați o singură dată cele mai mici totaluri disponibile pentru plata anticipată și ramburs. Asociați numai servicii efectiv disponibile în întreaga țară de destinație; nicio asociere nu este presupusă.",
+    "shipping:cod": "Suprataxă opțională verificată pentru ramburs, cu taxele aplicabile incluse, în moneda pieței. Gol înseamnă ramburs indisponibil și omite DELIVERY_PRICE_COD. Zero repetă prețul livrării plătite anticipat. Introduceți doar suprataxa, nu totalul; modulul adaugă costul nativ de livrare. Valori nenegative până la 999999.99 cu maximum două zecimale; virgula este acceptată. Comisioanele modulelor de plată nu au un API PrestaShop universal, deci verificați valoarea la finalizarea comenzii și actualizați-o când regulile de plată se schimbă.",
+    "shipping:rules": "Calculele native aplică intervalele de greutate/preț ale transportatorului, pragurile de livrare gratuită, taxele de manipulare, suprataxele de livrare ale produsului, conversia valutară și regulile fiscale. Se utilizează un coș anonim temporar fără salvarea unui coș sau a unei comenzi; cupoanele clienților sunt excluse. Destinația este țara pieței fără regiune/cod poștal. Modulele externe de transport sunt interogate prin API-ul nativ de calcul; ofertele indisponibile/nevalide sunt omise și înregistrate în CSV-ul privat de diagnosticare. Verificați tarifele dependente de cod poștal/regiune, modulele externe, cantitățile minime, taxele și livrarea gratuită față de finalizarea comenzii înainte de export."
+  }
+}

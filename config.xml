@@ -2,7 +2,7 @@
 <module>
   <name>jooim_heureka_xmlfeed</name>
   <displayName><![CDATA[Heureka Product XML Feed]]></displayName>
-  <version><![CDATA[1.00.00]]></version>
+  <version><![CDATA[1.01.00]]></version>
   <description><![CDATA[Heureka product feed with shop-specific settings and delivery information.]]></description>
   <author><![CDATA[JOO INTERNET MEDIA LTD]]></author>
   <tab><![CDATA[advertising_marketing]]></tab>

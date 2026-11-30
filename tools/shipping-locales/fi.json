@@ -1,0 +1,23 @@
+{
+  "labels": {
+    "Activate the shipping destination country.": "Ota toimituksen kohdemaa käyttöön.",
+    "COD surcharge including tax": "Postiennakkolisä veroineen",
+    "Do not export this carrier": "Älä vie tätä kuljetusliikettä",
+    "Export shipping prices": "Vie toimitushinnat",
+    "Heureka carrier code": "Heureka-kuljetusliikekoodi",
+    "Invalid shipping settings.": "Virheelliset toimitusasetukset.",
+    "Leave COD surcharge empty when cash on delivery is unavailable. Zero means COD costs the same as prepaid shipping. Enter only the verified surcharge in the market currency; the module adds shipping to it.": "Jätä postiennakkolisä tyhjäksi, kun postiennakko ei ole käytettävissä. Nolla tarkoittaa, että postiennakko maksaa saman kuin ennakkoon maksettu toimitus. Anna vain vahvistettu lisä markkinan valuutassa; moduuli lisää siihen toimituskulut.",
+    "Leave a carrier unmapped to exclude it. Repeated Heureka codes are exported once with the lowest available prepaid and COD totals.": "Jätä kuljetusliike kohdistamatta sulkeaksesi sen pois. Toistuvat Heureka-koodit viedään kerran käyttäen pienimpiä saatavilla olevia ennakkomaksun ja postiennakon kokonaishintoja.",
+    "Map shop carriers to official Heureka codes. Prices follow native shipping rules for the offer and its minimum order quantity. Save and regenerate. DELIVERY overrides shipping prices in Heureka administration.": "Kohdista kaupan kuljetusliikkeet virallisiin Heureka-koodeihin. Hinnat noudattavat tarjouksen ja sen vähimmäistilausmäärän alkuperäisiä toimitussääntöjä. Tallenna ja luo uudelleen. DELIVERY korvaa Heurekan hallinnan toimitushinnat.",
+    "Quotes use the market country without a customer address. Address-dependent carrier modules may be unavailable; check diagnostics. Customer coupons and personal discounts are not applied.": "Hintalaskenta käyttää markkinan maata ilman asiakkaan osoitetta. Osoitteesta riippuvat kuljetusmoduulit voivat olla poissa käytöstä; tarkista diagnostiikka. Asiakaskuponkeja ja henkilökohtaisia alennuksia ei käytetä.",
+    "Select at least one mapped carrier.": "Valitse vähintään yksi kohdistettu kuljetusliike.",
+    "Shipping prices for Heureka": "Toimitushinnat Heurekalle",
+    "Shipping quote unavailable.": "Toimitushintaa ei ole saatavilla."
+  },
+  "messages": {
+    "shipping:enabled": "Ota DELIVERY-hintavienti käyttöön markkinalle kohdistettuasi vähintään yhden kaupan kuljetusliikkeen viralliseen Heureka-koodiin. Oletuksena pois. Hinnat lasketaan PrestaShopin alkuperäisillä toimitussäännöillä EUR-valuutassa SK:lle tai CZK-valuutassa CZ:lle. Tallenna ja luo uudelleen; DELIVERY korvaa Heurekan hallinnassa määritetyt toimitushinnat.",
+    "shipping:mapping": "Valitse jokaiselle aktiiviselle kaupan kuljetusliikkeelle oikea virallinen Heureka DELIVERY_ID; jätä kohdistamatta jättääksesi sen pois. Viitteet pysyvät vakaina PrestaShopin luodessa uuden kuljetusliikeversion. Valittu markkinan maa, anonyymi asiakasryhmä, tuotteen kuljetusliikerajoitukset, mitat, muunnelman paino ja vähimmäistilausmäärä määrittävät kelpoisuuden. Jos useat palvelut jakavat koodin, vie pienimmät saatavilla olevat ennakkomaksun ja postiennakon kokonaishinnat kerran. Kohdista vain palvelut, jotka ovat todella saatavilla koko kohdemaassa; kohdistuksia ei arvata.",
+    "shipping:cod": "Valinnainen vahvistettu postiennakkolisä soveltuvine veroineen markkinan valuutassa. Tyhjä tarkoittaa, ettei postiennakko ole käytettävissä, ja jättää DELIVERY_PRICE_COD-kentän pois. Nolla toistaa ennakkoon maksetun toimitushinnan. Anna vain lisä, älä kokonaissummaa; moduuli lisää alkuperäiset toimituskulut. Ei-negatiiviset arvot enintään 999999.99 ja korkeintaan kaksi desimaalia; pilkku hyväksytään. Maksumoduulien maksuille ei ole yleistä PrestaShop-API:a, joten tarkista arvo kassalta ja päivitä se maksusääntöjen muuttuessa.",
+    "shipping:rules": "Alkuperäinen hintalaskenta soveltaa kuljetusliikkeen paino-/hintavälejä, ilmaistoimitusrajoja, käsittelymaksuja, tuotteen toimituslisiä, valuuttamuunnoksia ja verosääntöjä. Käytetään väliaikaista anonyymia ostoskoria tallentamatta ostoskoria tai tilausta; asiakaskupongit suljetaan pois. Kohde on markkinan maa ilman osavaltiota/postinumeroa. Ulkoisia kuljetusmoduuleja kysellään alkuperäisen hintalaskenta-API:n kautta; puuttuvat/virheelliset hinnat jätetään pois ja kirjataan yksityiseen diagnostiikka-CSV:hen. Tarkista postinumerosta/osavaltiosta riippuvat hinnat, ulkoiset moduulit, vähimmäismäärät, verot ja ilmaistoimitus kassalta ennen viennin käyttöönottoa."
+  }
+}

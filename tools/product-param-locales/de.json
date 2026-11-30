@@ -1,0 +1,5 @@
+{
+  "messages": {
+    "hq:product_match": "Aus wählt die bisherige Quelle für PRODUCT; Ein wählt das optimierte PRODUCTNAME als Quelle. Anschließend werden in beiden Fällen zwingend nur in PRODUCT eindeutige Verzierungen, HTML/Entitäten, überflüssiger Leerraum und XML-Steuerzeichen bereinigt. Diese Bereinigung ändert weder PRODUCTNAME noch gespeicherte Genehmigungen. Unklare technische Symbole bleiben zur Prüfung erhalten; prüfen Sie die Diagnose, wenn das bereinigte PRODUCT nicht mehr das exakte PRODUCTNAME enthält. PARAM kombiniert bestehende Produkteigenschaften und Variantenattribute; bei Namenskonflikten haben Variantenwerte Vorrang. Namensregeln ändern diese Parameter nicht. Speichern und neu erzeugen."
+  }
+}

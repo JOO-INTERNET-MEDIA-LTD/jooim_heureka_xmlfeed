@@ -1,0 +1,1374 @@
+{
+  "language": "nl",
+  "title": "Handleiding",
+  "settings": "Instellingen",
+  "scope": "",
+  "examples": "",
+  "sections": [
+    {
+      "id": "configuration",
+      "title": "Instellingen",
+      "text": ""
+    }
+  ],
+  "configuration": {
+    "schema": 2,
+    "groups": [
+      {
+        "id": "general",
+        "title": "Algemene instellingen",
+        "fields": [
+          {
+            "name": "ENABLED",
+            "label": "Heureka XML Feed inschakelen",
+            "type": "switch",
+            "default": true,
+            "meaning": "field:ENABLED",
+            "text": "Sta openbare feedpublicatie toe. Uit bewaart bestanden en instellingen maar schakelt publicatie uit. Andere winkelmodules worden niet uitgeschakeld.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "SK_ENABLED",
+            "label": "Heureka.sk inschakelen",
+            "type": "switch",
+            "default": null,
+            "meaning": "field:SK_ENABLED",
+            "text": "Schakel de Slowaakse markt in. EUR moet actief zijn voor deze winkel. Aanvankelijk ingeschakeld wanneer de standaardvaluta EUR is. Uit verbergt SK-specifieke configuratie en schakelt de feed uit.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "CZ_ENABLED",
+            "label": "Heureka.cz inschakelen",
+            "type": "switch",
+            "default": null,
+            "meaning": "field:CZ_ENABLED",
+            "text": "Schakel de Tsjechische markt in. CZK moet actief zijn voor deze winkel. Aanvankelijk ingeschakeld wanneer de standaardvaluta CZK is. Uit verbergt CZ-specifieke configuratie en schakelt de feed uit.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "SK_LANG",
+            "label": "Taal voor Heureka.sk",
+            "type": "select",
+            "default": null,
+            "meaning": "field:SK_LANG",
+            "text": "Kies een actieve winkeltaal voor producttekst in deze markt. Standaard is de standaardtaal van de winkel; er vindt geen automatische vertaling plaats.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "CZ_LANG",
+            "label": "Taal voor Heureka.cz",
+            "type": "select",
+            "default": null,
+            "meaning": "field:CZ_LANG",
+            "text": "Kies een actieve winkeltaal voor producttekst in deze markt. Standaard is de standaardtaal van de winkel; er vindt geen automatische vertaling plaats.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "LEGACY_MARKET",
+            "label": "Markt voor de oorspronkelijke feed-URL",
+            "type": "select",
+            "default": null,
+            "meaning": "field:LEGACY_MARKET",
+            "options": [
+              {
+                "value": "sk",
+                "label": "Heureka.sk",
+                "meaning": "option:LEGACY_MARKET:sk",
+                "text": "Gebruik de SK-momentopname voor de oude URL.",
+                "text_language": "nl"
+              },
+              {
+                "value": "cz",
+                "label": "Heureka.cz",
+                "meaning": "option:LEGACY_MARKET:cz",
+                "text": "Gebruik de CZ-momentopname voor de oude URL.",
+                "text_language": "nl"
+              }
+            ],
+            "text": "Wanneer beide markten actief zijn, kiest u welke de oude URL zonder market= gebruikt. Bij één actieve markt wordt die automatisch geselecteerd. Expliciete markt-URLs hebben de voorkeur.",
+            "text_language": "nl"
+          }
+        ]
+      },
+      {
+        "id": "products",
+        "title": "Producten en beschikbaarheid",
+        "fields": [
+          {
+            "name": "ONLY_STOCK",
+            "label": "Alleen producten op voorraad exporteren",
+            "type": "switch",
+            "default": true,
+            "meaning": "field:ONLY_STOCK",
+            "text": "Aan sluit niet-beschikbare producten uit. Uit staat ze toe, afhankelijk van nabestellingsinstellingen. Controleer de daadwerkelijke voorraad en bestelregels van de winkel.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "BACKORDER",
+            "label": "Producten die nabesteld kunnen worden opnemen",
+            "type": "switch",
+            "default": false,
+            "meaning": "field:BACKORDER",
+            "text": "Werkt alleen wanneer export van alleen voorraad uitstaat, native nabestellingen in de winkel zijn toegestaan en een positieve levertijdschatting voor nabestellingen is ingesteld. Deze schakelaar activeert bestellen in de winkel niet.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "IN_STOCK_DAYS",
+            "label": "Leverdagen – Op voorraad",
+            "type": "number",
+            "default": "0",
+            "meaning": "field:IN_STOCK_DAYS",
+            "text": "Hele dagen 0–365; 0 betekent op voorraad. Leeg laat DELIVERY_DATE weg. Bestaande installaties kunnen hun eerdere leveringswaarde behouden.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "OUT_STOCK_DAYS",
+            "label": "Leverdagen – Nabestelling",
+            "type": "number",
+            "default": "7",
+            "meaning": "field:OUT_STOCK_DAYS",
+            "text": "Hele dagen 0–365. Nabestellingsexport vereist minstens één dag. Voer een realistische leveringsschatting in, geen reclamebelofte.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "SK_QUALITY[policy]",
+            "label": "Heureka.sk — Optimalisatie van productnamen",
+            "type": "select",
+            "default": "legacy",
+            "meaning": "hq:policy",
+            "quality_extension": true,
+            "options": [
+              {
+                "value": "legacy",
+                "label": "Bestaand gedrag",
+                "meaning": "hq:legacy",
+                "text": "Behoud het fabrikantvoorvoegsel, de productnaam en de bestaande volgorde van combinatieattributen. Dit is de standaard voor compatibiliteit; optionele normalisatie en EAN-controles blijven onafhankelijk.",
+                "text_language": "nl"
+              },
+              {
+                "value": "product",
+                "label": "Alleen productnaam",
+                "meaning": "hq:product",
+                "text": "Gebruik de vertaalde productnaam met de bestaande regel voor het fabrikantvoorvoegsel, zonder attributen toe te voegen. Varianten kunnen dan dezelfde naam hebben; schakel duplicaatdiagnostiek in.",
+                "text_language": "nl"
+              },
+              {
+                "value": "all",
+                "label": "Productnaam en alle attributen",
+                "meaning": "hq:all",
+                "text": "Voeg alle verschillende werkelijke attribuutwaarden van de combinatie toe in vaste volgorde van attribuutgroep-ID. Waarden die al volledig in de basisnaam staan worden niet herhaald. Productkenmerken zijn geen combinatieattributen.",
+                "text_language": "nl"
+              },
+              {
+                "value": "selected",
+                "label": "Productnaam en geselecteerde attribuutgroepen",
+                "meaning": "hq:selected",
+                "text": "Voeg alleen de geselecteerde attribuutgroep-ID's toe in de taal van deze markt. Selecteer voldoende groepen om varianten te onderscheiden. De generator kan ontbrekende broneigenschappen niet herstellen.",
+                "text_language": "nl"
+              },
+              {
+                "value": "approved",
+                "label": "Mijn goedgekeurde feednamen gebruiken",
+                "meaning": "hq:approved",
+                "text": "Gebruik een afzonderlijk goedgekeurde koppeling voor deze winkel, markt, taal, dit product en deze combinatie. Ontbrekende, uitgeschakelde, niet-goedgekeurde of verouderde koppelingen gebruiken de terugvalregel. Geïmporteerde namen worden nooit automatisch goedgekeurd.",
+                "text_language": "nl"
+              }
+            ],
+            "text": "Kies hoe PRODUCTNAME voor deze markt en de geselecteerde taal wordt samengesteld. Bestaand gedrag behoudt de eerdere uitvoer. Andere regels verzinnen nooit attributen. Sla op en genereer opnieuw om de wijziging toe te passen.",
+            "text_language": "nl"
+          },
+          {
+            "name": "SK_QUALITY[fallback]",
+            "label": "Heureka.sk — Terugvalregel voor namen",
+            "type": "select",
+            "default": "all",
+            "meaning": "hq:fallback",
+            "quality_extension": true,
+            "options": [
+              {
+                "value": "legacy",
+                "label": "Bestaand gedrag",
+                "meaning": "hq:legacy",
+                "text": "Behoud het fabrikantvoorvoegsel, de productnaam en de bestaande volgorde van combinatieattributen. Dit is de standaard voor compatibiliteit; optionele normalisatie en EAN-controles blijven onafhankelijk.",
+                "text_language": "nl"
+              },
+              {
+                "value": "product",
+                "label": "Alleen productnaam",
+                "meaning": "hq:product",
+                "text": "Gebruik de vertaalde productnaam met de bestaande regel voor het fabrikantvoorvoegsel, zonder attributen toe te voegen. Varianten kunnen dan dezelfde naam hebben; schakel duplicaatdiagnostiek in.",
+                "text_language": "nl"
+              },
+              {
+                "value": "all",
+                "label": "Productnaam en alle attributen",
+                "meaning": "hq:all",
+                "text": "Voeg alle verschillende werkelijke attribuutwaarden van de combinatie toe in vaste volgorde van attribuutgroep-ID. Waarden die al volledig in de basisnaam staan worden niet herhaald. Productkenmerken zijn geen combinatieattributen.",
+                "text_language": "nl"
+              },
+              {
+                "value": "selected",
+                "label": "Productnaam en geselecteerde attribuutgroepen",
+                "meaning": "hq:selected",
+                "text": "Voeg alleen de geselecteerde attribuutgroep-ID's toe in de taal van deze markt. Selecteer voldoende groepen om varianten te onderscheiden. De generator kan ontbrekende broneigenschappen niet herstellen.",
+                "text_language": "nl"
+              }
+            ],
+            "text": "Kies de standaardnaamregel voor wanneer er geen toepasselijke goedgekeurde naam bestaat. De terugval gebruikt nooit een koppeling van een andere winkel, taal of markt.",
+            "text_language": "nl"
+          },
+          {
+            "name": "SK_QUALITY[groups]",
+            "label": "Heureka.sk — Geselecteerde attribuutgroepen",
+            "type": "select",
+            "default": [],
+            "meaning": "hq:groups",
+            "quality_extension": true,
+            "text": "Kies een of meer werkelijke PrestaShop-attribuutgroepen op ID. Labels en waarden volgen de geselecteerde markttaal. Vereist voor regels met geselecteerde groepen. Groepen die varianten niet onderscheiden kunnen dubbele namen opleveren.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "SK_QUALITY[normalize]",
+            "label": "Heureka.sk — Productnamen in XML normaliseren",
+            "type": "switch",
+            "default": false,
+            "meaning": "hq:normalize",
+            "quality_extension": true,
+            "text": "Uit behoudt de bestaande opmaak. Aan verwijdert ongeldige XML-tekens en normaliseert witruimte. Alle spaties, punten, komma’s, puntkomma’s en dubbele punten aan het einde verdwijnen, ook de laatste punt van afkortingen (lit. → lit). Interne leestekens, decimalen, modelcodes en diakritische tekens blijven behouden. Sla op en genereer de feed opnieuw.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "SK_QUALITY[ean_checksum]",
+            "label": "Heureka.sk — EAN-13-controlecijfers valideren",
+            "type": "switch",
+            "default": false,
+            "meaning": "hq:ean",
+            "quality_extension": true,
+            "text": "Uit behoudt de oude regel van 13 numerieke cijfers. Aan controleert ook het EAN-13-controlecijfer. Ongeldige niet-lege codes worden gemeld en hun EAN-element wordt weggelaten; het product blijft behouden. Voorloopnullen blijven behouden. Controlecijfers worden niet gerepareerd en geldigheid bewijst niet dat de code bij het product hoort.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "SK_QUALITY[duplicates]",
+            "label": "Heureka.sk — Dubbele productnamen detecteren",
+            "type": "switch",
+            "default": false,
+            "meaning": "hq:duplicates",
+            "quality_extension": true,
+            "text": "Aan vergelijkt de uiteindelijk uitgevoerde PRODUCTNAME-waarden via schijfgebaseerd sorteren tijdens geautoriseerde generatie. Rapporteert varianten van hetzelfde product, verschillende producten en onvoldoende naamattributen. Producten worden niet verwijderd. Uit schakelt duplicaatanalyse uit; andere ingeschakelde kwaliteitscontroles blijven problemen melden.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "SK_QUALITY[product_match]",
+            "label": "Heureka.sk — Geoptimaliseerde naam in PRODUCT gebruiken",
+            "type": "switch",
+            "default": false,
+            "meaning": "hq:product_match",
+            "quality_extension": true,
+            "text": "Uit kiest de bestaande bron voor PRODUCT; aan kiest het geoptimaliseerde PRODUCTNAME als bron. In beide gevallen worden daarna verplicht alleen in PRODUCT duidelijke versieringen, HTML/entiteiten, overtollige witruimte en XML-besturingstekens opgeschoond. Deze opschoning verandert PRODUCTNAME of opgeslagen goedkeuringen niet. Onduidelijke technische symbolen blijven staan voor controle; controleer de diagnostiek wanneer het opgeschoonde PRODUCT niet meer het exacte PRODUCTNAME bevat. PARAM combineert bestaande productkenmerken en variantattributen, waarbij variantwaarden voorrang hebben bij naamconflicten; naamregels veranderen deze parameters niet. Sla op en genereer opnieuw.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "CZ_QUALITY[policy]",
+            "label": "Heureka.cz — Optimalisatie van productnamen",
+            "type": "select",
+            "default": "legacy",
+            "meaning": "hq:policy",
+            "quality_extension": true,
+            "options": [
+              {
+                "value": "legacy",
+                "label": "Bestaand gedrag",
+                "meaning": "hq:legacy",
+                "text": "Behoud het fabrikantvoorvoegsel, de productnaam en de bestaande volgorde van combinatieattributen. Dit is de standaard voor compatibiliteit; optionele normalisatie en EAN-controles blijven onafhankelijk.",
+                "text_language": "nl"
+              },
+              {
+                "value": "product",
+                "label": "Alleen productnaam",
+                "meaning": "hq:product",
+                "text": "Gebruik de vertaalde productnaam met de bestaande regel voor het fabrikantvoorvoegsel, zonder attributen toe te voegen. Varianten kunnen dan dezelfde naam hebben; schakel duplicaatdiagnostiek in.",
+                "text_language": "nl"
+              },
+              {
+                "value": "all",
+                "label": "Productnaam en alle attributen",
+                "meaning": "hq:all",
+                "text": "Voeg alle verschillende werkelijke attribuutwaarden van de combinatie toe in vaste volgorde van attribuutgroep-ID. Waarden die al volledig in de basisnaam staan worden niet herhaald. Productkenmerken zijn geen combinatieattributen.",
+                "text_language": "nl"
+              },
+              {
+                "value": "selected",
+                "label": "Productnaam en geselecteerde attribuutgroepen",
+                "meaning": "hq:selected",
+                "text": "Voeg alleen de geselecteerde attribuutgroep-ID's toe in de taal van deze markt. Selecteer voldoende groepen om varianten te onderscheiden. De generator kan ontbrekende broneigenschappen niet herstellen.",
+                "text_language": "nl"
+              },
+              {
+                "value": "approved",
+                "label": "Mijn goedgekeurde feednamen gebruiken",
+                "meaning": "hq:approved",
+                "text": "Gebruik een afzonderlijk goedgekeurde koppeling voor deze winkel, markt, taal, dit product en deze combinatie. Ontbrekende, uitgeschakelde, niet-goedgekeurde of verouderde koppelingen gebruiken de terugvalregel. Geïmporteerde namen worden nooit automatisch goedgekeurd.",
+                "text_language": "nl"
+              }
+            ],
+            "text": "Kies hoe PRODUCTNAME voor deze markt en de geselecteerde taal wordt samengesteld. Bestaand gedrag behoudt de eerdere uitvoer. Andere regels verzinnen nooit attributen. Sla op en genereer opnieuw om de wijziging toe te passen.",
+            "text_language": "nl"
+          },
+          {
+            "name": "CZ_QUALITY[fallback]",
+            "label": "Heureka.cz — Terugvalregel voor namen",
+            "type": "select",
+            "default": "all",
+            "meaning": "hq:fallback",
+            "quality_extension": true,
+            "options": [
+              {
+                "value": "legacy",
+                "label": "Bestaand gedrag",
+                "meaning": "hq:legacy",
+                "text": "Behoud het fabrikantvoorvoegsel, de productnaam en de bestaande volgorde van combinatieattributen. Dit is de standaard voor compatibiliteit; optionele normalisatie en EAN-controles blijven onafhankelijk.",
+                "text_language": "nl"
+              },
+              {
+                "value": "product",
+                "label": "Alleen productnaam",
+                "meaning": "hq:product",
+                "text": "Gebruik de vertaalde productnaam met de bestaande regel voor het fabrikantvoorvoegsel, zonder attributen toe te voegen. Varianten kunnen dan dezelfde naam hebben; schakel duplicaatdiagnostiek in.",
+                "text_language": "nl"
+              },
+              {
+                "value": "all",
+                "label": "Productnaam en alle attributen",
+                "meaning": "hq:all",
+                "text": "Voeg alle verschillende werkelijke attribuutwaarden van de combinatie toe in vaste volgorde van attribuutgroep-ID. Waarden die al volledig in de basisnaam staan worden niet herhaald. Productkenmerken zijn geen combinatieattributen.",
+                "text_language": "nl"
+              },
+              {
+                "value": "selected",
+                "label": "Productnaam en geselecteerde attribuutgroepen",
+                "meaning": "hq:selected",
+                "text": "Voeg alleen de geselecteerde attribuutgroep-ID's toe in de taal van deze markt. Selecteer voldoende groepen om varianten te onderscheiden. De generator kan ontbrekende broneigenschappen niet herstellen.",
+                "text_language": "nl"
+              }
+            ],
+            "text": "Kies de standaardnaamregel voor wanneer er geen toepasselijke goedgekeurde naam bestaat. De terugval gebruikt nooit een koppeling van een andere winkel, taal of markt.",
+            "text_language": "nl"
+          },
+          {
+            "name": "CZ_QUALITY[groups]",
+            "label": "Heureka.cz — Geselecteerde attribuutgroepen",
+            "type": "select",
+            "default": [],
+            "meaning": "hq:groups",
+            "quality_extension": true,
+            "text": "Kies een of meer werkelijke PrestaShop-attribuutgroepen op ID. Labels en waarden volgen de geselecteerde markttaal. Vereist voor regels met geselecteerde groepen. Groepen die varianten niet onderscheiden kunnen dubbele namen opleveren.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "CZ_QUALITY[normalize]",
+            "label": "Heureka.cz — Productnamen in XML normaliseren",
+            "type": "switch",
+            "default": false,
+            "meaning": "hq:normalize",
+            "quality_extension": true,
+            "text": "Uit behoudt de bestaande opmaak. Aan verwijdert ongeldige XML-tekens en normaliseert witruimte. Alle spaties, punten, komma’s, puntkomma’s en dubbele punten aan het einde verdwijnen, ook de laatste punt van afkortingen (lit. → lit). Interne leestekens, decimalen, modelcodes en diakritische tekens blijven behouden. Sla op en genereer de feed opnieuw.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "CZ_QUALITY[ean_checksum]",
+            "label": "Heureka.cz — EAN-13-controlecijfers valideren",
+            "type": "switch",
+            "default": false,
+            "meaning": "hq:ean",
+            "quality_extension": true,
+            "text": "Uit behoudt de oude regel van 13 numerieke cijfers. Aan controleert ook het EAN-13-controlecijfer. Ongeldige niet-lege codes worden gemeld en hun EAN-element wordt weggelaten; het product blijft behouden. Voorloopnullen blijven behouden. Controlecijfers worden niet gerepareerd en geldigheid bewijst niet dat de code bij het product hoort.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "CZ_QUALITY[duplicates]",
+            "label": "Heureka.cz — Dubbele productnamen detecteren",
+            "type": "switch",
+            "default": false,
+            "meaning": "hq:duplicates",
+            "quality_extension": true,
+            "text": "Aan vergelijkt de uiteindelijk uitgevoerde PRODUCTNAME-waarden via schijfgebaseerd sorteren tijdens geautoriseerde generatie. Rapporteert varianten van hetzelfde product, verschillende producten en onvoldoende naamattributen. Producten worden niet verwijderd. Uit schakelt duplicaatanalyse uit; andere ingeschakelde kwaliteitscontroles blijven problemen melden.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "CZ_QUALITY[product_match]",
+            "label": "Heureka.cz — Geoptimaliseerde naam in PRODUCT gebruiken",
+            "type": "switch",
+            "default": false,
+            "meaning": "hq:product_match",
+            "quality_extension": true,
+            "text": "Uit kiest de bestaande bron voor PRODUCT; aan kiest het geoptimaliseerde PRODUCTNAME als bron. In beide gevallen worden daarna verplicht alleen in PRODUCT duidelijke versieringen, HTML/entiteiten, overtollige witruimte en XML-besturingstekens opgeschoond. Deze opschoning verandert PRODUCTNAME of opgeslagen goedkeuringen niet. Onduidelijke technische symbolen blijven staan voor controle; controleer de diagnostiek wanneer het opgeschoonde PRODUCT niet meer het exacte PRODUCTNAME bevat. PARAM combineert bestaande productkenmerken en variantattributen, waarbij variantwaarden voorrang hebben bij naamconflicten; naamregels veranderen deze parameters niet. Sla op en genereer opnieuw.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "SK_CONTENT[fallback_brand]",
+            "label": "Heureka.sk — Merk wanneer dit ontbreekt in de catalogus",
+            "type": "text",
+            "default": "OEM",
+            "meaning": "content:brand",
+            "content_extension": true,
+            "text": "Merk dat alleen wordt gebruikt wanneer de oorspronkelijke fabrikant en eventuele gecontroleerde feedoverschrijving leeg zijn. De standaard OEM is een tijdelijke waarde, geen gecontroleerde fabrikant. Laat leeg om ontbrekende merken te behouden. Wijzigt XML en naamvoorvoegsel, nooit catalogusmerken of categorieën. Sla op en genereer opnieuw.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "SK_CONTENT[include_without_ean]",
+            "label": "Heureka.sk — Producten zonder geldige EAN exporteren",
+            "type": "switch",
+            "default": true,
+            "meaning": "content:ean",
+            "content_extension": true,
+            "text": "Aan exporteert geschikte producten ook wanneer EAN ontbreekt of ongeldig is en laat het EAN-element weg. Uit sluit zulke artikelen uit na validatie en gecontroleerde feedoverschrijvingen; de uitsluitings-CSV vermeldt de reden. Standaard aan. Verzin nooit een EAN en kopieer deze niet van een andere variant.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "SK_CONTENT[description_source]",
+            "label": "Heureka.sk — Beschrijvingsbron",
+            "type": "select",
+            "default": "smart",
+            "meaning": "content:description",
+            "content_extension": true,
+            "options": [
+              {
+                "value": "short",
+                "label": "Korte beschrijving eerst",
+                "meaning": "content:description",
+                "text": "Kies korte tekst eerst, volledige tekst eerst of slimme tekst. Kort/volledig valt terug op de andere oorspronkelijke beschrijving wanneer de voorkeurstekst leeg is. Slim gebruikt de volledige tekst wanneer de korte tekst onder de ingestelde drempel ligt of gelijk is aan de naam. HTML-blokgrenzen worden spaties; scripts, stijlen en tags worden verwijderd. Als beide leeg zijn blijft de naam de terugval en wordt dit gemeld.",
+                "text_language": "nl"
+              },
+              {
+                "value": "full",
+                "label": "Volledige beschrijving eerst",
+                "meaning": "content:description",
+                "text": "Kies korte tekst eerst, volledige tekst eerst of slimme tekst. Kort/volledig valt terug op de andere oorspronkelijke beschrijving wanneer de voorkeurstekst leeg is. Slim gebruikt de volledige tekst wanneer de korte tekst onder de ingestelde drempel ligt of gelijk is aan de naam. HTML-blokgrenzen worden spaties; scripts, stijlen en tags worden verwijderd. Als beide leeg zijn blijft de naam de terugval en wordt dit gemeld.",
+                "text_language": "nl"
+              },
+              {
+                "value": "smart",
+                "label": "Volledige beschrijving gebruiken bij onvoldoende korte tekst",
+                "meaning": "content:description",
+                "text": "Kies korte tekst eerst, volledige tekst eerst of slimme tekst. Kort/volledig valt terug op de andere oorspronkelijke beschrijving wanneer de voorkeurstekst leeg is. Slim gebruikt de volledige tekst wanneer de korte tekst onder de ingestelde drempel ligt of gelijk is aan de naam. HTML-blokgrenzen worden spaties; scripts, stijlen en tags worden verwijderd. Als beide leeg zijn blijft de naam de terugval en wordt dit gemeld.",
+                "text_language": "nl"
+              }
+            ],
+            "text": "Kies korte tekst eerst, volledige tekst eerst of slimme tekst. Kort/volledig valt terug op de andere oorspronkelijke beschrijving wanneer de voorkeurstekst leeg is. Slim gebruikt de volledige tekst wanneer de korte tekst onder de ingestelde drempel ligt of gelijk is aan de naam. HTML-blokgrenzen worden spaties; scripts, stijlen en tags worden verwijderd. Als beide leeg zijn blijft de naam de terugval en wordt dit gemeld.",
+            "text_language": "nl"
+          },
+          {
+            "name": "SK_CONTENT[description_min]",
+            "label": "Heureka.sk — Minimale beschrijvingslengte voor diagnostiek",
+            "type": "number",
+            "default": 40,
+            "meaning": "content:minimum",
+            "content_extension": true,
+            "text": "Waarschuwingsdrempel voor beschrijvingen: standaard 40 tekens, toegestaan 0–1000. Een beschrijving die gelijk is aan de naam of leeg is, is ook onvoldoende. Dit is een instelbare kwaliteitsheuristiek, geen universele Heureka-regel. De afzonderlijke uitsluitingsschakelaar bepaalt of het artikel wordt weggelaten.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "SK_CONTENT[category_mode]",
+            "label": "Heureka.sk — Categoriebron",
+            "type": "select",
+            "default": "legacy",
+            "meaning": "content:category",
+            "content_extension": true,
+            "options": [
+              {
+                "value": "legacy",
+                "label": "Winkelcategoriepad",
+                "meaning": "content:category",
+                "text": "Het winkelcategoriepad behoudt de oorspronkelijke hiërarchie van de standaardcategorie. De koppeling gebruikt eerst een gecontroleerde artikeloverschrijving, dan een gekoppelde standaardcategorie en vervolgens één ondubbelzinnig gekoppelde toegewezen categorie. Dubbelzinnige of ontbrekende koppelingen behouden het oorspronkelijke pad en leveren diagnostiek op. Categorielabels worden nooit fabrikanten. SK/CZ-koppelingen en talen zijn gescheiden.",
+                "text_language": "nl"
+              },
+              {
+                "value": "mapped",
+                "label": "Heureka-categoriekoppeling",
+                "meaning": "content:category",
+                "text": "Het winkelcategoriepad behoudt de oorspronkelijke hiërarchie van de standaardcategorie. De koppeling gebruikt eerst een gecontroleerde artikeloverschrijving, dan een gekoppelde standaardcategorie en vervolgens één ondubbelzinnig gekoppelde toegewezen categorie. Dubbelzinnige of ontbrekende koppelingen behouden het oorspronkelijke pad en leveren diagnostiek op. Categorielabels worden nooit fabrikanten. SK/CZ-koppelingen en talen zijn gescheiden.",
+                "text_language": "nl"
+              }
+            ],
+            "text": "Het winkelcategoriepad behoudt de oorspronkelijke hiërarchie van de standaardcategorie. De koppeling gebruikt eerst een gecontroleerde artikeloverschrijving, dan een gekoppelde standaardcategorie en vervolgens één ondubbelzinnig gekoppelde toegewezen categorie. Dubbelzinnige of ontbrekende koppelingen behouden het oorspronkelijke pad en leveren diagnostiek op. Categorielabels worden nooit fabrikanten. SK/CZ-koppelingen en talen zijn gescheiden.",
+            "text_language": "nl"
+          },
+          {
+            "name": "SK_CONTENT[exclude_missing_category]",
+            "label": "Heureka.sk — Producten zonder categorie uitsluiten",
+            "type": "switch",
+            "default": false,
+            "meaning": "content:exclusions",
+            "content_extension": true,
+            "text": "Alle uitsluitingsschakelaars staan standaard uit. De schakelaar voor ontbrekende categorieën sluit alleen lege categoriepaden uit, niet elke niet-gekoppelde categorie of categorie met één niveau. De beschrijvingsschakelaar volgt de ingestelde diagnostische drempel. De schakelaar voor ontbrekend merk geldt na de OEM/eigen terugvalwaarde. Uitsluitingen beïnvloeden alleen deze feed, nooit de productactiviteit in de winkel. Sla op, genereer opnieuw en download de CSV met uitgesloten artikelen.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "SK_CONTENT[exclude_bad_description]",
+            "label": "Heureka.sk — Producten met onvoldoende beschrijving uitsluiten",
+            "type": "switch",
+            "default": false,
+            "meaning": "content:exclusions",
+            "content_extension": true,
+            "text": "Alle uitsluitingsschakelaars staan standaard uit. De schakelaar voor ontbrekende categorieën sluit alleen lege categoriepaden uit, niet elke niet-gekoppelde categorie of categorie met één niveau. De beschrijvingsschakelaar volgt de ingestelde diagnostische drempel. De schakelaar voor ontbrekend merk geldt na de OEM/eigen terugvalwaarde. Uitsluitingen beïnvloeden alleen deze feed, nooit de productactiviteit in de winkel. Sla op, genereer opnieuw en download de CSV met uitgesloten artikelen.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "SK_CONTENT[exclude_missing_brand]",
+            "label": "Heureka.sk — Producten zonder merk uitsluiten",
+            "type": "switch",
+            "default": false,
+            "meaning": "content:exclusions",
+            "content_extension": true,
+            "text": "Alle uitsluitingsschakelaars staan standaard uit. De schakelaar voor ontbrekende categorieën sluit alleen lege categoriepaden uit, niet elke niet-gekoppelde categorie of categorie met één niveau. De beschrijvingsschakelaar volgt de ingestelde diagnostische drempel. De schakelaar voor ontbrekend merk geldt na de OEM/eigen terugvalwaarde. Uitsluitingen beïnvloeden alleen deze feed, nooit de productactiviteit in de winkel. Sla op, genereer opnieuw en download de CSV met uitgesloten artikelen.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "CZ_CONTENT[fallback_brand]",
+            "label": "Heureka.cz — Merk wanneer dit ontbreekt in de catalogus",
+            "type": "text",
+            "default": "OEM",
+            "meaning": "content:brand",
+            "content_extension": true,
+            "text": "Merk dat alleen wordt gebruikt wanneer de oorspronkelijke fabrikant en eventuele gecontroleerde feedoverschrijving leeg zijn. De standaard OEM is een tijdelijke waarde, geen gecontroleerde fabrikant. Laat leeg om ontbrekende merken te behouden. Wijzigt XML en naamvoorvoegsel, nooit catalogusmerken of categorieën. Sla op en genereer opnieuw.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "CZ_CONTENT[include_without_ean]",
+            "label": "Heureka.cz — Producten zonder geldige EAN exporteren",
+            "type": "switch",
+            "default": true,
+            "meaning": "content:ean",
+            "content_extension": true,
+            "text": "Aan exporteert geschikte producten ook wanneer EAN ontbreekt of ongeldig is en laat het EAN-element weg. Uit sluit zulke artikelen uit na validatie en gecontroleerde feedoverschrijvingen; de uitsluitings-CSV vermeldt de reden. Standaard aan. Verzin nooit een EAN en kopieer deze niet van een andere variant.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "CZ_CONTENT[description_source]",
+            "label": "Heureka.cz — Beschrijvingsbron",
+            "type": "select",
+            "default": "smart",
+            "meaning": "content:description",
+            "content_extension": true,
+            "options": [
+              {
+                "value": "short",
+                "label": "Korte beschrijving eerst",
+                "meaning": "content:description",
+                "text": "Kies korte tekst eerst, volledige tekst eerst of slimme tekst. Kort/volledig valt terug op de andere oorspronkelijke beschrijving wanneer de voorkeurstekst leeg is. Slim gebruikt de volledige tekst wanneer de korte tekst onder de ingestelde drempel ligt of gelijk is aan de naam. HTML-blokgrenzen worden spaties; scripts, stijlen en tags worden verwijderd. Als beide leeg zijn blijft de naam de terugval en wordt dit gemeld.",
+                "text_language": "nl"
+              },
+              {
+                "value": "full",
+                "label": "Volledige beschrijving eerst",
+                "meaning": "content:description",
+                "text": "Kies korte tekst eerst, volledige tekst eerst of slimme tekst. Kort/volledig valt terug op de andere oorspronkelijke beschrijving wanneer de voorkeurstekst leeg is. Slim gebruikt de volledige tekst wanneer de korte tekst onder de ingestelde drempel ligt of gelijk is aan de naam. HTML-blokgrenzen worden spaties; scripts, stijlen en tags worden verwijderd. Als beide leeg zijn blijft de naam de terugval en wordt dit gemeld.",
+                "text_language": "nl"
+              },
+              {
+                "value": "smart",
+                "label": "Volledige beschrijving gebruiken bij onvoldoende korte tekst",
+                "meaning": "content:description",
+                "text": "Kies korte tekst eerst, volledige tekst eerst of slimme tekst. Kort/volledig valt terug op de andere oorspronkelijke beschrijving wanneer de voorkeurstekst leeg is. Slim gebruikt de volledige tekst wanneer de korte tekst onder de ingestelde drempel ligt of gelijk is aan de naam. HTML-blokgrenzen worden spaties; scripts, stijlen en tags worden verwijderd. Als beide leeg zijn blijft de naam de terugval en wordt dit gemeld.",
+                "text_language": "nl"
+              }
+            ],
+            "text": "Kies korte tekst eerst, volledige tekst eerst of slimme tekst. Kort/volledig valt terug op de andere oorspronkelijke beschrijving wanneer de voorkeurstekst leeg is. Slim gebruikt de volledige tekst wanneer de korte tekst onder de ingestelde drempel ligt of gelijk is aan de naam. HTML-blokgrenzen worden spaties; scripts, stijlen en tags worden verwijderd. Als beide leeg zijn blijft de naam de terugval en wordt dit gemeld.",
+            "text_language": "nl"
+          },
+          {
+            "name": "CZ_CONTENT[description_min]",
+            "label": "Heureka.cz — Minimale beschrijvingslengte voor diagnostiek",
+            "type": "number",
+            "default": 40,
+            "meaning": "content:minimum",
+            "content_extension": true,
+            "text": "Waarschuwingsdrempel voor beschrijvingen: standaard 40 tekens, toegestaan 0–1000. Een beschrijving die gelijk is aan de naam of leeg is, is ook onvoldoende. Dit is een instelbare kwaliteitsheuristiek, geen universele Heureka-regel. De afzonderlijke uitsluitingsschakelaar bepaalt of het artikel wordt weggelaten.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "CZ_CONTENT[category_mode]",
+            "label": "Heureka.cz — Categoriebron",
+            "type": "select",
+            "default": "legacy",
+            "meaning": "content:category",
+            "content_extension": true,
+            "options": [
+              {
+                "value": "legacy",
+                "label": "Winkelcategoriepad",
+                "meaning": "content:category",
+                "text": "Het winkelcategoriepad behoudt de oorspronkelijke hiërarchie van de standaardcategorie. De koppeling gebruikt eerst een gecontroleerde artikeloverschrijving, dan een gekoppelde standaardcategorie en vervolgens één ondubbelzinnig gekoppelde toegewezen categorie. Dubbelzinnige of ontbrekende koppelingen behouden het oorspronkelijke pad en leveren diagnostiek op. Categorielabels worden nooit fabrikanten. SK/CZ-koppelingen en talen zijn gescheiden.",
+                "text_language": "nl"
+              },
+              {
+                "value": "mapped",
+                "label": "Heureka-categoriekoppeling",
+                "meaning": "content:category",
+                "text": "Het winkelcategoriepad behoudt de oorspronkelijke hiërarchie van de standaardcategorie. De koppeling gebruikt eerst een gecontroleerde artikeloverschrijving, dan een gekoppelde standaardcategorie en vervolgens één ondubbelzinnig gekoppelde toegewezen categorie. Dubbelzinnige of ontbrekende koppelingen behouden het oorspronkelijke pad en leveren diagnostiek op. Categorielabels worden nooit fabrikanten. SK/CZ-koppelingen en talen zijn gescheiden.",
+                "text_language": "nl"
+              }
+            ],
+            "text": "Het winkelcategoriepad behoudt de oorspronkelijke hiërarchie van de standaardcategorie. De koppeling gebruikt eerst een gecontroleerde artikeloverschrijving, dan een gekoppelde standaardcategorie en vervolgens één ondubbelzinnig gekoppelde toegewezen categorie. Dubbelzinnige of ontbrekende koppelingen behouden het oorspronkelijke pad en leveren diagnostiek op. Categorielabels worden nooit fabrikanten. SK/CZ-koppelingen en talen zijn gescheiden.",
+            "text_language": "nl"
+          },
+          {
+            "name": "CZ_CONTENT[exclude_missing_category]",
+            "label": "Heureka.cz — Producten zonder categorie uitsluiten",
+            "type": "switch",
+            "default": false,
+            "meaning": "content:exclusions",
+            "content_extension": true,
+            "text": "Alle uitsluitingsschakelaars staan standaard uit. De schakelaar voor ontbrekende categorieën sluit alleen lege categoriepaden uit, niet elke niet-gekoppelde categorie of categorie met één niveau. De beschrijvingsschakelaar volgt de ingestelde diagnostische drempel. De schakelaar voor ontbrekend merk geldt na de OEM/eigen terugvalwaarde. Uitsluitingen beïnvloeden alleen deze feed, nooit de productactiviteit in de winkel. Sla op, genereer opnieuw en download de CSV met uitgesloten artikelen.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "CZ_CONTENT[exclude_bad_description]",
+            "label": "Heureka.cz — Producten met onvoldoende beschrijving uitsluiten",
+            "type": "switch",
+            "default": false,
+            "meaning": "content:exclusions",
+            "content_extension": true,
+            "text": "Alle uitsluitingsschakelaars staan standaard uit. De schakelaar voor ontbrekende categorieën sluit alleen lege categoriepaden uit, niet elke niet-gekoppelde categorie of categorie met één niveau. De beschrijvingsschakelaar volgt de ingestelde diagnostische drempel. De schakelaar voor ontbrekend merk geldt na de OEM/eigen terugvalwaarde. Uitsluitingen beïnvloeden alleen deze feed, nooit de productactiviteit in de winkel. Sla op, genereer opnieuw en download de CSV met uitgesloten artikelen.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "CZ_CONTENT[exclude_missing_brand]",
+            "label": "Heureka.cz — Producten zonder merk uitsluiten",
+            "type": "switch",
+            "default": false,
+            "meaning": "content:exclusions",
+            "content_extension": true,
+            "text": "Alle uitsluitingsschakelaars staan standaard uit. De schakelaar voor ontbrekende categorieën sluit alleen lege categoriepaden uit, niet elke niet-gekoppelde categorie of categorie met één niveau. De beschrijvingsschakelaar volgt de ingestelde diagnostische drempel. De schakelaar voor ontbrekend merk geldt na de OEM/eigen terugvalwaarde. Uitsluitingen beïnvloeden alleen deze feed, nooit de productactiviteit in de winkel. Sla op, genereer opnieuw en download de CSV met uitgesloten artikelen.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "SK_SHIPPING[enabled]",
+            "label": "Heureka.sk — Verzendprijzen exporteren",
+            "type": "switch",
+            "default": false,
+            "meaning": "shipping:enabled",
+            "shipping_extension": true,
+            "text": "Schakel DELIVERY-prijsexport voor deze markt in nadat minstens één winkelvervoerder aan een officiële Heureka-code is gekoppeld. Standaard uit. Prijzen worden berekend volgens oorspronkelijke PrestaShop-verzendregels in EUR voor SK of CZK voor CZ. Sla op en genereer opnieuw; DELIVERY vervangt de in Heureka-beheer ingestelde verzendprijzen.\n\nOorspronkelijke berekeningen passen gewichts-/prijsbereiken van vervoerders, drempels voor gratis verzending, administratiekosten, productverzendtoeslagen, valutaomrekening en belastingregels toe. Er wordt een tijdelijke anonieme winkelwagen gebruikt zonder winkelwagen of bestelling op te slaan; klantcoupons zijn uitgesloten. De bestemming is het marktland zonder staat/postcode. Externe vervoerdersmodules worden via de oorspronkelijke berekenings-API bevraagd; onbeschikbare/ongeldige berekeningen worden weggelaten en in de privédiagnose-CSV vastgelegd. Controleer postcode-/staatafhankelijke tarieven, externe modules, minimumhoeveelheden, belastingen en gratis levering bij het afrekenen voordat u export inschakelt.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "SK_SHIPPING[carriers][reference][code]",
+            "label": "Heureka.sk — Heureka-vervoerderscode",
+            "type": "select",
+            "default": "",
+            "meaning": "shipping:mapping",
+            "shipping_extension": true,
+            "options": [
+              {
+                "value": "",
+                "label": "Deze vervoerder niet exporteren",
+                "meaning": "shipping:mapping",
+                "text": "Kies voor elke actieve winkelvervoerder de juiste officiële Heureka-DELIVERY_ID; laat ongekoppeld om deze weg te laten. Referenties blijven stabiel wanneer PrestaShop een nieuwe vervoerdersversie maakt. Het gekozen marktland, de anonieme klantgroep, vervoerdersbeperkingen van het product, afmetingen, variantgewicht en minimale bestelhoeveelheid bepalen de geschiktheid. Als meerdere diensten een code delen, exporteer dan eenmaal de laagste beschikbare totaalprijzen voor vooruitbetaling en rembours. Koppel alleen diensten die werkelijk in het gehele land van bestemming beschikbaar zijn; geen koppeling wordt geraden.",
+                "text_language": "nl"
+              }
+            ],
+            "text": "Kies voor elke actieve winkelvervoerder de juiste officiële Heureka-DELIVERY_ID; laat ongekoppeld om deze weg te laten. Referenties blijven stabiel wanneer PrestaShop een nieuwe vervoerdersversie maakt. Het gekozen marktland, de anonieme klantgroep, vervoerdersbeperkingen van het product, afmetingen, variantgewicht en minimale bestelhoeveelheid bepalen de geschiktheid. Als meerdere diensten een code delen, exporteer dan eenmaal de laagste beschikbare totaalprijzen voor vooruitbetaling en rembours. Koppel alleen diensten die werkelijk in het gehele land van bestemming beschikbaar zijn; geen koppeling wordt geraden.",
+            "text_language": "nl"
+          },
+          {
+            "name": "SK_SHIPPING[carriers][reference][cod]",
+            "label": "Heureka.sk — Rembourstoeslag inclusief belasting",
+            "type": "text",
+            "default": "",
+            "meaning": "shipping:cod",
+            "shipping_extension": true,
+            "text": "Optionele gecontroleerde rembourstoeslag inclusief toepasselijke belasting in de marktmunt. Leeg betekent rembours niet beschikbaar en laat DELIVERY_PRICE_COD weg. Nul herhaalt de voorafbetaalde verzendprijs. Voer alleen de toeslag in, niet het totaal; de module telt de oorspronkelijke verzendkosten erbij op. Niet-negatieve waarden tot 999999.99 met maximaal twee decimalen; een komma wordt geaccepteerd. Kosten van betaalmodules hebben geen universele PrestaShop-API. Controleer deze waarde daarom bij het afrekenen en werk deze bij wanneer betaalregels veranderen.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "CZ_SHIPPING[enabled]",
+            "label": "Heureka.cz — Verzendprijzen exporteren",
+            "type": "switch",
+            "default": false,
+            "meaning": "shipping:enabled",
+            "shipping_extension": true,
+            "text": "Schakel DELIVERY-prijsexport voor deze markt in nadat minstens één winkelvervoerder aan een officiële Heureka-code is gekoppeld. Standaard uit. Prijzen worden berekend volgens oorspronkelijke PrestaShop-verzendregels in EUR voor SK of CZK voor CZ. Sla op en genereer opnieuw; DELIVERY vervangt de in Heureka-beheer ingestelde verzendprijzen.\n\nOorspronkelijke berekeningen passen gewichts-/prijsbereiken van vervoerders, drempels voor gratis verzending, administratiekosten, productverzendtoeslagen, valutaomrekening en belastingregels toe. Er wordt een tijdelijke anonieme winkelwagen gebruikt zonder winkelwagen of bestelling op te slaan; klantcoupons zijn uitgesloten. De bestemming is het marktland zonder staat/postcode. Externe vervoerdersmodules worden via de oorspronkelijke berekenings-API bevraagd; onbeschikbare/ongeldige berekeningen worden weggelaten en in de privédiagnose-CSV vastgelegd. Controleer postcode-/staatafhankelijke tarieven, externe modules, minimumhoeveelheden, belastingen en gratis levering bij het afrekenen voordat u export inschakelt.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "CZ_SHIPPING[carriers][reference][code]",
+            "label": "Heureka.cz — Heureka-vervoerderscode",
+            "type": "select",
+            "default": "",
+            "meaning": "shipping:mapping",
+            "shipping_extension": true,
+            "options": [
+              {
+                "value": "",
+                "label": "Deze vervoerder niet exporteren",
+                "meaning": "shipping:mapping",
+                "text": "Kies voor elke actieve winkelvervoerder de juiste officiële Heureka-DELIVERY_ID; laat ongekoppeld om deze weg te laten. Referenties blijven stabiel wanneer PrestaShop een nieuwe vervoerdersversie maakt. Het gekozen marktland, de anonieme klantgroep, vervoerdersbeperkingen van het product, afmetingen, variantgewicht en minimale bestelhoeveelheid bepalen de geschiktheid. Als meerdere diensten een code delen, exporteer dan eenmaal de laagste beschikbare totaalprijzen voor vooruitbetaling en rembours. Koppel alleen diensten die werkelijk in het gehele land van bestemming beschikbaar zijn; geen koppeling wordt geraden.",
+                "text_language": "nl"
+              }
+            ],
+            "text": "Kies voor elke actieve winkelvervoerder de juiste officiële Heureka-DELIVERY_ID; laat ongekoppeld om deze weg te laten. Referenties blijven stabiel wanneer PrestaShop een nieuwe vervoerdersversie maakt. Het gekozen marktland, de anonieme klantgroep, vervoerdersbeperkingen van het product, afmetingen, variantgewicht en minimale bestelhoeveelheid bepalen de geschiktheid. Als meerdere diensten een code delen, exporteer dan eenmaal de laagste beschikbare totaalprijzen voor vooruitbetaling en rembours. Koppel alleen diensten die werkelijk in het gehele land van bestemming beschikbaar zijn; geen koppeling wordt geraden.",
+            "text_language": "nl"
+          },
+          {
+            "name": "CZ_SHIPPING[carriers][reference][cod]",
+            "label": "Heureka.cz — Rembourstoeslag inclusief belasting",
+            "type": "text",
+            "default": "",
+            "meaning": "shipping:cod",
+            "shipping_extension": true,
+            "text": "Optionele gecontroleerde rembourstoeslag inclusief toepasselijke belasting in de marktmunt. Leeg betekent rembours niet beschikbaar en laat DELIVERY_PRICE_COD weg. Nul herhaalt de voorafbetaalde verzendprijs. Voer alleen de toeslag in, niet het totaal; de module telt de oorspronkelijke verzendkosten erbij op. Niet-negatieve waarden tot 999999.99 met maximaal twee decimalen; een komma wordt geaccepteerd. Kosten van betaalmodules hebben geen universele PrestaShop-API. Controleer deze waarde daarom bij het afrekenen en werk deze bij wanneer betaalregels veranderen.",
+            "text_language": "nl",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "export",
+        "title": "Export en opslag",
+        "fields": [
+          {
+            "name": "EXPORT_DIR",
+            "label": "XML-exportmap",
+            "type": "text",
+            "default": "jooimxml/jooim_heureka_xmlfeed",
+            "meaning": "field:EXPORT_DIR",
+            "text": "Relatieve exportmap onder de winkelhoofdmap, zonder extra modulesubmap. Dit is opslag, niet de openbare URL. Kopieer de volledige openbare SK-/CZ-URL met het kopieerpictogram. De openbare URL levert de laatste geldige momentopname en start nooit generatie.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "generateHeureka",
+            "label": "Feed genereren",
+            "type": "action",
+            "default": null,
+            "meaning": "field:generateHeureka",
+            "text": "Kies SK, CZ of beide ingeschakelde markten. Genereer na het opslaan van instellingen. Mislukte generatie behoudt het laatste geldige bestand; controleer generatiestatus en -tijd voordat u de URL bij Heureka indient.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "quality_market",
+            "label": "Markt",
+            "type": "select",
+            "default": null,
+            "meaning": "hq:market",
+            "quality_extension": true,
+            "options": [
+              {
+                "value": "sk",
+                "label": "Heureka.sk",
+                "meaning": "hq:market",
+                "text": "Kies een ingeschakelde markt. De koppelingstaal is de opgeslagen taal van die markt; de winkel volgt uit de geselecteerde backofficecontext. Instellingen moeten vóór het voorbeeld, de import of de generatie worden opgeslagen.",
+                "text_language": "nl"
+              },
+              {
+                "value": "cz",
+                "label": "Heureka.cz",
+                "meaning": "hq:market",
+                "text": "Kies een ingeschakelde markt. De koppelingstaal is de opgeslagen taal van die markt; de winkel volgt uit de geselecteerde backofficecontext. Instellingen moeten vóór het voorbeeld, de import of de generatie worden opgeslagen.",
+                "text_language": "nl"
+              }
+            ],
+            "text": "Kies een ingeschakelde markt. De koppelingstaal is de opgeslagen taal van die markt; de winkel volgt uit de geselecteerde backofficecontext. Instellingen moeten vóór het voorbeeld, de import of de generatie worden opgeslagen.",
+            "text_language": "nl"
+          },
+          {
+            "name": "quality_product",
+            "label": "Product-ID",
+            "type": "text",
+            "default": "",
+            "meaning": "hq:identity",
+            "quality_extension": true,
+            "text": "Voer de oorspronkelijke product- en combinatie-ID's in. Gebruik combinatie-ID nul alleen voor een eenvoudig product. Product en combinatie moeten bij de geselecteerde winkel horen. Catalogusrecords worden niet gewijzigd.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "quality_attribute",
+            "label": "Combinatie-ID (nul voor een eenvoudig product)",
+            "type": "text",
+            "default": "0",
+            "meaning": "hq:identity",
+            "quality_extension": true,
+            "text": "Voer de oorspronkelijke product- en combinatie-ID's in. Gebruik combinatie-ID nul alleen voor een eenvoudig product. Product en combinatie moeten bij de geselecteerde winkel horen. Catalogusrecords worden niet gewijzigd.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "quality_name",
+            "label": "Naam die alleen in de feed wordt gebruikt",
+            "type": "text",
+            "default": "",
+            "meaning": "content:names",
+            "quality_extension": true,
+            "text": "Optionele eigen namen gelden alleen voor XML, nooit voor de productnaam in de winkel. Sla een concept op, bekijk het voorbeeld, keur het goed en selecteer Mijn goedgekeurde feednamen gebruiken voor de markt; niet-goedgekeurde of verouderde namen gebruiken de ingestelde terugval. Sla dit ingeklapte gedeelte over wanneer gewone catalogusnamen voldoende zijn. Gebruik de bestaande PRODUCT-synchronisatieschakelaar om beide XML-naamvelden bij te werken.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "qualityAction:preview",
+            "label": "Voorbeeld van productnamen bekijken",
+            "type": "action",
+            "default": null,
+            "meaning": "hq:preview",
+            "quality_extension": true,
+            "text": "Bekijk de opgeslagen naamregel voor een in aanmerking komend product of combinatie zonder XML te publiceren. Een ingevoerde voorgestelde naam wordt apart getoond. Sla eerst de instellingen op. Producten uitgesloten door de huidige voorraad-, prijs- of afbeeldingsregels verschijnen niet in dit voorbeeld.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "qualityAction:save",
+            "label": "Naamconcept opslaan",
+            "type": "action",
+            "default": null,
+            "meaning": "hq:save",
+            "quality_extension": true,
+            "text": "Sla een voorgestelde naam op of vervang deze voor de ingevoerde identiteit. Bestaande goedkeuring wordt verwijderd. Controleer de koppeling, keur deze expliciet goed en genereer de feed opnieuw. Productnamen in PrestaShop worden niet overschreven.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "qualityAction:list",
+            "label": "Opgeslagen feednamen tonen",
+            "type": "action",
+            "default": null,
+            "meaning": "hq:list",
+            "quality_extension": true,
+            "text": "Toon maximaal 100 koppelingen voor de geselecteerde markt en taal. Gebruik de volledige CSV-export voor een back-up. Voer de product- en combinatie-ID's en de nieuwe tekst in om een naam te bewerken en sla vervolgens een voorstel op.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "qualityAction:approve",
+            "label": "Goedkeuren",
+            "type": "action",
+            "default": null,
+            "meaning": "hq:approve",
+            "quality_extension": true,
+            "text": "Keur het opgeslagen voorstel pas goed nadat u de naam met het echte product hebt vergeleken. De catalogusidentiteit wordt opnieuw gevalideerd; verouderde koppelingen moeten opnieuw als voorstel worden opgeslagen. Goedkeuring wijzigt de feedvingerafdruk en vereist nieuwe generatie.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "qualityAction:disable",
+            "label": "Uitschakelen",
+            "type": "action",
+            "default": null,
+            "meaning": "hq:disable",
+            "quality_extension": true,
+            "text": "Schakel de opgeslagen overschrijving uit of verwijder de koppeling om na nieuwe generatie de ingestelde terugvalregel te herstellen. Verwijderen wist alleen koppelingsgegevens van de module; het product en eerdere privémomentopnamen blijven behouden.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "qualityAction:delete",
+            "label": "Koppeling verwijderen",
+            "type": "action",
+            "default": null,
+            "meaning": "hq:disable",
+            "quality_extension": true,
+            "text": "Schakel de opgeslagen overschrijving uit of verwijder de koppeling om na nieuwe generatie de ingestelde terugvalregel te herstellen. Verwijderen wist alleen koppelingsgegevens van de module; het product en eerdere privémomentopnamen blijven behouden.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "qualityAction:export",
+            "label": "Koppelingen als CSV exporteren",
+            "type": "action",
+            "default": null,
+            "meaning": "hq:export",
+            "quality_extension": true,
+            "text": "Download koppelingen voor de geselecteerde winkel, markt en taal als UTF-8-CSV. Voorvoegsels van spreadsheetformules worden geneutraliseerd; de kolom name_encoding behoudt namen exact wanneer u deze back-up opnieuw importeert. Imports herstellen voorstellen, nooit goedkeuringen. Verwijder of bewerk de kolom name_encoding niet wanneer u een back-up terugzet.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "qualityAction:report",
+            "label": "Diagnostische CSV exporteren",
+            "type": "action",
+            "default": null,
+            "meaning": "hq:report",
+            "quality_extension": true,
+            "text": "Download de privédiagnose-CSV van de laatst succesvol gepubliceerde momentopname, niet van een onvoltooide poging. Deze bevat catalogusidentiteiten, uiteindelijke namen en technische redencodes. Rapporten zijn alleen beschikbaar voor bevoegde modulebewerkers; oude bestanden worden na een respijtperiode van één dag bij succesvolle generatie opgeruimd.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "quality_delimiter",
+            "label": "CSV-scheidingsteken",
+            "type": "select",
+            "default": ",",
+            "meaning": "hq:delimiter",
+            "quality_extension": true,
+            "options": [
+              {
+                "value": ",",
+                "label": ",",
+                "meaning": "hq:delimiter",
+                "text": "Selecteer expliciet komma, puntkomma of tab passend bij de geüploade UTF-8-CSV. UTF-8 BOM wordt geaccepteerd. Verplichte kolommen: id_product,id_product_attribute,id_shop,id_lang,market,override_name. Optionele kolommen zijn reference, combination_reference, ean, approval_status en name_encoding. Namen worden altijd als niet-goedgekeurde voorstellen geïmporteerd.",
+                "text_language": "nl"
+              },
+              {
+                "value": ";",
+                "label": ";",
+                "meaning": "hq:delimiter",
+                "text": "Selecteer expliciet komma, puntkomma of tab passend bij de geüploade UTF-8-CSV. UTF-8 BOM wordt geaccepteerd. Verplichte kolommen: id_product,id_product_attribute,id_shop,id_lang,market,override_name. Optionele kolommen zijn reference, combination_reference, ean, approval_status en name_encoding. Namen worden altijd als niet-goedgekeurde voorstellen geïmporteerd.",
+                "text_language": "nl"
+              },
+              {
+                "value": "tab",
+                "label": "TAB",
+                "meaning": "hq:delimiter",
+                "text": "Selecteer expliciet komma, puntkomma of tab passend bij de geüploade UTF-8-CSV. UTF-8 BOM wordt geaccepteerd. Verplichte kolommen: id_product,id_product_attribute,id_shop,id_lang,market,override_name. Optionele kolommen zijn reference, combination_reference, ean, approval_status en name_encoding. Namen worden altijd als niet-goedgekeurde voorstellen geïmporteerd.",
+                "text_language": "nl"
+              }
+            ],
+            "text": "Selecteer expliciet komma, puntkomma of tab passend bij de geüploade UTF-8-CSV. UTF-8 BOM wordt geaccepteerd. Verplichte kolommen: id_product,id_product_attribute,id_shop,id_lang,market,override_name. Optionele kolommen zijn reference, combination_reference, ean, approval_status en name_encoding. Namen worden altijd als niet-goedgekeurde voorstellen geïmporteerd.",
+            "text_language": "nl"
+          },
+          {
+            "name": "quality_csv",
+            "label": "Koppelingen met voorbeeld importeren",
+            "type": "file",
+            "default": "",
+            "meaning": "hq:import_preview",
+            "quality_extension": true,
+            "text": "Upload een universele koppelings-CSV. Het voorbeeld meldt elke rij, ontbrekende identiteiten, duplicaten, ongeldige namen en winkel- of taalafwijkingen. Er worden nog geen koppelingen gewijzigd. Alle rijen moeten slagen voordat de bevestigingsknop verschijnt.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "qualityAction:import_preview",
+            "label": "Voorbeeld van CSV-import bekijken",
+            "type": "action",
+            "default": null,
+            "meaning": "hq:import_preview",
+            "quality_extension": true,
+            "text": "Upload een universele koppelings-CSV. Het voorbeeld meldt elke rij, ontbrekende identiteiten, duplicaten, ongeldige namen en winkel- of taalafwijkingen. Er worden nog geen koppelingen gewijzigd. Alle rijen moeten slagen voordat de bevestigingsknop verschijnt.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "qualityAction:import_commit",
+            "label": "Voorstellen importeren",
+            "type": "action",
+            "default": null,
+            "meaning": "hq:import_commit",
+            "quality_extension": true,
+            "text": "Importeer de getoonde rijen alleen als voorstellen. Het ondertekende voorbeeld vervalt na 15 minuten en wordt geweigerd nadat koppelingsrevisies of catalogusidentiteiten veranderen. De hele batch is transactioneel; bekijk na een fout opnieuw een voorbeeld.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "QUALITY_CSV_MAX_ROWS",
+            "label": "Maximumaantal CSV-rijen",
+            "type": "number",
+            "default": 500,
+            "meaning": "hq:rows",
+            "quality_extension": true,
+            "text": "Maximumaantal CSV-importrijen: standaard 500; toegestaan 1–5000. De kopregel telt niet mee. Grotere bestanden worden geweigerd, niet gedeeltelijk geïmporteerd. Sla deze limiet op voordat u uploadt.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "QUALITY_CSV_MAX_BYTES",
+            "label": "Maximale CSV-grootte in bytes",
+            "type": "number",
+            "default": 2097152,
+            "meaning": "hq:bytes",
+            "quality_extension": true,
+            "text": "Maximale CSV-uploadgrootte in bytes: standaard 2097152 (2 MiB); toegestaan 1024–10485760. De upload- en POST-limieten van de server gelden ook. Sla deze limiet op voordat u uploadt.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "content_category_sk",
+            "label": "Winkelcategorie",
+            "type": "text",
+            "default": "",
+            "meaning": "content:mapping",
+            "content_extension": true,
+            "text": "Selecteer een oorspronkelijke winkelcategorie, voer of zoek een officieel Heureka-pad en sla de koppeling voor de gekozen markt expliciet op of verwijder deze. De meegeleverde officiële SK/CZ-boom dateert van 2026-11-11. Tijdens uitvoering wordt geen willekeurige URL opgehaald. Koppeling inschakelen onder Producten staat los van een koppeling opslaan. Sla koppelingen na wijziging van de markttaal opnieuw in die taal op.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "content_path_sk",
+            "label": "Heureka-categoriepad",
+            "type": "text",
+            "default": "",
+            "meaning": "content:mapping",
+            "content_extension": true,
+            "text": "Selecteer een oorspronkelijke winkelcategorie, voer of zoek een officieel Heureka-pad en sla de koppeling voor de gekozen markt expliciet op of verwijder deze. De meegeleverde officiële SK/CZ-boom dateert van 2026-11-11. Tijdens uitvoering wordt geen willekeurige URL opgehaald. Koppeling inschakelen onder Producten staat los van een koppeling opslaan. Sla koppelingen na wijziging van de markttaal opnieuw in die taal op.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "qualityAction:content:sk:category_save",
+            "label": "Categoriekoppeling opslaan",
+            "type": "action",
+            "default": null,
+            "meaning": "content:mapping",
+            "content_extension": true,
+            "text": "Selecteer een oorspronkelijke winkelcategorie, voer of zoek een officieel Heureka-pad en sla de koppeling voor de gekozen markt expliciet op of verwijder deze. De meegeleverde officiële SK/CZ-boom dateert van 2026-11-11. Tijdens uitvoering wordt geen willekeurige URL opgehaald. Koppeling inschakelen onder Producten staat los van een koppeling opslaan. Sla koppelingen na wijziging van de markttaal opnieuw in die taal op.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "qualityAction:content:sk:category_remove",
+            "label": "Categoriekoppeling verwijderen",
+            "type": "action",
+            "default": null,
+            "meaning": "content:mapping",
+            "content_extension": true,
+            "text": "Selecteer een oorspronkelijke winkelcategorie, voer of zoek een officieel Heureka-pad en sla de koppeling voor de gekozen markt expliciet op of verwijder deze. De meegeleverde officiële SK/CZ-boom dateert van 2026-11-11. Tijdens uitvoering wordt geen willekeurige URL opgehaald. Koppeling inschakelen onder Producten staat los van een koppeling opslaan. Sla koppelingen na wijziging van de markttaal opnieuw in die taal op.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "qualityAction:excluded:sk",
+            "label": "CSV met uitgesloten producten downloaden",
+            "type": "action",
+            "default": null,
+            "meaning": "content:download",
+            "content_extension": true,
+            "text": "Download na succesvolle generatie de uitgesloten artikelen voor de gekozen markt via Export en opslag. Rijen identificeren het oorspronkelijke product/de combinatie en één uitsluitingsreden, waaronder inactief/niet bestelbaar, zichtbaarheid, voorraad-/nabestelregel, prijs/afbeelding, ontbrekende geldige EAN of ingeschakelde inhoudsuitsluitingen. Een productrij met combinatie 0 kan alle varianten van een afgewezen product vertegenwoordigen. Het rapport is privé en hoort bij precies die XML-momentopname; oudere rapporten worden na de bestaande respijtperiode van één dag opgeruimd. Mislukte generatie behoudt het eerdere XML-/rapportpaar.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "content_category_cz",
+            "label": "Winkelcategorie",
+            "type": "text",
+            "default": "",
+            "meaning": "content:mapping",
+            "content_extension": true,
+            "text": "Selecteer een oorspronkelijke winkelcategorie, voer of zoek een officieel Heureka-pad en sla de koppeling voor de gekozen markt expliciet op of verwijder deze. De meegeleverde officiële SK/CZ-boom dateert van 2026-11-11. Tijdens uitvoering wordt geen willekeurige URL opgehaald. Koppeling inschakelen onder Producten staat los van een koppeling opslaan. Sla koppelingen na wijziging van de markttaal opnieuw in die taal op.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "content_path_cz",
+            "label": "Heureka-categoriepad",
+            "type": "text",
+            "default": "",
+            "meaning": "content:mapping",
+            "content_extension": true,
+            "text": "Selecteer een oorspronkelijke winkelcategorie, voer of zoek een officieel Heureka-pad en sla de koppeling voor de gekozen markt expliciet op of verwijder deze. De meegeleverde officiële SK/CZ-boom dateert van 2026-11-11. Tijdens uitvoering wordt geen willekeurige URL opgehaald. Koppeling inschakelen onder Producten staat los van een koppeling opslaan. Sla koppelingen na wijziging van de markttaal opnieuw in die taal op.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "qualityAction:content:cz:category_save",
+            "label": "Categoriekoppeling opslaan",
+            "type": "action",
+            "default": null,
+            "meaning": "content:mapping",
+            "content_extension": true,
+            "text": "Selecteer een oorspronkelijke winkelcategorie, voer of zoek een officieel Heureka-pad en sla de koppeling voor de gekozen markt expliciet op of verwijder deze. De meegeleverde officiële SK/CZ-boom dateert van 2026-11-11. Tijdens uitvoering wordt geen willekeurige URL opgehaald. Koppeling inschakelen onder Producten staat los van een koppeling opslaan. Sla koppelingen na wijziging van de markttaal opnieuw in die taal op.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "qualityAction:content:cz:category_remove",
+            "label": "Categoriekoppeling verwijderen",
+            "type": "action",
+            "default": null,
+            "meaning": "content:mapping",
+            "content_extension": true,
+            "text": "Selecteer een oorspronkelijke winkelcategorie, voer of zoek een officieel Heureka-pad en sla de koppeling voor de gekozen markt expliciet op of verwijder deze. De meegeleverde officiële SK/CZ-boom dateert van 2026-11-11. Tijdens uitvoering wordt geen willekeurige URL opgehaald. Koppeling inschakelen onder Producten staat los van een koppeling opslaan. Sla koppelingen na wijziging van de markttaal opnieuw in die taal op.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "qualityAction:excluded:cz",
+            "label": "CSV met uitgesloten producten downloaden",
+            "type": "action",
+            "default": null,
+            "meaning": "content:download",
+            "content_extension": true,
+            "text": "Download na succesvolle generatie de uitgesloten artikelen voor de gekozen markt via Export en opslag. Rijen identificeren het oorspronkelijke product/de combinatie en één uitsluitingsreden, waaronder inactief/niet bestelbaar, zichtbaarheid, voorraad-/nabestelregel, prijs/afbeelding, ontbrekende geldige EAN of ingeschakelde inhoudsuitsluitingen. Een productrij met combinatie 0 kan alle varianten van een afgewezen product vertegenwoordigen. Het rapport is privé en hoort bij precies die XML-momentopname; oudere rapporten worden na de bestaande respijtperiode van één dag opgeruimd. Mislukte generatie behoudt het eerdere XML-/rapportpaar.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "content_market",
+            "label": "Markt",
+            "type": "select",
+            "default": "sk",
+            "meaning": "content:value",
+            "content_extension": true,
+            "options": [
+              {
+                "value": "sk",
+                "label": "Heureka.sk",
+                "meaning": "content:value",
+                "text": "Kies markt, oorspronkelijke product-/combinatie-ID's, veld en gecontroleerde waarde. Combinatie 0 is voor eenvoudige producten. De categorie moet overeenkomen met de geselecteerde officiële boom; EAN moet de EAN-13-controlesom doorstaan; merk maximaal 100 tekens en beschrijving maximaal 8000. Oorspronkelijke toebehoren wordt gecontroleerd; wijzigingen van de bronidentiteit maken de opgeslagen overschrijving ongeldig. Opslaan/verwijderen beïnvloedt alleen XML; catalogusgegevens worden niet bewerkt.",
+                "text_language": "nl"
+              },
+              {
+                "value": "cz",
+                "label": "Heureka.cz",
+                "meaning": "content:value",
+                "text": "Kies markt, oorspronkelijke product-/combinatie-ID's, veld en gecontroleerde waarde. Combinatie 0 is voor eenvoudige producten. De categorie moet overeenkomen met de geselecteerde officiële boom; EAN moet de EAN-13-controlesom doorstaan; merk maximaal 100 tekens en beschrijving maximaal 8000. Oorspronkelijke toebehoren wordt gecontroleerd; wijzigingen van de bronidentiteit maken de opgeslagen overschrijving ongeldig. Opslaan/verwijderen beïnvloedt alleen XML; catalogusgegevens worden niet bewerkt.",
+                "text_language": "nl"
+              }
+            ],
+            "text": "Kies markt, oorspronkelijke product-/combinatie-ID's, veld en gecontroleerde waarde. Combinatie 0 is voor eenvoudige producten. De categorie moet overeenkomen met de geselecteerde officiële boom; EAN moet de EAN-13-controlesom doorstaan; merk maximaal 100 tekens en beschrijving maximaal 8000. Oorspronkelijke toebehoren wordt gecontroleerd; wijzigingen van de bronidentiteit maken de opgeslagen overschrijving ongeldig. Opslaan/verwijderen beïnvloedt alleen XML; catalogusgegevens worden niet bewerkt.",
+            "text_language": "nl"
+          },
+          {
+            "name": "content_product",
+            "label": "Product-ID",
+            "type": "text",
+            "default": "",
+            "meaning": "content:value",
+            "content_extension": true,
+            "text": "Kies markt, oorspronkelijke product-/combinatie-ID's, veld en gecontroleerde waarde. Combinatie 0 is voor eenvoudige producten. De categorie moet overeenkomen met de geselecteerde officiële boom; EAN moet de EAN-13-controlesom doorstaan; merk maximaal 100 tekens en beschrijving maximaal 8000. Oorspronkelijke toebehoren wordt gecontroleerd; wijzigingen van de bronidentiteit maken de opgeslagen overschrijving ongeldig. Opslaan/verwijderen beïnvloedt alleen XML; catalogusgegevens worden niet bewerkt.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "content_attribute",
+            "label": "Combinatie-ID (nul voor een eenvoudig product)",
+            "type": "text",
+            "default": "0",
+            "meaning": "content:value",
+            "content_extension": true,
+            "text": "Kies markt, oorspronkelijke product-/combinatie-ID's, veld en gecontroleerde waarde. Combinatie 0 is voor eenvoudige producten. De categorie moet overeenkomen met de geselecteerde officiële boom; EAN moet de EAN-13-controlesom doorstaan; merk maximaal 100 tekens en beschrijving maximaal 8000. Oorspronkelijke toebehoren wordt gecontroleerd; wijzigingen van de bronidentiteit maken de opgeslagen overschrijving ongeldig. Opslaan/verwijderen beïnvloedt alleen XML; catalogusgegevens worden niet bewerkt.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "content_field",
+            "label": "Feedveld",
+            "type": "select",
+            "default": "category",
+            "meaning": "content:value",
+            "content_extension": true,
+            "options": [
+              {
+                "value": "category",
+                "label": "CATEGORYTEXT",
+                "meaning": "content:value",
+                "text": "Kies markt, oorspronkelijke product-/combinatie-ID's, veld en gecontroleerde waarde. Combinatie 0 is voor eenvoudige producten. De categorie moet overeenkomen met de geselecteerde officiële boom; EAN moet de EAN-13-controlesom doorstaan; merk maximaal 100 tekens en beschrijving maximaal 8000. Oorspronkelijke toebehoren wordt gecontroleerd; wijzigingen van de bronidentiteit maken de opgeslagen overschrijving ongeldig. Opslaan/verwijderen beïnvloedt alleen XML; catalogusgegevens worden niet bewerkt.",
+                "text_language": "nl"
+              },
+              {
+                "value": "description",
+                "label": "DESCRIPTION",
+                "meaning": "content:value",
+                "text": "Kies markt, oorspronkelijke product-/combinatie-ID's, veld en gecontroleerde waarde. Combinatie 0 is voor eenvoudige producten. De categorie moet overeenkomen met de geselecteerde officiële boom; EAN moet de EAN-13-controlesom doorstaan; merk maximaal 100 tekens en beschrijving maximaal 8000. Oorspronkelijke toebehoren wordt gecontroleerd; wijzigingen van de bronidentiteit maken de opgeslagen overschrijving ongeldig. Opslaan/verwijderen beïnvloedt alleen XML; catalogusgegevens worden niet bewerkt.",
+                "text_language": "nl"
+              },
+              {
+                "value": "ean",
+                "label": "EAN",
+                "meaning": "content:value",
+                "text": "Kies markt, oorspronkelijke product-/combinatie-ID's, veld en gecontroleerde waarde. Combinatie 0 is voor eenvoudige producten. De categorie moet overeenkomen met de geselecteerde officiële boom; EAN moet de EAN-13-controlesom doorstaan; merk maximaal 100 tekens en beschrijving maximaal 8000. Oorspronkelijke toebehoren wordt gecontroleerd; wijzigingen van de bronidentiteit maken de opgeslagen overschrijving ongeldig. Opslaan/verwijderen beïnvloedt alleen XML; catalogusgegevens worden niet bewerkt.",
+                "text_language": "nl"
+              },
+              {
+                "value": "brand",
+                "label": "MANUFACTURER",
+                "meaning": "content:value",
+                "text": "Kies markt, oorspronkelijke product-/combinatie-ID's, veld en gecontroleerde waarde. Combinatie 0 is voor eenvoudige producten. De categorie moet overeenkomen met de geselecteerde officiële boom; EAN moet de EAN-13-controlesom doorstaan; merk maximaal 100 tekens en beschrijving maximaal 8000. Oorspronkelijke toebehoren wordt gecontroleerd; wijzigingen van de bronidentiteit maken de opgeslagen overschrijving ongeldig. Opslaan/verwijderen beïnvloedt alleen XML; catalogusgegevens worden niet bewerkt.",
+                "text_language": "nl"
+              }
+            ],
+            "text": "Kies markt, oorspronkelijke product-/combinatie-ID's, veld en gecontroleerde waarde. Combinatie 0 is voor eenvoudige producten. De categorie moet overeenkomen met de geselecteerde officiële boom; EAN moet de EAN-13-controlesom doorstaan; merk maximaal 100 tekens en beschrijving maximaal 8000. Oorspronkelijke toebehoren wordt gecontroleerd; wijzigingen van de bronidentiteit maken de opgeslagen overschrijving ongeldig. Opslaan/verwijderen beïnvloedt alleen XML; catalogusgegevens worden niet bewerkt.",
+            "text_language": "nl"
+          },
+          {
+            "name": "content_value",
+            "label": "Gecontroleerde waarde",
+            "type": "textarea",
+            "default": "",
+            "meaning": "content:value",
+            "content_extension": true,
+            "text": "Kies markt, oorspronkelijke product-/combinatie-ID's, veld en gecontroleerde waarde. Combinatie 0 is voor eenvoudige producten. De categorie moet overeenkomen met de geselecteerde officiële boom; EAN moet de EAN-13-controlesom doorstaan; merk maximaal 100 tekens en beschrijving maximaal 8000. Oorspronkelijke toebehoren wordt gecontroleerd; wijzigingen van de bronidentiteit maken de opgeslagen overschrijving ongeldig. Opslaan/verwijderen beïnvloedt alleen XML; catalogusgegevens worden niet bewerkt.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "content_csv",
+            "label": "Voorbeeld van inhouds-CSV-import",
+            "type": "file",
+            "default": "",
+            "meaning": "content:csv",
+            "content_extension": true,
+            "text": "Inhouds-CSV gebruikt scope,id,id_product_attribute,field,value,id_lang, met optioneel value_encoding uit module-exports. Scope is category of product; field is category, description, ean of brand. UTF-8/BOM en komma als scheidingsteken. Het voorbeeld valideert elke rij en dubbele sleutel vóór expliciete import. Het ondertekende voorbeeld verloopt na 15 minuten en weigert gewijzigde instellingen of productidentiteiten. Geen gedeeltelijke opslag van de batch.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "qualityAction:content:chosen:product_save",
+            "label": "Gecontroleerde waarde opslaan",
+            "type": "action",
+            "default": null,
+            "meaning": "content:value",
+            "content_extension": true,
+            "text": "Kies markt, oorspronkelijke product-/combinatie-ID's, veld en gecontroleerde waarde. Combinatie 0 is voor eenvoudige producten. De categorie moet overeenkomen met de geselecteerde officiële boom; EAN moet de EAN-13-controlesom doorstaan; merk maximaal 100 tekens en beschrijving maximaal 8000. Oorspronkelijke toebehoren wordt gecontroleerd; wijzigingen van de bronidentiteit maken de opgeslagen overschrijving ongeldig. Opslaan/verwijderen beïnvloedt alleen XML; catalogusgegevens worden niet bewerkt.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "qualityAction:content:chosen:product_remove",
+            "label": "Gecontroleerde waarde verwijderen",
+            "type": "action",
+            "default": null,
+            "meaning": "content:value",
+            "content_extension": true,
+            "text": "Kies markt, oorspronkelijke product-/combinatie-ID's, veld en gecontroleerde waarde. Combinatie 0 is voor eenvoudige producten. De categorie moet overeenkomen met de geselecteerde officiële boom; EAN moet de EAN-13-controlesom doorstaan; merk maximaal 100 tekens en beschrijving maximaal 8000. Oorspronkelijke toebehoren wordt gecontroleerd; wijzigingen van de bronidentiteit maken de opgeslagen overschrijving ongeldig. Opslaan/verwijderen beïnvloedt alleen XML; catalogusgegevens worden niet bewerkt.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "qualityAction:content:chosen:list",
+            "label": "Gecontroleerde waarden tonen",
+            "type": "action",
+            "default": null,
+            "meaning": "content:value",
+            "content_extension": true,
+            "text": "Kies markt, oorspronkelijke product-/combinatie-ID's, veld en gecontroleerde waarde. Combinatie 0 is voor eenvoudige producten. De categorie moet overeenkomen met de geselecteerde officiële boom; EAN moet de EAN-13-controlesom doorstaan; merk maximaal 100 tekens en beschrijving maximaal 8000. Oorspronkelijke toebehoren wordt gecontroleerd; wijzigingen van de bronidentiteit maken de opgeslagen overschrijving ongeldig. Opslaan/verwijderen beïnvloedt alleen XML; catalogusgegevens worden niet bewerkt.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "qualityAction:content:chosen:export",
+            "label": "Inhoudskoppelingen als CSV exporteren",
+            "type": "action",
+            "default": null,
+            "meaning": "content:limits",
+            "content_extension": true,
+            "text": "Inhoudskoppelingen zijn beperkt tot 1000 oorspronkelijke categorievermeldingen en 1000 product-/combinatievermeldingen per markt, met een totale configuratielimiet van 1 MiB per markt. Importlimieten voor bestanden/rijen worden gedeeld met naamkoppelingen. Export ondersteunt spreadsheetveilig, verliesloos value_encoding. Te grote wijzigingen/imports mislukken voordat instellingen worden geschreven.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "qualityAction:content:chosen:import_preview",
+            "label": "Voorbeeld van inhouds-CSV-import",
+            "type": "action",
+            "default": null,
+            "meaning": "content:csv",
+            "content_extension": true,
+            "text": "Inhouds-CSV gebruikt scope,id,id_product_attribute,field,value,id_lang, met optioneel value_encoding uit module-exports. Scope is category of product; field is category, description, ean of brand. UTF-8/BOM en komma als scheidingsteken. Het voorbeeld valideert elke rij en dubbele sleutel vóór expliciete import. Het ondertekende voorbeeld verloopt na 15 minuten en weigert gewijzigde instellingen of productidentiteiten. Geen gedeeltelijke opslag van de batch.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "qualityAction:content:chosen:import_commit",
+            "label": "Gecontroleerde waarden importeren",
+            "type": "action",
+            "default": null,
+            "meaning": "content:csv",
+            "content_extension": true,
+            "text": "Inhouds-CSV gebruikt scope,id,id_product_attribute,field,value,id_lang, met optioneel value_encoding uit module-exports. Scope is category of product; field is category, description, ean of brand. UTF-8/BOM en komma als scheidingsteken. Het voorbeeld valideert elke rij en dubbele sleutel vóór expliciete import. Het ondertekende voorbeeld verloopt na 15 minuten en weigert gewijzigde instellingen of productidentiteiten. Geen gedeeltelijke opslag van de batch.",
+            "text_language": "nl",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "cron",
+        "title": "Cron en beveiliging",
+        "fields": [
+          {
+            "name": "CRON_ENABLED",
+            "label": "Geplande generatie inschakelen",
+            "type": "switch",
+            "default": false,
+            "meaning": "field:CRON_ENABLED",
+            "text": "Aan staat generatie via de privé-cron-URL toe; u moet nog steeds een hostingplanner configureren. Uit schakelt geplande generatie uit, niet handmatige generatie of het leveren van de bestaande geldige feed.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "rotateHeureka",
+            "label": "Cron-token opnieuw genereren",
+            "type": "action",
+            "default": null,
+            "meaning": "field:rotateHeureka",
+            "text": "Maak de oude privé-cron-URL ongeldig en kopieer de vervanging naar de hostingplanner. Openbare SK-/CZ-feed-URLs staan los hiervan; stuur de privé-cron-URL niet naar Heureka.",
+            "text_language": "nl",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "operations",
+        "title": "Bewerkingen",
+        "fields": [
+          {
+            "name": "@save",
+            "label": "Opslaan",
+            "type": "action",
+            "default": null,
+            "meaning": "save",
+            "text": "Opslaan past het huidige formulier toe op de geselecteerde winkel; alleen een schakelaar of selectie wijzigen slaat niets op. In GA4 omvat opslaan Meting, Bestellingen en Geavanceerd samen; de afzonderlijke bannerformulieren worden onafhankelijk opgeslagen.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "@updates",
+            "label": "Controleren op updates",
+            "type": "action",
+            "default": null,
+            "meaning": "update",
+            "text": "Controleer de metadata van de nieuwste stabiele GitHub-release. Er wordt geen code gedownload of geïnstalleerd. De geïnstalleerde versie, nieuwste versie en UTC-controleertijd zijn verschillende waarden; niet beschikbaar betekent niet hetzelfde als actueel. Installeer uitsluitend het installatie-ZIP van de release met zijn SHA256.",
+            "text_language": "nl",
+            "options": []
+          }
+        ]
+      }
+    ],
+    "captions": {
+      "intro": "Zoek hetzelfde tabblad en dezelfde instellingsnaam als in het configuratieformulier. Elke vermelding beschrijft het effect, wat u moet invoeren en de beschikbare keuzes. Wijzig instellingen voor één winkel en gebruik vervolgens de knop Opslaan van dat onderdeel.",
+      "default": "Standaardwaarde",
+      "expected": "Wat invoeren / kiezen",
+      "choices": "Beschikbare opties",
+      "on": "Aan",
+      "off": "Uit",
+      "empty": "Leeg",
+      "action": "Actie; geen opgeslagen waarde",
+      "dynamic": "Afhankelijk van de winkel / de gekozen taal"
+    },
+    "missing_translations": [],
+    "source_language": "en"
+  }
+}

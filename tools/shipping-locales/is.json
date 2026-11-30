@@ -1,0 +1,23 @@
+{
+  "labels": {
+    "Activate the shipping destination country.": "Virkjaðu ákvörðunarland sendingar.",
+    "COD surcharge including tax": "Póstkröfugjald með skatti",
+    "Do not export this carrier": "Ekki flytja út þennan flutningsaðila",
+    "Export shipping prices": "Flytja út sendingarverð",
+    "Heureka carrier code": "Heureka-kóði flutningsaðila",
+    "Invalid shipping settings.": "Ógildar sendingarstillingar.",
+    "Leave COD surcharge empty when cash on delivery is unavailable. Zero means COD costs the same as prepaid shipping. Enter only the verified surcharge in the market currency; the module adds shipping to it.": "Skildu póstkröfugjald eftir tómt þegar póstkrafa er ekki í boði. Núll þýðir að póstkrafa kostar það sama og fyrirframgreidd sending. Sláðu aðeins inn staðfest viðbótargjald í gjaldmiðli markaðarins; einingin bætir sendingarkostnaði við.",
+    "Leave a carrier unmapped to exclude it. Repeated Heureka codes are exported once with the lowest available prepaid and COD totals.": "Skildu flutningsaðila óvarpaðan til að útiloka hann. Endurteknir Heureka-kóðar eru fluttir út einu sinni með lægstu tiltæku heildarverðum fyrir fyrirframgreiðslu og póstkröfu.",
+    "Map shop carriers to official Heureka codes. Prices follow native shipping rules for the offer and its minimum order quantity. Save and regenerate. DELIVERY overrides shipping prices in Heureka administration.": "Varpaðu flutningsaðilum verslunar á opinbera Heureka-kóða. Verð fylgja upprunalegum sendingarreglum fyrir tilboðið og lágmarkspöntunarmagn þess. Vistaðu og myndaðu aftur. DELIVERY leysir af hólmi sendingarverð í Heureka-stjórnun.",
+    "Quotes use the market country without a customer address. Address-dependent carrier modules may be unavailable; check diagnostics. Customer coupons and personal discounts are not applied.": "Verðútreikningar nota land markaðarins án heimilisfangs viðskiptavinar. Flutningseiningar sem eru háðar heimilisfangi kunna að vera ótiltækar; skoðaðu greiningar. Afsláttarmiðar viðskiptavina og persónulegir afslættir eru ekki notaðir.",
+    "Select at least one mapped carrier.": "Veldu að minnsta kosti einn varpaðan flutningsaðila.",
+    "Shipping prices for Heureka": "Sendingarverð fyrir Heureka",
+    "Shipping quote unavailable.": "Sendingarverð er ekki tiltækt."
+  },
+  "messages": {
+    "shipping:enabled": "Virkjaðu útflutning DELIVERY-verða fyrir þennan markað eftir að minnst einum flutningsaðila verslunar hefur verið varpað á opinberan Heureka-kóða. Sjálfgefið óvirkt. Verð eru reiknuð með upprunalegum sendingarreglum PrestaShop í EUR fyrir SK eða CZK fyrir CZ. Vistaðu og myndaðu aftur; DELIVERY kemur í stað sendingarverða sem stillt eru í Heureka-stjórnun.",
+    "shipping:mapping": "Veldu rétt opinbert Heureka DELIVERY_ID fyrir hvern virkan flutningsaðila verslunar; skildu óvarpað til að sleppa honum. Tilvísanir haldast stöðugar þegar PrestaShop býr til nýja útgáfu flutningsaðila. Valið markaðsland, nafnlaus viðskiptavinahópur, flutningstakmarkanir vöru, mál, þyngd afbrigðis og lágmarkspöntunarmagn ráða gjaldgengi. Ef margar þjónustur deila kóða skal flytja lægstu tiltæku heildarverð fyrir fyrirframgreiðslu og póstkröfu út einu sinni. Varpaðu aðeins þjónustu sem er raunverulega í boði um allt ákvörðunarlandið; engin vörpun er ágiskuð.",
+    "shipping:cod": "Valfrjálst staðfest póstkröfugjald með viðeigandi skatti í gjaldmiðli markaðarins. Tómt merkir að póstkrafa er ekki í boði og DELIVERY_PRICE_COD er sleppt. Núll endurtekur fyrirframgreitt sendingarverð. Sláðu aðeins inn viðbótargjaldið, ekki heildina; einingin bætir upprunalegum sendingarkostnaði við. Óneikvæð gildi að 999999.99 með mest tveimur aukastöfum; komma er samþykkt. Gjöld greiðslueininga hafa ekkert almennt PrestaShop-API, svo berðu þetta gildi saman við greiðsluferlið og uppfærðu þegar greiðslureglur breytast.",
+    "shipping:rules": "Upprunalegir verðútreikningar nota þyngdar-/verðbil flutningsaðila, mörk ókeypis sendingar, afgreiðslugjöld, sendingarálag vöru, gjaldmiðilsbreytingu og skattareglur. Tímabundin nafnlaus karfa er notuð án þess að vista körfu eða pöntun; afsláttarmiðar viðskiptavina eru útilokaðir. Áfangastaður er land markaðarins án fylkis/póstnúmers. Ytri flutningseiningar eru spurðar gegnum upprunalegt verðútreiknings-API; ótiltæk/ógild verð eru felld út og skráð í einkagreiningar-CSV. Athugaðu verð háð póstnúmeri/fylki, ytri einingar, lágmarksmagn, skatta og ókeypis afhendingu í greiðsluferlinu áður en útflutningur er virkjaður."
+  }
+}

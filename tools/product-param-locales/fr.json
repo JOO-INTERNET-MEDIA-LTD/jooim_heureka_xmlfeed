@@ -1,0 +1,5 @@
+{
+  "messages": {
+    "hq:product_match": "Désactivé sélectionne la source historique de PRODUCT ; activé sélectionne PRODUCTNAME optimisé comme source. Dans les deux cas, un nettoyage obligatoire est ensuite appliqué uniquement à PRODUCT pour les décorations manifestes, HTML/entités, espaces superflus et caractères de contrôle XML. Ce nettoyage ne modifie ni PRODUCTNAME ni les approbations enregistrées. Les symboles techniques ambigus sont conservés pour vérification ; consultez le diagnostic lorsque PRODUCT nettoyé ne contient plus exactement PRODUCTNAME. PARAM combine les caractéristiques existantes du produit et les attributs de variante, les valeurs de variante étant prioritaires en cas de conflit de noms ; les règles de noms ne modifient pas ces paramètres. Enregistrez et régénérez."
+  }
+}

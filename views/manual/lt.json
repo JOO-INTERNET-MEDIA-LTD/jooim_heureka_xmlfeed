@@ -1,0 +1,1374 @@
+{
+  "language": "lt",
+  "title": "Vadovas",
+  "settings": "Nustatymai",
+  "scope": "",
+  "examples": "",
+  "sections": [
+    {
+      "id": "configuration",
+      "title": "Nustatymai",
+      "text": ""
+    }
+  ],
+  "configuration": {
+    "schema": 2,
+    "groups": [
+      {
+        "id": "general",
+        "title": "Bendrieji nustatymai",
+        "fields": [
+          {
+            "name": "ENABLED",
+            "label": "Įjungti Heureka XML Feed",
+            "type": "switch",
+            "default": true,
+            "meaning": "field:ENABLED",
+            "text": "Leiskite viešai skelbti srautą. Išjungta išlaiko failus ir nustatymus, bet išjungia skelbimą. Neišjungia nesusijusių parduotuvės modulių.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "SK_ENABLED",
+            "label": "Įjungti Heureka.sk",
+            "type": "switch",
+            "default": null,
+            "meaning": "field:SK_ENABLED",
+            "text": "Įjunkite Slovakijos rinką. EUR turi būti aktyvi parduotuvei. Iš pradžių įjungta, kai numatytoji valiuta yra EUR. Išjungta paslepia SK nustatymus ir išjungia jos srautą.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "CZ_ENABLED",
+            "label": "Įjungti Heureka.cz",
+            "type": "switch",
+            "default": null,
+            "meaning": "field:CZ_ENABLED",
+            "text": "Įjunkite Čekijos rinką. CZK turi būti aktyvi parduotuvei. Iš pradžių įjungta, kai numatytoji valiuta yra CZK. Išjungta paslepia CZ nustatymus ir išjungia jos srautą.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "SK_LANG",
+            "label": "Heureka.sk kalba",
+            "type": "select",
+            "default": null,
+            "meaning": "field:SK_LANG",
+            "text": "Pasirinkite aktyvią parduotuvės kalbą produktų tekstams šioje rinkoje. Numatyta yra numatytoji parduotuvės kalba; automatinis vertimas neatliekamas.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "CZ_LANG",
+            "label": "Heureka.cz kalba",
+            "type": "select",
+            "default": null,
+            "meaning": "field:CZ_LANG",
+            "text": "Pasirinkite aktyvią parduotuvės kalbą produktų tekstams šioje rinkoje. Numatyta yra numatytoji parduotuvės kalba; automatinis vertimas neatliekamas.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "LEGACY_MARKET",
+            "label": "Pradinio srauto URL rinka",
+            "type": "select",
+            "default": null,
+            "meaning": "field:LEGACY_MARKET",
+            "options": [
+              {
+                "value": "sk",
+                "label": "Heureka.sk",
+                "meaning": "option:LEGACY_MARKET:sk",
+                "text": "Naudokite SK momentinę kopiją senajam URL.",
+                "text_language": "lt"
+              },
+              {
+                "value": "cz",
+                "label": "Heureka.cz",
+                "meaning": "option:LEGACY_MARKET:cz",
+                "text": "Naudokite CZ momentinę kopiją senajam URL.",
+                "text_language": "lt"
+              }
+            ],
+            "text": "Kai abi rinkos įjungtos, pasirinkite, kurią naudoja senasis URL be market=. Su viena įjungta rinka ji pasirenkama automatiškai. Pirmenybė aiškiems rinkų URL.",
+            "text_language": "lt"
+          }
+        ]
+      },
+      {
+        "id": "products",
+        "title": "Prekės ir prieinamumas",
+        "fields": [
+          {
+            "name": "ONLY_STOCK",
+            "label": "Eksportuoti tik turimas prekes",
+            "type": "switch",
+            "default": true,
+            "meaning": "field:ONLY_STOCK",
+            "text": "Įjungta neįtraukia neprieinamų produktų. Išjungta juos leidžia pagal užsakymų be atsargų nustatymus. Patikrinkite tikras atsargas ir parduotuvės užsakymo taisykles.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "BACKORDER",
+            "label": "Įtraukti pagal užsakymą pasiekiamas prekes",
+            "type": "switch",
+            "default": false,
+            "meaning": "field:BACKORDER",
+            "text": "Veikia tik išjungus eksportą vien iš atsargų, parduotuvei savaime leidžiant užsakymus be atsargų ir esant teigiamai jų pristatymo prognozei. Šis jungiklis neįjungia užsakymo parduotuvėje.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "IN_STOCK_DAYS",
+            "label": "Pristatymo dienos – Sandėlyje",
+            "type": "number",
+            "default": "0",
+            "meaning": "field:IN_STOCK_DAYS",
+            "text": "Sveikos dienos 0–365; 0 reiškia yra atsargų. Tuščia praleidžia DELIVERY_DATE. Esamos įdiegtos versijos gali išlaikyti ankstesnę pristatymo reikšmę.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "OUT_STOCK_DAYS",
+            "label": "Pristatymo dienos – Pagal užsakymą",
+            "type": "number",
+            "default": "7",
+            "meaning": "field:OUT_STOCK_DAYS",
+            "text": "Sveikos dienos 0–365. Užsakymų be atsargų eksportui reikia bent vienos dienos. Įveskite tikrovišką įvykdymo prognozę, ne reklaminį pažadą.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "SK_QUALITY[policy]",
+            "label": "Heureka.sk — Prekių pavadinimų optimizavimas",
+            "type": "select",
+            "default": "legacy",
+            "meaning": "hq:policy",
+            "quality_extension": true,
+            "options": [
+              {
+                "value": "legacy",
+                "label": "Esamas veikimas",
+                "meaning": "hq:legacy",
+                "text": "Išlaiko gamintojo priešdėlį, prekės pavadinimą ir esamą derinio atributų seką. Tai numatytasis suderinamumo pasirinkimas; pasirinktinis normalizavimas ir EAN patikros lieka nepriklausomi.",
+                "text_language": "lt"
+              },
+              {
+                "value": "product",
+                "label": "Tik prekės pavadinimas",
+                "meaning": "hq:product",
+                "text": "Naudoja lokalizuotą prekės pavadinimą pagal esamą gamintojo priešdėlio taisyklę, nepridėdamas atributų. Variantų pavadinimai gali sutapti; įjunkite pasikartojimų diagnostiką.",
+                "text_language": "lt"
+              },
+              {
+                "value": "all",
+                "label": "Prekės pavadinimas ir visi atributai",
+                "meaning": "hq:all",
+                "text": "Prideda visas skirtingas tikrąsias derinio atributų reikšmes pastovia atributų grupių ID tvarka. Reikšmės, jau visiškai esančios pagrindiniame pavadinime, nekartojamos. Prekės savybės nėra derinio atributai.",
+                "text_language": "lt"
+              },
+              {
+                "value": "selected",
+                "label": "Prekės pavadinimas ir pasirinktos atributų grupės",
+                "meaning": "hq:selected",
+                "text": "Prideda tik pasirinktų atributų grupių ID reikšmes šios rinkos kalba. Pasirinkite pakankamai grupių variantams atskirti. Generatorius negali atkurti trūkstamų šaltinio savybių.",
+                "text_language": "lt"
+              },
+              {
+                "value": "approved",
+                "label": "Naudoti mano patvirtintus srauto pavadinimus",
+                "meaning": "hq:approved",
+                "text": "Naudoja atskirai patvirtintą susiejimą šiai parduotuvei, rinkai, kalbai, prekei ir deriniui. Trūkstami, išjungti, nepatvirtinti ar pasenę susiejimai naudoja atsarginę taisyklę. Importuoti pavadinimai niekada nepatvirtinami automatiškai.",
+                "text_language": "lt"
+              }
+            ],
+            "text": "Pasirinkite, kaip sudaromas PRODUCTNAME šiai rinkai ir jos pasirinktai kalbai. Esamas veikimas išlaiko ankstesnę išvestį. Kitos taisyklės niekada neišgalvoja atributų. Išsaugokite ir generuokite iš naujo, kad pritaikytumėte.",
+            "text_language": "lt"
+          },
+          {
+            "name": "SK_QUALITY[fallback]",
+            "label": "Heureka.sk — Atsarginė pavadinimų taisyklė",
+            "type": "select",
+            "default": "all",
+            "meaning": "hq:fallback",
+            "quality_extension": true,
+            "options": [
+              {
+                "value": "legacy",
+                "label": "Esamas veikimas",
+                "meaning": "hq:legacy",
+                "text": "Išlaiko gamintojo priešdėlį, prekės pavadinimą ir esamą derinio atributų seką. Tai numatytasis suderinamumo pasirinkimas; pasirinktinis normalizavimas ir EAN patikros lieka nepriklausomi.",
+                "text_language": "lt"
+              },
+              {
+                "value": "product",
+                "label": "Tik prekės pavadinimas",
+                "meaning": "hq:product",
+                "text": "Naudoja lokalizuotą prekės pavadinimą pagal esamą gamintojo priešdėlio taisyklę, nepridėdamas atributų. Variantų pavadinimai gali sutapti; įjunkite pasikartojimų diagnostiką.",
+                "text_language": "lt"
+              },
+              {
+                "value": "all",
+                "label": "Prekės pavadinimas ir visi atributai",
+                "meaning": "hq:all",
+                "text": "Prideda visas skirtingas tikrąsias derinio atributų reikšmes pastovia atributų grupių ID tvarka. Reikšmės, jau visiškai esančios pagrindiniame pavadinime, nekartojamos. Prekės savybės nėra derinio atributai.",
+                "text_language": "lt"
+              },
+              {
+                "value": "selected",
+                "label": "Prekės pavadinimas ir pasirinktos atributų grupės",
+                "meaning": "hq:selected",
+                "text": "Prideda tik pasirinktų atributų grupių ID reikšmes šios rinkos kalba. Pasirinkite pakankamai grupių variantams atskirti. Generatorius negali atkurti trūkstamų šaltinio savybių.",
+                "text_language": "lt"
+              }
+            ],
+            "text": "Pasirinkite įprastą pavadinimo taisyklę, taikomą nesant tinkamo patvirtinto pavadinimo. Atsarginė taisyklė niekada nenaudoja kitos parduotuvės, kalbos ar rinkos susiejimo.",
+            "text_language": "lt"
+          },
+          {
+            "name": "SK_QUALITY[groups]",
+            "label": "Heureka.sk — Pasirinktos atributų grupės",
+            "type": "select",
+            "default": [],
+            "meaning": "hq:groups",
+            "quality_extension": true,
+            "text": "Pasirinkite vieną ar daugiau tikrų PrestaShop atributų grupių pagal ID. Etiketės ir reikšmės atitinka pasirinktą rinkos kalbą. Būtina pasirinktų grupių taisyklėms. Grupės, kurios neatskiria variantų, gali sudaryti vienodus pavadinimus.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "SK_QUALITY[normalize]",
+            "label": "Heureka.sk — Normalizuoti prekių pavadinimus XML",
+            "type": "switch",
+            "default": false,
+            "meaning": "hq:normalize",
+            "quality_extension": true,
+            "text": "Išjungta išsaugo esamą formatavimą. Įjungta pašalina netinkamus XML simbolius ir normalizuoja tarpus. Pašalina visus galinius tarpus, taškus, kablelius, kabliataškius ir dvitaškius, įskaitant paskutinį santrumpų tašką (lit. → lit). Vidiniai skyrybos ženklai, dešimtainiai skaičiai, modelių kodai ir diakritiniai ženklai išlieka. Išsaugokite ir iš naujo sugeneruokite srautą.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "SK_QUALITY[ean_checksum]",
+            "label": "Heureka.sk — Tikrinti EAN-13 kontrolinius skaitmenis",
+            "type": "switch",
+            "default": false,
+            "meaning": "hq:ean",
+            "quality_extension": true,
+            "text": "Išjungta išlaiko seną 13 skaitmenų skaitinio kodo taisyklę. Įjungta papildomai tikrina EAN-13 kontrolinį skaitmenį. Netinkami netušti kodai įtraukiami į ataskaitą ir jų EAN elementas praleidžiamas; prekė lieka. Pradiniai nuliai išsaugomi. Kontroliniai skaitmenys netaisomi, o tinkamumas neįrodo kodo priklausymo prekei.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "SK_QUALITY[duplicates]",
+            "label": "Heureka.sk — Aptikti pasikartojančius prekių pavadinimus",
+            "type": "switch",
+            "default": false,
+            "meaning": "hq:duplicates",
+            "quality_extension": true,
+            "text": "Įjungta lygina galutines PRODUCTNAME reikšmes naudodama rūšiavimą diske įgalioto generavimo metu. Praneša apie tos pačios prekės variantus, skirtingas prekes ir nepakankamus pavadinimo atributus. Prekės nepašalinamos. Išjungta išjungia pasikartojimų analizę; kitos įjungtos kokybės patikros toliau praneša apie problemas.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "SK_QUALITY[product_match]",
+            "label": "Heureka.sk — Naudoti optimizuotą pavadinimą PRODUCT lauke",
+            "type": "switch",
+            "default": false,
+            "meaning": "hq:product_match",
+            "quality_extension": true,
+            "text": "Išjungta pasirenka ankstesnį PRODUCT šaltinį; įjungta pasirenka optimizuotą PRODUCTNAME kaip šaltinį. Abiem atvejais po to privalomai išvalomas tik PRODUCT: pašalinami aiškiai dekoratyvūs elementai, HTML/esybės, pertekliniai tarpai ir XML valdymo ženklai. Valymas nekeičia PRODUCTNAME ar išsaugotų patvirtinimų. Neaiškūs techniniai simboliai paliekami peržiūrai; tikrinkite diagnostiką, jei išvalytas PRODUCT nebeturi tikslios PRODUCTNAME reikšmės. PARAM sujungia esamas prekės savybes ir varianto atributus, o pavadinimų konflikto atveju pirmenybė teikiama varianto reikšmėms; pavadinimų taisyklės šių parametrų nekeičia. Išsaugokite ir generuokite iš naujo.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "CZ_QUALITY[policy]",
+            "label": "Heureka.cz — Prekių pavadinimų optimizavimas",
+            "type": "select",
+            "default": "legacy",
+            "meaning": "hq:policy",
+            "quality_extension": true,
+            "options": [
+              {
+                "value": "legacy",
+                "label": "Esamas veikimas",
+                "meaning": "hq:legacy",
+                "text": "Išlaiko gamintojo priešdėlį, prekės pavadinimą ir esamą derinio atributų seką. Tai numatytasis suderinamumo pasirinkimas; pasirinktinis normalizavimas ir EAN patikros lieka nepriklausomi.",
+                "text_language": "lt"
+              },
+              {
+                "value": "product",
+                "label": "Tik prekės pavadinimas",
+                "meaning": "hq:product",
+                "text": "Naudoja lokalizuotą prekės pavadinimą pagal esamą gamintojo priešdėlio taisyklę, nepridėdamas atributų. Variantų pavadinimai gali sutapti; įjunkite pasikartojimų diagnostiką.",
+                "text_language": "lt"
+              },
+              {
+                "value": "all",
+                "label": "Prekės pavadinimas ir visi atributai",
+                "meaning": "hq:all",
+                "text": "Prideda visas skirtingas tikrąsias derinio atributų reikšmes pastovia atributų grupių ID tvarka. Reikšmės, jau visiškai esančios pagrindiniame pavadinime, nekartojamos. Prekės savybės nėra derinio atributai.",
+                "text_language": "lt"
+              },
+              {
+                "value": "selected",
+                "label": "Prekės pavadinimas ir pasirinktos atributų grupės",
+                "meaning": "hq:selected",
+                "text": "Prideda tik pasirinktų atributų grupių ID reikšmes šios rinkos kalba. Pasirinkite pakankamai grupių variantams atskirti. Generatorius negali atkurti trūkstamų šaltinio savybių.",
+                "text_language": "lt"
+              },
+              {
+                "value": "approved",
+                "label": "Naudoti mano patvirtintus srauto pavadinimus",
+                "meaning": "hq:approved",
+                "text": "Naudoja atskirai patvirtintą susiejimą šiai parduotuvei, rinkai, kalbai, prekei ir deriniui. Trūkstami, išjungti, nepatvirtinti ar pasenę susiejimai naudoja atsarginę taisyklę. Importuoti pavadinimai niekada nepatvirtinami automatiškai.",
+                "text_language": "lt"
+              }
+            ],
+            "text": "Pasirinkite, kaip sudaromas PRODUCTNAME šiai rinkai ir jos pasirinktai kalbai. Esamas veikimas išlaiko ankstesnę išvestį. Kitos taisyklės niekada neišgalvoja atributų. Išsaugokite ir generuokite iš naujo, kad pritaikytumėte.",
+            "text_language": "lt"
+          },
+          {
+            "name": "CZ_QUALITY[fallback]",
+            "label": "Heureka.cz — Atsarginė pavadinimų taisyklė",
+            "type": "select",
+            "default": "all",
+            "meaning": "hq:fallback",
+            "quality_extension": true,
+            "options": [
+              {
+                "value": "legacy",
+                "label": "Esamas veikimas",
+                "meaning": "hq:legacy",
+                "text": "Išlaiko gamintojo priešdėlį, prekės pavadinimą ir esamą derinio atributų seką. Tai numatytasis suderinamumo pasirinkimas; pasirinktinis normalizavimas ir EAN patikros lieka nepriklausomi.",
+                "text_language": "lt"
+              },
+              {
+                "value": "product",
+                "label": "Tik prekės pavadinimas",
+                "meaning": "hq:product",
+                "text": "Naudoja lokalizuotą prekės pavadinimą pagal esamą gamintojo priešdėlio taisyklę, nepridėdamas atributų. Variantų pavadinimai gali sutapti; įjunkite pasikartojimų diagnostiką.",
+                "text_language": "lt"
+              },
+              {
+                "value": "all",
+                "label": "Prekės pavadinimas ir visi atributai",
+                "meaning": "hq:all",
+                "text": "Prideda visas skirtingas tikrąsias derinio atributų reikšmes pastovia atributų grupių ID tvarka. Reikšmės, jau visiškai esančios pagrindiniame pavadinime, nekartojamos. Prekės savybės nėra derinio atributai.",
+                "text_language": "lt"
+              },
+              {
+                "value": "selected",
+                "label": "Prekės pavadinimas ir pasirinktos atributų grupės",
+                "meaning": "hq:selected",
+                "text": "Prideda tik pasirinktų atributų grupių ID reikšmes šios rinkos kalba. Pasirinkite pakankamai grupių variantams atskirti. Generatorius negali atkurti trūkstamų šaltinio savybių.",
+                "text_language": "lt"
+              }
+            ],
+            "text": "Pasirinkite įprastą pavadinimo taisyklę, taikomą nesant tinkamo patvirtinto pavadinimo. Atsarginė taisyklė niekada nenaudoja kitos parduotuvės, kalbos ar rinkos susiejimo.",
+            "text_language": "lt"
+          },
+          {
+            "name": "CZ_QUALITY[groups]",
+            "label": "Heureka.cz — Pasirinktos atributų grupės",
+            "type": "select",
+            "default": [],
+            "meaning": "hq:groups",
+            "quality_extension": true,
+            "text": "Pasirinkite vieną ar daugiau tikrų PrestaShop atributų grupių pagal ID. Etiketės ir reikšmės atitinka pasirinktą rinkos kalbą. Būtina pasirinktų grupių taisyklėms. Grupės, kurios neatskiria variantų, gali sudaryti vienodus pavadinimus.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "CZ_QUALITY[normalize]",
+            "label": "Heureka.cz — Normalizuoti prekių pavadinimus XML",
+            "type": "switch",
+            "default": false,
+            "meaning": "hq:normalize",
+            "quality_extension": true,
+            "text": "Išjungta išsaugo esamą formatavimą. Įjungta pašalina netinkamus XML simbolius ir normalizuoja tarpus. Pašalina visus galinius tarpus, taškus, kablelius, kabliataškius ir dvitaškius, įskaitant paskutinį santrumpų tašką (lit. → lit). Vidiniai skyrybos ženklai, dešimtainiai skaičiai, modelių kodai ir diakritiniai ženklai išlieka. Išsaugokite ir iš naujo sugeneruokite srautą.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "CZ_QUALITY[ean_checksum]",
+            "label": "Heureka.cz — Tikrinti EAN-13 kontrolinius skaitmenis",
+            "type": "switch",
+            "default": false,
+            "meaning": "hq:ean",
+            "quality_extension": true,
+            "text": "Išjungta išlaiko seną 13 skaitmenų skaitinio kodo taisyklę. Įjungta papildomai tikrina EAN-13 kontrolinį skaitmenį. Netinkami netušti kodai įtraukiami į ataskaitą ir jų EAN elementas praleidžiamas; prekė lieka. Pradiniai nuliai išsaugomi. Kontroliniai skaitmenys netaisomi, o tinkamumas neįrodo kodo priklausymo prekei.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "CZ_QUALITY[duplicates]",
+            "label": "Heureka.cz — Aptikti pasikartojančius prekių pavadinimus",
+            "type": "switch",
+            "default": false,
+            "meaning": "hq:duplicates",
+            "quality_extension": true,
+            "text": "Įjungta lygina galutines PRODUCTNAME reikšmes naudodama rūšiavimą diske įgalioto generavimo metu. Praneša apie tos pačios prekės variantus, skirtingas prekes ir nepakankamus pavadinimo atributus. Prekės nepašalinamos. Išjungta išjungia pasikartojimų analizę; kitos įjungtos kokybės patikros toliau praneša apie problemas.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "CZ_QUALITY[product_match]",
+            "label": "Heureka.cz — Naudoti optimizuotą pavadinimą PRODUCT lauke",
+            "type": "switch",
+            "default": false,
+            "meaning": "hq:product_match",
+            "quality_extension": true,
+            "text": "Išjungta pasirenka ankstesnį PRODUCT šaltinį; įjungta pasirenka optimizuotą PRODUCTNAME kaip šaltinį. Abiem atvejais po to privalomai išvalomas tik PRODUCT: pašalinami aiškiai dekoratyvūs elementai, HTML/esybės, pertekliniai tarpai ir XML valdymo ženklai. Valymas nekeičia PRODUCTNAME ar išsaugotų patvirtinimų. Neaiškūs techniniai simboliai paliekami peržiūrai; tikrinkite diagnostiką, jei išvalytas PRODUCT nebeturi tikslios PRODUCTNAME reikšmės. PARAM sujungia esamas prekės savybes ir varianto atributus, o pavadinimų konflikto atveju pirmenybė teikiama varianto reikšmėms; pavadinimų taisyklės šių parametrų nekeičia. Išsaugokite ir generuokite iš naujo.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "SK_CONTENT[fallback_brand]",
+            "label": "Heureka.sk — Prekės ženklas, kai jo nėra kataloge",
+            "type": "text",
+            "default": "OEM",
+            "meaning": "content:brand",
+            "content_extension": true,
+            "text": "Prekės ženklas, naudojamas tik tada, kai pradinis gamintojas ir bet koks patikrintas srauto pakeitimas yra tušti. Numatytasis OEM yra pakaitalas, ne patikrintas gamintojas. Palikite tuščią, kad trūkstami prekių ženklai liktų trūkstami. Keičia XML ir pavadinimo priešdėlį, niekada katalogo prekių ženklų ar kategorijų. Išsaugokite ir generuokite iš naujo.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "SK_CONTENT[include_without_ean]",
+            "label": "Heureka.sk — Eksportuoti prekes be tinkamo EAN",
+            "type": "switch",
+            "default": true,
+            "meaning": "content:ean",
+            "content_extension": true,
+            "text": "Įjungta eksportuoja tinkamas prekes net jei EAN trūksta ar netinkamas, ir praleidžia EAN elementą. Išjungta tokias prekes atmeta po tikrinimo ir patikrintų srauto pakeitimų; neįtraukimo CSV užrašo priežastį. Numatyta įjungta. Niekada neišgalvokite EAN ir nekopijuokite jo iš kito varianto.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "SK_CONTENT[description_source]",
+            "label": "Heureka.sk — Aprašymo šaltinis",
+            "type": "select",
+            "default": "smart",
+            "meaning": "content:description",
+            "content_extension": true,
+            "options": [
+              {
+                "value": "short",
+                "label": "Pirmiausia trumpas aprašymas",
+                "meaning": "content:description",
+                "text": "Pasirinkite trumpo, viso aprašymo pirmenybę arba išmanųjį tekstą. Trumpo/viso režimai, kai tuščia, naudoja kitą pradinį aprašymą. Išmanusis naudoja visą tekstą, kai trumpas nesiekia nustatyto slenksčio arba sutampa su pavadinimu. HTML blokų ribos tampa tarpais; scenarijai, stiliai ir žymos pašalinami. Jei abu tušti, pavadinimas lieka atsargine reikšme ir apie tai pranešama.",
+                "text_language": "lt"
+              },
+              {
+                "value": "full",
+                "label": "Pirmiausia visas aprašymas",
+                "meaning": "content:description",
+                "text": "Pasirinkite trumpo, viso aprašymo pirmenybę arba išmanųjį tekstą. Trumpo/viso režimai, kai tuščia, naudoja kitą pradinį aprašymą. Išmanusis naudoja visą tekstą, kai trumpas nesiekia nustatyto slenksčio arba sutampa su pavadinimu. HTML blokų ribos tampa tarpais; scenarijai, stiliai ir žymos pašalinami. Jei abu tušti, pavadinimas lieka atsargine reikšme ir apie tai pranešama.",
+                "text_language": "lt"
+              },
+              {
+                "value": "smart",
+                "label": "Naudoti visą aprašymą, kai trumpo teksto nepakanka",
+                "meaning": "content:description",
+                "text": "Pasirinkite trumpo, viso aprašymo pirmenybę arba išmanųjį tekstą. Trumpo/viso režimai, kai tuščia, naudoja kitą pradinį aprašymą. Išmanusis naudoja visą tekstą, kai trumpas nesiekia nustatyto slenksčio arba sutampa su pavadinimu. HTML blokų ribos tampa tarpais; scenarijai, stiliai ir žymos pašalinami. Jei abu tušti, pavadinimas lieka atsargine reikšme ir apie tai pranešama.",
+                "text_language": "lt"
+              }
+            ],
+            "text": "Pasirinkite trumpo, viso aprašymo pirmenybę arba išmanųjį tekstą. Trumpo/viso režimai, kai tuščia, naudoja kitą pradinį aprašymą. Išmanusis naudoja visą tekstą, kai trumpas nesiekia nustatyto slenksčio arba sutampa su pavadinimu. HTML blokų ribos tampa tarpais; scenarijai, stiliai ir žymos pašalinami. Jei abu tušti, pavadinimas lieka atsargine reikšme ir apie tai pranešama.",
+            "text_language": "lt"
+          },
+          {
+            "name": "SK_CONTENT[description_min]",
+            "label": "Heureka.sk — Mažiausias aprašymo ilgis diagnostikai",
+            "type": "number",
+            "default": 40,
+            "meaning": "content:minimum",
+            "content_extension": true,
+            "text": "Aprašymo įspėjimo slenkstis: numatyta 40 ženklų, leidžiama 0–1000. Tuščias arba pavadinimui tapatus aprašymas taip pat nepakankamas. Tai konfigūruojama kokybės euristika, ne visuotinė Heureka taisyklė. Atskiras neįtraukimo jungiklis nustato, ar elementą praleisti.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "SK_CONTENT[category_mode]",
+            "label": "Heureka.sk — Kategorijos šaltinis",
+            "type": "select",
+            "default": "legacy",
+            "meaning": "content:category",
+            "content_extension": true,
+            "options": [
+              {
+                "value": "legacy",
+                "label": "Parduotuvės kategorijos kelias",
+                "meaning": "content:category",
+                "text": "Parduotuvės kategorijos kelias išlaiko pradinę numatytosios kategorijos hierarchiją. Susiejimas naudoja patikrintą elemento pakeitimą, tada susietą numatytąją kategoriją, tada vieną vienareikšmiškai susietą priskirtą kategoriją. Dviprasmiai arba trūkstami susiejimai išlaiko pradinį kelią ir sukuria diagnostiką. Kategorijų pavadinimai niekada netampa gamintojais. SK/CZ susiejimai ir kalbos yra atskiri.",
+                "text_language": "lt"
+              },
+              {
+                "value": "mapped",
+                "label": "Heureka kategorijų susiejimas",
+                "meaning": "content:category",
+                "text": "Parduotuvės kategorijos kelias išlaiko pradinę numatytosios kategorijos hierarchiją. Susiejimas naudoja patikrintą elemento pakeitimą, tada susietą numatytąją kategoriją, tada vieną vienareikšmiškai susietą priskirtą kategoriją. Dviprasmiai arba trūkstami susiejimai išlaiko pradinį kelią ir sukuria diagnostiką. Kategorijų pavadinimai niekada netampa gamintojais. SK/CZ susiejimai ir kalbos yra atskiri.",
+                "text_language": "lt"
+              }
+            ],
+            "text": "Parduotuvės kategorijos kelias išlaiko pradinę numatytosios kategorijos hierarchiją. Susiejimas naudoja patikrintą elemento pakeitimą, tada susietą numatytąją kategoriją, tada vieną vienareikšmiškai susietą priskirtą kategoriją. Dviprasmiai arba trūkstami susiejimai išlaiko pradinį kelią ir sukuria diagnostiką. Kategorijų pavadinimai niekada netampa gamintojais. SK/CZ susiejimai ir kalbos yra atskiri.",
+            "text_language": "lt"
+          },
+          {
+            "name": "SK_CONTENT[exclude_missing_category]",
+            "label": "Heureka.sk — Neįtraukti prekių be kategorijos",
+            "type": "switch",
+            "default": false,
+            "meaning": "content:exclusions",
+            "content_extension": true,
+            "text": "Visi neįtraukimo jungikliai numatytai išjungti. Trūkstamos kategorijos jungiklis atmeta tik tuščius kategorijų kelius, ne kiekvieną nesusietą ar vieno lygio kategoriją. Aprašymo jungiklis laikosi nustatyto diagnostinio slenksčio. Trūkstamo prekės ženklo jungiklis taikomas po OEM/pasirinktinio pakaitalo. Neįtraukimas veikia tik šį srautą, niekada parduotuvės prekių aktyvumą. Išsaugokite, generuokite iš naujo ir atsisiųskite neįtrauktų elementų CSV.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "SK_CONTENT[exclude_bad_description]",
+            "label": "Heureka.sk — Neįtraukti prekių su nepakankamu aprašymu",
+            "type": "switch",
+            "default": false,
+            "meaning": "content:exclusions",
+            "content_extension": true,
+            "text": "Visi neįtraukimo jungikliai numatytai išjungti. Trūkstamos kategorijos jungiklis atmeta tik tuščius kategorijų kelius, ne kiekvieną nesusietą ar vieno lygio kategoriją. Aprašymo jungiklis laikosi nustatyto diagnostinio slenksčio. Trūkstamo prekės ženklo jungiklis taikomas po OEM/pasirinktinio pakaitalo. Neįtraukimas veikia tik šį srautą, niekada parduotuvės prekių aktyvumą. Išsaugokite, generuokite iš naujo ir atsisiųskite neįtrauktų elementų CSV.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "SK_CONTENT[exclude_missing_brand]",
+            "label": "Heureka.sk — Neįtraukti prekių be prekės ženklo",
+            "type": "switch",
+            "default": false,
+            "meaning": "content:exclusions",
+            "content_extension": true,
+            "text": "Visi neįtraukimo jungikliai numatytai išjungti. Trūkstamos kategorijos jungiklis atmeta tik tuščius kategorijų kelius, ne kiekvieną nesusietą ar vieno lygio kategoriją. Aprašymo jungiklis laikosi nustatyto diagnostinio slenksčio. Trūkstamo prekės ženklo jungiklis taikomas po OEM/pasirinktinio pakaitalo. Neįtraukimas veikia tik šį srautą, niekada parduotuvės prekių aktyvumą. Išsaugokite, generuokite iš naujo ir atsisiųskite neįtrauktų elementų CSV.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "CZ_CONTENT[fallback_brand]",
+            "label": "Heureka.cz — Prekės ženklas, kai jo nėra kataloge",
+            "type": "text",
+            "default": "OEM",
+            "meaning": "content:brand",
+            "content_extension": true,
+            "text": "Prekės ženklas, naudojamas tik tada, kai pradinis gamintojas ir bet koks patikrintas srauto pakeitimas yra tušti. Numatytasis OEM yra pakaitalas, ne patikrintas gamintojas. Palikite tuščią, kad trūkstami prekių ženklai liktų trūkstami. Keičia XML ir pavadinimo priešdėlį, niekada katalogo prekių ženklų ar kategorijų. Išsaugokite ir generuokite iš naujo.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "CZ_CONTENT[include_without_ean]",
+            "label": "Heureka.cz — Eksportuoti prekes be tinkamo EAN",
+            "type": "switch",
+            "default": true,
+            "meaning": "content:ean",
+            "content_extension": true,
+            "text": "Įjungta eksportuoja tinkamas prekes net jei EAN trūksta ar netinkamas, ir praleidžia EAN elementą. Išjungta tokias prekes atmeta po tikrinimo ir patikrintų srauto pakeitimų; neįtraukimo CSV užrašo priežastį. Numatyta įjungta. Niekada neišgalvokite EAN ir nekopijuokite jo iš kito varianto.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "CZ_CONTENT[description_source]",
+            "label": "Heureka.cz — Aprašymo šaltinis",
+            "type": "select",
+            "default": "smart",
+            "meaning": "content:description",
+            "content_extension": true,
+            "options": [
+              {
+                "value": "short",
+                "label": "Pirmiausia trumpas aprašymas",
+                "meaning": "content:description",
+                "text": "Pasirinkite trumpo, viso aprašymo pirmenybę arba išmanųjį tekstą. Trumpo/viso režimai, kai tuščia, naudoja kitą pradinį aprašymą. Išmanusis naudoja visą tekstą, kai trumpas nesiekia nustatyto slenksčio arba sutampa su pavadinimu. HTML blokų ribos tampa tarpais; scenarijai, stiliai ir žymos pašalinami. Jei abu tušti, pavadinimas lieka atsargine reikšme ir apie tai pranešama.",
+                "text_language": "lt"
+              },
+              {
+                "value": "full",
+                "label": "Pirmiausia visas aprašymas",
+                "meaning": "content:description",
+                "text": "Pasirinkite trumpo, viso aprašymo pirmenybę arba išmanųjį tekstą. Trumpo/viso režimai, kai tuščia, naudoja kitą pradinį aprašymą. Išmanusis naudoja visą tekstą, kai trumpas nesiekia nustatyto slenksčio arba sutampa su pavadinimu. HTML blokų ribos tampa tarpais; scenarijai, stiliai ir žymos pašalinami. Jei abu tušti, pavadinimas lieka atsargine reikšme ir apie tai pranešama.",
+                "text_language": "lt"
+              },
+              {
+                "value": "smart",
+                "label": "Naudoti visą aprašymą, kai trumpo teksto nepakanka",
+                "meaning": "content:description",
+                "text": "Pasirinkite trumpo, viso aprašymo pirmenybę arba išmanųjį tekstą. Trumpo/viso režimai, kai tuščia, naudoja kitą pradinį aprašymą. Išmanusis naudoja visą tekstą, kai trumpas nesiekia nustatyto slenksčio arba sutampa su pavadinimu. HTML blokų ribos tampa tarpais; scenarijai, stiliai ir žymos pašalinami. Jei abu tušti, pavadinimas lieka atsargine reikšme ir apie tai pranešama.",
+                "text_language": "lt"
+              }
+            ],
+            "text": "Pasirinkite trumpo, viso aprašymo pirmenybę arba išmanųjį tekstą. Trumpo/viso režimai, kai tuščia, naudoja kitą pradinį aprašymą. Išmanusis naudoja visą tekstą, kai trumpas nesiekia nustatyto slenksčio arba sutampa su pavadinimu. HTML blokų ribos tampa tarpais; scenarijai, stiliai ir žymos pašalinami. Jei abu tušti, pavadinimas lieka atsargine reikšme ir apie tai pranešama.",
+            "text_language": "lt"
+          },
+          {
+            "name": "CZ_CONTENT[description_min]",
+            "label": "Heureka.cz — Mažiausias aprašymo ilgis diagnostikai",
+            "type": "number",
+            "default": 40,
+            "meaning": "content:minimum",
+            "content_extension": true,
+            "text": "Aprašymo įspėjimo slenkstis: numatyta 40 ženklų, leidžiama 0–1000. Tuščias arba pavadinimui tapatus aprašymas taip pat nepakankamas. Tai konfigūruojama kokybės euristika, ne visuotinė Heureka taisyklė. Atskiras neįtraukimo jungiklis nustato, ar elementą praleisti.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "CZ_CONTENT[category_mode]",
+            "label": "Heureka.cz — Kategorijos šaltinis",
+            "type": "select",
+            "default": "legacy",
+            "meaning": "content:category",
+            "content_extension": true,
+            "options": [
+              {
+                "value": "legacy",
+                "label": "Parduotuvės kategorijos kelias",
+                "meaning": "content:category",
+                "text": "Parduotuvės kategorijos kelias išlaiko pradinę numatytosios kategorijos hierarchiją. Susiejimas naudoja patikrintą elemento pakeitimą, tada susietą numatytąją kategoriją, tada vieną vienareikšmiškai susietą priskirtą kategoriją. Dviprasmiai arba trūkstami susiejimai išlaiko pradinį kelią ir sukuria diagnostiką. Kategorijų pavadinimai niekada netampa gamintojais. SK/CZ susiejimai ir kalbos yra atskiri.",
+                "text_language": "lt"
+              },
+              {
+                "value": "mapped",
+                "label": "Heureka kategorijų susiejimas",
+                "meaning": "content:category",
+                "text": "Parduotuvės kategorijos kelias išlaiko pradinę numatytosios kategorijos hierarchiją. Susiejimas naudoja patikrintą elemento pakeitimą, tada susietą numatytąją kategoriją, tada vieną vienareikšmiškai susietą priskirtą kategoriją. Dviprasmiai arba trūkstami susiejimai išlaiko pradinį kelią ir sukuria diagnostiką. Kategorijų pavadinimai niekada netampa gamintojais. SK/CZ susiejimai ir kalbos yra atskiri.",
+                "text_language": "lt"
+              }
+            ],
+            "text": "Parduotuvės kategorijos kelias išlaiko pradinę numatytosios kategorijos hierarchiją. Susiejimas naudoja patikrintą elemento pakeitimą, tada susietą numatytąją kategoriją, tada vieną vienareikšmiškai susietą priskirtą kategoriją. Dviprasmiai arba trūkstami susiejimai išlaiko pradinį kelią ir sukuria diagnostiką. Kategorijų pavadinimai niekada netampa gamintojais. SK/CZ susiejimai ir kalbos yra atskiri.",
+            "text_language": "lt"
+          },
+          {
+            "name": "CZ_CONTENT[exclude_missing_category]",
+            "label": "Heureka.cz — Neįtraukti prekių be kategorijos",
+            "type": "switch",
+            "default": false,
+            "meaning": "content:exclusions",
+            "content_extension": true,
+            "text": "Visi neįtraukimo jungikliai numatytai išjungti. Trūkstamos kategorijos jungiklis atmeta tik tuščius kategorijų kelius, ne kiekvieną nesusietą ar vieno lygio kategoriją. Aprašymo jungiklis laikosi nustatyto diagnostinio slenksčio. Trūkstamo prekės ženklo jungiklis taikomas po OEM/pasirinktinio pakaitalo. Neįtraukimas veikia tik šį srautą, niekada parduotuvės prekių aktyvumą. Išsaugokite, generuokite iš naujo ir atsisiųskite neįtrauktų elementų CSV.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "CZ_CONTENT[exclude_bad_description]",
+            "label": "Heureka.cz — Neįtraukti prekių su nepakankamu aprašymu",
+            "type": "switch",
+            "default": false,
+            "meaning": "content:exclusions",
+            "content_extension": true,
+            "text": "Visi neįtraukimo jungikliai numatytai išjungti. Trūkstamos kategorijos jungiklis atmeta tik tuščius kategorijų kelius, ne kiekvieną nesusietą ar vieno lygio kategoriją. Aprašymo jungiklis laikosi nustatyto diagnostinio slenksčio. Trūkstamo prekės ženklo jungiklis taikomas po OEM/pasirinktinio pakaitalo. Neįtraukimas veikia tik šį srautą, niekada parduotuvės prekių aktyvumą. Išsaugokite, generuokite iš naujo ir atsisiųskite neįtrauktų elementų CSV.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "CZ_CONTENT[exclude_missing_brand]",
+            "label": "Heureka.cz — Neįtraukti prekių be prekės ženklo",
+            "type": "switch",
+            "default": false,
+            "meaning": "content:exclusions",
+            "content_extension": true,
+            "text": "Visi neįtraukimo jungikliai numatytai išjungti. Trūkstamos kategorijos jungiklis atmeta tik tuščius kategorijų kelius, ne kiekvieną nesusietą ar vieno lygio kategoriją. Aprašymo jungiklis laikosi nustatyto diagnostinio slenksčio. Trūkstamo prekės ženklo jungiklis taikomas po OEM/pasirinktinio pakaitalo. Neįtraukimas veikia tik šį srautą, niekada parduotuvės prekių aktyvumą. Išsaugokite, generuokite iš naujo ir atsisiųskite neįtrauktų elementų CSV.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "SK_SHIPPING[enabled]",
+            "label": "Heureka.sk — Eksportuoti pristatymo kainas",
+            "type": "switch",
+            "default": false,
+            "meaning": "shipping:enabled",
+            "shipping_extension": true,
+            "text": "Įjunkite DELIVERY kainų eksportą šiai rinkai susieję bent vieną parduotuvės vežėją su oficialiu Heureka kodu. Numatyta išjungta. Kainos skaičiuojamos pagal pradines PrestaShop pristatymo taisykles EUR valiuta SK arba CZK valiuta CZ. Išsaugokite ir generuokite iš naujo; DELIVERY pakeičia Heureka administracijoje nustatytas pristatymo kainas.\n\nPradiniai skaičiavimai taiko vežėjo svorio/kainos intervalus, nemokamo pristatymo slenksčius, tvarkymo mokesčius, prekės pristatymo priemokas, valiutos konvertavimą ir mokesčių taisykles. Naudojamas laikinas anoniminis krepšelis neišsaugant krepšelio ar užsakymo; klientų kuponai neįtraukiami. Paskirtis yra rinkos šalis be valstijos/regiono ar pašto kodo. Išoriniai vežėjų moduliai užklausiami per pradinį kainos skaičiavimo API; nepasiekiamos/netinkamos kainos praleidžiamos ir užrašomos privačiame diagnostiniame CSV. Prieš įjungdami eksportą palyginkite su atsiskaitymu nuo pašto kodo/regiono priklausančius tarifus, išorinius modulius, mažiausius kiekius, mokesčius ir nemokamą pristatymą.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "SK_SHIPPING[carriers][reference][code]",
+            "label": "Heureka.sk — Heureka vežėjo kodas",
+            "type": "select",
+            "default": "",
+            "meaning": "shipping:mapping",
+            "shipping_extension": true,
+            "options": [
+              {
+                "value": "",
+                "label": "Neeksportuoti šio vežėjo",
+                "meaning": "shipping:mapping",
+                "text": "Kiekvienam aktyviam parduotuvės vežėjui pasirinkite teisingą oficialų Heureka DELIVERY_ID; norėdami praleisti, palikite nesusietą. Nuorodos lieka pastovios, kai PrestaShop sukuria naują vežėjo versiją. Tinkamumą nustato pasirinkta rinkos šalis, anoniminių klientų grupė, prekės vežėjų apribojimai, matmenys, varianto svoris ir mažiausias užsakymo kiekis. Jei kelioms paslaugoms bendras kodas, vieną kartą eksportuokite mažiausias galimas bendras išankstinio ir mokėjimo pristatymo metu kainas. Susiekite tik paslaugas, iš tikrųjų prieinamas visoje paskirties šalyje; susiejimai nespėjami.",
+                "text_language": "lt"
+              }
+            ],
+            "text": "Kiekvienam aktyviam parduotuvės vežėjui pasirinkite teisingą oficialų Heureka DELIVERY_ID; norėdami praleisti, palikite nesusietą. Nuorodos lieka pastovios, kai PrestaShop sukuria naują vežėjo versiją. Tinkamumą nustato pasirinkta rinkos šalis, anoniminių klientų grupė, prekės vežėjų apribojimai, matmenys, varianto svoris ir mažiausias užsakymo kiekis. Jei kelioms paslaugoms bendras kodas, vieną kartą eksportuokite mažiausias galimas bendras išankstinio ir mokėjimo pristatymo metu kainas. Susiekite tik paslaugas, iš tikrųjų prieinamas visoje paskirties šalyje; susiejimai nespėjami.",
+            "text_language": "lt"
+          },
+          {
+            "name": "SK_SHIPPING[carriers][reference][cod]",
+            "label": "Heureka.sk — Priemoka už mokėjimą pristatymo metu su mokesčiais",
+            "type": "text",
+            "default": "",
+            "meaning": "shipping:cod",
+            "shipping_extension": true,
+            "text": "Pasirinktinė patikrinta mokėjimo pristatymo metu priemoka su taikomais mokesčiais rinkos valiuta. Tuščia reiškia, kad toks mokėjimas negalimas, ir praleidžia DELIVERY_PRICE_COD. Nulis pakartoja iš anksto apmokėto pristatymo kainą. Įveskite tik priemoką, ne bendrą sumą; modulis prideda pradinę pristatymo kainą. Neneigiamos reikšmės iki 999999.99, daugiausia du skaitmenys po kablelio; kablelis priimamas. Mokėjimo modulių mokesčiams nėra bendro PrestaShop API, todėl palyginkite šią reikšmę su atsiskaitymu ir atnaujinkite pasikeitus mokėjimo taisyklėms.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "CZ_SHIPPING[enabled]",
+            "label": "Heureka.cz — Eksportuoti pristatymo kainas",
+            "type": "switch",
+            "default": false,
+            "meaning": "shipping:enabled",
+            "shipping_extension": true,
+            "text": "Įjunkite DELIVERY kainų eksportą šiai rinkai susieję bent vieną parduotuvės vežėją su oficialiu Heureka kodu. Numatyta išjungta. Kainos skaičiuojamos pagal pradines PrestaShop pristatymo taisykles EUR valiuta SK arba CZK valiuta CZ. Išsaugokite ir generuokite iš naujo; DELIVERY pakeičia Heureka administracijoje nustatytas pristatymo kainas.\n\nPradiniai skaičiavimai taiko vežėjo svorio/kainos intervalus, nemokamo pristatymo slenksčius, tvarkymo mokesčius, prekės pristatymo priemokas, valiutos konvertavimą ir mokesčių taisykles. Naudojamas laikinas anoniminis krepšelis neišsaugant krepšelio ar užsakymo; klientų kuponai neįtraukiami. Paskirtis yra rinkos šalis be valstijos/regiono ar pašto kodo. Išoriniai vežėjų moduliai užklausiami per pradinį kainos skaičiavimo API; nepasiekiamos/netinkamos kainos praleidžiamos ir užrašomos privačiame diagnostiniame CSV. Prieš įjungdami eksportą palyginkite su atsiskaitymu nuo pašto kodo/regiono priklausančius tarifus, išorinius modulius, mažiausius kiekius, mokesčius ir nemokamą pristatymą.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "CZ_SHIPPING[carriers][reference][code]",
+            "label": "Heureka.cz — Heureka vežėjo kodas",
+            "type": "select",
+            "default": "",
+            "meaning": "shipping:mapping",
+            "shipping_extension": true,
+            "options": [
+              {
+                "value": "",
+                "label": "Neeksportuoti šio vežėjo",
+                "meaning": "shipping:mapping",
+                "text": "Kiekvienam aktyviam parduotuvės vežėjui pasirinkite teisingą oficialų Heureka DELIVERY_ID; norėdami praleisti, palikite nesusietą. Nuorodos lieka pastovios, kai PrestaShop sukuria naują vežėjo versiją. Tinkamumą nustato pasirinkta rinkos šalis, anoniminių klientų grupė, prekės vežėjų apribojimai, matmenys, varianto svoris ir mažiausias užsakymo kiekis. Jei kelioms paslaugoms bendras kodas, vieną kartą eksportuokite mažiausias galimas bendras išankstinio ir mokėjimo pristatymo metu kainas. Susiekite tik paslaugas, iš tikrųjų prieinamas visoje paskirties šalyje; susiejimai nespėjami.",
+                "text_language": "lt"
+              }
+            ],
+            "text": "Kiekvienam aktyviam parduotuvės vežėjui pasirinkite teisingą oficialų Heureka DELIVERY_ID; norėdami praleisti, palikite nesusietą. Nuorodos lieka pastovios, kai PrestaShop sukuria naują vežėjo versiją. Tinkamumą nustato pasirinkta rinkos šalis, anoniminių klientų grupė, prekės vežėjų apribojimai, matmenys, varianto svoris ir mažiausias užsakymo kiekis. Jei kelioms paslaugoms bendras kodas, vieną kartą eksportuokite mažiausias galimas bendras išankstinio ir mokėjimo pristatymo metu kainas. Susiekite tik paslaugas, iš tikrųjų prieinamas visoje paskirties šalyje; susiejimai nespėjami.",
+            "text_language": "lt"
+          },
+          {
+            "name": "CZ_SHIPPING[carriers][reference][cod]",
+            "label": "Heureka.cz — Priemoka už mokėjimą pristatymo metu su mokesčiais",
+            "type": "text",
+            "default": "",
+            "meaning": "shipping:cod",
+            "shipping_extension": true,
+            "text": "Pasirinktinė patikrinta mokėjimo pristatymo metu priemoka su taikomais mokesčiais rinkos valiuta. Tuščia reiškia, kad toks mokėjimas negalimas, ir praleidžia DELIVERY_PRICE_COD. Nulis pakartoja iš anksto apmokėto pristatymo kainą. Įveskite tik priemoką, ne bendrą sumą; modulis prideda pradinę pristatymo kainą. Neneigiamos reikšmės iki 999999.99, daugiausia du skaitmenys po kablelio; kablelis priimamas. Mokėjimo modulių mokesčiams nėra bendro PrestaShop API, todėl palyginkite šią reikšmę su atsiskaitymu ir atnaujinkite pasikeitus mokėjimo taisyklėms.",
+            "text_language": "lt",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "export",
+        "title": "Eksportas ir saugojimas",
+        "fields": [
+          {
+            "name": "EXPORT_DIR",
+            "label": "XML eksporto katalogas",
+            "type": "text",
+            "default": "jooimxml/jooim_heureka_xmlfeed",
+            "meaning": "field:EXPORT_DIR",
+            "text": "Santykinis eksporto katalogas parduotuvės šaknyje, be kito modulio poaplankio. Tai saugykla, ne viešasis URL. Kopijuokite visą viešą SK/CZ URL jo kopijavimo piktograma. Viešasis URL pateikia paskutinę galiojančią kopiją ir niekada nepradeda generavimo.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "generateHeureka",
+            "label": "Generuoti srautą",
+            "type": "action",
+            "default": null,
+            "meaning": "field:generateHeureka",
+            "text": "Pasirinkite SK, CZ ar abi įjungtas rinkas. Generuokite išsaugoję nustatymus. Nesėkmingas generavimas išlaiko paskutinį tinkamą failą; prieš pateikdami URL Heureka patikrinkite generavimo būseną ir laiką.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "quality_market",
+            "label": "Rinka",
+            "type": "select",
+            "default": null,
+            "meaning": "hq:market",
+            "quality_extension": true,
+            "options": [
+              {
+                "value": "sk",
+                "label": "Heureka.sk",
+                "meaning": "hq:market",
+                "text": "Pasirinkite įjungtą rinką. Susiejimo kalba yra išsaugota rinkos kalba; parduotuvė nustatoma pagal pasirinktą administravimo aplinką. Išsaugokite nustatymus prieš peržiūrą, importą ar generavimą.",
+                "text_language": "lt"
+              },
+              {
+                "value": "cz",
+                "label": "Heureka.cz",
+                "meaning": "hq:market",
+                "text": "Pasirinkite įjungtą rinką. Susiejimo kalba yra išsaugota rinkos kalba; parduotuvė nustatoma pagal pasirinktą administravimo aplinką. Išsaugokite nustatymus prieš peržiūrą, importą ar generavimą.",
+                "text_language": "lt"
+              }
+            ],
+            "text": "Pasirinkite įjungtą rinką. Susiejimo kalba yra išsaugota rinkos kalba; parduotuvė nustatoma pagal pasirinktą administravimo aplinką. Išsaugokite nustatymus prieš peržiūrą, importą ar generavimą.",
+            "text_language": "lt"
+          },
+          {
+            "name": "quality_product",
+            "label": "Prekės ID",
+            "type": "text",
+            "default": "",
+            "meaning": "hq:identity",
+            "quality_extension": true,
+            "text": "Įveskite vietinius PrestaShop prekės ir derinio ID. Derinio ID nulis naudojamas tik paprastai prekei. Prekė ir derinys turi priklausyti pasirinktai parduotuvei. Katalogo įrašai nekeičiami.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "quality_attribute",
+            "label": "Derinio ID (paprastai prekei nulis)",
+            "type": "text",
+            "default": "0",
+            "meaning": "hq:identity",
+            "quality_extension": true,
+            "text": "Įveskite vietinius PrestaShop prekės ir derinio ID. Derinio ID nulis naudojamas tik paprastai prekei. Prekė ir derinys turi priklausyti pasirinktai parduotuvei. Katalogo įrašai nekeičiami.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "quality_name",
+            "label": "Tik sraute naudojamas pavadinimas",
+            "type": "text",
+            "default": "",
+            "meaning": "content:names",
+            "quality_extension": true,
+            "text": "Pasirinktiniai pavadinimai taikomi tik XML, niekada parduotuvės prekės pavadinimui. Išsaugokite juodraštį, peržiūrėkite, patvirtinkite ir rinkai pasirinkite savo patvirtintų srauto pavadinimų naudojimą; nepatvirtinti ar pasenę pavadinimai naudoja nustatytą atsarginę taisyklę. Jei įprastų katalogo pavadinimų pakanka, praleiskite šią sutrauktą skiltį. Abiem XML pavadinimo laukams atnaujinti naudokite esamą PRODUCT sinchronizavimo jungiklį.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "qualityAction:preview",
+            "label": "Peržiūrėti prekių pavadinimus",
+            "type": "action",
+            "default": null,
+            "meaning": "hq:preview",
+            "quality_extension": true,
+            "text": "Peržiūrėkite išsaugotos pavadinimų taisyklės rezultatą tinkamai prekei/deriniui neskelbdami XML. Įvestas siūlomas pavadinimas rodomas atskirai. Pirmiausia išsaugokite nustatymus. Pagal dabartines atsargų/kainų/vaizdų taisykles atmestos prekės peržiūroje nerodomos.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "qualityAction:save",
+            "label": "Išsaugoti pavadinimo juodraštį",
+            "type": "action",
+            "default": null,
+            "meaning": "hq:save",
+            "quality_extension": true,
+            "text": "Išsaugokite arba pakeiskite siūlomą pavadinimą įvestiems identifikatoriams. Esamas patvirtinimas pašalinamas. Patikrinę susiejimą aiškiai jį patvirtinkite ir iš naujo sugeneruokite srautą. Prekių pavadinimai PrestaShop neperrašomi.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "qualityAction:list",
+            "label": "Rodyti išsaugotus srauto pavadinimus",
+            "type": "action",
+            "default": null,
+            "meaning": "hq:list",
+            "quality_extension": true,
+            "text": "Rodo iki 100 pasirinktos rinkos ir kalbos susiejimų. Atsarginei kopijai naudokite visą CSV eksportą. Norėdami redaguoti įveskite prekės/derinio ID ir naują tekstą, tuomet išsaugokite pasiūlymą.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "qualityAction:approve",
+            "label": "Patvirtinti",
+            "type": "action",
+            "default": null,
+            "meaning": "hq:approve",
+            "quality_extension": true,
+            "text": "Patvirtinkite išsaugotą pasiūlymą tik patikrinę pavadinimą pagal tikrąją prekę. Katalogo identifikatoriai tikrinami iš naujo; pasenę susiejimai turi būti vėl išsaugoti kaip pasiūlymai. Patvirtinimas keičia srauto kontrolinį atspaudą ir reikalauja generuoti iš naujo.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "qualityAction:disable",
+            "label": "Išjungti",
+            "type": "action",
+            "default": null,
+            "meaning": "hq:disable",
+            "quality_extension": true,
+            "text": "Išjunkite išsaugotą pakeitimą arba pašalinkite jo susiejimą, kad po pakartotinio generavimo būtų atkurta nustatyta atsarginė taisyklė. Pašalinami tik modulio susiejimo duomenys; prekė ir ankstesnės privačios momentinės kopijos išsaugomos.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "qualityAction:delete",
+            "label": "Pašalinti susiejimą",
+            "type": "action",
+            "default": null,
+            "meaning": "hq:disable",
+            "quality_extension": true,
+            "text": "Išjunkite išsaugotą pakeitimą arba pašalinkite jo susiejimą, kad po pakartotinio generavimo būtų atkurta nustatyta atsarginė taisyklė. Pašalinami tik modulio susiejimo duomenys; prekė ir ankstesnės privačios momentinės kopijos išsaugomos.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "qualityAction:export",
+            "label": "Eksportuoti susiejimų CSV",
+            "type": "action",
+            "default": null,
+            "meaning": "hq:export",
+            "quality_extension": true,
+            "text": "Atsisiųskite pasirinktos parduotuvės, rinkos ir kalbos susiejimus kaip UTF-8 CSV. Skaičiuoklių formulių priešdėliai neutralizuojami; name_encoding stulpelis tiksliai išsaugo pavadinimus pakartotinai importuojant šią atsarginę kopiją. Importas atkuria pasiūlymus, niekada patvirtinimus. Atkurdami atsarginę kopiją nešalinkite ir neredaguokite name_encoding stulpelio.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "qualityAction:report",
+            "label": "Eksportuoti diagnostinį CSV",
+            "type": "action",
+            "default": null,
+            "meaning": "hq:report",
+            "quality_extension": true,
+            "text": "Atsisiųskite paskutinės sėkmingai paskelbtos momentinės kopijos privatų diagnostinį CSV, o ne neužbaigto bandymo failą. Jame yra katalogo identifikatoriai, galutiniai pavadinimai ir techniniai priežasčių kodai. Ataskaitos prieinamos tik įgaliotiems modulio redaktoriams; seni failai šalinami sėkmingai generuojant po vienos dienos lengvatinio laikotarpio.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "quality_delimiter",
+            "label": "CSV skirtukas",
+            "type": "select",
+            "default": ",",
+            "meaning": "hq:delimiter",
+            "quality_extension": true,
+            "options": [
+              {
+                "value": ",",
+                "label": ",",
+                "meaning": "hq:delimiter",
+                "text": "Aiškiai pasirinkite kablelį, kabliataškį arba tabuliaciją pagal įkeltą UTF-8 CSV. UTF-8 BOM priimamas. Būtini stulpeliai: id_product,id_product_attribute,id_shop,id_lang,market,override_name. Pasirinktiniai stulpeliai apima reference, combination_reference, ean, approval_status ir name_encoding. Pavadinimai visada importuojami kaip nepatvirtinti pasiūlymai.",
+                "text_language": "lt"
+              },
+              {
+                "value": ";",
+                "label": ";",
+                "meaning": "hq:delimiter",
+                "text": "Aiškiai pasirinkite kablelį, kabliataškį arba tabuliaciją pagal įkeltą UTF-8 CSV. UTF-8 BOM priimamas. Būtini stulpeliai: id_product,id_product_attribute,id_shop,id_lang,market,override_name. Pasirinktiniai stulpeliai apima reference, combination_reference, ean, approval_status ir name_encoding. Pavadinimai visada importuojami kaip nepatvirtinti pasiūlymai.",
+                "text_language": "lt"
+              },
+              {
+                "value": "tab",
+                "label": "TAB",
+                "meaning": "hq:delimiter",
+                "text": "Aiškiai pasirinkite kablelį, kabliataškį arba tabuliaciją pagal įkeltą UTF-8 CSV. UTF-8 BOM priimamas. Būtini stulpeliai: id_product,id_product_attribute,id_shop,id_lang,market,override_name. Pasirinktiniai stulpeliai apima reference, combination_reference, ean, approval_status ir name_encoding. Pavadinimai visada importuojami kaip nepatvirtinti pasiūlymai.",
+                "text_language": "lt"
+              }
+            ],
+            "text": "Aiškiai pasirinkite kablelį, kabliataškį arba tabuliaciją pagal įkeltą UTF-8 CSV. UTF-8 BOM priimamas. Būtini stulpeliai: id_product,id_product_attribute,id_shop,id_lang,market,override_name. Pasirinktiniai stulpeliai apima reference, combination_reference, ean, approval_status ir name_encoding. Pavadinimai visada importuojami kaip nepatvirtinti pasiūlymai.",
+            "text_language": "lt"
+          },
+          {
+            "name": "quality_csv",
+            "label": "Importuoti susiejimus su peržiūra",
+            "type": "file",
+            "default": "",
+            "meaning": "hq:import_preview",
+            "quality_extension": true,
+            "text": "Įkelkite universalų susiejimų CSV. Peržiūra praneša apie kiekvieną eilutę, trūkstamus identifikatorius, pasikartojimus, netinkamus pavadinimus ir parduotuvės/kalbos neatitikimus. Susiejimai dar nekeičiami. Visos eilutės turi praeiti patikrą prieš pasirodant importo patvirtinimo mygtukui.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "qualityAction:import_preview",
+            "label": "Peržiūrėti CSV importą",
+            "type": "action",
+            "default": null,
+            "meaning": "hq:import_preview",
+            "quality_extension": true,
+            "text": "Įkelkite universalų susiejimų CSV. Peržiūra praneša apie kiekvieną eilutę, trūkstamus identifikatorius, pasikartojimus, netinkamus pavadinimus ir parduotuvės/kalbos neatitikimus. Susiejimai dar nekeičiami. Visos eilutės turi praeiti patikrą prieš pasirodant importo patvirtinimo mygtukui.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "qualityAction:import_commit",
+            "label": "Importuoti pasiūlymus",
+            "type": "action",
+            "default": null,
+            "meaning": "hq:import_commit",
+            "quality_extension": true,
+            "text": "Importuokite peržiūrėtas eilutes tik kaip pasiūlymus. Pasirašyta peržiūra galioja 15 minučių ir atmetama pasikeitus susiejimų versijoms ar katalogo identifikatoriams. Visa partija apdorojama vienoje transakcijoje; po klaidos pakartokite peržiūrą.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "QUALITY_CSV_MAX_ROWS",
+            "label": "Didžiausias CSV eilučių skaičius",
+            "type": "number",
+            "default": 500,
+            "meaning": "hq:rows",
+            "quality_extension": true,
+            "text": "Didžiausias CSV importo eilučių skaičius: numatyta 500; leidžiama 1–5000. Antraštė neskaičiuojama. Didesni failai atmetami, neimportuojami dalimis. Išsaugokite ribą prieš įkeldami.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "QUALITY_CSV_MAX_BYTES",
+            "label": "Didžiausias CSV dydis baitais",
+            "type": "number",
+            "default": 2097152,
+            "meaning": "hq:bytes",
+            "quality_extension": true,
+            "text": "Didžiausias CSV įkėlimo dydis baitais: numatyta 2097152 (2 MiB); leidžiama 1024–10485760. Taip pat taikomos serverio įkėlimo ir POST ribos. Išsaugokite ribą prieš įkeldami.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "content_category_sk",
+            "label": "Parduotuvės kategorija",
+            "type": "text",
+            "default": "",
+            "meaning": "content:mapping",
+            "content_extension": true,
+            "text": "Pasirinkite pradinę parduotuvės kategoriją, įveskite/raskite oficialų Heureka kelią ir aiškiai išsaugokite arba pašalinkite pasirinktos rinkos susiejimą. Pridėtas oficialus SK/CZ medis datuotas 2026-11-11. Vykdymo metu savavališki URL neatsiunčiami. Susiejimo įjungimas skiltyje Prekės atskiras nuo susiejimo išsaugojimo. Pakeitę rinkos kalbą, iš naujo išsaugokite susiejimus ta kalba.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "content_path_sk",
+            "label": "Heureka kategorijos kelias",
+            "type": "text",
+            "default": "",
+            "meaning": "content:mapping",
+            "content_extension": true,
+            "text": "Pasirinkite pradinę parduotuvės kategoriją, įveskite/raskite oficialų Heureka kelią ir aiškiai išsaugokite arba pašalinkite pasirinktos rinkos susiejimą. Pridėtas oficialus SK/CZ medis datuotas 2026-11-11. Vykdymo metu savavališki URL neatsiunčiami. Susiejimo įjungimas skiltyje Prekės atskiras nuo susiejimo išsaugojimo. Pakeitę rinkos kalbą, iš naujo išsaugokite susiejimus ta kalba.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "qualityAction:content:sk:category_save",
+            "label": "Išsaugoti kategorijos susiejimą",
+            "type": "action",
+            "default": null,
+            "meaning": "content:mapping",
+            "content_extension": true,
+            "text": "Pasirinkite pradinę parduotuvės kategoriją, įveskite/raskite oficialų Heureka kelią ir aiškiai išsaugokite arba pašalinkite pasirinktos rinkos susiejimą. Pridėtas oficialus SK/CZ medis datuotas 2026-11-11. Vykdymo metu savavališki URL neatsiunčiami. Susiejimo įjungimas skiltyje Prekės atskiras nuo susiejimo išsaugojimo. Pakeitę rinkos kalbą, iš naujo išsaugokite susiejimus ta kalba.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "qualityAction:content:sk:category_remove",
+            "label": "Pašalinti kategorijos susiejimą",
+            "type": "action",
+            "default": null,
+            "meaning": "content:mapping",
+            "content_extension": true,
+            "text": "Pasirinkite pradinę parduotuvės kategoriją, įveskite/raskite oficialų Heureka kelią ir aiškiai išsaugokite arba pašalinkite pasirinktos rinkos susiejimą. Pridėtas oficialus SK/CZ medis datuotas 2026-11-11. Vykdymo metu savavališki URL neatsiunčiami. Susiejimo įjungimas skiltyje Prekės atskiras nuo susiejimo išsaugojimo. Pakeitę rinkos kalbą, iš naujo išsaugokite susiejimus ta kalba.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "qualityAction:excluded:sk",
+            "label": "Atsisiųsti neįtrauktų prekių CSV",
+            "type": "action",
+            "default": null,
+            "meaning": "content:download",
+            "content_extension": true,
+            "text": "Sėkmingai sugeneravę atsisiųskite pasirinktos rinkos neįtrauktus elementus iš skilties Eksportas ir saugykla. Eilutės nurodo pradinę prekę/derinį ir vieną neįtraukimo priežastį: neaktyvi/negalima užsakyti, matomumas, atsargos/užsakymų nesant atsargų taisyklė, kaina/vaizdas, nėra tinkamo EAN arba įjungtas turinio neįtraukimas. Prekės lygio eilutė su deriniu 0 gali reikšti visus atmestos prekės variantus. Ataskaita privati ir priklauso būtent tai XML momentinei kopijai; senesnės šalinamos po esamo vienos dienos lengvatinio laikotarpio. Nesėkmingas generavimas išsaugo ankstesnę XML/ataskaitos porą.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "content_category_cz",
+            "label": "Parduotuvės kategorija",
+            "type": "text",
+            "default": "",
+            "meaning": "content:mapping",
+            "content_extension": true,
+            "text": "Pasirinkite pradinę parduotuvės kategoriją, įveskite/raskite oficialų Heureka kelią ir aiškiai išsaugokite arba pašalinkite pasirinktos rinkos susiejimą. Pridėtas oficialus SK/CZ medis datuotas 2026-11-11. Vykdymo metu savavališki URL neatsiunčiami. Susiejimo įjungimas skiltyje Prekės atskiras nuo susiejimo išsaugojimo. Pakeitę rinkos kalbą, iš naujo išsaugokite susiejimus ta kalba.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "content_path_cz",
+            "label": "Heureka kategorijos kelias",
+            "type": "text",
+            "default": "",
+            "meaning": "content:mapping",
+            "content_extension": true,
+            "text": "Pasirinkite pradinę parduotuvės kategoriją, įveskite/raskite oficialų Heureka kelią ir aiškiai išsaugokite arba pašalinkite pasirinktos rinkos susiejimą. Pridėtas oficialus SK/CZ medis datuotas 2026-11-11. Vykdymo metu savavališki URL neatsiunčiami. Susiejimo įjungimas skiltyje Prekės atskiras nuo susiejimo išsaugojimo. Pakeitę rinkos kalbą, iš naujo išsaugokite susiejimus ta kalba.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "qualityAction:content:cz:category_save",
+            "label": "Išsaugoti kategorijos susiejimą",
+            "type": "action",
+            "default": null,
+            "meaning": "content:mapping",
+            "content_extension": true,
+            "text": "Pasirinkite pradinę parduotuvės kategoriją, įveskite/raskite oficialų Heureka kelią ir aiškiai išsaugokite arba pašalinkite pasirinktos rinkos susiejimą. Pridėtas oficialus SK/CZ medis datuotas 2026-11-11. Vykdymo metu savavališki URL neatsiunčiami. Susiejimo įjungimas skiltyje Prekės atskiras nuo susiejimo išsaugojimo. Pakeitę rinkos kalbą, iš naujo išsaugokite susiejimus ta kalba.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "qualityAction:content:cz:category_remove",
+            "label": "Pašalinti kategorijos susiejimą",
+            "type": "action",
+            "default": null,
+            "meaning": "content:mapping",
+            "content_extension": true,
+            "text": "Pasirinkite pradinę parduotuvės kategoriją, įveskite/raskite oficialų Heureka kelią ir aiškiai išsaugokite arba pašalinkite pasirinktos rinkos susiejimą. Pridėtas oficialus SK/CZ medis datuotas 2026-11-11. Vykdymo metu savavališki URL neatsiunčiami. Susiejimo įjungimas skiltyje Prekės atskiras nuo susiejimo išsaugojimo. Pakeitę rinkos kalbą, iš naujo išsaugokite susiejimus ta kalba.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "qualityAction:excluded:cz",
+            "label": "Atsisiųsti neįtrauktų prekių CSV",
+            "type": "action",
+            "default": null,
+            "meaning": "content:download",
+            "content_extension": true,
+            "text": "Sėkmingai sugeneravę atsisiųskite pasirinktos rinkos neįtrauktus elementus iš skilties Eksportas ir saugykla. Eilutės nurodo pradinę prekę/derinį ir vieną neįtraukimo priežastį: neaktyvi/negalima užsakyti, matomumas, atsargos/užsakymų nesant atsargų taisyklė, kaina/vaizdas, nėra tinkamo EAN arba įjungtas turinio neįtraukimas. Prekės lygio eilutė su deriniu 0 gali reikšti visus atmestos prekės variantus. Ataskaita privati ir priklauso būtent tai XML momentinei kopijai; senesnės šalinamos po esamo vienos dienos lengvatinio laikotarpio. Nesėkmingas generavimas išsaugo ankstesnę XML/ataskaitos porą.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "content_market",
+            "label": "Rinka",
+            "type": "select",
+            "default": "sk",
+            "meaning": "content:value",
+            "content_extension": true,
+            "options": [
+              {
+                "value": "sk",
+                "label": "Heureka.sk",
+                "meaning": "content:value",
+                "text": "Pasirinkite rinką, pradinius prekės/derinio ID, lauką ir patikrintą reikšmę. Derinys 0 skirtas paprastoms prekėms. Kategorija turi atitikti pasirinktą oficialų medį; EAN turi praeiti EAN-13 kontrolinės sumos patikrą; prekės ženklas iki 100 ženklų, aprašymas iki 8000. Tikrinama pradinė priklausomybė; šaltinio tapatybės pakeitimai panaikina išsaugoto pakeitimo galiojimą. Išsaugojimas/pašalinimas veikia tik XML; katalogo duomenys neredaguojami.",
+                "text_language": "lt"
+              },
+              {
+                "value": "cz",
+                "label": "Heureka.cz",
+                "meaning": "content:value",
+                "text": "Pasirinkite rinką, pradinius prekės/derinio ID, lauką ir patikrintą reikšmę. Derinys 0 skirtas paprastoms prekėms. Kategorija turi atitikti pasirinktą oficialų medį; EAN turi praeiti EAN-13 kontrolinės sumos patikrą; prekės ženklas iki 100 ženklų, aprašymas iki 8000. Tikrinama pradinė priklausomybė; šaltinio tapatybės pakeitimai panaikina išsaugoto pakeitimo galiojimą. Išsaugojimas/pašalinimas veikia tik XML; katalogo duomenys neredaguojami.",
+                "text_language": "lt"
+              }
+            ],
+            "text": "Pasirinkite rinką, pradinius prekės/derinio ID, lauką ir patikrintą reikšmę. Derinys 0 skirtas paprastoms prekėms. Kategorija turi atitikti pasirinktą oficialų medį; EAN turi praeiti EAN-13 kontrolinės sumos patikrą; prekės ženklas iki 100 ženklų, aprašymas iki 8000. Tikrinama pradinė priklausomybė; šaltinio tapatybės pakeitimai panaikina išsaugoto pakeitimo galiojimą. Išsaugojimas/pašalinimas veikia tik XML; katalogo duomenys neredaguojami.",
+            "text_language": "lt"
+          },
+          {
+            "name": "content_product",
+            "label": "Prekės ID",
+            "type": "text",
+            "default": "",
+            "meaning": "content:value",
+            "content_extension": true,
+            "text": "Pasirinkite rinką, pradinius prekės/derinio ID, lauką ir patikrintą reikšmę. Derinys 0 skirtas paprastoms prekėms. Kategorija turi atitikti pasirinktą oficialų medį; EAN turi praeiti EAN-13 kontrolinės sumos patikrą; prekės ženklas iki 100 ženklų, aprašymas iki 8000. Tikrinama pradinė priklausomybė; šaltinio tapatybės pakeitimai panaikina išsaugoto pakeitimo galiojimą. Išsaugojimas/pašalinimas veikia tik XML; katalogo duomenys neredaguojami.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "content_attribute",
+            "label": "Derinio ID (paprastai prekei nulis)",
+            "type": "text",
+            "default": "0",
+            "meaning": "content:value",
+            "content_extension": true,
+            "text": "Pasirinkite rinką, pradinius prekės/derinio ID, lauką ir patikrintą reikšmę. Derinys 0 skirtas paprastoms prekėms. Kategorija turi atitikti pasirinktą oficialų medį; EAN turi praeiti EAN-13 kontrolinės sumos patikrą; prekės ženklas iki 100 ženklų, aprašymas iki 8000. Tikrinama pradinė priklausomybė; šaltinio tapatybės pakeitimai panaikina išsaugoto pakeitimo galiojimą. Išsaugojimas/pašalinimas veikia tik XML; katalogo duomenys neredaguojami.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "content_field",
+            "label": "Srauto laukas",
+            "type": "select",
+            "default": "category",
+            "meaning": "content:value",
+            "content_extension": true,
+            "options": [
+              {
+                "value": "category",
+                "label": "CATEGORYTEXT",
+                "meaning": "content:value",
+                "text": "Pasirinkite rinką, pradinius prekės/derinio ID, lauką ir patikrintą reikšmę. Derinys 0 skirtas paprastoms prekėms. Kategorija turi atitikti pasirinktą oficialų medį; EAN turi praeiti EAN-13 kontrolinės sumos patikrą; prekės ženklas iki 100 ženklų, aprašymas iki 8000. Tikrinama pradinė priklausomybė; šaltinio tapatybės pakeitimai panaikina išsaugoto pakeitimo galiojimą. Išsaugojimas/pašalinimas veikia tik XML; katalogo duomenys neredaguojami.",
+                "text_language": "lt"
+              },
+              {
+                "value": "description",
+                "label": "DESCRIPTION",
+                "meaning": "content:value",
+                "text": "Pasirinkite rinką, pradinius prekės/derinio ID, lauką ir patikrintą reikšmę. Derinys 0 skirtas paprastoms prekėms. Kategorija turi atitikti pasirinktą oficialų medį; EAN turi praeiti EAN-13 kontrolinės sumos patikrą; prekės ženklas iki 100 ženklų, aprašymas iki 8000. Tikrinama pradinė priklausomybė; šaltinio tapatybės pakeitimai panaikina išsaugoto pakeitimo galiojimą. Išsaugojimas/pašalinimas veikia tik XML; katalogo duomenys neredaguojami.",
+                "text_language": "lt"
+              },
+              {
+                "value": "ean",
+                "label": "EAN",
+                "meaning": "content:value",
+                "text": "Pasirinkite rinką, pradinius prekės/derinio ID, lauką ir patikrintą reikšmę. Derinys 0 skirtas paprastoms prekėms. Kategorija turi atitikti pasirinktą oficialų medį; EAN turi praeiti EAN-13 kontrolinės sumos patikrą; prekės ženklas iki 100 ženklų, aprašymas iki 8000. Tikrinama pradinė priklausomybė; šaltinio tapatybės pakeitimai panaikina išsaugoto pakeitimo galiojimą. Išsaugojimas/pašalinimas veikia tik XML; katalogo duomenys neredaguojami.",
+                "text_language": "lt"
+              },
+              {
+                "value": "brand",
+                "label": "MANUFACTURER",
+                "meaning": "content:value",
+                "text": "Pasirinkite rinką, pradinius prekės/derinio ID, lauką ir patikrintą reikšmę. Derinys 0 skirtas paprastoms prekėms. Kategorija turi atitikti pasirinktą oficialų medį; EAN turi praeiti EAN-13 kontrolinės sumos patikrą; prekės ženklas iki 100 ženklų, aprašymas iki 8000. Tikrinama pradinė priklausomybė; šaltinio tapatybės pakeitimai panaikina išsaugoto pakeitimo galiojimą. Išsaugojimas/pašalinimas veikia tik XML; katalogo duomenys neredaguojami.",
+                "text_language": "lt"
+              }
+            ],
+            "text": "Pasirinkite rinką, pradinius prekės/derinio ID, lauką ir patikrintą reikšmę. Derinys 0 skirtas paprastoms prekėms. Kategorija turi atitikti pasirinktą oficialų medį; EAN turi praeiti EAN-13 kontrolinės sumos patikrą; prekės ženklas iki 100 ženklų, aprašymas iki 8000. Tikrinama pradinė priklausomybė; šaltinio tapatybės pakeitimai panaikina išsaugoto pakeitimo galiojimą. Išsaugojimas/pašalinimas veikia tik XML; katalogo duomenys neredaguojami.",
+            "text_language": "lt"
+          },
+          {
+            "name": "content_value",
+            "label": "Patikrinta reikšmė",
+            "type": "textarea",
+            "default": "",
+            "meaning": "content:value",
+            "content_extension": true,
+            "text": "Pasirinkite rinką, pradinius prekės/derinio ID, lauką ir patikrintą reikšmę. Derinys 0 skirtas paprastoms prekėms. Kategorija turi atitikti pasirinktą oficialų medį; EAN turi praeiti EAN-13 kontrolinės sumos patikrą; prekės ženklas iki 100 ženklų, aprašymas iki 8000. Tikrinama pradinė priklausomybė; šaltinio tapatybės pakeitimai panaikina išsaugoto pakeitimo galiojimą. Išsaugojimas/pašalinimas veikia tik XML; katalogo duomenys neredaguojami.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "content_csv",
+            "label": "Peržiūrėti turinio CSV importą",
+            "type": "file",
+            "default": "",
+            "meaning": "content:csv",
+            "content_extension": true,
+            "text": "Turinio CSV naudoja scope,id,id_product_attribute,field,value,id_lang su pasirinktiniu value_encoding iš modulio eksportų. Scope yra category arba product; field yra category, description, ean arba brand. UTF-8/BOM ir kablelio skirtukas. Peržiūra tikrina kiekvieną eilutę ir pasikartojantį raktą prieš aiškiai patvirtintą importą. Pasirašyta peržiūra galioja 15 minučių ir atmeta pakeistus nustatymus arba prekių tapatybes. Dalinis partijos išsaugojimas negalimas.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "qualityAction:content:chosen:product_save",
+            "label": "Išsaugoti patikrintą reikšmę",
+            "type": "action",
+            "default": null,
+            "meaning": "content:value",
+            "content_extension": true,
+            "text": "Pasirinkite rinką, pradinius prekės/derinio ID, lauką ir patikrintą reikšmę. Derinys 0 skirtas paprastoms prekėms. Kategorija turi atitikti pasirinktą oficialų medį; EAN turi praeiti EAN-13 kontrolinės sumos patikrą; prekės ženklas iki 100 ženklų, aprašymas iki 8000. Tikrinama pradinė priklausomybė; šaltinio tapatybės pakeitimai panaikina išsaugoto pakeitimo galiojimą. Išsaugojimas/pašalinimas veikia tik XML; katalogo duomenys neredaguojami.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "qualityAction:content:chosen:product_remove",
+            "label": "Pašalinti patikrintą reikšmę",
+            "type": "action",
+            "default": null,
+            "meaning": "content:value",
+            "content_extension": true,
+            "text": "Pasirinkite rinką, pradinius prekės/derinio ID, lauką ir patikrintą reikšmę. Derinys 0 skirtas paprastoms prekėms. Kategorija turi atitikti pasirinktą oficialų medį; EAN turi praeiti EAN-13 kontrolinės sumos patikrą; prekės ženklas iki 100 ženklų, aprašymas iki 8000. Tikrinama pradinė priklausomybė; šaltinio tapatybės pakeitimai panaikina išsaugoto pakeitimo galiojimą. Išsaugojimas/pašalinimas veikia tik XML; katalogo duomenys neredaguojami.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "qualityAction:content:chosen:list",
+            "label": "Rodyti patikrintas reikšmes",
+            "type": "action",
+            "default": null,
+            "meaning": "content:value",
+            "content_extension": true,
+            "text": "Pasirinkite rinką, pradinius prekės/derinio ID, lauką ir patikrintą reikšmę. Derinys 0 skirtas paprastoms prekėms. Kategorija turi atitikti pasirinktą oficialų medį; EAN turi praeiti EAN-13 kontrolinės sumos patikrą; prekės ženklas iki 100 ženklų, aprašymas iki 8000. Tikrinama pradinė priklausomybė; šaltinio tapatybės pakeitimai panaikina išsaugoto pakeitimo galiojimą. Išsaugojimas/pašalinimas veikia tik XML; katalogo duomenys neredaguojami.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "qualityAction:content:chosen:export",
+            "label": "Eksportuoti turinio susiejimų CSV",
+            "type": "action",
+            "default": null,
+            "meaning": "content:limits",
+            "content_extension": true,
+            "text": "Turinio susiejimai ribojami iki 1000 pradinių kategorijų ir 1000 prekių/derinių įrašų vienai rinkai, su bendra 1 MiB konfigūracijos riba rinkai. Importo failų/eilučių ribos bendros su pavadinimų susiejimais. Eksportas palaiko skaičiuoklėms saugų, neprarandantį duomenų value_encoding. Per dideli pakeitimai/importai atmetami prieš įrašant nustatymus.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "qualityAction:content:chosen:import_preview",
+            "label": "Peržiūrėti turinio CSV importą",
+            "type": "action",
+            "default": null,
+            "meaning": "content:csv",
+            "content_extension": true,
+            "text": "Turinio CSV naudoja scope,id,id_product_attribute,field,value,id_lang su pasirinktiniu value_encoding iš modulio eksportų. Scope yra category arba product; field yra category, description, ean arba brand. UTF-8/BOM ir kablelio skirtukas. Peržiūra tikrina kiekvieną eilutę ir pasikartojantį raktą prieš aiškiai patvirtintą importą. Pasirašyta peržiūra galioja 15 minučių ir atmeta pakeistus nustatymus arba prekių tapatybes. Dalinis partijos išsaugojimas negalimas.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "qualityAction:content:chosen:import_commit",
+            "label": "Importuoti patikrintas reikšmes",
+            "type": "action",
+            "default": null,
+            "meaning": "content:csv",
+            "content_extension": true,
+            "text": "Turinio CSV naudoja scope,id,id_product_attribute,field,value,id_lang su pasirinktiniu value_encoding iš modulio eksportų. Scope yra category arba product; field yra category, description, ean arba brand. UTF-8/BOM ir kablelio skirtukas. Peržiūra tikrina kiekvieną eilutę ir pasikartojantį raktą prieš aiškiai patvirtintą importą. Pasirašyta peržiūra galioja 15 minučių ir atmeta pakeistus nustatymus arba prekių tapatybes. Dalinis partijos išsaugojimas negalimas.",
+            "text_language": "lt",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "cron",
+        "title": "Cron ir saugumas",
+        "fields": [
+          {
+            "name": "CRON_ENABLED",
+            "label": "Įjungti suplanuotą generavimą",
+            "type": "switch",
+            "default": false,
+            "meaning": "field:CRON_ENABLED",
+            "text": "Įjungta leidžia generuoti per privatų cron URL; vis tiek turite nustatyti prieglobos planuoklį. Išjungta sustabdo suplanuotą generavimą, ne rankinį ar esamo tinkamo srauto pateikimą.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "rotateHeureka",
+            "label": "Atnaujinti cron prieigos raktą",
+            "type": "action",
+            "default": null,
+            "meaning": "field:rotateHeureka",
+            "text": "Panaikinkite seno privataus cron URL galiojimą ir naują kopijuokite į prieglobos planuoklį. Viešieji SK/CZ srautų URL yra atskiri; nesiųskite privataus cron URL Heureka.",
+            "text_language": "lt",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "operations",
+        "title": "Operacijos",
+        "fields": [
+          {
+            "name": "@save",
+            "label": "Išsaugoti",
+            "type": "action",
+            "default": null,
+            "meaning": "save",
+            "text": "Išsaugoti pritaiko dabartinę formą pasirinktai parduotuvei; vien jungiklio ar pasirinkimo pakeitimas neišsaugo. GA4 išsaugojimas kartu apima Matavimą, Užsakymus ir Išplėstinius nustatymus; atskiros juostos formos išsaugomos nepriklausomai.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "@updates",
+            "label": "Atnaujinimų tikrinimas",
+            "type": "action",
+            "default": null,
+            "meaning": "update",
+            "text": "Patikrinkite naujausios stabilios GitHub laidos metaduomenis. Kodas neatsisiunčiamas ir neįdiegiamas. Įdiegta versija, naujausia versija ir tikrinimo laikas UTC yra skirtingos reikšmės; nepasiekiama nereiškia atnaujinta. Diekite tik laidos diegimo ZIP su jo SHA256.",
+            "text_language": "lt",
+            "options": []
+          }
+        ]
+      }
+    ],
+    "captions": {
+      "intro": "Raskite tą patį skirtuką ir nustatymo pavadinimą kaip konfigūracijos formoje. Kiekvienas įrašas paaiškina poveikį, ką įvesti ir galimus pasirinkimus. Pakeiskite vienos parduotuvės nustatymus, tada naudokite tos skilties mygtuką Išsaugoti.",
+      "default": "Numatytoji reikšmė",
+      "expected": "Ką įvesti / pasirinkti",
+      "choices": "Galimos parinktys",
+      "on": "Įjungta",
+      "off": "Išjungta",
+      "empty": "Tuščia",
+      "action": "Veiksmas; reikšmė neišsaugoma",
+      "dynamic": "Priklauso nuo parduotuvės / pasirinktos kalbos"
+    },
+    "missing_translations": [],
+    "source_language": "en"
+  }
+}

@@ -1,0 +1,1374 @@
+{
+  "language": "de",
+  "title": "Handbuch",
+  "settings": "Einstellungen",
+  "scope": "",
+  "examples": "",
+  "sections": [
+    {
+      "id": "configuration",
+      "title": "Einstellungen",
+      "text": ""
+    }
+  ],
+  "configuration": {
+    "schema": 2,
+    "groups": [
+      {
+        "id": "general",
+        "title": "Allgemeine Einstellungen",
+        "fields": [
+          {
+            "name": "ENABLED",
+            "label": "Heureka XML Feed aktivieren",
+            "type": "switch",
+            "default": true,
+            "meaning": "field:ENABLED",
+            "text": "Erlauben Sie die öffentliche Feedveröffentlichung. Aus erhält Dateien und Einstellungen, deaktiviert aber die Veröffentlichung. Andere Shopmodule werden nicht deaktiviert.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "SK_ENABLED",
+            "label": "Heureka.sk aktivieren",
+            "type": "switch",
+            "default": null,
+            "meaning": "field:SK_ENABLED",
+            "text": "Aktivieren Sie den slowakischen Markt. EUR muss für diesen Shop aktiv sein. Anfänglich aktiviert, wenn die Standardwährung des Shops EUR ist. Aus blendet SK-spezifische Konfiguration aus und deaktiviert den Feed.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "CZ_ENABLED",
+            "label": "Heureka.cz aktivieren",
+            "type": "switch",
+            "default": null,
+            "meaning": "field:CZ_ENABLED",
+            "text": "Aktivieren Sie den tschechischen Markt. CZK muss für diesen Shop aktiv sein. Anfänglich aktiviert, wenn die Standardwährung des Shops CZK ist. Aus blendet CZ-spezifische Konfiguration aus und deaktiviert den Feed.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "SK_LANG",
+            "label": "Sprache für Heureka.sk",
+            "type": "select",
+            "default": null,
+            "meaning": "field:SK_LANG",
+            "text": "Wählen Sie eine aktive Shopsprache für Produkttexte in diesem Markt. Vorgabe ist die Standardsprache des Shops; keine automatische Übersetzung erfolgt.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "CZ_LANG",
+            "label": "Sprache für Heureka.cz",
+            "type": "select",
+            "default": null,
+            "meaning": "field:CZ_LANG",
+            "text": "Wählen Sie eine aktive Shopsprache für Produkttexte in diesem Markt. Vorgabe ist die Standardsprache des Shops; keine automatische Übersetzung erfolgt.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "LEGACY_MARKET",
+            "label": "Markt für die ursprüngliche Feed-URL",
+            "type": "select",
+            "default": null,
+            "meaning": "field:LEGACY_MARKET",
+            "options": [
+              {
+                "value": "sk",
+                "label": "Heureka.sk",
+                "meaning": "option:LEGACY_MARKET:sk",
+                "text": "Verwenden Sie die SK-Momentaufnahme für die alte URL.",
+                "text_language": "de"
+              },
+              {
+                "value": "cz",
+                "label": "Heureka.cz",
+                "meaning": "option:LEGACY_MARKET:cz",
+                "text": "Verwenden Sie die CZ-Momentaufnahme für die alte URL.",
+                "text_language": "de"
+              }
+            ],
+            "text": "Wenn beide Märkte aktiviert sind, wählen Sie den Markt für die alte URL ohne market=. Bei nur einem aktivierten Markt wird dieser automatisch gewählt. Explizite Markt-URLs sind vorzuziehen.",
+            "text_language": "de"
+          }
+        ]
+      },
+      {
+        "id": "products",
+        "title": "Produkte und Verfügbarkeit",
+        "fields": [
+          {
+            "name": "ONLY_STOCK",
+            "label": "Nur lagernde Produkte exportieren",
+            "type": "switch",
+            "default": true,
+            "meaning": "field:ONLY_STOCK",
+            "text": "Ein schließt nicht verfügbare Produkte aus. Aus erlaubt sie vorbehaltlich der Nachbestellungseinstellungen. Prüfen Sie tatsächlichen Bestand und Bestellregeln des Shops.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "BACKORDER",
+            "label": "Nachbestellbare Produkte einschließen",
+            "type": "switch",
+            "default": false,
+            "meaning": "field:BACKORDER",
+            "text": "Funktioniert nur bei deaktiviertem reinem Lagerbestandsexport, im Shop erlaubten Nachbestellungen und einer positiven Lieferzeitschätzung für Nachbestellungen. Dieser Schalter aktiviert keine Bestellmöglichkeit im Shop.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "IN_STOCK_DAYS",
+            "label": "Liefertage – Auf Lager",
+            "type": "number",
+            "default": "0",
+            "meaning": "field:IN_STOCK_DAYS",
+            "text": "Ganze Tage 0–365; 0 bedeutet auf Lager. Leer lässt DELIVERY_DATE weg. Bestehende Installationen behalten möglicherweise ihren bisherigen Lieferwert.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "OUT_STOCK_DAYS",
+            "label": "Liefertage – Nachbestellung",
+            "type": "number",
+            "default": "7",
+            "meaning": "field:OUT_STOCK_DAYS",
+            "text": "Ganze Tage 0–365. Der Nachbestellungsexport erfordert mindestens einen Tag. Geben Sie eine realistische Erfüllungsschätzung ein, kein Werbeversprechen.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "SK_QUALITY[policy]",
+            "label": "Heureka.sk — Optimierung der Produktnamen",
+            "type": "select",
+            "default": "legacy",
+            "meaning": "hq:policy",
+            "quality_extension": true,
+            "options": [
+              {
+                "value": "legacy",
+                "label": "Bisheriges Verhalten",
+                "meaning": "hq:legacy",
+                "text": "Behält Herstellerpräfix, Produktnamen und die bisherige Reihenfolge der Kombinationsattribute bei. Dies ist die Standardeinstellung für Kompatibilität; optionale Normalisierung und EAN-Prüfungen bleiben unabhängig.",
+                "text_language": "de"
+              },
+              {
+                "value": "product",
+                "label": "Nur Produktname",
+                "meaning": "hq:product",
+                "text": "Verwendet den lokalisierten Produktnamen mit der bestehenden Herstellerpräfixregel, ohne Attribute anzuhängen. Varianten können dann gleiche Namen haben; aktivieren Sie die Duplikatdiagnose.",
+                "text_language": "de"
+              },
+              {
+                "value": "all",
+                "label": "Produktname und alle Attribute",
+                "meaning": "hq:all",
+                "text": "Hängt alle unterschiedlichen tatsächlichen Attributwerte der Kombination in stabiler Reihenfolge nach Attributgruppen-ID an. Bereits vollständig im Basisnamen enthaltene Werte werden nicht wiederholt. Produkteigenschaften sind keine Kombinationsattribute.",
+                "text_language": "de"
+              },
+              {
+                "value": "selected",
+                "label": "Produktname und ausgewählte Attributgruppen",
+                "meaning": "hq:selected",
+                "text": "Hängt nur die ausgewählten Attributgruppen-IDs in der Sprache dieses Marktes an. Wählen Sie genügend Gruppen zur Unterscheidung der Varianten. Fehlende Quelleigenschaften kann der Generator nicht wiederherstellen.",
+                "text_language": "de"
+              },
+              {
+                "value": "approved",
+                "label": "Meine genehmigten Feednamen verwenden",
+                "meaning": "hq:approved",
+                "text": "Verwendet eine gesondert genehmigte Zuordnung für diesen Shop, Markt, diese Sprache, dieses Produkt und diese Kombination. Fehlende, deaktivierte, nicht genehmigte oder veraltete Zuordnungen verwenden die Ersatzregel. Importierte Namen werden niemals automatisch genehmigt.",
+                "text_language": "de"
+              }
+            ],
+            "text": "Wählen Sie, wie PRODUCTNAME für diesen Markt und seine ausgewählte Sprache aufgebaut wird. Bisheriges Verhalten bewahrt die bisherige Ausgabe. Andere Regeln erfinden niemals Attribute. Zum Anwenden speichern und neu erzeugen.",
+            "text_language": "de"
+          },
+          {
+            "name": "SK_QUALITY[fallback]",
+            "label": "Heureka.sk — Ersatzregel für Namen",
+            "type": "select",
+            "default": "all",
+            "meaning": "hq:fallback",
+            "quality_extension": true,
+            "options": [
+              {
+                "value": "legacy",
+                "label": "Bisheriges Verhalten",
+                "meaning": "hq:legacy",
+                "text": "Behält Herstellerpräfix, Produktnamen und die bisherige Reihenfolge der Kombinationsattribute bei. Dies ist die Standardeinstellung für Kompatibilität; optionale Normalisierung und EAN-Prüfungen bleiben unabhängig.",
+                "text_language": "de"
+              },
+              {
+                "value": "product",
+                "label": "Nur Produktname",
+                "meaning": "hq:product",
+                "text": "Verwendet den lokalisierten Produktnamen mit der bestehenden Herstellerpräfixregel, ohne Attribute anzuhängen. Varianten können dann gleiche Namen haben; aktivieren Sie die Duplikatdiagnose.",
+                "text_language": "de"
+              },
+              {
+                "value": "all",
+                "label": "Produktname und alle Attribute",
+                "meaning": "hq:all",
+                "text": "Hängt alle unterschiedlichen tatsächlichen Attributwerte der Kombination in stabiler Reihenfolge nach Attributgruppen-ID an. Bereits vollständig im Basisnamen enthaltene Werte werden nicht wiederholt. Produkteigenschaften sind keine Kombinationsattribute.",
+                "text_language": "de"
+              },
+              {
+                "value": "selected",
+                "label": "Produktname und ausgewählte Attributgruppen",
+                "meaning": "hq:selected",
+                "text": "Hängt nur die ausgewählten Attributgruppen-IDs in der Sprache dieses Marktes an. Wählen Sie genügend Gruppen zur Unterscheidung der Varianten. Fehlende Quelleigenschaften kann der Generator nicht wiederherstellen.",
+                "text_language": "de"
+              }
+            ],
+            "text": "Wählen Sie die Standardnamensregel für den Fall, dass kein anwendbarer genehmigter Name vorhanden ist. Der Ersatz verwendet niemals Zuordnungen anderer Shops, Sprachen oder Märkte.",
+            "text_language": "de"
+          },
+          {
+            "name": "SK_QUALITY[groups]",
+            "label": "Heureka.sk — Ausgewählte Attributgruppen",
+            "type": "select",
+            "default": [],
+            "meaning": "hq:groups",
+            "quality_extension": true,
+            "text": "Wählen Sie eine oder mehrere tatsächliche PrestaShop-Attributgruppen anhand ihrer ID. Bezeichnungen und Werte folgen der ausgewählten Marktsprache. Für Regeln mit ausgewählten Gruppen erforderlich. Gruppen, die Varianten nicht unterscheiden, können doppelte Namen erzeugen.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "SK_QUALITY[normalize]",
+            "label": "Heureka.sk — Produktnamen im XML normalisieren",
+            "type": "switch",
+            "default": false,
+            "meaning": "hq:normalize",
+            "quality_extension": true,
+            "text": "Aus behält die bisherige Formatierung bei. Ein entfernt ungültige XML-Zeichen und bereinigt Leerraum. Alle abschließenden Leerzeichen, Punkte, Kommas, Semikolons und Doppelpunkte werden entfernt, auch der letzte Punkt einer Abkürzung (lit. → lit). Interpunktion im Inneren, Dezimalzahlen, Modellcodes und diakritische Zeichen bleiben erhalten. Speichern und den Feed neu erzeugen.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "SK_QUALITY[ean_checksum]",
+            "label": "Heureka.sk — EAN-13-Prüfziffern prüfen",
+            "type": "switch",
+            "default": false,
+            "meaning": "hq:ean",
+            "quality_extension": true,
+            "text": "Aus behält die bisherige Regel mit 13 numerischen Stellen bei. Ein prüft zusätzlich die EAN-13-Prüfziffer. Ungültige nicht leere Codes werden gemeldet und ihr EAN-Element wird ausgelassen; das Produkt bleibt erhalten. Führende Nullen bleiben erhalten. Keine Prüfziffer wird repariert und Gültigkeit beweist nicht, dass der Code zum Produkt gehört.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "SK_QUALITY[duplicates]",
+            "label": "Heureka.sk — Doppelte Produktnamen erkennen",
+            "type": "switch",
+            "default": false,
+            "meaning": "hq:duplicates",
+            "quality_extension": true,
+            "text": "Ein vergleicht die endgültig ausgegebenen PRODUCTNAME-Werte während einer autorisierten Erzeugung mittels festplattengestützter Sortierung. Meldet Varianten desselben Produkts, unterschiedliche Produkte und unzureichende Namensattribute. Produkte werden nicht entfernt. Aus deaktiviert die Duplikatanalyse; andere aktivierte Qualitätsprüfungen melden weiterhin Probleme.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "SK_QUALITY[product_match]",
+            "label": "Heureka.sk — Optimierten Namen in PRODUCT verwenden",
+            "type": "switch",
+            "default": false,
+            "meaning": "hq:product_match",
+            "quality_extension": true,
+            "text": "Aus wählt die bisherige Quelle für PRODUCT; Ein wählt das optimierte PRODUCTNAME als Quelle. Anschließend werden in beiden Fällen zwingend nur in PRODUCT eindeutige Verzierungen, HTML/Entitäten, überflüssiger Leerraum und XML-Steuerzeichen bereinigt. Diese Bereinigung ändert weder PRODUCTNAME noch gespeicherte Genehmigungen. Unklare technische Symbole bleiben zur Prüfung erhalten; prüfen Sie die Diagnose, wenn das bereinigte PRODUCT nicht mehr das exakte PRODUCTNAME enthält. PARAM kombiniert bestehende Produkteigenschaften und Variantenattribute; bei Namenskonflikten haben Variantenwerte Vorrang. Namensregeln ändern diese Parameter nicht. Speichern und neu erzeugen.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "CZ_QUALITY[policy]",
+            "label": "Heureka.cz — Optimierung der Produktnamen",
+            "type": "select",
+            "default": "legacy",
+            "meaning": "hq:policy",
+            "quality_extension": true,
+            "options": [
+              {
+                "value": "legacy",
+                "label": "Bisheriges Verhalten",
+                "meaning": "hq:legacy",
+                "text": "Behält Herstellerpräfix, Produktnamen und die bisherige Reihenfolge der Kombinationsattribute bei. Dies ist die Standardeinstellung für Kompatibilität; optionale Normalisierung und EAN-Prüfungen bleiben unabhängig.",
+                "text_language": "de"
+              },
+              {
+                "value": "product",
+                "label": "Nur Produktname",
+                "meaning": "hq:product",
+                "text": "Verwendet den lokalisierten Produktnamen mit der bestehenden Herstellerpräfixregel, ohne Attribute anzuhängen. Varianten können dann gleiche Namen haben; aktivieren Sie die Duplikatdiagnose.",
+                "text_language": "de"
+              },
+              {
+                "value": "all",
+                "label": "Produktname und alle Attribute",
+                "meaning": "hq:all",
+                "text": "Hängt alle unterschiedlichen tatsächlichen Attributwerte der Kombination in stabiler Reihenfolge nach Attributgruppen-ID an. Bereits vollständig im Basisnamen enthaltene Werte werden nicht wiederholt. Produkteigenschaften sind keine Kombinationsattribute.",
+                "text_language": "de"
+              },
+              {
+                "value": "selected",
+                "label": "Produktname und ausgewählte Attributgruppen",
+                "meaning": "hq:selected",
+                "text": "Hängt nur die ausgewählten Attributgruppen-IDs in der Sprache dieses Marktes an. Wählen Sie genügend Gruppen zur Unterscheidung der Varianten. Fehlende Quelleigenschaften kann der Generator nicht wiederherstellen.",
+                "text_language": "de"
+              },
+              {
+                "value": "approved",
+                "label": "Meine genehmigten Feednamen verwenden",
+                "meaning": "hq:approved",
+                "text": "Verwendet eine gesondert genehmigte Zuordnung für diesen Shop, Markt, diese Sprache, dieses Produkt und diese Kombination. Fehlende, deaktivierte, nicht genehmigte oder veraltete Zuordnungen verwenden die Ersatzregel. Importierte Namen werden niemals automatisch genehmigt.",
+                "text_language": "de"
+              }
+            ],
+            "text": "Wählen Sie, wie PRODUCTNAME für diesen Markt und seine ausgewählte Sprache aufgebaut wird. Bisheriges Verhalten bewahrt die bisherige Ausgabe. Andere Regeln erfinden niemals Attribute. Zum Anwenden speichern und neu erzeugen.",
+            "text_language": "de"
+          },
+          {
+            "name": "CZ_QUALITY[fallback]",
+            "label": "Heureka.cz — Ersatzregel für Namen",
+            "type": "select",
+            "default": "all",
+            "meaning": "hq:fallback",
+            "quality_extension": true,
+            "options": [
+              {
+                "value": "legacy",
+                "label": "Bisheriges Verhalten",
+                "meaning": "hq:legacy",
+                "text": "Behält Herstellerpräfix, Produktnamen und die bisherige Reihenfolge der Kombinationsattribute bei. Dies ist die Standardeinstellung für Kompatibilität; optionale Normalisierung und EAN-Prüfungen bleiben unabhängig.",
+                "text_language": "de"
+              },
+              {
+                "value": "product",
+                "label": "Nur Produktname",
+                "meaning": "hq:product",
+                "text": "Verwendet den lokalisierten Produktnamen mit der bestehenden Herstellerpräfixregel, ohne Attribute anzuhängen. Varianten können dann gleiche Namen haben; aktivieren Sie die Duplikatdiagnose.",
+                "text_language": "de"
+              },
+              {
+                "value": "all",
+                "label": "Produktname und alle Attribute",
+                "meaning": "hq:all",
+                "text": "Hängt alle unterschiedlichen tatsächlichen Attributwerte der Kombination in stabiler Reihenfolge nach Attributgruppen-ID an. Bereits vollständig im Basisnamen enthaltene Werte werden nicht wiederholt. Produkteigenschaften sind keine Kombinationsattribute.",
+                "text_language": "de"
+              },
+              {
+                "value": "selected",
+                "label": "Produktname und ausgewählte Attributgruppen",
+                "meaning": "hq:selected",
+                "text": "Hängt nur die ausgewählten Attributgruppen-IDs in der Sprache dieses Marktes an. Wählen Sie genügend Gruppen zur Unterscheidung der Varianten. Fehlende Quelleigenschaften kann der Generator nicht wiederherstellen.",
+                "text_language": "de"
+              }
+            ],
+            "text": "Wählen Sie die Standardnamensregel für den Fall, dass kein anwendbarer genehmigter Name vorhanden ist. Der Ersatz verwendet niemals Zuordnungen anderer Shops, Sprachen oder Märkte.",
+            "text_language": "de"
+          },
+          {
+            "name": "CZ_QUALITY[groups]",
+            "label": "Heureka.cz — Ausgewählte Attributgruppen",
+            "type": "select",
+            "default": [],
+            "meaning": "hq:groups",
+            "quality_extension": true,
+            "text": "Wählen Sie eine oder mehrere tatsächliche PrestaShop-Attributgruppen anhand ihrer ID. Bezeichnungen und Werte folgen der ausgewählten Marktsprache. Für Regeln mit ausgewählten Gruppen erforderlich. Gruppen, die Varianten nicht unterscheiden, können doppelte Namen erzeugen.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "CZ_QUALITY[normalize]",
+            "label": "Heureka.cz — Produktnamen im XML normalisieren",
+            "type": "switch",
+            "default": false,
+            "meaning": "hq:normalize",
+            "quality_extension": true,
+            "text": "Aus behält die bisherige Formatierung bei. Ein entfernt ungültige XML-Zeichen und bereinigt Leerraum. Alle abschließenden Leerzeichen, Punkte, Kommas, Semikolons und Doppelpunkte werden entfernt, auch der letzte Punkt einer Abkürzung (lit. → lit). Interpunktion im Inneren, Dezimalzahlen, Modellcodes und diakritische Zeichen bleiben erhalten. Speichern und den Feed neu erzeugen.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "CZ_QUALITY[ean_checksum]",
+            "label": "Heureka.cz — EAN-13-Prüfziffern prüfen",
+            "type": "switch",
+            "default": false,
+            "meaning": "hq:ean",
+            "quality_extension": true,
+            "text": "Aus behält die bisherige Regel mit 13 numerischen Stellen bei. Ein prüft zusätzlich die EAN-13-Prüfziffer. Ungültige nicht leere Codes werden gemeldet und ihr EAN-Element wird ausgelassen; das Produkt bleibt erhalten. Führende Nullen bleiben erhalten. Keine Prüfziffer wird repariert und Gültigkeit beweist nicht, dass der Code zum Produkt gehört.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "CZ_QUALITY[duplicates]",
+            "label": "Heureka.cz — Doppelte Produktnamen erkennen",
+            "type": "switch",
+            "default": false,
+            "meaning": "hq:duplicates",
+            "quality_extension": true,
+            "text": "Ein vergleicht die endgültig ausgegebenen PRODUCTNAME-Werte während einer autorisierten Erzeugung mittels festplattengestützter Sortierung. Meldet Varianten desselben Produkts, unterschiedliche Produkte und unzureichende Namensattribute. Produkte werden nicht entfernt. Aus deaktiviert die Duplikatanalyse; andere aktivierte Qualitätsprüfungen melden weiterhin Probleme.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "CZ_QUALITY[product_match]",
+            "label": "Heureka.cz — Optimierten Namen in PRODUCT verwenden",
+            "type": "switch",
+            "default": false,
+            "meaning": "hq:product_match",
+            "quality_extension": true,
+            "text": "Aus wählt die bisherige Quelle für PRODUCT; Ein wählt das optimierte PRODUCTNAME als Quelle. Anschließend werden in beiden Fällen zwingend nur in PRODUCT eindeutige Verzierungen, HTML/Entitäten, überflüssiger Leerraum und XML-Steuerzeichen bereinigt. Diese Bereinigung ändert weder PRODUCTNAME noch gespeicherte Genehmigungen. Unklare technische Symbole bleiben zur Prüfung erhalten; prüfen Sie die Diagnose, wenn das bereinigte PRODUCT nicht mehr das exakte PRODUCTNAME enthält. PARAM kombiniert bestehende Produkteigenschaften und Variantenattribute; bei Namenskonflikten haben Variantenwerte Vorrang. Namensregeln ändern diese Parameter nicht. Speichern und neu erzeugen.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "SK_CONTENT[fallback_brand]",
+            "label": "Heureka.sk — Marke bei fehlender Katalogmarke",
+            "type": "text",
+            "default": "OEM",
+            "meaning": "content:brand",
+            "content_extension": true,
+            "text": "Die Marke wird nur verwendet, wenn der native Hersteller und eine etwaige geprüfte Feedüberschreibung leer sind. Der Standard OEM ist ein Platzhalter, kein geprüfter Hersteller. Leer lassen, um fehlende Marken beizubehalten. Ändert XML und Namenspräfix, niemals Katalogmarken oder Kategorien. Speichern und neu erzeugen.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "SK_CONTENT[include_without_ean]",
+            "label": "Heureka.sk — Produkte ohne gültige EAN exportieren",
+            "type": "switch",
+            "default": true,
+            "meaning": "content:ean",
+            "content_extension": true,
+            "text": "Ein exportiert geeignete Produkte auch bei fehlender oder ungültiger EAN und lässt das EAN-Element weg. Aus schließt solche Artikel nach Validierung und geprüften Feedüberschreibungen aus; die Ausschluss-CSV enthält den Grund. Standardmäßig ein. EAN niemals erfinden oder von einer anderen Variante kopieren.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "SK_CONTENT[description_source]",
+            "label": "Heureka.sk — Beschreibungsquelle",
+            "type": "select",
+            "default": "smart",
+            "meaning": "content:description",
+            "content_extension": true,
+            "options": [
+              {
+                "value": "short",
+                "label": "Kurzbeschreibung zuerst",
+                "meaning": "content:description",
+                "text": "Wählen Sie Kurztext zuerst, Volltext zuerst oder intelligenten Text. Kurz-/Volltextmodi verwenden die andere native Beschreibung, wenn der bevorzugte Text leer ist. Intelligent verwendet den Volltext, wenn der Kurztext unter dem festgelegten Schwellenwert liegt oder dem Namen entspricht. HTML-Blockgrenzen werden zu Leerzeichen; Skripte, Stile und Tags werden entfernt. Sind beide leer, bleibt der Name Ersatz und dies wird gemeldet.",
+                "text_language": "de"
+              },
+              {
+                "value": "full",
+                "label": "Vollständige Beschreibung zuerst",
+                "meaning": "content:description",
+                "text": "Wählen Sie Kurztext zuerst, Volltext zuerst oder intelligenten Text. Kurz-/Volltextmodi verwenden die andere native Beschreibung, wenn der bevorzugte Text leer ist. Intelligent verwendet den Volltext, wenn der Kurztext unter dem festgelegten Schwellenwert liegt oder dem Namen entspricht. HTML-Blockgrenzen werden zu Leerzeichen; Skripte, Stile und Tags werden entfernt. Sind beide leer, bleibt der Name Ersatz und dies wird gemeldet.",
+                "text_language": "de"
+              },
+              {
+                "value": "smart",
+                "label": "Vollständige Beschreibung bei unzureichendem Kurztext verwenden",
+                "meaning": "content:description",
+                "text": "Wählen Sie Kurztext zuerst, Volltext zuerst oder intelligenten Text. Kurz-/Volltextmodi verwenden die andere native Beschreibung, wenn der bevorzugte Text leer ist. Intelligent verwendet den Volltext, wenn der Kurztext unter dem festgelegten Schwellenwert liegt oder dem Namen entspricht. HTML-Blockgrenzen werden zu Leerzeichen; Skripte, Stile und Tags werden entfernt. Sind beide leer, bleibt der Name Ersatz und dies wird gemeldet.",
+                "text_language": "de"
+              }
+            ],
+            "text": "Wählen Sie Kurztext zuerst, Volltext zuerst oder intelligenten Text. Kurz-/Volltextmodi verwenden die andere native Beschreibung, wenn der bevorzugte Text leer ist. Intelligent verwendet den Volltext, wenn der Kurztext unter dem festgelegten Schwellenwert liegt oder dem Namen entspricht. HTML-Blockgrenzen werden zu Leerzeichen; Skripte, Stile und Tags werden entfernt. Sind beide leer, bleibt der Name Ersatz und dies wird gemeldet.",
+            "text_language": "de"
+          },
+          {
+            "name": "SK_CONTENT[description_min]",
+            "label": "Heureka.sk — Mindestlänge der Beschreibung für Diagnosen",
+            "type": "number",
+            "default": 40,
+            "meaning": "content:minimum",
+            "content_extension": true,
+            "text": "Warnschwelle für Beschreibungen: Standard 40 Zeichen, zulässig 0–1000. Eine mit dem Namen identische oder leere Beschreibung ist ebenfalls unzureichend. Dies ist eine konfigurierbare Qualitätsheuristik, keine allgemeingültige Heureka-Regel. Der separate Ausschlussschalter bestimmt, ob der Artikel ausgelassen wird.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "SK_CONTENT[category_mode]",
+            "label": "Heureka.sk — Kategoriequelle",
+            "type": "select",
+            "default": "legacy",
+            "meaning": "content:category",
+            "content_extension": true,
+            "options": [
+              {
+                "value": "legacy",
+                "label": "Shopkategoriepfad",
+                "meaning": "content:category",
+                "text": "Der Shopkategoriepfad bewahrt die native Hierarchie der Standardkategorie. Die Zuordnung verwendet eine geprüfte Artikelüberschreibung, dann eine zugeordnete Standardkategorie und schließlich eine eindeutige zugeordnete zugewiesene Kategorie. Mehrdeutige oder fehlende Zuordnungen behalten den nativen Pfad und erzeugen Diagnosen. Kategoriebezeichnungen werden niemals zu Herstellern. SK/CZ-Zuordnungen und Sprachen sind getrennt.",
+                "text_language": "de"
+              },
+              {
+                "value": "mapped",
+                "label": "Heureka-Kategoriezuordnung",
+                "meaning": "content:category",
+                "text": "Der Shopkategoriepfad bewahrt die native Hierarchie der Standardkategorie. Die Zuordnung verwendet eine geprüfte Artikelüberschreibung, dann eine zugeordnete Standardkategorie und schließlich eine eindeutige zugeordnete zugewiesene Kategorie. Mehrdeutige oder fehlende Zuordnungen behalten den nativen Pfad und erzeugen Diagnosen. Kategoriebezeichnungen werden niemals zu Herstellern. SK/CZ-Zuordnungen und Sprachen sind getrennt.",
+                "text_language": "de"
+              }
+            ],
+            "text": "Der Shopkategoriepfad bewahrt die native Hierarchie der Standardkategorie. Die Zuordnung verwendet eine geprüfte Artikelüberschreibung, dann eine zugeordnete Standardkategorie und schließlich eine eindeutige zugeordnete zugewiesene Kategorie. Mehrdeutige oder fehlende Zuordnungen behalten den nativen Pfad und erzeugen Diagnosen. Kategoriebezeichnungen werden niemals zu Herstellern. SK/CZ-Zuordnungen und Sprachen sind getrennt.",
+            "text_language": "de"
+          },
+          {
+            "name": "SK_CONTENT[exclude_missing_category]",
+            "label": "Heureka.sk — Produkte ohne Kategorie ausschließen",
+            "type": "switch",
+            "default": false,
+            "meaning": "content:exclusions",
+            "content_extension": true,
+            "text": "Alle Ausschlussschalter sind standardmäßig aus. Der Schalter für fehlende Kategorien schließt nur leere Kategoriepfade aus, nicht jede nicht zugeordnete oder einstufige Kategorie. Der Beschreibungsschalter folgt der eingestellten Diagnoseschwelle. Der Schalter für fehlende Marken greift nach dem OEM-/eigenen Ersatzwert. Ausschlüsse betreffen nur diesen Feed, niemals die Produktaktivität im Shop. Speichern, neu erzeugen und Ausschluss-CSV herunterladen.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "SK_CONTENT[exclude_bad_description]",
+            "label": "Heureka.sk — Produkte mit unzureichender Beschreibung ausschließen",
+            "type": "switch",
+            "default": false,
+            "meaning": "content:exclusions",
+            "content_extension": true,
+            "text": "Alle Ausschlussschalter sind standardmäßig aus. Der Schalter für fehlende Kategorien schließt nur leere Kategoriepfade aus, nicht jede nicht zugeordnete oder einstufige Kategorie. Der Beschreibungsschalter folgt der eingestellten Diagnoseschwelle. Der Schalter für fehlende Marken greift nach dem OEM-/eigenen Ersatzwert. Ausschlüsse betreffen nur diesen Feed, niemals die Produktaktivität im Shop. Speichern, neu erzeugen und Ausschluss-CSV herunterladen.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "SK_CONTENT[exclude_missing_brand]",
+            "label": "Heureka.sk — Produkte ohne Marke ausschließen",
+            "type": "switch",
+            "default": false,
+            "meaning": "content:exclusions",
+            "content_extension": true,
+            "text": "Alle Ausschlussschalter sind standardmäßig aus. Der Schalter für fehlende Kategorien schließt nur leere Kategoriepfade aus, nicht jede nicht zugeordnete oder einstufige Kategorie. Der Beschreibungsschalter folgt der eingestellten Diagnoseschwelle. Der Schalter für fehlende Marken greift nach dem OEM-/eigenen Ersatzwert. Ausschlüsse betreffen nur diesen Feed, niemals die Produktaktivität im Shop. Speichern, neu erzeugen und Ausschluss-CSV herunterladen.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "CZ_CONTENT[fallback_brand]",
+            "label": "Heureka.cz — Marke bei fehlender Katalogmarke",
+            "type": "text",
+            "default": "OEM",
+            "meaning": "content:brand",
+            "content_extension": true,
+            "text": "Die Marke wird nur verwendet, wenn der native Hersteller und eine etwaige geprüfte Feedüberschreibung leer sind. Der Standard OEM ist ein Platzhalter, kein geprüfter Hersteller. Leer lassen, um fehlende Marken beizubehalten. Ändert XML und Namenspräfix, niemals Katalogmarken oder Kategorien. Speichern und neu erzeugen.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "CZ_CONTENT[include_without_ean]",
+            "label": "Heureka.cz — Produkte ohne gültige EAN exportieren",
+            "type": "switch",
+            "default": true,
+            "meaning": "content:ean",
+            "content_extension": true,
+            "text": "Ein exportiert geeignete Produkte auch bei fehlender oder ungültiger EAN und lässt das EAN-Element weg. Aus schließt solche Artikel nach Validierung und geprüften Feedüberschreibungen aus; die Ausschluss-CSV enthält den Grund. Standardmäßig ein. EAN niemals erfinden oder von einer anderen Variante kopieren.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "CZ_CONTENT[description_source]",
+            "label": "Heureka.cz — Beschreibungsquelle",
+            "type": "select",
+            "default": "smart",
+            "meaning": "content:description",
+            "content_extension": true,
+            "options": [
+              {
+                "value": "short",
+                "label": "Kurzbeschreibung zuerst",
+                "meaning": "content:description",
+                "text": "Wählen Sie Kurztext zuerst, Volltext zuerst oder intelligenten Text. Kurz-/Volltextmodi verwenden die andere native Beschreibung, wenn der bevorzugte Text leer ist. Intelligent verwendet den Volltext, wenn der Kurztext unter dem festgelegten Schwellenwert liegt oder dem Namen entspricht. HTML-Blockgrenzen werden zu Leerzeichen; Skripte, Stile und Tags werden entfernt. Sind beide leer, bleibt der Name Ersatz und dies wird gemeldet.",
+                "text_language": "de"
+              },
+              {
+                "value": "full",
+                "label": "Vollständige Beschreibung zuerst",
+                "meaning": "content:description",
+                "text": "Wählen Sie Kurztext zuerst, Volltext zuerst oder intelligenten Text. Kurz-/Volltextmodi verwenden die andere native Beschreibung, wenn der bevorzugte Text leer ist. Intelligent verwendet den Volltext, wenn der Kurztext unter dem festgelegten Schwellenwert liegt oder dem Namen entspricht. HTML-Blockgrenzen werden zu Leerzeichen; Skripte, Stile und Tags werden entfernt. Sind beide leer, bleibt der Name Ersatz und dies wird gemeldet.",
+                "text_language": "de"
+              },
+              {
+                "value": "smart",
+                "label": "Vollständige Beschreibung bei unzureichendem Kurztext verwenden",
+                "meaning": "content:description",
+                "text": "Wählen Sie Kurztext zuerst, Volltext zuerst oder intelligenten Text. Kurz-/Volltextmodi verwenden die andere native Beschreibung, wenn der bevorzugte Text leer ist. Intelligent verwendet den Volltext, wenn der Kurztext unter dem festgelegten Schwellenwert liegt oder dem Namen entspricht. HTML-Blockgrenzen werden zu Leerzeichen; Skripte, Stile und Tags werden entfernt. Sind beide leer, bleibt der Name Ersatz und dies wird gemeldet.",
+                "text_language": "de"
+              }
+            ],
+            "text": "Wählen Sie Kurztext zuerst, Volltext zuerst oder intelligenten Text. Kurz-/Volltextmodi verwenden die andere native Beschreibung, wenn der bevorzugte Text leer ist. Intelligent verwendet den Volltext, wenn der Kurztext unter dem festgelegten Schwellenwert liegt oder dem Namen entspricht. HTML-Blockgrenzen werden zu Leerzeichen; Skripte, Stile und Tags werden entfernt. Sind beide leer, bleibt der Name Ersatz und dies wird gemeldet.",
+            "text_language": "de"
+          },
+          {
+            "name": "CZ_CONTENT[description_min]",
+            "label": "Heureka.cz — Mindestlänge der Beschreibung für Diagnosen",
+            "type": "number",
+            "default": 40,
+            "meaning": "content:minimum",
+            "content_extension": true,
+            "text": "Warnschwelle für Beschreibungen: Standard 40 Zeichen, zulässig 0–1000. Eine mit dem Namen identische oder leere Beschreibung ist ebenfalls unzureichend. Dies ist eine konfigurierbare Qualitätsheuristik, keine allgemeingültige Heureka-Regel. Der separate Ausschlussschalter bestimmt, ob der Artikel ausgelassen wird.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "CZ_CONTENT[category_mode]",
+            "label": "Heureka.cz — Kategoriequelle",
+            "type": "select",
+            "default": "legacy",
+            "meaning": "content:category",
+            "content_extension": true,
+            "options": [
+              {
+                "value": "legacy",
+                "label": "Shopkategoriepfad",
+                "meaning": "content:category",
+                "text": "Der Shopkategoriepfad bewahrt die native Hierarchie der Standardkategorie. Die Zuordnung verwendet eine geprüfte Artikelüberschreibung, dann eine zugeordnete Standardkategorie und schließlich eine eindeutige zugeordnete zugewiesene Kategorie. Mehrdeutige oder fehlende Zuordnungen behalten den nativen Pfad und erzeugen Diagnosen. Kategoriebezeichnungen werden niemals zu Herstellern. SK/CZ-Zuordnungen und Sprachen sind getrennt.",
+                "text_language": "de"
+              },
+              {
+                "value": "mapped",
+                "label": "Heureka-Kategoriezuordnung",
+                "meaning": "content:category",
+                "text": "Der Shopkategoriepfad bewahrt die native Hierarchie der Standardkategorie. Die Zuordnung verwendet eine geprüfte Artikelüberschreibung, dann eine zugeordnete Standardkategorie und schließlich eine eindeutige zugeordnete zugewiesene Kategorie. Mehrdeutige oder fehlende Zuordnungen behalten den nativen Pfad und erzeugen Diagnosen. Kategoriebezeichnungen werden niemals zu Herstellern. SK/CZ-Zuordnungen und Sprachen sind getrennt.",
+                "text_language": "de"
+              }
+            ],
+            "text": "Der Shopkategoriepfad bewahrt die native Hierarchie der Standardkategorie. Die Zuordnung verwendet eine geprüfte Artikelüberschreibung, dann eine zugeordnete Standardkategorie und schließlich eine eindeutige zugeordnete zugewiesene Kategorie. Mehrdeutige oder fehlende Zuordnungen behalten den nativen Pfad und erzeugen Diagnosen. Kategoriebezeichnungen werden niemals zu Herstellern. SK/CZ-Zuordnungen und Sprachen sind getrennt.",
+            "text_language": "de"
+          },
+          {
+            "name": "CZ_CONTENT[exclude_missing_category]",
+            "label": "Heureka.cz — Produkte ohne Kategorie ausschließen",
+            "type": "switch",
+            "default": false,
+            "meaning": "content:exclusions",
+            "content_extension": true,
+            "text": "Alle Ausschlussschalter sind standardmäßig aus. Der Schalter für fehlende Kategorien schließt nur leere Kategoriepfade aus, nicht jede nicht zugeordnete oder einstufige Kategorie. Der Beschreibungsschalter folgt der eingestellten Diagnoseschwelle. Der Schalter für fehlende Marken greift nach dem OEM-/eigenen Ersatzwert. Ausschlüsse betreffen nur diesen Feed, niemals die Produktaktivität im Shop. Speichern, neu erzeugen und Ausschluss-CSV herunterladen.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "CZ_CONTENT[exclude_bad_description]",
+            "label": "Heureka.cz — Produkte mit unzureichender Beschreibung ausschließen",
+            "type": "switch",
+            "default": false,
+            "meaning": "content:exclusions",
+            "content_extension": true,
+            "text": "Alle Ausschlussschalter sind standardmäßig aus. Der Schalter für fehlende Kategorien schließt nur leere Kategoriepfade aus, nicht jede nicht zugeordnete oder einstufige Kategorie. Der Beschreibungsschalter folgt der eingestellten Diagnoseschwelle. Der Schalter für fehlende Marken greift nach dem OEM-/eigenen Ersatzwert. Ausschlüsse betreffen nur diesen Feed, niemals die Produktaktivität im Shop. Speichern, neu erzeugen und Ausschluss-CSV herunterladen.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "CZ_CONTENT[exclude_missing_brand]",
+            "label": "Heureka.cz — Produkte ohne Marke ausschließen",
+            "type": "switch",
+            "default": false,
+            "meaning": "content:exclusions",
+            "content_extension": true,
+            "text": "Alle Ausschlussschalter sind standardmäßig aus. Der Schalter für fehlende Kategorien schließt nur leere Kategoriepfade aus, nicht jede nicht zugeordnete oder einstufige Kategorie. Der Beschreibungsschalter folgt der eingestellten Diagnoseschwelle. Der Schalter für fehlende Marken greift nach dem OEM-/eigenen Ersatzwert. Ausschlüsse betreffen nur diesen Feed, niemals die Produktaktivität im Shop. Speichern, neu erzeugen und Ausschluss-CSV herunterladen.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "SK_SHIPPING[enabled]",
+            "label": "Heureka.sk — Versandpreise exportieren",
+            "type": "switch",
+            "default": false,
+            "meaning": "shipping:enabled",
+            "shipping_extension": true,
+            "text": "Aktivieren Sie den DELIVERY-Preisexport für diesen Markt, nachdem mindestens ein Shopversanddienst einem offiziellen Heureka-Code zugeordnet wurde. Standardmäßig aus. Preise werden nach den nativen PrestaShop-Versandregeln in EUR für SK oder CZK für CZ berechnet. Speichern und neu erzeugen; DELIVERY ersetzt die in der Heureka-Verwaltung konfigurierten Versandpreise.\n\nNative Berechnungen berücksichtigen Gewichts-/Preisbereiche der Versanddienste, Freiversandgrenzen, Bearbeitungsgebühren, Produktversandzuschläge, Währungsumrechnung und Steuerregeln. Ein temporärer anonymer Warenkorb wird verwendet, ohne Warenkorb oder Bestellung zu speichern; Kundengutscheine sind ausgeschlossen. Das Ziel ist das Marktland ohne Bundesland/Postleitzahl. Externe Versandmodule werden über die native Berechnungs-API abgefragt; nicht verfügbare/ungültige Preise werden ausgelassen und in der privaten Diagnose-CSV erfasst. Prüfen Sie vor Aktivierung des Exports postleitzahl-/bundeslandabhängige Tarife, externe Module, Mindestmengen, Steuern und kostenlosen Versand anhand der Kasse.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "SK_SHIPPING[carriers][reference][code]",
+            "label": "Heureka.sk — Heureka-Versanddienstcode",
+            "type": "select",
+            "default": "",
+            "meaning": "shipping:mapping",
+            "shipping_extension": true,
+            "options": [
+              {
+                "value": "",
+                "label": "Diesen Versanddienst nicht exportieren",
+                "meaning": "shipping:mapping",
+                "text": "Wählen Sie für jeden aktiven Shopversanddienst die richtige offizielle Heureka-DELIVERY_ID; ohne Zuordnung wird er ausgelassen. Referenzen bleiben stabil, wenn PrestaShop eine neue Versanddienstversion erstellt. Das gewählte Marktland, die anonyme Kundengruppe, Produkt-Versanddienstbeschränkungen, Abmessungen, Variantengewicht und Mindestbestellmenge bestimmen die Zulässigkeit. Teilen mehrere Dienste einen Code, werden die niedrigsten verfügbaren Gesamtpreise für Vorauszahlung und Nachnahme einmal exportiert. Ordnen Sie nur Dienste zu, die tatsächlich im gesamten Zielland verfügbar sind; keine Zuordnung wird geraten.",
+                "text_language": "de"
+              }
+            ],
+            "text": "Wählen Sie für jeden aktiven Shopversanddienst die richtige offizielle Heureka-DELIVERY_ID; ohne Zuordnung wird er ausgelassen. Referenzen bleiben stabil, wenn PrestaShop eine neue Versanddienstversion erstellt. Das gewählte Marktland, die anonyme Kundengruppe, Produkt-Versanddienstbeschränkungen, Abmessungen, Variantengewicht und Mindestbestellmenge bestimmen die Zulässigkeit. Teilen mehrere Dienste einen Code, werden die niedrigsten verfügbaren Gesamtpreise für Vorauszahlung und Nachnahme einmal exportiert. Ordnen Sie nur Dienste zu, die tatsächlich im gesamten Zielland verfügbar sind; keine Zuordnung wird geraten.",
+            "text_language": "de"
+          },
+          {
+            "name": "SK_SHIPPING[carriers][reference][cod]",
+            "label": "Heureka.sk — Nachnahmezuschlag einschließlich Steuern",
+            "type": "text",
+            "default": "",
+            "meaning": "shipping:cod",
+            "shipping_extension": true,
+            "text": "Optionaler geprüfter Nachnahmezuschlag einschließlich zutreffender Steuern in der Marktwährung. Leer bedeutet Nachnahme nicht verfügbar und lässt DELIVERY_PRICE_COD weg. Null wiederholt den vorausbezahlten Versandpreis. Geben Sie nur den Zuschlag ein, nicht die Gesamtsumme; das Modul addiert die nativen Versandkosten. Nicht negative Werte bis 999999.99 mit höchstens zwei Dezimalstellen; Komma wird akzeptiert. Gebühren von Zahlungsmodulen haben keine universelle PrestaShop-API. Prüfen Sie den Wert daher anhand der Kasse und aktualisieren Sie ihn bei Änderungen der Zahlungsregeln.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "CZ_SHIPPING[enabled]",
+            "label": "Heureka.cz — Versandpreise exportieren",
+            "type": "switch",
+            "default": false,
+            "meaning": "shipping:enabled",
+            "shipping_extension": true,
+            "text": "Aktivieren Sie den DELIVERY-Preisexport für diesen Markt, nachdem mindestens ein Shopversanddienst einem offiziellen Heureka-Code zugeordnet wurde. Standardmäßig aus. Preise werden nach den nativen PrestaShop-Versandregeln in EUR für SK oder CZK für CZ berechnet. Speichern und neu erzeugen; DELIVERY ersetzt die in der Heureka-Verwaltung konfigurierten Versandpreise.\n\nNative Berechnungen berücksichtigen Gewichts-/Preisbereiche der Versanddienste, Freiversandgrenzen, Bearbeitungsgebühren, Produktversandzuschläge, Währungsumrechnung und Steuerregeln. Ein temporärer anonymer Warenkorb wird verwendet, ohne Warenkorb oder Bestellung zu speichern; Kundengutscheine sind ausgeschlossen. Das Ziel ist das Marktland ohne Bundesland/Postleitzahl. Externe Versandmodule werden über die native Berechnungs-API abgefragt; nicht verfügbare/ungültige Preise werden ausgelassen und in der privaten Diagnose-CSV erfasst. Prüfen Sie vor Aktivierung des Exports postleitzahl-/bundeslandabhängige Tarife, externe Module, Mindestmengen, Steuern und kostenlosen Versand anhand der Kasse.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "CZ_SHIPPING[carriers][reference][code]",
+            "label": "Heureka.cz — Heureka-Versanddienstcode",
+            "type": "select",
+            "default": "",
+            "meaning": "shipping:mapping",
+            "shipping_extension": true,
+            "options": [
+              {
+                "value": "",
+                "label": "Diesen Versanddienst nicht exportieren",
+                "meaning": "shipping:mapping",
+                "text": "Wählen Sie für jeden aktiven Shopversanddienst die richtige offizielle Heureka-DELIVERY_ID; ohne Zuordnung wird er ausgelassen. Referenzen bleiben stabil, wenn PrestaShop eine neue Versanddienstversion erstellt. Das gewählte Marktland, die anonyme Kundengruppe, Produkt-Versanddienstbeschränkungen, Abmessungen, Variantengewicht und Mindestbestellmenge bestimmen die Zulässigkeit. Teilen mehrere Dienste einen Code, werden die niedrigsten verfügbaren Gesamtpreise für Vorauszahlung und Nachnahme einmal exportiert. Ordnen Sie nur Dienste zu, die tatsächlich im gesamten Zielland verfügbar sind; keine Zuordnung wird geraten.",
+                "text_language": "de"
+              }
+            ],
+            "text": "Wählen Sie für jeden aktiven Shopversanddienst die richtige offizielle Heureka-DELIVERY_ID; ohne Zuordnung wird er ausgelassen. Referenzen bleiben stabil, wenn PrestaShop eine neue Versanddienstversion erstellt. Das gewählte Marktland, die anonyme Kundengruppe, Produkt-Versanddienstbeschränkungen, Abmessungen, Variantengewicht und Mindestbestellmenge bestimmen die Zulässigkeit. Teilen mehrere Dienste einen Code, werden die niedrigsten verfügbaren Gesamtpreise für Vorauszahlung und Nachnahme einmal exportiert. Ordnen Sie nur Dienste zu, die tatsächlich im gesamten Zielland verfügbar sind; keine Zuordnung wird geraten.",
+            "text_language": "de"
+          },
+          {
+            "name": "CZ_SHIPPING[carriers][reference][cod]",
+            "label": "Heureka.cz — Nachnahmezuschlag einschließlich Steuern",
+            "type": "text",
+            "default": "",
+            "meaning": "shipping:cod",
+            "shipping_extension": true,
+            "text": "Optionaler geprüfter Nachnahmezuschlag einschließlich zutreffender Steuern in der Marktwährung. Leer bedeutet Nachnahme nicht verfügbar und lässt DELIVERY_PRICE_COD weg. Null wiederholt den vorausbezahlten Versandpreis. Geben Sie nur den Zuschlag ein, nicht die Gesamtsumme; das Modul addiert die nativen Versandkosten. Nicht negative Werte bis 999999.99 mit höchstens zwei Dezimalstellen; Komma wird akzeptiert. Gebühren von Zahlungsmodulen haben keine universelle PrestaShop-API. Prüfen Sie den Wert daher anhand der Kasse und aktualisieren Sie ihn bei Änderungen der Zahlungsregeln.",
+            "text_language": "de",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "export",
+        "title": "Export und Speicher",
+        "fields": [
+          {
+            "name": "EXPORT_DIR",
+            "label": "XML-Exportverzeichnis",
+            "type": "text",
+            "default": "jooimxml/jooim_heureka_xmlfeed",
+            "meaning": "field:EXPORT_DIR",
+            "text": "Relatives Exportverzeichnis unter dem Shopstamm, ohne weiteren Modulunterordner. Dies ist der Speicherort, nicht die öffentliche URL. Kopieren Sie die vollständige öffentliche SK-/CZ-URL mit ihrem Kopiersymbol. Die öffentliche URL liefert die letzte gültige Momentaufnahme aus und löst niemals eine Erzeugung aus.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "generateHeureka",
+            "label": "Feed erzeugen",
+            "type": "action",
+            "default": null,
+            "meaning": "field:generateHeureka",
+            "text": "Wählen Sie SK, CZ oder beide aktivierten Märkte. Erzeugen Sie nach dem Speichern der Einstellungen. Eine fehlgeschlagene Erzeugung erhält die letzte gültige Datei; prüfen Sie Status und Zeitpunkt der Erzeugung, bevor Sie die URL bei Heureka einreichen.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "quality_market",
+            "label": "Markt",
+            "type": "select",
+            "default": null,
+            "meaning": "hq:market",
+            "quality_extension": true,
+            "options": [
+              {
+                "value": "sk",
+                "label": "Heureka.sk",
+                "meaning": "hq:market",
+                "text": "Wählen Sie einen aktivierten Markt. Die Zuordnungssprache ist die gespeicherte Sprache dieses Marktes; der Shop ergibt sich aus dem ausgewählten Backoffice-Kontext. Einstellungen müssen vor Vorschau, Import oder Erzeugung gespeichert werden.",
+                "text_language": "de"
+              },
+              {
+                "value": "cz",
+                "label": "Heureka.cz",
+                "meaning": "hq:market",
+                "text": "Wählen Sie einen aktivierten Markt. Die Zuordnungssprache ist die gespeicherte Sprache dieses Marktes; der Shop ergibt sich aus dem ausgewählten Backoffice-Kontext. Einstellungen müssen vor Vorschau, Import oder Erzeugung gespeichert werden.",
+                "text_language": "de"
+              }
+            ],
+            "text": "Wählen Sie einen aktivierten Markt. Die Zuordnungssprache ist die gespeicherte Sprache dieses Marktes; der Shop ergibt sich aus dem ausgewählten Backoffice-Kontext. Einstellungen müssen vor Vorschau, Import oder Erzeugung gespeichert werden.",
+            "text_language": "de"
+          },
+          {
+            "name": "quality_product",
+            "label": "Produkt-ID",
+            "type": "text",
+            "default": "",
+            "meaning": "hq:identity",
+            "quality_extension": true,
+            "text": "Geben Sie die nativen Produkt- und Kombinations-IDs ein. Verwenden Sie die Kombinations-ID null nur für ein einfaches Produkt. Produkt und Kombination müssen zum ausgewählten Shop gehören. Katalogeinträge werden nicht verändert.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "quality_attribute",
+            "label": "Kombinations-ID (null für ein einfaches Produkt)",
+            "type": "text",
+            "default": "0",
+            "meaning": "hq:identity",
+            "quality_extension": true,
+            "text": "Geben Sie die nativen Produkt- und Kombinations-IDs ein. Verwenden Sie die Kombinations-ID null nur für ein einfaches Produkt. Produkt und Kombination müssen zum ausgewählten Shop gehören. Katalogeinträge werden nicht verändert.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "quality_name",
+            "label": "Nur im Feed verwendeter Name",
+            "type": "text",
+            "default": "",
+            "meaning": "content:names",
+            "quality_extension": true,
+            "text": "Optionale eigene Namen gelten nur für XML, niemals für den Produktnamen im Shop. Entwurf speichern, Vorschau prüfen, genehmigen und für den Markt Meine genehmigten Feednamen verwenden wählen; nicht genehmigte oder veraltete Namen verwenden den konfigurierten Ersatz. Diesen eingeklappten Bereich überspringen, wenn normale Katalognamen ausreichen. Mit dem bestehenden PRODUCT-Synchronisierungsschalter beide XML-Namensfelder aktualisieren.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "qualityAction:preview",
+            "label": "Produktnamen in Vorschau anzeigen",
+            "type": "action",
+            "default": null,
+            "meaning": "hq:preview",
+            "quality_extension": true,
+            "text": "Zeigt die gespeicherte Namensregel für ein berechtigtes Produkt oder eine Kombination in der Vorschau, ohne XML zu veröffentlichen. Ein eingegebener Namensvorschlag wird separat angezeigt. Speichern Sie zuerst die Einstellungen. Durch aktuelle Bestands-, Preis- oder Bildregeln ausgeschlossene Produkte erscheinen nicht in dieser Vorschau.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "qualityAction:save",
+            "label": "Namensentwurf speichern",
+            "type": "action",
+            "default": null,
+            "meaning": "hq:save",
+            "quality_extension": true,
+            "text": "Speichert oder ersetzt einen Namensvorschlag für die eingegebene Identität. Eine bestehende Genehmigung wird entfernt. Prüfen Sie die Zuordnung, genehmigen Sie sie ausdrücklich und erzeugen Sie den Feed erneut. Produktnamen in PrestaShop werden nicht überschrieben.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "qualityAction:list",
+            "label": "Gespeicherte Feednamen anzeigen",
+            "type": "action",
+            "default": null,
+            "meaning": "hq:list",
+            "quality_extension": true,
+            "text": "Zeigt höchstens 100 Zuordnungen für den ausgewählten Markt und die Sprache. Verwenden Sie den vollständigen CSV-Export zur Sicherung. Zum Bearbeiten eines Namens Produkt- und Kombinations-IDs sowie den neuen Text eingeben und als Vorschlag speichern.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "qualityAction:approve",
+            "label": "Genehmigen",
+            "type": "action",
+            "default": null,
+            "meaning": "hq:approve",
+            "quality_extension": true,
+            "text": "Genehmigen Sie den gespeicherten Vorschlag erst nach Abgleich des Namens mit dem tatsächlichen Produkt. Die Katalogidentität wird erneut geprüft; veraltete Zuordnungen müssen erneut als Vorschläge gespeichert werden. Die Genehmigung ändert den Feed-Fingerabdruck und erfordert eine Neuerzeugung.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "qualityAction:disable",
+            "label": "Deaktivieren",
+            "type": "action",
+            "default": null,
+            "meaning": "hq:disable",
+            "quality_extension": true,
+            "text": "Deaktivieren Sie die gespeicherte Überschreibung oder entfernen Sie ihre Zuordnung, um nach erneuter Erzeugung die konfigurierte Ersatzregel wiederherzustellen. Das Entfernen löscht nur moduleigene Zuordnungsdaten; das Produkt und frühere private Momentaufnahmen bleiben erhalten.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "qualityAction:delete",
+            "label": "Zuordnung entfernen",
+            "type": "action",
+            "default": null,
+            "meaning": "hq:disable",
+            "quality_extension": true,
+            "text": "Deaktivieren Sie die gespeicherte Überschreibung oder entfernen Sie ihre Zuordnung, um nach erneuter Erzeugung die konfigurierte Ersatzregel wiederherzustellen. Das Entfernen löscht nur moduleigene Zuordnungsdaten; das Produkt und frühere private Momentaufnahmen bleiben erhalten.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "qualityAction:export",
+            "label": "Zuordnungen als CSV exportieren",
+            "type": "action",
+            "default": null,
+            "meaning": "hq:export",
+            "quality_extension": true,
+            "text": "Lädt Zuordnungen für den ausgewählten Shop, Markt und die Sprache als UTF-8-CSV herunter. Präfixe von Tabellenformeln werden neutralisiert; die Spalte name_encoding bewahrt Namen beim erneuten Import dieser Sicherung exakt. Importe stellen Vorschläge wieder her, niemals Genehmigungen. Entfernen oder bearbeiten Sie die Spalte name_encoding beim Wiederherstellen einer Sicherung nicht.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "qualityAction:report",
+            "label": "Diagnose-CSV exportieren",
+            "type": "action",
+            "default": null,
+            "meaning": "hq:report",
+            "quality_extension": true,
+            "text": "Lädt die private Diagnose-CSV der letzten erfolgreich veröffentlichten Momentaufnahme herunter, nicht die eines unfertigen Versuchs. Sie enthält Katalogidentitäten, endgültige Namen und technische Ursachencodes. Berichte sind nur für autorisierte Modulbearbeiter verfügbar; alte Dateien werden bei erfolgreicher Erzeugung nach einem Tag Schonfrist bereinigt.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "quality_delimiter",
+            "label": "CSV-Trennzeichen",
+            "type": "select",
+            "default": ",",
+            "meaning": "hq:delimiter",
+            "quality_extension": true,
+            "options": [
+              {
+                "value": ",",
+                "label": ",",
+                "meaning": "hq:delimiter",
+                "text": "Wählen Sie ausdrücklich Komma, Semikolon oder Tabulator passend zur hochgeladenen UTF-8-CSV. UTF-8-BOM wird akzeptiert. Pflichtspalten: id_product,id_product_attribute,id_shop,id_lang,market,override_name. Optionale Spalten sind reference, combination_reference, ean, approval_status und name_encoding. Namen werden immer als nicht genehmigte Vorschläge importiert.",
+                "text_language": "de"
+              },
+              {
+                "value": ";",
+                "label": ";",
+                "meaning": "hq:delimiter",
+                "text": "Wählen Sie ausdrücklich Komma, Semikolon oder Tabulator passend zur hochgeladenen UTF-8-CSV. UTF-8-BOM wird akzeptiert. Pflichtspalten: id_product,id_product_attribute,id_shop,id_lang,market,override_name. Optionale Spalten sind reference, combination_reference, ean, approval_status und name_encoding. Namen werden immer als nicht genehmigte Vorschläge importiert.",
+                "text_language": "de"
+              },
+              {
+                "value": "tab",
+                "label": "TAB",
+                "meaning": "hq:delimiter",
+                "text": "Wählen Sie ausdrücklich Komma, Semikolon oder Tabulator passend zur hochgeladenen UTF-8-CSV. UTF-8-BOM wird akzeptiert. Pflichtspalten: id_product,id_product_attribute,id_shop,id_lang,market,override_name. Optionale Spalten sind reference, combination_reference, ean, approval_status und name_encoding. Namen werden immer als nicht genehmigte Vorschläge importiert.",
+                "text_language": "de"
+              }
+            ],
+            "text": "Wählen Sie ausdrücklich Komma, Semikolon oder Tabulator passend zur hochgeladenen UTF-8-CSV. UTF-8-BOM wird akzeptiert. Pflichtspalten: id_product,id_product_attribute,id_shop,id_lang,market,override_name. Optionale Spalten sind reference, combination_reference, ean, approval_status und name_encoding. Namen werden immer als nicht genehmigte Vorschläge importiert.",
+            "text_language": "de"
+          },
+          {
+            "name": "quality_csv",
+            "label": "Zuordnungen mit Vorschau importieren",
+            "type": "file",
+            "default": "",
+            "meaning": "hq:import_preview",
+            "quality_extension": true,
+            "text": "Laden Sie eine universelle Zuordnungs-CSV hoch. Die Vorschau meldet jede Zeile, fehlende Identitäten, Duplikate, ungültige Namen und Shop- oder Sprachabweichungen. Noch werden keine Zuordnungen geändert. Alle Zeilen müssen bestehen, bevor die Bestätigungsschaltfläche erscheint.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "qualityAction:import_preview",
+            "label": "CSV-Importvorschau anzeigen",
+            "type": "action",
+            "default": null,
+            "meaning": "hq:import_preview",
+            "quality_extension": true,
+            "text": "Laden Sie eine universelle Zuordnungs-CSV hoch. Die Vorschau meldet jede Zeile, fehlende Identitäten, Duplikate, ungültige Namen und Shop- oder Sprachabweichungen. Noch werden keine Zuordnungen geändert. Alle Zeilen müssen bestehen, bevor die Bestätigungsschaltfläche erscheint.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "qualityAction:import_commit",
+            "label": "Vorschläge importieren",
+            "type": "action",
+            "default": null,
+            "meaning": "hq:import_commit",
+            "quality_extension": true,
+            "text": "Importiert die angezeigten Zeilen ausschließlich als Vorschläge. Die signierte Vorschau läuft nach 15 Minuten ab und wird nach Änderungen der Zuordnungsrevisionen oder Katalogidentitäten abgelehnt. Der gesamte Stapel ist transaktional; nach einem Fehler erneut eine Vorschau erstellen.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "QUALITY_CSV_MAX_ROWS",
+            "label": "Maximale CSV-Zeilenanzahl",
+            "type": "number",
+            "default": 500,
+            "meaning": "hq:rows",
+            "quality_extension": true,
+            "text": "Maximale CSV-Importzeilen: Standard 500; zulässig 1–5000. Die Kopfzeile zählt nicht mit. Größere Dateien werden abgelehnt und nicht teilweise importiert. Speichern Sie dieses Limit vor dem Hochladen.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "QUALITY_CSV_MAX_BYTES",
+            "label": "Maximale CSV-Größe in Bytes",
+            "type": "number",
+            "default": 2097152,
+            "meaning": "hq:bytes",
+            "quality_extension": true,
+            "text": "Maximale CSV-Uploadgröße in Bytes: Standard 2097152 (2 MiB); zulässig 1024–10485760. Die Upload- und POST-Limits des Servers gelten ebenfalls. Speichern Sie dieses Limit vor dem Hochladen.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "content_category_sk",
+            "label": "Shopkategorie",
+            "type": "text",
+            "default": "",
+            "meaning": "content:mapping",
+            "content_extension": true,
+            "text": "Wählen Sie eine native Shopkategorie, geben oder suchen Sie einen offiziellen Heureka-Pfad und speichern oder entfernen Sie ausdrücklich dessen Zuordnung für den gewählten Markt. Der mitgelieferte offizielle SK/CZ-Baum hat den Stand 2026-11-11. Zur Laufzeit werden keine beliebigen URLs abgerufen. Das Aktivieren der Zuordnung unter Produkte erfolgt getrennt vom Speichern einer Zuordnung. Nach Änderung der Marktsprache Zuordnungen in dieser Sprache erneut speichern.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "content_path_sk",
+            "label": "Heureka-Kategoriepfad",
+            "type": "text",
+            "default": "",
+            "meaning": "content:mapping",
+            "content_extension": true,
+            "text": "Wählen Sie eine native Shopkategorie, geben oder suchen Sie einen offiziellen Heureka-Pfad und speichern oder entfernen Sie ausdrücklich dessen Zuordnung für den gewählten Markt. Der mitgelieferte offizielle SK/CZ-Baum hat den Stand 2026-11-11. Zur Laufzeit werden keine beliebigen URLs abgerufen. Das Aktivieren der Zuordnung unter Produkte erfolgt getrennt vom Speichern einer Zuordnung. Nach Änderung der Marktsprache Zuordnungen in dieser Sprache erneut speichern.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "qualityAction:content:sk:category_save",
+            "label": "Kategoriezuordnung speichern",
+            "type": "action",
+            "default": null,
+            "meaning": "content:mapping",
+            "content_extension": true,
+            "text": "Wählen Sie eine native Shopkategorie, geben oder suchen Sie einen offiziellen Heureka-Pfad und speichern oder entfernen Sie ausdrücklich dessen Zuordnung für den gewählten Markt. Der mitgelieferte offizielle SK/CZ-Baum hat den Stand 2026-11-11. Zur Laufzeit werden keine beliebigen URLs abgerufen. Das Aktivieren der Zuordnung unter Produkte erfolgt getrennt vom Speichern einer Zuordnung. Nach Änderung der Marktsprache Zuordnungen in dieser Sprache erneut speichern.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "qualityAction:content:sk:category_remove",
+            "label": "Kategoriezuordnung entfernen",
+            "type": "action",
+            "default": null,
+            "meaning": "content:mapping",
+            "content_extension": true,
+            "text": "Wählen Sie eine native Shopkategorie, geben oder suchen Sie einen offiziellen Heureka-Pfad und speichern oder entfernen Sie ausdrücklich dessen Zuordnung für den gewählten Markt. Der mitgelieferte offizielle SK/CZ-Baum hat den Stand 2026-11-11. Zur Laufzeit werden keine beliebigen URLs abgerufen. Das Aktivieren der Zuordnung unter Produkte erfolgt getrennt vom Speichern einer Zuordnung. Nach Änderung der Marktsprache Zuordnungen in dieser Sprache erneut speichern.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "qualityAction:excluded:sk",
+            "label": "CSV ausgeschlossener Produkte herunterladen",
+            "type": "action",
+            "default": null,
+            "meaning": "content:download",
+            "content_extension": true,
+            "text": "Nach erfolgreicher Erzeugung ausgeschlossene Artikel des gewählten Marktes unter Export und Speicherung herunterladen. Zeilen enthalten native Produkt-/Kombinationsidentitäten und einen Ausschlussgrund, etwa inaktiv/nicht bestellbar, Sichtbarkeit, Bestands-/Nachbestellregel, Preis/Bild, fehlende gültige EAN oder aktivierte Inhaltsausschlüsse. Eine Produktzeile mit Kombination 0 kann alle Varianten eines abgelehnten Produkts darstellen. Der Bericht ist privat und gehört genau zu dieser XML-Momentaufnahme; ältere Berichte werden nach der bestehenden eintägigen Schonfrist bereinigt. Fehlgeschlagene Erzeugung erhält das bisherige XML-/Berichtspaar.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "content_category_cz",
+            "label": "Shopkategorie",
+            "type": "text",
+            "default": "",
+            "meaning": "content:mapping",
+            "content_extension": true,
+            "text": "Wählen Sie eine native Shopkategorie, geben oder suchen Sie einen offiziellen Heureka-Pfad und speichern oder entfernen Sie ausdrücklich dessen Zuordnung für den gewählten Markt. Der mitgelieferte offizielle SK/CZ-Baum hat den Stand 2026-11-11. Zur Laufzeit werden keine beliebigen URLs abgerufen. Das Aktivieren der Zuordnung unter Produkte erfolgt getrennt vom Speichern einer Zuordnung. Nach Änderung der Marktsprache Zuordnungen in dieser Sprache erneut speichern.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "content_path_cz",
+            "label": "Heureka-Kategoriepfad",
+            "type": "text",
+            "default": "",
+            "meaning": "content:mapping",
+            "content_extension": true,
+            "text": "Wählen Sie eine native Shopkategorie, geben oder suchen Sie einen offiziellen Heureka-Pfad und speichern oder entfernen Sie ausdrücklich dessen Zuordnung für den gewählten Markt. Der mitgelieferte offizielle SK/CZ-Baum hat den Stand 2026-11-11. Zur Laufzeit werden keine beliebigen URLs abgerufen. Das Aktivieren der Zuordnung unter Produkte erfolgt getrennt vom Speichern einer Zuordnung. Nach Änderung der Marktsprache Zuordnungen in dieser Sprache erneut speichern.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "qualityAction:content:cz:category_save",
+            "label": "Kategoriezuordnung speichern",
+            "type": "action",
+            "default": null,
+            "meaning": "content:mapping",
+            "content_extension": true,
+            "text": "Wählen Sie eine native Shopkategorie, geben oder suchen Sie einen offiziellen Heureka-Pfad und speichern oder entfernen Sie ausdrücklich dessen Zuordnung für den gewählten Markt. Der mitgelieferte offizielle SK/CZ-Baum hat den Stand 2026-11-11. Zur Laufzeit werden keine beliebigen URLs abgerufen. Das Aktivieren der Zuordnung unter Produkte erfolgt getrennt vom Speichern einer Zuordnung. Nach Änderung der Marktsprache Zuordnungen in dieser Sprache erneut speichern.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "qualityAction:content:cz:category_remove",
+            "label": "Kategoriezuordnung entfernen",
+            "type": "action",
+            "default": null,
+            "meaning": "content:mapping",
+            "content_extension": true,
+            "text": "Wählen Sie eine native Shopkategorie, geben oder suchen Sie einen offiziellen Heureka-Pfad und speichern oder entfernen Sie ausdrücklich dessen Zuordnung für den gewählten Markt. Der mitgelieferte offizielle SK/CZ-Baum hat den Stand 2026-11-11. Zur Laufzeit werden keine beliebigen URLs abgerufen. Das Aktivieren der Zuordnung unter Produkte erfolgt getrennt vom Speichern einer Zuordnung. Nach Änderung der Marktsprache Zuordnungen in dieser Sprache erneut speichern.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "qualityAction:excluded:cz",
+            "label": "CSV ausgeschlossener Produkte herunterladen",
+            "type": "action",
+            "default": null,
+            "meaning": "content:download",
+            "content_extension": true,
+            "text": "Nach erfolgreicher Erzeugung ausgeschlossene Artikel des gewählten Marktes unter Export und Speicherung herunterladen. Zeilen enthalten native Produkt-/Kombinationsidentitäten und einen Ausschlussgrund, etwa inaktiv/nicht bestellbar, Sichtbarkeit, Bestands-/Nachbestellregel, Preis/Bild, fehlende gültige EAN oder aktivierte Inhaltsausschlüsse. Eine Produktzeile mit Kombination 0 kann alle Varianten eines abgelehnten Produkts darstellen. Der Bericht ist privat und gehört genau zu dieser XML-Momentaufnahme; ältere Berichte werden nach der bestehenden eintägigen Schonfrist bereinigt. Fehlgeschlagene Erzeugung erhält das bisherige XML-/Berichtspaar.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "content_market",
+            "label": "Markt",
+            "type": "select",
+            "default": "sk",
+            "meaning": "content:value",
+            "content_extension": true,
+            "options": [
+              {
+                "value": "sk",
+                "label": "Heureka.sk",
+                "meaning": "content:value",
+                "text": "Wählen Sie Markt, native Produkt-/Kombinations-IDs, Feld und geprüften Wert. Kombination 0 gilt für einfache Produkte. Die Kategorie muss dem ausgewählten offiziellen Baum entsprechen; EAN muss die EAN-13-Prüfsumme bestehen; Marke höchstens 100 Zeichen, Beschreibung höchstens 8000. Native Zugehörigkeit wird geprüft; Änderungen der Quellidentität machen die gespeicherte Überschreibung ungültig. Speichern/Entfernen betrifft nur XML; keine Katalogdaten werden bearbeitet.",
+                "text_language": "de"
+              },
+              {
+                "value": "cz",
+                "label": "Heureka.cz",
+                "meaning": "content:value",
+                "text": "Wählen Sie Markt, native Produkt-/Kombinations-IDs, Feld und geprüften Wert. Kombination 0 gilt für einfache Produkte. Die Kategorie muss dem ausgewählten offiziellen Baum entsprechen; EAN muss die EAN-13-Prüfsumme bestehen; Marke höchstens 100 Zeichen, Beschreibung höchstens 8000. Native Zugehörigkeit wird geprüft; Änderungen der Quellidentität machen die gespeicherte Überschreibung ungültig. Speichern/Entfernen betrifft nur XML; keine Katalogdaten werden bearbeitet.",
+                "text_language": "de"
+              }
+            ],
+            "text": "Wählen Sie Markt, native Produkt-/Kombinations-IDs, Feld und geprüften Wert. Kombination 0 gilt für einfache Produkte. Die Kategorie muss dem ausgewählten offiziellen Baum entsprechen; EAN muss die EAN-13-Prüfsumme bestehen; Marke höchstens 100 Zeichen, Beschreibung höchstens 8000. Native Zugehörigkeit wird geprüft; Änderungen der Quellidentität machen die gespeicherte Überschreibung ungültig. Speichern/Entfernen betrifft nur XML; keine Katalogdaten werden bearbeitet.",
+            "text_language": "de"
+          },
+          {
+            "name": "content_product",
+            "label": "Produkt-ID",
+            "type": "text",
+            "default": "",
+            "meaning": "content:value",
+            "content_extension": true,
+            "text": "Wählen Sie Markt, native Produkt-/Kombinations-IDs, Feld und geprüften Wert. Kombination 0 gilt für einfache Produkte. Die Kategorie muss dem ausgewählten offiziellen Baum entsprechen; EAN muss die EAN-13-Prüfsumme bestehen; Marke höchstens 100 Zeichen, Beschreibung höchstens 8000. Native Zugehörigkeit wird geprüft; Änderungen der Quellidentität machen die gespeicherte Überschreibung ungültig. Speichern/Entfernen betrifft nur XML; keine Katalogdaten werden bearbeitet.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "content_attribute",
+            "label": "Kombinations-ID (null für ein einfaches Produkt)",
+            "type": "text",
+            "default": "0",
+            "meaning": "content:value",
+            "content_extension": true,
+            "text": "Wählen Sie Markt, native Produkt-/Kombinations-IDs, Feld und geprüften Wert. Kombination 0 gilt für einfache Produkte. Die Kategorie muss dem ausgewählten offiziellen Baum entsprechen; EAN muss die EAN-13-Prüfsumme bestehen; Marke höchstens 100 Zeichen, Beschreibung höchstens 8000. Native Zugehörigkeit wird geprüft; Änderungen der Quellidentität machen die gespeicherte Überschreibung ungültig. Speichern/Entfernen betrifft nur XML; keine Katalogdaten werden bearbeitet.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "content_field",
+            "label": "Feedfeld",
+            "type": "select",
+            "default": "category",
+            "meaning": "content:value",
+            "content_extension": true,
+            "options": [
+              {
+                "value": "category",
+                "label": "CATEGORYTEXT",
+                "meaning": "content:value",
+                "text": "Wählen Sie Markt, native Produkt-/Kombinations-IDs, Feld und geprüften Wert. Kombination 0 gilt für einfache Produkte. Die Kategorie muss dem ausgewählten offiziellen Baum entsprechen; EAN muss die EAN-13-Prüfsumme bestehen; Marke höchstens 100 Zeichen, Beschreibung höchstens 8000. Native Zugehörigkeit wird geprüft; Änderungen der Quellidentität machen die gespeicherte Überschreibung ungültig. Speichern/Entfernen betrifft nur XML; keine Katalogdaten werden bearbeitet.",
+                "text_language": "de"
+              },
+              {
+                "value": "description",
+                "label": "DESCRIPTION",
+                "meaning": "content:value",
+                "text": "Wählen Sie Markt, native Produkt-/Kombinations-IDs, Feld und geprüften Wert. Kombination 0 gilt für einfache Produkte. Die Kategorie muss dem ausgewählten offiziellen Baum entsprechen; EAN muss die EAN-13-Prüfsumme bestehen; Marke höchstens 100 Zeichen, Beschreibung höchstens 8000. Native Zugehörigkeit wird geprüft; Änderungen der Quellidentität machen die gespeicherte Überschreibung ungültig. Speichern/Entfernen betrifft nur XML; keine Katalogdaten werden bearbeitet.",
+                "text_language": "de"
+              },
+              {
+                "value": "ean",
+                "label": "EAN",
+                "meaning": "content:value",
+                "text": "Wählen Sie Markt, native Produkt-/Kombinations-IDs, Feld und geprüften Wert. Kombination 0 gilt für einfache Produkte. Die Kategorie muss dem ausgewählten offiziellen Baum entsprechen; EAN muss die EAN-13-Prüfsumme bestehen; Marke höchstens 100 Zeichen, Beschreibung höchstens 8000. Native Zugehörigkeit wird geprüft; Änderungen der Quellidentität machen die gespeicherte Überschreibung ungültig. Speichern/Entfernen betrifft nur XML; keine Katalogdaten werden bearbeitet.",
+                "text_language": "de"
+              },
+              {
+                "value": "brand",
+                "label": "MANUFACTURER",
+                "meaning": "content:value",
+                "text": "Wählen Sie Markt, native Produkt-/Kombinations-IDs, Feld und geprüften Wert. Kombination 0 gilt für einfache Produkte. Die Kategorie muss dem ausgewählten offiziellen Baum entsprechen; EAN muss die EAN-13-Prüfsumme bestehen; Marke höchstens 100 Zeichen, Beschreibung höchstens 8000. Native Zugehörigkeit wird geprüft; Änderungen der Quellidentität machen die gespeicherte Überschreibung ungültig. Speichern/Entfernen betrifft nur XML; keine Katalogdaten werden bearbeitet.",
+                "text_language": "de"
+              }
+            ],
+            "text": "Wählen Sie Markt, native Produkt-/Kombinations-IDs, Feld und geprüften Wert. Kombination 0 gilt für einfache Produkte. Die Kategorie muss dem ausgewählten offiziellen Baum entsprechen; EAN muss die EAN-13-Prüfsumme bestehen; Marke höchstens 100 Zeichen, Beschreibung höchstens 8000. Native Zugehörigkeit wird geprüft; Änderungen der Quellidentität machen die gespeicherte Überschreibung ungültig. Speichern/Entfernen betrifft nur XML; keine Katalogdaten werden bearbeitet.",
+            "text_language": "de"
+          },
+          {
+            "name": "content_value",
+            "label": "Geprüfter Wert",
+            "type": "textarea",
+            "default": "",
+            "meaning": "content:value",
+            "content_extension": true,
+            "text": "Wählen Sie Markt, native Produkt-/Kombinations-IDs, Feld und geprüften Wert. Kombination 0 gilt für einfache Produkte. Die Kategorie muss dem ausgewählten offiziellen Baum entsprechen; EAN muss die EAN-13-Prüfsumme bestehen; Marke höchstens 100 Zeichen, Beschreibung höchstens 8000. Native Zugehörigkeit wird geprüft; Änderungen der Quellidentität machen die gespeicherte Überschreibung ungültig. Speichern/Entfernen betrifft nur XML; keine Katalogdaten werden bearbeitet.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "content_csv",
+            "label": "Inhalts-CSV-Importvorschau",
+            "type": "file",
+            "default": "",
+            "meaning": "content:csv",
+            "content_extension": true,
+            "text": "Inhalts-CSV verwendet scope,id,id_product_attribute,field,value,id_lang, optional mit value_encoding aus Modulexporten. Scope ist category oder product; field ist category, description, ean oder brand. UTF-8/BOM und Komma als Trennzeichen. Die Vorschau validiert vor dem ausdrücklichen Import jede Zeile und doppelte Schlüssel. Die signierte Vorschau läuft nach 15 Minuten ab und lehnt geänderte Einstellungen oder Produktidentitäten ab. Kein teilweises Speichern des Stapels.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "qualityAction:content:chosen:product_save",
+            "label": "Geprüften Wert speichern",
+            "type": "action",
+            "default": null,
+            "meaning": "content:value",
+            "content_extension": true,
+            "text": "Wählen Sie Markt, native Produkt-/Kombinations-IDs, Feld und geprüften Wert. Kombination 0 gilt für einfache Produkte. Die Kategorie muss dem ausgewählten offiziellen Baum entsprechen; EAN muss die EAN-13-Prüfsumme bestehen; Marke höchstens 100 Zeichen, Beschreibung höchstens 8000. Native Zugehörigkeit wird geprüft; Änderungen der Quellidentität machen die gespeicherte Überschreibung ungültig. Speichern/Entfernen betrifft nur XML; keine Katalogdaten werden bearbeitet.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "qualityAction:content:chosen:product_remove",
+            "label": "Geprüften Wert entfernen",
+            "type": "action",
+            "default": null,
+            "meaning": "content:value",
+            "content_extension": true,
+            "text": "Wählen Sie Markt, native Produkt-/Kombinations-IDs, Feld und geprüften Wert. Kombination 0 gilt für einfache Produkte. Die Kategorie muss dem ausgewählten offiziellen Baum entsprechen; EAN muss die EAN-13-Prüfsumme bestehen; Marke höchstens 100 Zeichen, Beschreibung höchstens 8000. Native Zugehörigkeit wird geprüft; Änderungen der Quellidentität machen die gespeicherte Überschreibung ungültig. Speichern/Entfernen betrifft nur XML; keine Katalogdaten werden bearbeitet.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "qualityAction:content:chosen:list",
+            "label": "Geprüfte Werte anzeigen",
+            "type": "action",
+            "default": null,
+            "meaning": "content:value",
+            "content_extension": true,
+            "text": "Wählen Sie Markt, native Produkt-/Kombinations-IDs, Feld und geprüften Wert. Kombination 0 gilt für einfache Produkte. Die Kategorie muss dem ausgewählten offiziellen Baum entsprechen; EAN muss die EAN-13-Prüfsumme bestehen; Marke höchstens 100 Zeichen, Beschreibung höchstens 8000. Native Zugehörigkeit wird geprüft; Änderungen der Quellidentität machen die gespeicherte Überschreibung ungültig. Speichern/Entfernen betrifft nur XML; keine Katalogdaten werden bearbeitet.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "qualityAction:content:chosen:export",
+            "label": "Inhaltszuordnungen als CSV exportieren",
+            "type": "action",
+            "default": null,
+            "meaning": "content:limits",
+            "content_extension": true,
+            "text": "Inhaltszuordnungen sind auf 1000 native Kategorieeinträge und 1000 Produkt-/Kombinationseinträge je Markt begrenzt; das gesamte Konfigurationslimit beträgt 1 MiB je Markt. Datei-/Zeilenlimits des Imports werden mit Namenszuordnungen geteilt. Der Export unterstützt tabellensicheres, verlustfreies value_encoding. Zu große Bearbeitungen/Importe scheitern, bevor Einstellungen geschrieben werden.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "qualityAction:content:chosen:import_preview",
+            "label": "Inhalts-CSV-Importvorschau",
+            "type": "action",
+            "default": null,
+            "meaning": "content:csv",
+            "content_extension": true,
+            "text": "Inhalts-CSV verwendet scope,id,id_product_attribute,field,value,id_lang, optional mit value_encoding aus Modulexporten. Scope ist category oder product; field ist category, description, ean oder brand. UTF-8/BOM und Komma als Trennzeichen. Die Vorschau validiert vor dem ausdrücklichen Import jede Zeile und doppelte Schlüssel. Die signierte Vorschau läuft nach 15 Minuten ab und lehnt geänderte Einstellungen oder Produktidentitäten ab. Kein teilweises Speichern des Stapels.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "qualityAction:content:chosen:import_commit",
+            "label": "Geprüfte Werte importieren",
+            "type": "action",
+            "default": null,
+            "meaning": "content:csv",
+            "content_extension": true,
+            "text": "Inhalts-CSV verwendet scope,id,id_product_attribute,field,value,id_lang, optional mit value_encoding aus Modulexporten. Scope ist category oder product; field ist category, description, ean oder brand. UTF-8/BOM und Komma als Trennzeichen. Die Vorschau validiert vor dem ausdrücklichen Import jede Zeile und doppelte Schlüssel. Die signierte Vorschau läuft nach 15 Minuten ab und lehnt geänderte Einstellungen oder Produktidentitäten ab. Kein teilweises Speichern des Stapels.",
+            "text_language": "de",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "cron",
+        "title": "Cron und Sicherheit",
+        "fields": [
+          {
+            "name": "CRON_ENABLED",
+            "label": "Geplante Erstellung aktivieren",
+            "type": "switch",
+            "default": false,
+            "meaning": "field:CRON_ENABLED",
+            "text": "Ein erlaubt Erzeugung über die private Cron-URL; Sie müssen weiterhin einen Hosting-Zeitplaner konfigurieren. Aus deaktiviert geplante Erzeugung, nicht manuelle Erzeugung oder Auslieferung des vorhandenen gültigen Feeds.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "rotateHeureka",
+            "label": "Cron-Token neu erstellen",
+            "type": "action",
+            "default": null,
+            "meaning": "field:rotateHeureka",
+            "text": "Machen Sie die alte private Cron-URL ungültig und kopieren Sie den Ersatz in den Hosting-Zeitplaner. Öffentliche SK-/CZ-Feed-URLs sind getrennt; senden Sie die private Cron-URL nicht an Heureka.",
+            "text_language": "de",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "operations",
+        "title": "Operationen",
+        "fields": [
+          {
+            "name": "@save",
+            "label": "Speichern",
+            "type": "action",
+            "default": null,
+            "meaning": "save",
+            "text": "Speichern übernimmt das aktuelle Formular für den ausgewählten Shop; allein das Ändern eines Schalters oder einer Auswahl speichert nichts. In GA4 werden Messung, Bestellungen und Erweitert gemeinsam gespeichert; die getrennten Bannerformulare werden unabhängig gespeichert.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "@updates",
+            "label": "Update-Prüfung",
+            "type": "action",
+            "default": null,
+            "meaning": "update",
+            "text": "Prüfen Sie die Metadaten der neuesten stabilen GitHub-Veröffentlichung. Dabei wird kein Code heruntergeladen oder installiert. Installierte Version, neueste Version und UTC-Prüfzeit sind unterschiedliche Werte; nicht verfügbar bedeutet nicht aktuell. Installieren Sie nur das Installations-ZIP der Veröffentlichung mit seiner SHA256-Prüfsumme.",
+            "text_language": "de",
+            "options": []
+          }
+        ]
+      }
+    ],
+    "captions": {
+      "intro": "Suchen Sie dieselbe Registerkarte und denselben Einstellungsnamen wie im Konfigurationsformular. Jeder Eintrag erklärt die Wirkung, die Eingabe und die verfügbaren Optionen. Ändern Sie die Einstellungen für einen Shop und verwenden Sie anschließend die Schaltfläche Speichern des jeweiligen Abschnitts.",
+      "default": "Standardwert",
+      "expected": "Was eingeben / auswählen",
+      "choices": "Verfügbare Optionen",
+      "on": "Ein",
+      "off": "Aus",
+      "empty": "Leer",
+      "action": "Aktion; kein gespeicherter Wert",
+      "dynamic": "Abhängig vom Shop / der gewählten Sprache"
+    },
+    "missing_translations": [],
+    "source_language": "en"
+  }
+}

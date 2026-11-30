@@ -1,0 +1,5 @@
+{
+  "messages": {
+    "hq:product_match": "Desactivado selecciona la fuente anterior para PRODUCT; activado selecciona PRODUCTNAME optimizado como fuente. En ambos casos se realiza después una limpieza obligatoria exclusivamente de PRODUCT para eliminar adornos inequívocos, HTML/entidades, espacios sobrantes y caracteres de control XML. Esta limpieza no cambia PRODUCTNAME ni las aprobaciones guardadas. Los símbolos técnicos ambiguos se conservan para su revisión; consulte los diagnósticos cuando PRODUCT limpio ya no contenga exactamente PRODUCTNAME. PARAM combina las características existentes del producto y los atributos de variante, con prioridad para los valores de variante en conflictos de nombres; las reglas de nombres no cambian estos parámetros. Guarde y regenere."
+  }
+}

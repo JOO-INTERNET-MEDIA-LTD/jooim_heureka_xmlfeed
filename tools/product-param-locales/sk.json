@@ -1,0 +1,5 @@
+{
+  "messages": {
+    "hq:product_match": "Vypnuté vyberie pôvodný zdroj pre PRODUCT; zapnuté vyberie ako zdroj optimalizovaný PRODUCTNAME. V oboch prípadoch potom prebehne povinné čistenie iba PRODUCT od jednoznačných ozdobných prvkov, HTML a entít, nadbytočných medzier a riadiacich znakov XML. Toto čistenie nemení PRODUCTNAME ani uložené schválenia. Nejednoznačné technické symboly zostávajú na kontrolu; skontrolujte diagnostiku, keď vyčistený PRODUCT už neobsahuje presný PRODUCTNAME. PARAM spája existujúce vlastnosti produktu a atribúty variantu, pričom pri konflikte názvov majú prednosť hodnoty variantu; pravidlá názvov tieto parametre nemenia. Uložte a znova vygenerujte."
+  }
+}

@@ -1,0 +1,5 @@
+{
+  "messages": {
+    "hq:product_match": "Išjungta pasirenka ankstesnį PRODUCT šaltinį; įjungta pasirenka optimizuotą PRODUCTNAME kaip šaltinį. Abiem atvejais po to privalomai išvalomas tik PRODUCT: pašalinami aiškiai dekoratyvūs elementai, HTML/esybės, pertekliniai tarpai ir XML valdymo ženklai. Valymas nekeičia PRODUCTNAME ar išsaugotų patvirtinimų. Neaiškūs techniniai simboliai paliekami peržiūrai; tikrinkite diagnostiką, jei išvalytas PRODUCT nebeturi tikslios PRODUCTNAME reikšmės. PARAM sujungia esamas prekės savybes ir varianto atributus, o pavadinimų konflikto atveju pirmenybė teikiama varianto reikšmėms; pavadinimų taisyklės šių parametrų nekeičia. Išsaugokite ir generuokite iš naujo."
+  }
+}

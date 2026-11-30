@@ -6,6 +6,10 @@ parser = argparse.ArgumentParser()
 parser.add_argument('--candidate', action='store_true', required=True)
 parser.parse_args()
 root = Path(__file__).resolve().parents[1]
+# Read-only setting documentation is a package prerequisite.
+import subprocess
+subprocess.run(['python3', str(root / 'tools/manual/build.py')], check=True)
+subprocess.run(['php', str(root / 'tools/manual/test.php')], check=True)
 module = root.name
 source = (root / (module + '.php')).read_text()
 match = re.search(r"\$this->version\s*=\s*'([^']+)'", source)
@@ -18,7 +22,7 @@ if not re.fullmatch(r'\d+\.\d+\.\d+', version):
     raise SystemExit('Invalid declared version')
 # Explicit root files: never include local PHP configuration or credentials.
 roots = [module + '.php', 'index.php', 'README.md', 'LICENSE', 'config.xml', 'config_sk.xml',
-         'logo.png', 'logo.svg', 'autoload.php', 'composer.json', 'cron.php']
+         'CHANGELOG.md', 'logo.png', 'logo.svg', 'autoload.php', 'composer.json', 'cron.php']
 folders = ['classes', 'controllers', 'views', 'translations', 'sql', 'upgrade', 'src', 'mails', 'lib']
 suffixes = {'.php', '.tpl', '.js', '.css', '.svg', '.png', '.jpg', '.jpeg', '.gif', '.webp',
             '.ico', '.json', '.xml', '.xlf', '.sql', '.html', '.txt', '.md', '.woff', '.woff2',

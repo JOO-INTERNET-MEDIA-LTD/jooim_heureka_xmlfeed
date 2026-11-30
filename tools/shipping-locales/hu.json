@@ -1,0 +1,23 @@
+{
+  "labels": {
+    "Activate the shipping destination country.": "Aktiválja a szállítás célországát.",
+    "COD surcharge including tax": "Utánvét felára adóval",
+    "Do not export this carrier": "E szállító exportálásának mellőzése",
+    "Export shipping prices": "Szállítási árak exportálása",
+    "Heureka carrier code": "Heureka-szállítókód",
+    "Invalid shipping settings.": "Érvénytelen szállítási beállítások.",
+    "Leave COD surcharge empty when cash on delivery is unavailable. Zero means COD costs the same as prepaid shipping. Enter only the verified surcharge in the market currency; the module adds shipping to it.": "Hagyja üresen az utánvét felárát, ha utánvét nem érhető el. A nulla az előre fizetett szállítással azonos árat jelent. Csak az ellenőrzött felárat adja meg a piac pénznemében; a modul ehhez adja a szállítást.",
+    "Leave a carrier unmapped to exclude it. Repeated Heureka codes are exported once with the lowest available prepaid and COD totals.": "Hagyja hozzárendelés nélkül a kizárandó szállítót. Az ismétlődő Heureka-kódok egyszer kerülnek exportálásra a legalacsonyabb elérhető előre fizetett és utánvétes teljes árakkal.",
+    "Map shop carriers to official Heureka codes. Prices follow native shipping rules for the offer and its minimum order quantity. Save and regenerate. DELIVERY overrides shipping prices in Heureka administration.": "Rendelje az áruház szállítóit hivatalos Heureka-kódokhoz. Az árak az ajánlat és minimális rendelési mennyisége eredeti szállítási szabályait követik. Mentse és generálja újra. A DELIVERY felülírja a Heureka adminisztráció szállítási árait.",
+    "Quotes use the market country without a customer address. Address-dependent carrier modules may be unavailable; check diagnostics. Customer coupons and personal discounts are not applied.": "Az árajánlat a piac országát használja ügyfélcím nélkül. A címfüggő szállítómodulok nem feltétlenül érhetők el; ellenőrizze a diagnosztikát. Ügyfélkuponokat és személyes kedvezményeket nem alkalmaz.",
+    "Select at least one mapped carrier.": "Válasszon legalább egy hozzárendelt szállítót.",
+    "Shipping prices for Heureka": "Szállítási árak a Heurekához",
+    "Shipping quote unavailable.": "Szállítási árajánlat nem érhető el."
+  },
+  "messages": {
+    "shipping:enabled": "Engedélyezze a DELIVERY-árak exportálását e piacnál, miután legalább egy áruházi szállítót hivatalos Heureka-kódhoz rendelt. Alapértelmezetten kikapcsolva. Az árakat a PrestaShop eredeti szállítási szabályai számítják, SK esetén EUR, CZ esetén CZK pénznemben. Mentse és generálja újra; a DELIVERY lecseréli a Heureka adminisztrációban beállított szállítási árakat.",
+    "shipping:mapping": "Minden aktív áruházi szállítóhoz válassza a helyes hivatalos Heureka DELIVERY_ID értéket; a kihagyáshoz hagyja hozzárendelés nélkül. A hivatkozások állandók maradnak, amikor a PrestaShop új szállítóverziót hoz létre. A jogosultságot a kiválasztott piaci ország, a névtelen ügyfélcsoport, a termék szállítókorlátozásai, a méretek, a változat súlya és a minimális rendelési mennyiség határozza meg. Ha több szolgáltatás közös kódot használ, egyszer exportálja a legalacsonyabb elérhető előre fizetett és utánvétes teljes árakat. Csak a célország egészében ténylegesen elérhető szolgáltatásokat rendelje hozzá; nincs feltételezett hozzárendelés.",
+    "shipping:cod": "Opcionális, ellenőrzött utánvéti felár a vonatkozó adóval, a piac pénznemében. Az üres érték azt jelenti, hogy utánvét nem érhető el, és kihagyja a DELIVERY_PRICE_COD elemet. A nulla megismétli az előre fizetett szállítás árát. Csak a felárat adja meg, ne a teljes összeget; a modul hozzáadja az eredeti szállítási költséget. Nemnegatív értékek 999999.99-ig, legfeljebb két tizedesjeggyel; vessző is elfogadott. A fizetési modulok díjaihoz nincs univerzális PrestaShop API, ezért ellenőrizze az értéket a pénztárnál, és frissítse a fizetési szabályok változásakor.",
+    "shipping:rules": "Az eredeti árajánlat alkalmazza a szállító súly-/ártartományait, az ingyenes szállítás küszöbeit, a kezelési díjakat, a termék szállítási felárait, a valutaátváltást és az adószabályokat. Ideiglenes névtelen kosarat használ kosár vagy rendelés mentése nélkül; ügyfélkuponok kizárva. A cél a piac országa megye/irányítószám nélkül. A külső szállítómodulokat az eredeti árajánlati API kérdezi le; a nem elérhető/érvénytelen ajánlatok kimaradnak és a privát diagnosztikai CSV-be kerülnek. Export előtt a pénztárnál ellenőrizze az irányítószám-/régiófüggő díjakat, külső modulokat, minimális mennyiségeket, adókat és az ingyenes szállítást."
+  }
+}

@@ -1,0 +1,1374 @@
+{
+  "language": "lb",
+  "title": "Handbuch",
+  "settings": "Astellungen",
+  "scope": "",
+  "examples": "",
+  "sections": [
+    {
+      "id": "configuration",
+      "title": "Astellungen",
+      "text": ""
+    }
+  ],
+  "configuration": {
+    "schema": 2,
+    "groups": [
+      {
+        "id": "general",
+        "title": "Allgemeng Astellungen",
+        "fields": [
+          {
+            "name": "ENABLED",
+            "label": "Heureka XML Feed aktivéieren",
+            "type": "switch",
+            "default": true,
+            "meaning": "field:ENABLED",
+            "text": "Erlaabt ëffentlech Feedpublikatioun. Aus behält Dateien an Astellungen, deaktivéiert awer d'Publikatioun. Et deaktivéiert keng onofhängeg Butteksmoduler.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "SK_ENABLED",
+            "label": "Heureka.sk aktivéieren",
+            "type": "switch",
+            "default": null,
+            "meaning": "field:SK_ENABLED",
+            "text": "Aktivéiert de slowakesche Maart. EUR muss fir dëse Buttek aktiv sinn. Ufanks aktivéiert, wann d'Standardwährung EUR ass. Aus verstoppt SK-spezifesch Konfiguratioun an deaktivéiert de Feed.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "CZ_ENABLED",
+            "label": "Heureka.cz aktivéieren",
+            "type": "switch",
+            "default": null,
+            "meaning": "field:CZ_ENABLED",
+            "text": "Aktivéiert den tschechesche Maart. CZK muss fir dëse Buttek aktiv sinn. Ufanks aktivéiert, wann d'Standardwährung CZK ass. Aus verstoppt CZ-spezifesch Konfiguratioun an deaktivéiert de Feed.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "SK_LANG",
+            "label": "Sprooch fir Heureka.sk",
+            "type": "select",
+            "default": null,
+            "meaning": "field:SK_LANG",
+            "text": "Wielt eng aktiv Butteksprooch fir Produkttexter op dësem Maart. Standard ass d'Standardsprooch vum Buttek; keng automatesch Iwwersetzung gëtt gemaach.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "CZ_LANG",
+            "label": "Sprooch fir Heureka.cz",
+            "type": "select",
+            "default": null,
+            "meaning": "field:CZ_LANG",
+            "text": "Wielt eng aktiv Butteksprooch fir Produkttexter op dësem Maart. Standard ass d'Standardsprooch vum Buttek; keng automatesch Iwwersetzung gëtt gemaach.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "LEGACY_MARKET",
+            "label": "Maart fir déi ursprénglech Feed-URL",
+            "type": "select",
+            "default": null,
+            "meaning": "field:LEGACY_MARKET",
+            "options": [
+              {
+                "value": "sk",
+                "label": "Heureka.sk",
+                "meaning": "option:LEGACY_MARKET:sk",
+                "text": "Benotzt de SK-Snapshot fir déi al URL.",
+                "text_language": "lb"
+              },
+              {
+                "value": "cz",
+                "label": "Heureka.cz",
+                "meaning": "option:LEGACY_MARKET:cz",
+                "text": "Benotzt de CZ-Snapshot fir déi al URL.",
+                "text_language": "lb"
+              }
+            ],
+            "text": "Wa béid Mäert aktivéiert sinn, wielt deen, deen déi al URL ouni market= benotzt. Mat engem aktivéierte Maart gëtt dee automatesch gewielt. Explizit Maart-URLen si virzezéien.",
+            "text_language": "lb"
+          }
+        ]
+      },
+      {
+        "id": "products",
+        "title": "Produkter an Disponibilitéit",
+        "fields": [
+          {
+            "name": "ONLY_STOCK",
+            "label": "Nëmme Produkter op Lager exportéieren",
+            "type": "switch",
+            "default": true,
+            "meaning": "field:ONLY_STOCK",
+            "text": "Un schléisst net verfügbar Produkter aus. Aus erlaabt se no den Nohbestellungsastellungen. Kontrolléiert tatsächleche Stock an d'Bestellreegele vum Buttek.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "BACKORDER",
+            "label": "Produkter fir Nobestellung abannen",
+            "type": "switch",
+            "default": false,
+            "meaning": "field:BACKORDER",
+            "text": "Funktionéiert nëmme mat Export vun nëmme Lagerartikelen aus, nativen Nohbestellunge vum Buttek erlaabt an enger positiver Nohbestellungs-Liwwerschätzung. Dëse Schalter aktivéiert keng Bestellméiglechkeet am Buttek.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "IN_STOCK_DAYS",
+            "label": "Liwwerdeeg – Op Lager",
+            "type": "number",
+            "default": "0",
+            "meaning": "field:IN_STOCK_DAYS",
+            "text": "Ganz Deeg 0–365; 0 heescht op Lager. Eidel léisst DELIVERY_DATE ewech. Bestoend Installatioune kënnen hire fréiere Liwwerwäert behalen.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "OUT_STOCK_DAYS",
+            "label": "Liwwerdeeg – Nobestellung",
+            "type": "number",
+            "default": "7",
+            "meaning": "field:OUT_STOCK_DAYS",
+            "text": "Ganz Deeg 0–365. Nohbestellungsexport brauch mindestens een Dag. Gitt eng realistesch Erfëllungsschätzung an, kee Reklammverspriechen.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "SK_QUALITY[policy]",
+            "label": "Heureka.sk — Optimiséierung vun de Produitnimm",
+            "type": "select",
+            "default": "legacy",
+            "meaning": "hq:policy",
+            "quality_extension": true,
+            "options": [
+              {
+                "value": "legacy",
+                "label": "Bestoend Verhalen",
+                "meaning": "hq:legacy",
+                "text": "Erhaalt den Hierstellerpräfix, de Produitnumm an déi bestoend Reiefolleg vun de Kombinatiounsattributer. Dëst ass de Standard fir Kompatibilitéit; optional Normaliséierung an EAN-Kontrolle bleiwen onofhängeg.",
+                "text_language": "lb"
+              },
+              {
+                "value": "product",
+                "label": "Nëmmen de Produitnumm",
+                "meaning": "hq:product",
+                "text": "Benotzt de lokaliséierte Produitnumm mat der bestoender Hierstellerpräfixreegel, ouni Attributer derbäizesetzen. Variante kënnen da identesch Nimm hunn; aktivéiert d'Diagnostik vun duebelen Nimm.",
+                "text_language": "lb"
+              },
+              {
+                "value": "all",
+                "label": "Produitnumm an all Attributer",
+                "meaning": "hq:all",
+                "text": "Setzt all ënnerschiddlech tatsächlech Kombinatiounsattributwäerter an enger stabiler Reiefolleg no Attributgrupp-ID derbäi. Wäerter déi schonn ganz am Basisnumm enthale sinn, ginn net widderholl. Produiteegenschafte si keng Kombinatiounsattributer.",
+                "text_language": "lb"
+              },
+              {
+                "value": "selected",
+                "label": "Produitnumm a gewielten Attributgruppen",
+                "meaning": "hq:selected",
+                "text": "Setzt nëmmen déi gewielten Attributgrupp-IDen an der Sprooch vun dësem Maart derbäi. Wielt genuch Gruppen, fir Varianten z'ënnerscheeden. De Generator kann net feelend Quelleegenschaften erëmhierstellen.",
+                "text_language": "lb"
+              },
+              {
+                "value": "approved",
+                "label": "Meng geneemegt Feednimm benotzen",
+                "meaning": "hq:approved",
+                "text": "Benotzt eng separat geneemegt Zouuerdnung fir dëse Buttek, Maart, dës Sprooch, dëse Produit an dës Kombinatioun. Feelend, desaktivéiert, net geneemegt oder vereelzt Zouuerdnunge benotzen d'Ersatzreegel. Importéiert Nimm ginn ni automatesch geneemegt.",
+                "text_language": "lb"
+              }
+            ],
+            "text": "Wielt wéi PRODUCTNAME fir dëse Maart a seng gewielte Sprooch opgebaut gëtt. Bestoend Verhalen erhält déi fréier Ausgab. Aner Reegele erfannen ni Attributer. Späichert a generéiert nei fir se unzewenden.",
+            "text_language": "lb"
+          },
+          {
+            "name": "SK_QUALITY[fallback]",
+            "label": "Heureka.sk — Ersatzreegel fir Nimm",
+            "type": "select",
+            "default": "all",
+            "meaning": "hq:fallback",
+            "quality_extension": true,
+            "options": [
+              {
+                "value": "legacy",
+                "label": "Bestoend Verhalen",
+                "meaning": "hq:legacy",
+                "text": "Erhaalt den Hierstellerpräfix, de Produitnumm an déi bestoend Reiefolleg vun de Kombinatiounsattributer. Dëst ass de Standard fir Kompatibilitéit; optional Normaliséierung an EAN-Kontrolle bleiwen onofhängeg.",
+                "text_language": "lb"
+              },
+              {
+                "value": "product",
+                "label": "Nëmmen de Produitnumm",
+                "meaning": "hq:product",
+                "text": "Benotzt de lokaliséierte Produitnumm mat der bestoender Hierstellerpräfixreegel, ouni Attributer derbäizesetzen. Variante kënnen da identesch Nimm hunn; aktivéiert d'Diagnostik vun duebelen Nimm.",
+                "text_language": "lb"
+              },
+              {
+                "value": "all",
+                "label": "Produitnumm an all Attributer",
+                "meaning": "hq:all",
+                "text": "Setzt all ënnerschiddlech tatsächlech Kombinatiounsattributwäerter an enger stabiler Reiefolleg no Attributgrupp-ID derbäi. Wäerter déi schonn ganz am Basisnumm enthale sinn, ginn net widderholl. Produiteegenschafte si keng Kombinatiounsattributer.",
+                "text_language": "lb"
+              },
+              {
+                "value": "selected",
+                "label": "Produitnumm a gewielten Attributgruppen",
+                "meaning": "hq:selected",
+                "text": "Setzt nëmmen déi gewielten Attributgrupp-IDen an der Sprooch vun dësem Maart derbäi. Wielt genuch Gruppen, fir Varianten z'ënnerscheeden. De Generator kann net feelend Quelleegenschaften erëmhierstellen.",
+                "text_language": "lb"
+              }
+            ],
+            "text": "Wielt déi normal Nummreegel déi benotzt gëtt, wa kee passend geneemegten Numm existéiert. D'Ersatzreegel benotzt ni eng Zouuerdnung vun engem anere Buttek, enger anerer Sprooch oder engem anere Maart.",
+            "text_language": "lb"
+          },
+          {
+            "name": "SK_QUALITY[groups]",
+            "label": "Heureka.sk — Gewielten Attributgruppen",
+            "type": "select",
+            "default": [],
+            "meaning": "hq:groups",
+            "quality_extension": true,
+            "text": "Wielt eng oder méi tatsächlech PrestaShop-Attributgruppen iwwer hir ID. Bezeechnungen a Wäerter entspriechen der gewielter Maartsprooch. Obligatoresch fir Reegele mat gewielte Gruppen. Gruppen déi Variante net ënnerscheeden, kënnen duebel Nimm verursaachen.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "SK_QUALITY[normalize]",
+            "label": "Heureka.sk — Produitnimm am XML normaliséieren",
+            "type": "switch",
+            "default": false,
+            "meaning": "hq:normalize",
+            "quality_extension": true,
+            "text": "Aus behält déi bestoend Formatéierung. Un läscht ongülteg XML-Zeechen a bereinegt d’Leerzeechen. All Leerzeechen, Punkten, Kommaen, Semikolonen an Duebelpunkten um Schluss ginn ewechgeholl, och de leschte Punkt vun Ofkierzungen (lit. → lit). Intern Interpunktioun, Dezimalzuelen, Modellcoden an diakritesch Zeeche bleiwen erhalen. Späicheren an de Feed nei generéieren.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "SK_QUALITY[ean_checksum]",
+            "label": "Heureka.sk — EAN-13-Kontrollziffere kontrolléieren",
+            "type": "switch",
+            "default": false,
+            "meaning": "hq:ean",
+            "quality_extension": true,
+            "text": "Aus behält déi al Reegel vun 13 numereschen Zifferen. Un kontrolléiert zousätzlech d'EAN-13-Kontrollziffer. Ongülteg net-eidel Coden ginn gemellt an hiert EAN-Element gëtt ausgelooss; de Produit bleift. Féierend Nulle bleiwen erhalen. Keng Kontrollziffer gëtt reparéiert a Gültegkeet beweist kee Produitbesëtz.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "SK_QUALITY[duplicates]",
+            "label": "Heureka.sk — Duebel Produitnimm erkennen",
+            "type": "switch",
+            "default": false,
+            "meaning": "hq:duplicates",
+            "quality_extension": true,
+            "text": "Un vergläicht déi definitiv ausgegi PRODUCTNAME-Wäerter mat diskbaséierter Sortéierung bei autoriséierter Generatioun. Mellt Variante vum selwechte Produit, verschidde Produiten an net genuch Nummattributer. Produite ginn net geläscht. Aus desaktivéiert d'Analyse vun duebelen Nimm; aner aktivéiert Qualitéitskontrolle mellen nach ëmmer Problemer.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "SK_QUALITY[product_match]",
+            "label": "Heureka.sk — Optimiséierten Numm am PRODUCT benotzen",
+            "type": "switch",
+            "default": false,
+            "meaning": "hq:product_match",
+            "quality_extension": true,
+            "text": "Aus wielt déi al Quell fir PRODUCT; un wielt optimiséiert PRODUCTNAME als Quell. Béid ginn duerno enger obligatorescher Botzung nëmme vu PRODUCT ënnerzunn, fir kloer Dekoratioun, HTML/Entitéiten, eidel Zeechen an XML-Kontrollzeechen. Dës Botzung ännert weder PRODUCTNAME nach gespäichert Geneemegungen. Onkloer technesch Symboler bleiwe fir Iwwerpréiwung erhalen; kuckt d'Diagnostik wann dat gebotzte PRODUCT net méi exakt PRODUCTNAME enthält. PARAM kombinéiert bestoend Produiteegenschaften a Variantattributer, woubäi Variantwäerter bei Nummkonflikter Virrang hunn; Nummreegelen änneren dës Parameteren net. Späichert a generéiert nei.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "CZ_QUALITY[policy]",
+            "label": "Heureka.cz — Optimiséierung vun de Produitnimm",
+            "type": "select",
+            "default": "legacy",
+            "meaning": "hq:policy",
+            "quality_extension": true,
+            "options": [
+              {
+                "value": "legacy",
+                "label": "Bestoend Verhalen",
+                "meaning": "hq:legacy",
+                "text": "Erhaalt den Hierstellerpräfix, de Produitnumm an déi bestoend Reiefolleg vun de Kombinatiounsattributer. Dëst ass de Standard fir Kompatibilitéit; optional Normaliséierung an EAN-Kontrolle bleiwen onofhängeg.",
+                "text_language": "lb"
+              },
+              {
+                "value": "product",
+                "label": "Nëmmen de Produitnumm",
+                "meaning": "hq:product",
+                "text": "Benotzt de lokaliséierte Produitnumm mat der bestoender Hierstellerpräfixreegel, ouni Attributer derbäizesetzen. Variante kënnen da identesch Nimm hunn; aktivéiert d'Diagnostik vun duebelen Nimm.",
+                "text_language": "lb"
+              },
+              {
+                "value": "all",
+                "label": "Produitnumm an all Attributer",
+                "meaning": "hq:all",
+                "text": "Setzt all ënnerschiddlech tatsächlech Kombinatiounsattributwäerter an enger stabiler Reiefolleg no Attributgrupp-ID derbäi. Wäerter déi schonn ganz am Basisnumm enthale sinn, ginn net widderholl. Produiteegenschafte si keng Kombinatiounsattributer.",
+                "text_language": "lb"
+              },
+              {
+                "value": "selected",
+                "label": "Produitnumm a gewielten Attributgruppen",
+                "meaning": "hq:selected",
+                "text": "Setzt nëmmen déi gewielten Attributgrupp-IDen an der Sprooch vun dësem Maart derbäi. Wielt genuch Gruppen, fir Varianten z'ënnerscheeden. De Generator kann net feelend Quelleegenschaften erëmhierstellen.",
+                "text_language": "lb"
+              },
+              {
+                "value": "approved",
+                "label": "Meng geneemegt Feednimm benotzen",
+                "meaning": "hq:approved",
+                "text": "Benotzt eng separat geneemegt Zouuerdnung fir dëse Buttek, Maart, dës Sprooch, dëse Produit an dës Kombinatioun. Feelend, desaktivéiert, net geneemegt oder vereelzt Zouuerdnunge benotzen d'Ersatzreegel. Importéiert Nimm ginn ni automatesch geneemegt.",
+                "text_language": "lb"
+              }
+            ],
+            "text": "Wielt wéi PRODUCTNAME fir dëse Maart a seng gewielte Sprooch opgebaut gëtt. Bestoend Verhalen erhält déi fréier Ausgab. Aner Reegele erfannen ni Attributer. Späichert a generéiert nei fir se unzewenden.",
+            "text_language": "lb"
+          },
+          {
+            "name": "CZ_QUALITY[fallback]",
+            "label": "Heureka.cz — Ersatzreegel fir Nimm",
+            "type": "select",
+            "default": "all",
+            "meaning": "hq:fallback",
+            "quality_extension": true,
+            "options": [
+              {
+                "value": "legacy",
+                "label": "Bestoend Verhalen",
+                "meaning": "hq:legacy",
+                "text": "Erhaalt den Hierstellerpräfix, de Produitnumm an déi bestoend Reiefolleg vun de Kombinatiounsattributer. Dëst ass de Standard fir Kompatibilitéit; optional Normaliséierung an EAN-Kontrolle bleiwen onofhängeg.",
+                "text_language": "lb"
+              },
+              {
+                "value": "product",
+                "label": "Nëmmen de Produitnumm",
+                "meaning": "hq:product",
+                "text": "Benotzt de lokaliséierte Produitnumm mat der bestoender Hierstellerpräfixreegel, ouni Attributer derbäizesetzen. Variante kënnen da identesch Nimm hunn; aktivéiert d'Diagnostik vun duebelen Nimm.",
+                "text_language": "lb"
+              },
+              {
+                "value": "all",
+                "label": "Produitnumm an all Attributer",
+                "meaning": "hq:all",
+                "text": "Setzt all ënnerschiddlech tatsächlech Kombinatiounsattributwäerter an enger stabiler Reiefolleg no Attributgrupp-ID derbäi. Wäerter déi schonn ganz am Basisnumm enthale sinn, ginn net widderholl. Produiteegenschafte si keng Kombinatiounsattributer.",
+                "text_language": "lb"
+              },
+              {
+                "value": "selected",
+                "label": "Produitnumm a gewielten Attributgruppen",
+                "meaning": "hq:selected",
+                "text": "Setzt nëmmen déi gewielten Attributgrupp-IDen an der Sprooch vun dësem Maart derbäi. Wielt genuch Gruppen, fir Varianten z'ënnerscheeden. De Generator kann net feelend Quelleegenschaften erëmhierstellen.",
+                "text_language": "lb"
+              }
+            ],
+            "text": "Wielt déi normal Nummreegel déi benotzt gëtt, wa kee passend geneemegten Numm existéiert. D'Ersatzreegel benotzt ni eng Zouuerdnung vun engem anere Buttek, enger anerer Sprooch oder engem anere Maart.",
+            "text_language": "lb"
+          },
+          {
+            "name": "CZ_QUALITY[groups]",
+            "label": "Heureka.cz — Gewielten Attributgruppen",
+            "type": "select",
+            "default": [],
+            "meaning": "hq:groups",
+            "quality_extension": true,
+            "text": "Wielt eng oder méi tatsächlech PrestaShop-Attributgruppen iwwer hir ID. Bezeechnungen a Wäerter entspriechen der gewielter Maartsprooch. Obligatoresch fir Reegele mat gewielte Gruppen. Gruppen déi Variante net ënnerscheeden, kënnen duebel Nimm verursaachen.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "CZ_QUALITY[normalize]",
+            "label": "Heureka.cz — Produitnimm am XML normaliséieren",
+            "type": "switch",
+            "default": false,
+            "meaning": "hq:normalize",
+            "quality_extension": true,
+            "text": "Aus behält déi bestoend Formatéierung. Un läscht ongülteg XML-Zeechen a bereinegt d’Leerzeechen. All Leerzeechen, Punkten, Kommaen, Semikolonen an Duebelpunkten um Schluss ginn ewechgeholl, och de leschte Punkt vun Ofkierzungen (lit. → lit). Intern Interpunktioun, Dezimalzuelen, Modellcoden an diakritesch Zeeche bleiwen erhalen. Späicheren an de Feed nei generéieren.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "CZ_QUALITY[ean_checksum]",
+            "label": "Heureka.cz — EAN-13-Kontrollziffere kontrolléieren",
+            "type": "switch",
+            "default": false,
+            "meaning": "hq:ean",
+            "quality_extension": true,
+            "text": "Aus behält déi al Reegel vun 13 numereschen Zifferen. Un kontrolléiert zousätzlech d'EAN-13-Kontrollziffer. Ongülteg net-eidel Coden ginn gemellt an hiert EAN-Element gëtt ausgelooss; de Produit bleift. Féierend Nulle bleiwen erhalen. Keng Kontrollziffer gëtt reparéiert a Gültegkeet beweist kee Produitbesëtz.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "CZ_QUALITY[duplicates]",
+            "label": "Heureka.cz — Duebel Produitnimm erkennen",
+            "type": "switch",
+            "default": false,
+            "meaning": "hq:duplicates",
+            "quality_extension": true,
+            "text": "Un vergläicht déi definitiv ausgegi PRODUCTNAME-Wäerter mat diskbaséierter Sortéierung bei autoriséierter Generatioun. Mellt Variante vum selwechte Produit, verschidde Produiten an net genuch Nummattributer. Produite ginn net geläscht. Aus desaktivéiert d'Analyse vun duebelen Nimm; aner aktivéiert Qualitéitskontrolle mellen nach ëmmer Problemer.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "CZ_QUALITY[product_match]",
+            "label": "Heureka.cz — Optimiséierten Numm am PRODUCT benotzen",
+            "type": "switch",
+            "default": false,
+            "meaning": "hq:product_match",
+            "quality_extension": true,
+            "text": "Aus wielt déi al Quell fir PRODUCT; un wielt optimiséiert PRODUCTNAME als Quell. Béid ginn duerno enger obligatorescher Botzung nëmme vu PRODUCT ënnerzunn, fir kloer Dekoratioun, HTML/Entitéiten, eidel Zeechen an XML-Kontrollzeechen. Dës Botzung ännert weder PRODUCTNAME nach gespäichert Geneemegungen. Onkloer technesch Symboler bleiwe fir Iwwerpréiwung erhalen; kuckt d'Diagnostik wann dat gebotzte PRODUCT net méi exakt PRODUCTNAME enthält. PARAM kombinéiert bestoend Produiteegenschaften a Variantattributer, woubäi Variantwäerter bei Nummkonflikter Virrang hunn; Nummreegelen änneren dës Parameteren net. Späichert a generéiert nei.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "SK_CONTENT[fallback_brand]",
+            "label": "Heureka.sk — Mark wann se am Katalog feelt",
+            "type": "text",
+            "default": "OEM",
+            "meaning": "content:brand",
+            "content_extension": true,
+            "text": "Mark déi nëmme benotzt gëtt wann den ursprénglechen Hiersteller an all verifizéiert Feediwwerschreiwung eidel sinn. De Standard OEM ass e Plazhalter, kee verifizéierten Hiersteller. Loosst eidel fir feelend Marken z'erhalen. Dëst ännert XML an den Nummpräfix, ni Katalogmarken oder Kategorien. Späichert a generéiert nei.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "SK_CONTENT[include_without_ean]",
+            "label": "Heureka.sk — Produiten ouni gültegen EAN exportéieren",
+            "type": "switch",
+            "default": true,
+            "meaning": "content:ean",
+            "content_extension": true,
+            "text": "Un exportéiert berechtegt Produiten och wann EAN feelt oder ongülteg ass a léisst d'EAN-Element aus. Aus schléisst esou Artikelen no Validatioun a verifizéierte Feediwwerschreiwungen aus; d'Ausschloss-CSV dokumentéiert de Grond. Standard un. Erfënnt ni EAN a kopéiert en net vun enger anerer Variant.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "SK_CONTENT[description_source]",
+            "label": "Heureka.sk — Beschreiwungsquell",
+            "type": "select",
+            "default": "smart",
+            "meaning": "content:description",
+            "content_extension": true,
+            "options": [
+              {
+                "value": "short",
+                "label": "Kuerz Beschreiwung fir d'éischt",
+                "meaning": "content:description",
+                "text": "Wielt kuerz fir d'éischt, voll fir d'éischt oder intelligenten Text. Kuerz/voll benotzt déi aner ursprénglech Beschreiwung wann déi éischt eidel ass. Intelligent benotzt de vollen Text wann de kuerzen Text ënner der konfiguréierter Schwell oder identesch mam Numm ass. HTML-Blockgrenze gi Späicher; Skripter, Stiler an Tags ginn ewechgeholl. Wa béid eidel sinn, bleift den Numm d'Ersatzléisung an dat gëtt gemellt.",
+                "text_language": "lb"
+              },
+              {
+                "value": "full",
+                "label": "Voll Beschreiwung fir d'éischt",
+                "meaning": "content:description",
+                "text": "Wielt kuerz fir d'éischt, voll fir d'éischt oder intelligenten Text. Kuerz/voll benotzt déi aner ursprénglech Beschreiwung wann déi éischt eidel ass. Intelligent benotzt de vollen Text wann de kuerzen Text ënner der konfiguréierter Schwell oder identesch mam Numm ass. HTML-Blockgrenze gi Späicher; Skripter, Stiler an Tags ginn ewechgeholl. Wa béid eidel sinn, bleift den Numm d'Ersatzléisung an dat gëtt gemellt.",
+                "text_language": "lb"
+              },
+              {
+                "value": "smart",
+                "label": "Voll Beschreiwung benotze wann de kuerzen Text net duergeet",
+                "meaning": "content:description",
+                "text": "Wielt kuerz fir d'éischt, voll fir d'éischt oder intelligenten Text. Kuerz/voll benotzt déi aner ursprénglech Beschreiwung wann déi éischt eidel ass. Intelligent benotzt de vollen Text wann de kuerzen Text ënner der konfiguréierter Schwell oder identesch mam Numm ass. HTML-Blockgrenze gi Späicher; Skripter, Stiler an Tags ginn ewechgeholl. Wa béid eidel sinn, bleift den Numm d'Ersatzléisung an dat gëtt gemellt.",
+                "text_language": "lb"
+              }
+            ],
+            "text": "Wielt kuerz fir d'éischt, voll fir d'éischt oder intelligenten Text. Kuerz/voll benotzt déi aner ursprénglech Beschreiwung wann déi éischt eidel ass. Intelligent benotzt de vollen Text wann de kuerzen Text ënner der konfiguréierter Schwell oder identesch mam Numm ass. HTML-Blockgrenze gi Späicher; Skripter, Stiler an Tags ginn ewechgeholl. Wa béid eidel sinn, bleift den Numm d'Ersatzléisung an dat gëtt gemellt.",
+            "text_language": "lb"
+          },
+          {
+            "name": "SK_CONTENT[description_min]",
+            "label": "Heureka.sk — Minimal Beschreiwungslängt fir Diagnostik",
+            "type": "number",
+            "default": 40,
+            "meaning": "content:minimum",
+            "content_extension": true,
+            "text": "Warnschwell fir d'Beschreiwung: Standard 40 Zeechen, erlaabt 0–1000. Eng Beschreiwung identesch mam Numm oder eidel ass och net genuch. Dëst ass e konfiguréierbaart Qualitéitscritère, keng universell Heureka-Reegel. De separate Schalter fir Ausschlëss entscheet ob den Artikel ausgelooss gëtt.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "SK_CONTENT[category_mode]",
+            "label": "Heureka.sk — Kategoriequell",
+            "type": "select",
+            "default": "legacy",
+            "meaning": "content:category",
+            "content_extension": true,
+            "options": [
+              {
+                "value": "legacy",
+                "label": "Kategoriewee vum Buttek",
+                "meaning": "content:category",
+                "text": "De Kategoriewee vum Buttek erhält déi ursprénglech Hierarchie vun der Standardkategorie. D'Zouuerdnung benotzt eng verifizéiert Artikeliwwerschreiwung, dann eng zougeuerdent Standardkategorie, dann eng eenzeg eendeiteg zougeuerdent zougewisen Kategorie. Onkloer oder feelend Zouuerdnungen erhalen den urspréngleche Wee a liwweren Diagnostik. Kategoriebezeechnunge ginn ni Hiersteller. SK/CZ-Zouuerdnungen a Sprooche sinn getrennt.",
+                "text_language": "lb"
+              },
+              {
+                "value": "mapped",
+                "label": "Heureka-Kategoriezouuerdnung",
+                "meaning": "content:category",
+                "text": "De Kategoriewee vum Buttek erhält déi ursprénglech Hierarchie vun der Standardkategorie. D'Zouuerdnung benotzt eng verifizéiert Artikeliwwerschreiwung, dann eng zougeuerdent Standardkategorie, dann eng eenzeg eendeiteg zougeuerdent zougewisen Kategorie. Onkloer oder feelend Zouuerdnungen erhalen den urspréngleche Wee a liwweren Diagnostik. Kategoriebezeechnunge ginn ni Hiersteller. SK/CZ-Zouuerdnungen a Sprooche sinn getrennt.",
+                "text_language": "lb"
+              }
+            ],
+            "text": "De Kategoriewee vum Buttek erhält déi ursprénglech Hierarchie vun der Standardkategorie. D'Zouuerdnung benotzt eng verifizéiert Artikeliwwerschreiwung, dann eng zougeuerdent Standardkategorie, dann eng eenzeg eendeiteg zougeuerdent zougewisen Kategorie. Onkloer oder feelend Zouuerdnungen erhalen den urspréngleche Wee a liwweren Diagnostik. Kategoriebezeechnunge ginn ni Hiersteller. SK/CZ-Zouuerdnungen a Sprooche sinn getrennt.",
+            "text_language": "lb"
+          },
+          {
+            "name": "SK_CONTENT[exclude_missing_category]",
+            "label": "Heureka.sk — Produiten ouni Kategorie ausschléissen",
+            "type": "switch",
+            "default": false,
+            "meaning": "content:exclusions",
+            "content_extension": true,
+            "text": "All Ausschlossschaltere si standardméisseg aus. Feelend Kategorie schléisst nëmmen eidel Kategorieweeër aus, net all net zougeuerdent Kategorie oder Kategorie mat engem Niveau. De Beschreiwungsschalter follegt der konfiguréierter Diagnostikschwell. Feelend Mark gëtt no OEM/personaliséierter Ersatzléisung applizéiert. Ausschlëss beaflossen nëmmen dëse Feed, ni d'Produitaktivitéit am Buttek. Späichert, generéiert nei a luet d'CSV mat ausgeschlossenen Artikelen erof.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "SK_CONTENT[exclude_bad_description]",
+            "label": "Heureka.sk — Produite mat net genuch Beschreiwung ausschléissen",
+            "type": "switch",
+            "default": false,
+            "meaning": "content:exclusions",
+            "content_extension": true,
+            "text": "All Ausschlossschaltere si standardméisseg aus. Feelend Kategorie schléisst nëmmen eidel Kategorieweeër aus, net all net zougeuerdent Kategorie oder Kategorie mat engem Niveau. De Beschreiwungsschalter follegt der konfiguréierter Diagnostikschwell. Feelend Mark gëtt no OEM/personaliséierter Ersatzléisung applizéiert. Ausschlëss beaflossen nëmmen dëse Feed, ni d'Produitaktivitéit am Buttek. Späichert, generéiert nei a luet d'CSV mat ausgeschlossenen Artikelen erof.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "SK_CONTENT[exclude_missing_brand]",
+            "label": "Heureka.sk — Produiten ouni Mark ausschléissen",
+            "type": "switch",
+            "default": false,
+            "meaning": "content:exclusions",
+            "content_extension": true,
+            "text": "All Ausschlossschaltere si standardméisseg aus. Feelend Kategorie schléisst nëmmen eidel Kategorieweeër aus, net all net zougeuerdent Kategorie oder Kategorie mat engem Niveau. De Beschreiwungsschalter follegt der konfiguréierter Diagnostikschwell. Feelend Mark gëtt no OEM/personaliséierter Ersatzléisung applizéiert. Ausschlëss beaflossen nëmmen dëse Feed, ni d'Produitaktivitéit am Buttek. Späichert, generéiert nei a luet d'CSV mat ausgeschlossenen Artikelen erof.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "CZ_CONTENT[fallback_brand]",
+            "label": "Heureka.cz — Mark wann se am Katalog feelt",
+            "type": "text",
+            "default": "OEM",
+            "meaning": "content:brand",
+            "content_extension": true,
+            "text": "Mark déi nëmme benotzt gëtt wann den ursprénglechen Hiersteller an all verifizéiert Feediwwerschreiwung eidel sinn. De Standard OEM ass e Plazhalter, kee verifizéierten Hiersteller. Loosst eidel fir feelend Marken z'erhalen. Dëst ännert XML an den Nummpräfix, ni Katalogmarken oder Kategorien. Späichert a generéiert nei.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "CZ_CONTENT[include_without_ean]",
+            "label": "Heureka.cz — Produiten ouni gültegen EAN exportéieren",
+            "type": "switch",
+            "default": true,
+            "meaning": "content:ean",
+            "content_extension": true,
+            "text": "Un exportéiert berechtegt Produiten och wann EAN feelt oder ongülteg ass a léisst d'EAN-Element aus. Aus schléisst esou Artikelen no Validatioun a verifizéierte Feediwwerschreiwungen aus; d'Ausschloss-CSV dokumentéiert de Grond. Standard un. Erfënnt ni EAN a kopéiert en net vun enger anerer Variant.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "CZ_CONTENT[description_source]",
+            "label": "Heureka.cz — Beschreiwungsquell",
+            "type": "select",
+            "default": "smart",
+            "meaning": "content:description",
+            "content_extension": true,
+            "options": [
+              {
+                "value": "short",
+                "label": "Kuerz Beschreiwung fir d'éischt",
+                "meaning": "content:description",
+                "text": "Wielt kuerz fir d'éischt, voll fir d'éischt oder intelligenten Text. Kuerz/voll benotzt déi aner ursprénglech Beschreiwung wann déi éischt eidel ass. Intelligent benotzt de vollen Text wann de kuerzen Text ënner der konfiguréierter Schwell oder identesch mam Numm ass. HTML-Blockgrenze gi Späicher; Skripter, Stiler an Tags ginn ewechgeholl. Wa béid eidel sinn, bleift den Numm d'Ersatzléisung an dat gëtt gemellt.",
+                "text_language": "lb"
+              },
+              {
+                "value": "full",
+                "label": "Voll Beschreiwung fir d'éischt",
+                "meaning": "content:description",
+                "text": "Wielt kuerz fir d'éischt, voll fir d'éischt oder intelligenten Text. Kuerz/voll benotzt déi aner ursprénglech Beschreiwung wann déi éischt eidel ass. Intelligent benotzt de vollen Text wann de kuerzen Text ënner der konfiguréierter Schwell oder identesch mam Numm ass. HTML-Blockgrenze gi Späicher; Skripter, Stiler an Tags ginn ewechgeholl. Wa béid eidel sinn, bleift den Numm d'Ersatzléisung an dat gëtt gemellt.",
+                "text_language": "lb"
+              },
+              {
+                "value": "smart",
+                "label": "Voll Beschreiwung benotze wann de kuerzen Text net duergeet",
+                "meaning": "content:description",
+                "text": "Wielt kuerz fir d'éischt, voll fir d'éischt oder intelligenten Text. Kuerz/voll benotzt déi aner ursprénglech Beschreiwung wann déi éischt eidel ass. Intelligent benotzt de vollen Text wann de kuerzen Text ënner der konfiguréierter Schwell oder identesch mam Numm ass. HTML-Blockgrenze gi Späicher; Skripter, Stiler an Tags ginn ewechgeholl. Wa béid eidel sinn, bleift den Numm d'Ersatzléisung an dat gëtt gemellt.",
+                "text_language": "lb"
+              }
+            ],
+            "text": "Wielt kuerz fir d'éischt, voll fir d'éischt oder intelligenten Text. Kuerz/voll benotzt déi aner ursprénglech Beschreiwung wann déi éischt eidel ass. Intelligent benotzt de vollen Text wann de kuerzen Text ënner der konfiguréierter Schwell oder identesch mam Numm ass. HTML-Blockgrenze gi Späicher; Skripter, Stiler an Tags ginn ewechgeholl. Wa béid eidel sinn, bleift den Numm d'Ersatzléisung an dat gëtt gemellt.",
+            "text_language": "lb"
+          },
+          {
+            "name": "CZ_CONTENT[description_min]",
+            "label": "Heureka.cz — Minimal Beschreiwungslängt fir Diagnostik",
+            "type": "number",
+            "default": 40,
+            "meaning": "content:minimum",
+            "content_extension": true,
+            "text": "Warnschwell fir d'Beschreiwung: Standard 40 Zeechen, erlaabt 0–1000. Eng Beschreiwung identesch mam Numm oder eidel ass och net genuch. Dëst ass e konfiguréierbaart Qualitéitscritère, keng universell Heureka-Reegel. De separate Schalter fir Ausschlëss entscheet ob den Artikel ausgelooss gëtt.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "CZ_CONTENT[category_mode]",
+            "label": "Heureka.cz — Kategoriequell",
+            "type": "select",
+            "default": "legacy",
+            "meaning": "content:category",
+            "content_extension": true,
+            "options": [
+              {
+                "value": "legacy",
+                "label": "Kategoriewee vum Buttek",
+                "meaning": "content:category",
+                "text": "De Kategoriewee vum Buttek erhält déi ursprénglech Hierarchie vun der Standardkategorie. D'Zouuerdnung benotzt eng verifizéiert Artikeliwwerschreiwung, dann eng zougeuerdent Standardkategorie, dann eng eenzeg eendeiteg zougeuerdent zougewisen Kategorie. Onkloer oder feelend Zouuerdnungen erhalen den urspréngleche Wee a liwweren Diagnostik. Kategoriebezeechnunge ginn ni Hiersteller. SK/CZ-Zouuerdnungen a Sprooche sinn getrennt.",
+                "text_language": "lb"
+              },
+              {
+                "value": "mapped",
+                "label": "Heureka-Kategoriezouuerdnung",
+                "meaning": "content:category",
+                "text": "De Kategoriewee vum Buttek erhält déi ursprénglech Hierarchie vun der Standardkategorie. D'Zouuerdnung benotzt eng verifizéiert Artikeliwwerschreiwung, dann eng zougeuerdent Standardkategorie, dann eng eenzeg eendeiteg zougeuerdent zougewisen Kategorie. Onkloer oder feelend Zouuerdnungen erhalen den urspréngleche Wee a liwweren Diagnostik. Kategoriebezeechnunge ginn ni Hiersteller. SK/CZ-Zouuerdnungen a Sprooche sinn getrennt.",
+                "text_language": "lb"
+              }
+            ],
+            "text": "De Kategoriewee vum Buttek erhält déi ursprénglech Hierarchie vun der Standardkategorie. D'Zouuerdnung benotzt eng verifizéiert Artikeliwwerschreiwung, dann eng zougeuerdent Standardkategorie, dann eng eenzeg eendeiteg zougeuerdent zougewisen Kategorie. Onkloer oder feelend Zouuerdnungen erhalen den urspréngleche Wee a liwweren Diagnostik. Kategoriebezeechnunge ginn ni Hiersteller. SK/CZ-Zouuerdnungen a Sprooche sinn getrennt.",
+            "text_language": "lb"
+          },
+          {
+            "name": "CZ_CONTENT[exclude_missing_category]",
+            "label": "Heureka.cz — Produiten ouni Kategorie ausschléissen",
+            "type": "switch",
+            "default": false,
+            "meaning": "content:exclusions",
+            "content_extension": true,
+            "text": "All Ausschlossschaltere si standardméisseg aus. Feelend Kategorie schléisst nëmmen eidel Kategorieweeër aus, net all net zougeuerdent Kategorie oder Kategorie mat engem Niveau. De Beschreiwungsschalter follegt der konfiguréierter Diagnostikschwell. Feelend Mark gëtt no OEM/personaliséierter Ersatzléisung applizéiert. Ausschlëss beaflossen nëmmen dëse Feed, ni d'Produitaktivitéit am Buttek. Späichert, generéiert nei a luet d'CSV mat ausgeschlossenen Artikelen erof.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "CZ_CONTENT[exclude_bad_description]",
+            "label": "Heureka.cz — Produite mat net genuch Beschreiwung ausschléissen",
+            "type": "switch",
+            "default": false,
+            "meaning": "content:exclusions",
+            "content_extension": true,
+            "text": "All Ausschlossschaltere si standardméisseg aus. Feelend Kategorie schléisst nëmmen eidel Kategorieweeër aus, net all net zougeuerdent Kategorie oder Kategorie mat engem Niveau. De Beschreiwungsschalter follegt der konfiguréierter Diagnostikschwell. Feelend Mark gëtt no OEM/personaliséierter Ersatzléisung applizéiert. Ausschlëss beaflossen nëmmen dëse Feed, ni d'Produitaktivitéit am Buttek. Späichert, generéiert nei a luet d'CSV mat ausgeschlossenen Artikelen erof.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "CZ_CONTENT[exclude_missing_brand]",
+            "label": "Heureka.cz — Produiten ouni Mark ausschléissen",
+            "type": "switch",
+            "default": false,
+            "meaning": "content:exclusions",
+            "content_extension": true,
+            "text": "All Ausschlossschaltere si standardméisseg aus. Feelend Kategorie schléisst nëmmen eidel Kategorieweeër aus, net all net zougeuerdent Kategorie oder Kategorie mat engem Niveau. De Beschreiwungsschalter follegt der konfiguréierter Diagnostikschwell. Feelend Mark gëtt no OEM/personaliséierter Ersatzléisung applizéiert. Ausschlëss beaflossen nëmmen dëse Feed, ni d'Produitaktivitéit am Buttek. Späichert, generéiert nei a luet d'CSV mat ausgeschlossenen Artikelen erof.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "SK_SHIPPING[enabled]",
+            "label": "Heureka.sk — Liwwerpräisser exportéieren",
+            "type": "switch",
+            "default": false,
+            "meaning": "shipping:enabled",
+            "shipping_extension": true,
+            "text": "Aktivéiert den Export vun DELIVERY-Präisser fir dëse Maart nodeems op d'mannst ee Butteksliwwerdéngscht engem offiziellen Heureka-Code zougeuerdent gouf. Standard aus. Präisser gi mat den urspréngleche PrestaShop-Liwwerreegelen an EUR fir SK oder CZK fir CZ berechent. Späichert a generéiert nei; DELIVERY ersetzt d'Liwwerpräisser déi an der Heureka-Administratioun konfiguréiert sinn.\n\nUrsprénglech Präisberechnungen applizéieren d'Gewiichts-/Präisberäicher vum Liwwerdéngscht, Fräiliwwergrenzen, Veraarbechtungsfraisen, Produit-Liwwerzouschléi, Währungsëmrechnung a Steierreegelen. En temporären anonyme Weenche gëtt benotzt ouni Weenchen oder Bestellung ze späicheren; Clientbonge sinn ausgeschloss. D'Destinatioun ass d'Maartland ouni Staat/Postcode. Extern Liwwermoduler ginn iwwer déi ursprénglech Präisberechnungs-API ofgefrot; net disponibel/ongülteg Präisser ginn ausgelooss an an der privater Diagnostik-CSV dokumentéiert. Iwwerpréift Postcode-/Staat-ofhängeg Präisser, extern Moduler, Mindestquantitéiten, Steieren a gratis Liwwerung mam Bezuelprozess ier den Export aktivéiert gëtt.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "SK_SHIPPING[carriers][reference][code]",
+            "label": "Heureka.sk — Heureka-Code vum Liwwerdéngscht",
+            "type": "select",
+            "default": "",
+            "meaning": "shipping:mapping",
+            "shipping_extension": true,
+            "options": [
+              {
+                "value": "",
+                "label": "Dëse Liwwerdéngscht net exportéieren",
+                "meaning": "shipping:mapping",
+                "text": "Wielt fir all aktive Butteksliwwerdéngscht déi korrekt offiziell Heureka DELIVERY_ID; loosst ouni Zouuerdnung fir en auszeloossen. Referenze bleiwe stabil wann PrestaShop eng nei Versioun vum Liwwerdéngscht erstellt. Dat gewielte Maartland, anonym Clientsgrupp, Produit-Liwwerrestriktiounen, Dimensiounen, Variantgewiicht a Mindestbestellquantitéit bestëmmen d'Berechtegung. Wa méi Servicer e Code deelen, exportéiert déi niddregst verfügbar Gesamtpräisser fir Virbezuelung an Nohuelung eemol. Uerdent nëmme Servicer zou déi tatsächlech am ganzen Zilland disponibel sinn; keng Zouuerdnung gëtt geroden.",
+                "text_language": "lb"
+              }
+            ],
+            "text": "Wielt fir all aktive Butteksliwwerdéngscht déi korrekt offiziell Heureka DELIVERY_ID; loosst ouni Zouuerdnung fir en auszeloossen. Referenze bleiwe stabil wann PrestaShop eng nei Versioun vum Liwwerdéngscht erstellt. Dat gewielte Maartland, anonym Clientsgrupp, Produit-Liwwerrestriktiounen, Dimensiounen, Variantgewiicht a Mindestbestellquantitéit bestëmmen d'Berechtegung. Wa méi Servicer e Code deelen, exportéiert déi niddregst verfügbar Gesamtpräisser fir Virbezuelung an Nohuelung eemol. Uerdent nëmme Servicer zou déi tatsächlech am ganzen Zilland disponibel sinn; keng Zouuerdnung gëtt geroden.",
+            "text_language": "lb"
+          },
+          {
+            "name": "SK_SHIPPING[carriers][reference][cod]",
+            "label": "Heureka.sk — Nohuelungszouschlag inklusiv Steier",
+            "type": "text",
+            "default": "",
+            "meaning": "shipping:cod",
+            "shipping_extension": true,
+            "text": "Optional verifizéierten Nohuelungszouschlag inklusiv uwendbarer Steier an der Maartwährung. Eidel bedeit Nohuelung net disponibel a léisst DELIVERY_PRICE_COD aus. Null widderhëlt de virbezuelte Liwwerpräis. Gitt nëmmen den Zouschlag an, net de Gesamtpräis; de Modul addéiert déi ursprénglech Liwwerkäschten. Net-negativ Wäerter bis 999999.99 mat héchstens zwou Dezimalstellen; Komma gëtt akzeptéiert. Fraise vu Bezuelmoduler hu keng universell PrestaShop-API; vergläicht dëse Wäert mam Bezuelprozess an aktualiséiert en wann d'Bezuelreegelen änneren.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "CZ_SHIPPING[enabled]",
+            "label": "Heureka.cz — Liwwerpräisser exportéieren",
+            "type": "switch",
+            "default": false,
+            "meaning": "shipping:enabled",
+            "shipping_extension": true,
+            "text": "Aktivéiert den Export vun DELIVERY-Präisser fir dëse Maart nodeems op d'mannst ee Butteksliwwerdéngscht engem offiziellen Heureka-Code zougeuerdent gouf. Standard aus. Präisser gi mat den urspréngleche PrestaShop-Liwwerreegelen an EUR fir SK oder CZK fir CZ berechent. Späichert a generéiert nei; DELIVERY ersetzt d'Liwwerpräisser déi an der Heureka-Administratioun konfiguréiert sinn.\n\nUrsprénglech Präisberechnungen applizéieren d'Gewiichts-/Präisberäicher vum Liwwerdéngscht, Fräiliwwergrenzen, Veraarbechtungsfraisen, Produit-Liwwerzouschléi, Währungsëmrechnung a Steierreegelen. En temporären anonyme Weenche gëtt benotzt ouni Weenchen oder Bestellung ze späicheren; Clientbonge sinn ausgeschloss. D'Destinatioun ass d'Maartland ouni Staat/Postcode. Extern Liwwermoduler ginn iwwer déi ursprénglech Präisberechnungs-API ofgefrot; net disponibel/ongülteg Präisser ginn ausgelooss an an der privater Diagnostik-CSV dokumentéiert. Iwwerpréift Postcode-/Staat-ofhängeg Präisser, extern Moduler, Mindestquantitéiten, Steieren a gratis Liwwerung mam Bezuelprozess ier den Export aktivéiert gëtt.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "CZ_SHIPPING[carriers][reference][code]",
+            "label": "Heureka.cz — Heureka-Code vum Liwwerdéngscht",
+            "type": "select",
+            "default": "",
+            "meaning": "shipping:mapping",
+            "shipping_extension": true,
+            "options": [
+              {
+                "value": "",
+                "label": "Dëse Liwwerdéngscht net exportéieren",
+                "meaning": "shipping:mapping",
+                "text": "Wielt fir all aktive Butteksliwwerdéngscht déi korrekt offiziell Heureka DELIVERY_ID; loosst ouni Zouuerdnung fir en auszeloossen. Referenze bleiwe stabil wann PrestaShop eng nei Versioun vum Liwwerdéngscht erstellt. Dat gewielte Maartland, anonym Clientsgrupp, Produit-Liwwerrestriktiounen, Dimensiounen, Variantgewiicht a Mindestbestellquantitéit bestëmmen d'Berechtegung. Wa méi Servicer e Code deelen, exportéiert déi niddregst verfügbar Gesamtpräisser fir Virbezuelung an Nohuelung eemol. Uerdent nëmme Servicer zou déi tatsächlech am ganzen Zilland disponibel sinn; keng Zouuerdnung gëtt geroden.",
+                "text_language": "lb"
+              }
+            ],
+            "text": "Wielt fir all aktive Butteksliwwerdéngscht déi korrekt offiziell Heureka DELIVERY_ID; loosst ouni Zouuerdnung fir en auszeloossen. Referenze bleiwe stabil wann PrestaShop eng nei Versioun vum Liwwerdéngscht erstellt. Dat gewielte Maartland, anonym Clientsgrupp, Produit-Liwwerrestriktiounen, Dimensiounen, Variantgewiicht a Mindestbestellquantitéit bestëmmen d'Berechtegung. Wa méi Servicer e Code deelen, exportéiert déi niddregst verfügbar Gesamtpräisser fir Virbezuelung an Nohuelung eemol. Uerdent nëmme Servicer zou déi tatsächlech am ganzen Zilland disponibel sinn; keng Zouuerdnung gëtt geroden.",
+            "text_language": "lb"
+          },
+          {
+            "name": "CZ_SHIPPING[carriers][reference][cod]",
+            "label": "Heureka.cz — Nohuelungszouschlag inklusiv Steier",
+            "type": "text",
+            "default": "",
+            "meaning": "shipping:cod",
+            "shipping_extension": true,
+            "text": "Optional verifizéierten Nohuelungszouschlag inklusiv uwendbarer Steier an der Maartwährung. Eidel bedeit Nohuelung net disponibel a léisst DELIVERY_PRICE_COD aus. Null widderhëlt de virbezuelte Liwwerpräis. Gitt nëmmen den Zouschlag an, net de Gesamtpräis; de Modul addéiert déi ursprénglech Liwwerkäschten. Net-negativ Wäerter bis 999999.99 mat héchstens zwou Dezimalstellen; Komma gëtt akzeptéiert. Fraise vu Bezuelmoduler hu keng universell PrestaShop-API; vergläicht dëse Wäert mam Bezuelprozess an aktualiséiert en wann d'Bezuelreegelen änneren.",
+            "text_language": "lb",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "export",
+        "title": "Export a Späicher",
+        "fields": [
+          {
+            "name": "EXPORT_DIR",
+            "label": "XML-Exportdossier",
+            "type": "text",
+            "default": "jooimxml/jooim_heureka_xmlfeed",
+            "meaning": "field:EXPORT_DIR",
+            "text": "Relatiivt Exportverzeechnes ënnert der Butteksroot, ouni zousätzleche Modulënnerdossier. Dat ass Späicherplaz, keng ëffentlech URL. Kopéiert déi komplett ëffentlech SK/CZ-URL mat hirem Kopéierikon. Déi ëffentlech URL liwwert de leschte gëltege Snapshot an start ni Generatioun.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "generateHeureka",
+            "label": "Feed generéieren",
+            "type": "action",
+            "default": null,
+            "meaning": "field:generateHeureka",
+            "text": "Wielt SK, CZ oder béid aktivéiert Mäert. Generéiert nom Späichere vun den Astellungen. Feelgeschloe Generatioun behält déi lescht gëlteg Datei; kontrolléiert Generatiounsstatus an Zäit, ier Dir d'URL un Heureka schéckt.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "quality_market",
+            "label": "Maart",
+            "type": "select",
+            "default": null,
+            "meaning": "hq:market",
+            "quality_extension": true,
+            "options": [
+              {
+                "value": "sk",
+                "label": "Heureka.sk",
+                "meaning": "hq:market",
+                "text": "Wielt en aktivéierte Maart. D'Zouuerdnungssprooch ass déi gespäichert Sprooch vum Maart; de Buttek kënnt aus dem gewielten Administratiounskontext. Astellunge musse viru Virschau, Import oder Generatioun gespäichert ginn.",
+                "text_language": "lb"
+              },
+              {
+                "value": "cz",
+                "label": "Heureka.cz",
+                "meaning": "hq:market",
+                "text": "Wielt en aktivéierte Maart. D'Zouuerdnungssprooch ass déi gespäichert Sprooch vum Maart; de Buttek kënnt aus dem gewielten Administratiounskontext. Astellunge musse viru Virschau, Import oder Generatioun gespäichert ginn.",
+                "text_language": "lb"
+              }
+            ],
+            "text": "Wielt en aktivéierte Maart. D'Zouuerdnungssprooch ass déi gespäichert Sprooch vum Maart; de Buttek kënnt aus dem gewielten Administratiounskontext. Astellunge musse viru Virschau, Import oder Generatioun gespäichert ginn.",
+            "text_language": "lb"
+          },
+          {
+            "name": "quality_product",
+            "label": "Produit-ID",
+            "type": "text",
+            "default": "",
+            "meaning": "hq:identity",
+            "quality_extension": true,
+            "text": "Gitt déi ursprénglech Produit- a Kombinatiouns-IDen an. Benotzt Kombinatiouns-ID null nëmme fir en einfache Produit. Produit a Kombinatioun mussen zum gewielte Buttek gehéieren. Keng Katalogdate ginn geännert.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "quality_attribute",
+            "label": "Kombinatiouns-ID (null fir en einfache Produit)",
+            "type": "text",
+            "default": "0",
+            "meaning": "hq:identity",
+            "quality_extension": true,
+            "text": "Gitt déi ursprénglech Produit- a Kombinatiouns-IDen an. Benotzt Kombinatiouns-ID null nëmme fir en einfache Produit. Produit a Kombinatioun mussen zum gewielte Buttek gehéieren. Keng Katalogdate ginn geännert.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "quality_name",
+            "label": "Numm deen nëmmen am Feed benotzt gëtt",
+            "type": "text",
+            "default": "",
+            "meaning": "content:names",
+            "quality_extension": true,
+            "text": "Optional personaliséiert Nimm gëllen nëmmen am XML, ni fir de Produitnumm am Buttek. Späichert en Entworf, weist e vir, geneemegt en a wielt Meng geneemegt Feednimm benotzen fir de Maart; net geneemegt oder vereelzt Nimm benotzen déi konfiguréiert Ersatzléisung. Iwwersprangt dësen zougeklappten Deel wann normal Katalognimm duergoen. Benotzt de bestoende PRODUCT-Synchroniséierungsschalter fir béid XML-Nummfelder z'aktualiséieren.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "qualityAction:preview",
+            "label": "Produitnimm virweisen",
+            "type": "action",
+            "default": null,
+            "meaning": "hq:preview",
+            "quality_extension": true,
+            "text": "Weist déi gespäichert Nummreegel fir e berechtegte Produit/eng Kombinatioun vir, ouni XML ze publizéieren. En aginnene virgeschloenen Numm gëtt separat ugewisen. Späichert d'Astellunge fir d'éischt. Produiten déi duerch aktuell Lager-, Präis- oder Bildreegelen ausgeschloss sinn, erschéngen hei net.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "qualityAction:save",
+            "label": "Nummëntworf späicheren",
+            "type": "action",
+            "default": null,
+            "meaning": "hq:save",
+            "quality_extension": true,
+            "text": "Späichert oder ersetzt e virgeschloenen Numm fir déi aginnen Identitéit. Déi bestoend Geneemegung gëtt ewechgeholl. Iwwerpréift d'Zouuerdnung, geneemegt se ausdrécklech a generéiert de Feed nei. Keng Produitnimm am PrestaShop ginn iwwerschriwwen.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "qualityAction:list",
+            "label": "Gespäichert Feednimm weisen",
+            "type": "action",
+            "default": null,
+            "meaning": "hq:list",
+            "quality_extension": true,
+            "text": "Weist bis zu 100 Zouuerdnunge fir de gewielte Maart a seng Sprooch. Benotzt de komplette CSV-Export als Sécherheetskopie. Fir en Numm z'änneren, gitt seng Produit-/Kombinatiouns-IDen an den neien Text an a späichert e Virschlag.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "qualityAction:approve",
+            "label": "Geneemegen",
+            "type": "action",
+            "default": null,
+            "meaning": "hq:approve",
+            "quality_extension": true,
+            "text": "Geneemegt de gespäicherte Virschlag eréischt nodeems säin Numm mam tatsächleche Produit verglach gouf. D'Katalogidentitéit gëtt nei validéiert; vereelzt Zouuerdnunge mussen nei als Virschléi gespäichert ginn. D'Geneemegung ännert de Fangerofdrock vum Feed a verlaangt eng nei Generatioun.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "qualityAction:disable",
+            "label": "Desaktivéieren",
+            "type": "action",
+            "default": null,
+            "meaning": "hq:disable",
+            "quality_extension": true,
+            "text": "Desaktivéiert déi gespäichert Iwwerschreiwung oder läscht hir Zouuerdnung, fir déi konfiguréiert Ersatzreegel no neier Generatioun erëmhierzestellen. Et ginn nëmmen Zouuerdnungsdate vum Modul geläscht; de Produit a fréier privat Momentopname bleiwen erhalen.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "qualityAction:delete",
+            "label": "Zouuerdnung läschen",
+            "type": "action",
+            "default": null,
+            "meaning": "hq:disable",
+            "quality_extension": true,
+            "text": "Desaktivéiert déi gespäichert Iwwerschreiwung oder läscht hir Zouuerdnung, fir déi konfiguréiert Ersatzreegel no neier Generatioun erëmhierzestellen. Et ginn nëmmen Zouuerdnungsdate vum Modul geläscht; de Produit a fréier privat Momentopname bleiwen erhalen.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "qualityAction:export",
+            "label": "Zouuerdnungen als CSV exportéieren",
+            "type": "action",
+            "default": null,
+            "meaning": "hq:export",
+            "quality_extension": true,
+            "text": "Luet Zouuerdnunge fir de gewielte Buttek, Maart a seng Sprooch als UTF-8 CSV erof. Präfixe vun Tabelleformele ginn neutraliséiert; d'Kolonn name_encoding erhält Nimm exakt beim Neiimport vun dëser Sécherheetskopie. Importer stellen Virschléi erëm hier, ni Geneemegungen. Läscht oder ännert d'Kolonn name_encoding net beim Erëmhierstelle vun enger Sécherheetskopie.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "qualityAction:report",
+            "label": "Diagnostik-CSV exportéieren",
+            "type": "action",
+            "default": null,
+            "meaning": "hq:report",
+            "quality_extension": true,
+            "text": "Luet déi privat Diagnostik-CSV vun der leschter erfollegräich publizéierter Momentopnam erof, net vun engem onfäerdege Versuch. Si enthält Katalogidentitéiten, definitiv Nimm an technesch Grondcoden. Rapporten sinn nëmme fir autoriséiert Modulredakteren zougänglech; al Dateie gi bei erfollegräicher Generatioun no enger Schonfrist vun engem Dag geläscht.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "quality_delimiter",
+            "label": "CSV-Trennzeechen",
+            "type": "select",
+            "default": ",",
+            "meaning": "hq:delimiter",
+            "quality_extension": true,
+            "options": [
+              {
+                "value": ",",
+                "label": ",",
+                "meaning": "hq:delimiter",
+                "text": "Wielt ausdrécklech Komma, Semikolon oder Tabulator passend zur eropgeluedener UTF-8 CSV. UTF-8 BOM gëtt akzeptéiert. Obligatoresch Kolonnen: id_product,id_product_attribute,id_shop,id_lang,market,override_name. Optional Kolonne sinn ënner anerem reference, combination_reference, ean, approval_status an name_encoding. Nimm ginn ëmmer als net geneemegt Virschléi importéiert.",
+                "text_language": "lb"
+              },
+              {
+                "value": ";",
+                "label": ";",
+                "meaning": "hq:delimiter",
+                "text": "Wielt ausdrécklech Komma, Semikolon oder Tabulator passend zur eropgeluedener UTF-8 CSV. UTF-8 BOM gëtt akzeptéiert. Obligatoresch Kolonnen: id_product,id_product_attribute,id_shop,id_lang,market,override_name. Optional Kolonne sinn ënner anerem reference, combination_reference, ean, approval_status an name_encoding. Nimm ginn ëmmer als net geneemegt Virschléi importéiert.",
+                "text_language": "lb"
+              },
+              {
+                "value": "tab",
+                "label": "TAB",
+                "meaning": "hq:delimiter",
+                "text": "Wielt ausdrécklech Komma, Semikolon oder Tabulator passend zur eropgeluedener UTF-8 CSV. UTF-8 BOM gëtt akzeptéiert. Obligatoresch Kolonnen: id_product,id_product_attribute,id_shop,id_lang,market,override_name. Optional Kolonne sinn ënner anerem reference, combination_reference, ean, approval_status an name_encoding. Nimm ginn ëmmer als net geneemegt Virschléi importéiert.",
+                "text_language": "lb"
+              }
+            ],
+            "text": "Wielt ausdrécklech Komma, Semikolon oder Tabulator passend zur eropgeluedener UTF-8 CSV. UTF-8 BOM gëtt akzeptéiert. Obligatoresch Kolonnen: id_product,id_product_attribute,id_shop,id_lang,market,override_name. Optional Kolonne sinn ënner anerem reference, combination_reference, ean, approval_status an name_encoding. Nimm ginn ëmmer als net geneemegt Virschléi importéiert.",
+            "text_language": "lb"
+          },
+          {
+            "name": "quality_csv",
+            "label": "Zouuerdnunge mat Virschau importéieren",
+            "type": "file",
+            "default": "",
+            "meaning": "hq:import_preview",
+            "quality_extension": true,
+            "text": "Luet eng universell Zouuerdnungs-CSV erop. D'Virschau mellt all Rei, feelend Identitéiten, Duplikater, ongülteg Nimm an Ënnerscheeder beim Buttek/der Sprooch. Et gi nach keng Zouuerdnunge geännert. All Reie musse bestoen, ier den Importknäppchen erschéngt.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "qualityAction:import_preview",
+            "label": "CSV-Import virweisen",
+            "type": "action",
+            "default": null,
+            "meaning": "hq:import_preview",
+            "quality_extension": true,
+            "text": "Luet eng universell Zouuerdnungs-CSV erop. D'Virschau mellt all Rei, feelend Identitéiten, Duplikater, ongülteg Nimm an Ënnerscheeder beim Buttek/der Sprooch. Et gi nach keng Zouuerdnunge geännert. All Reie musse bestoen, ier den Importknäppchen erschéngt.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "qualityAction:import_commit",
+            "label": "Virschléi importéieren",
+            "type": "action",
+            "default": null,
+            "meaning": "hq:import_commit",
+            "quality_extension": true,
+            "text": "Importéiert déi virgewise Reien nëmmen als Virschléi. Déi ënnerschriwwe Virschau leeft no 15 Minutten of a gëtt no Ännerunge vun Zouuerdnungsrevisiounen oder Katalogidentitéiten refuséiert. Déi ganz Charge ass transaktionell; weist se no engem Feeler nach eng Kéier vir.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "QUALITY_CSV_MAX_ROWS",
+            "label": "Maximal CSV-Reien",
+            "type": "number",
+            "default": 500,
+            "meaning": "hq:rows",
+            "quality_extension": true,
+            "text": "Maximal CSV-Importreien: Standard 500; erlaabt 1–5000. D'Kappzeil zielt net mat. Méi grouss Dateie gi refuséiert, net deelweis importéiert. Späichert dës Limitt virum Eroplueden.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "QUALITY_CSV_MAX_BYTES",
+            "label": "Maximal CSV-Byten",
+            "type": "number",
+            "default": 2097152,
+            "meaning": "hq:bytes",
+            "quality_extension": true,
+            "text": "Maximal CSV-Upload-Byten: Standard 2097152 (2 MiB); erlaabt 1024–10485760. D'Upload- a POST-Limitte vum Server gëllen och. Späichert dës Limitt virum Eroplueden.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "content_category_sk",
+            "label": "Buttekskategorie",
+            "type": "text",
+            "default": "",
+            "meaning": "content:mapping",
+            "content_extension": true,
+            "text": "Wielt eng ursprénglech Buttekskategorie, gitt/sicht en offiziellen Heureka-Wee a späichert oder läscht ausdrécklech seng Zouuerdnung fir de gewielte Maart. De matgeliwwerten offiziellen SK/CZ-Bam ass vum 2026-11-11. Keng arbiträr URL gëtt bei der Ausféierung ofgeruff. D'Aktivéiere vun der Zouuerdnung ënner Produiten ass getrennt vum Späichere vun enger Zouuerdnung. No enger Ännerung vun der Maartsprooch späichert d'Zouuerdnungen nei an där Sprooch.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "content_path_sk",
+            "label": "Heureka-Kategoriewee",
+            "type": "text",
+            "default": "",
+            "meaning": "content:mapping",
+            "content_extension": true,
+            "text": "Wielt eng ursprénglech Buttekskategorie, gitt/sicht en offiziellen Heureka-Wee a späichert oder läscht ausdrécklech seng Zouuerdnung fir de gewielte Maart. De matgeliwwerten offiziellen SK/CZ-Bam ass vum 2026-11-11. Keng arbiträr URL gëtt bei der Ausféierung ofgeruff. D'Aktivéiere vun der Zouuerdnung ënner Produiten ass getrennt vum Späichere vun enger Zouuerdnung. No enger Ännerung vun der Maartsprooch späichert d'Zouuerdnungen nei an där Sprooch.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "qualityAction:content:sk:category_save",
+            "label": "Kategoriezouuerdnung späicheren",
+            "type": "action",
+            "default": null,
+            "meaning": "content:mapping",
+            "content_extension": true,
+            "text": "Wielt eng ursprénglech Buttekskategorie, gitt/sicht en offiziellen Heureka-Wee a späichert oder läscht ausdrécklech seng Zouuerdnung fir de gewielte Maart. De matgeliwwerten offiziellen SK/CZ-Bam ass vum 2026-11-11. Keng arbiträr URL gëtt bei der Ausféierung ofgeruff. D'Aktivéiere vun der Zouuerdnung ënner Produiten ass getrennt vum Späichere vun enger Zouuerdnung. No enger Ännerung vun der Maartsprooch späichert d'Zouuerdnungen nei an där Sprooch.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "qualityAction:content:sk:category_remove",
+            "label": "Kategoriezouuerdnung läschen",
+            "type": "action",
+            "default": null,
+            "meaning": "content:mapping",
+            "content_extension": true,
+            "text": "Wielt eng ursprénglech Buttekskategorie, gitt/sicht en offiziellen Heureka-Wee a späichert oder läscht ausdrécklech seng Zouuerdnung fir de gewielte Maart. De matgeliwwerten offiziellen SK/CZ-Bam ass vum 2026-11-11. Keng arbiträr URL gëtt bei der Ausféierung ofgeruff. D'Aktivéiere vun der Zouuerdnung ënner Produiten ass getrennt vum Späichere vun enger Zouuerdnung. No enger Ännerung vun der Maartsprooch späichert d'Zouuerdnungen nei an där Sprooch.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "qualityAction:excluded:sk",
+            "label": "CSV mat ausgeschlossene Produiten eroflueden",
+            "type": "action",
+            "default": null,
+            "meaning": "content:download",
+            "content_extension": true,
+            "text": "No erfollegräicher Generatioun luet ausgeschloss Artikelen fir de gewielte Maart ënner Export a Späicherung erof. Reien identifizéieren den urspréngleche Produit/d'Kombinatioun an ee Grond fir Ausschloss, dorënner inaktiv/net bestellbar, Siichtbarkeet, Lager/Restbestellreegel, Präis/Bild, feelende gültegen EAN oder aktivéiert Inhaltsausschlëss. Eng Produitrei mat Kombinatioun 0 kann all Variante vun engem refuséierte Produit duerstellen. De Rapport ass privat a gehéiert genee zu där XML-Momentopnam; eeler Rapporte ginn no der bestoender Schonfrist vun engem Dag geläscht. Eng feelgeschloe Generatioun erhält dat viregt XML/Rapport-Puer.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "content_category_cz",
+            "label": "Buttekskategorie",
+            "type": "text",
+            "default": "",
+            "meaning": "content:mapping",
+            "content_extension": true,
+            "text": "Wielt eng ursprénglech Buttekskategorie, gitt/sicht en offiziellen Heureka-Wee a späichert oder läscht ausdrécklech seng Zouuerdnung fir de gewielte Maart. De matgeliwwerten offiziellen SK/CZ-Bam ass vum 2026-11-11. Keng arbiträr URL gëtt bei der Ausféierung ofgeruff. D'Aktivéiere vun der Zouuerdnung ënner Produiten ass getrennt vum Späichere vun enger Zouuerdnung. No enger Ännerung vun der Maartsprooch späichert d'Zouuerdnungen nei an där Sprooch.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "content_path_cz",
+            "label": "Heureka-Kategoriewee",
+            "type": "text",
+            "default": "",
+            "meaning": "content:mapping",
+            "content_extension": true,
+            "text": "Wielt eng ursprénglech Buttekskategorie, gitt/sicht en offiziellen Heureka-Wee a späichert oder läscht ausdrécklech seng Zouuerdnung fir de gewielte Maart. De matgeliwwerten offiziellen SK/CZ-Bam ass vum 2026-11-11. Keng arbiträr URL gëtt bei der Ausféierung ofgeruff. D'Aktivéiere vun der Zouuerdnung ënner Produiten ass getrennt vum Späichere vun enger Zouuerdnung. No enger Ännerung vun der Maartsprooch späichert d'Zouuerdnungen nei an där Sprooch.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "qualityAction:content:cz:category_save",
+            "label": "Kategoriezouuerdnung späicheren",
+            "type": "action",
+            "default": null,
+            "meaning": "content:mapping",
+            "content_extension": true,
+            "text": "Wielt eng ursprénglech Buttekskategorie, gitt/sicht en offiziellen Heureka-Wee a späichert oder läscht ausdrécklech seng Zouuerdnung fir de gewielte Maart. De matgeliwwerten offiziellen SK/CZ-Bam ass vum 2026-11-11. Keng arbiträr URL gëtt bei der Ausféierung ofgeruff. D'Aktivéiere vun der Zouuerdnung ënner Produiten ass getrennt vum Späichere vun enger Zouuerdnung. No enger Ännerung vun der Maartsprooch späichert d'Zouuerdnungen nei an där Sprooch.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "qualityAction:content:cz:category_remove",
+            "label": "Kategoriezouuerdnung läschen",
+            "type": "action",
+            "default": null,
+            "meaning": "content:mapping",
+            "content_extension": true,
+            "text": "Wielt eng ursprénglech Buttekskategorie, gitt/sicht en offiziellen Heureka-Wee a späichert oder läscht ausdrécklech seng Zouuerdnung fir de gewielte Maart. De matgeliwwerten offiziellen SK/CZ-Bam ass vum 2026-11-11. Keng arbiträr URL gëtt bei der Ausféierung ofgeruff. D'Aktivéiere vun der Zouuerdnung ënner Produiten ass getrennt vum Späichere vun enger Zouuerdnung. No enger Ännerung vun der Maartsprooch späichert d'Zouuerdnungen nei an där Sprooch.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "qualityAction:excluded:cz",
+            "label": "CSV mat ausgeschlossene Produiten eroflueden",
+            "type": "action",
+            "default": null,
+            "meaning": "content:download",
+            "content_extension": true,
+            "text": "No erfollegräicher Generatioun luet ausgeschloss Artikelen fir de gewielte Maart ënner Export a Späicherung erof. Reien identifizéieren den urspréngleche Produit/d'Kombinatioun an ee Grond fir Ausschloss, dorënner inaktiv/net bestellbar, Siichtbarkeet, Lager/Restbestellreegel, Präis/Bild, feelende gültegen EAN oder aktivéiert Inhaltsausschlëss. Eng Produitrei mat Kombinatioun 0 kann all Variante vun engem refuséierte Produit duerstellen. De Rapport ass privat a gehéiert genee zu där XML-Momentopnam; eeler Rapporte ginn no der bestoender Schonfrist vun engem Dag geläscht. Eng feelgeschloe Generatioun erhält dat viregt XML/Rapport-Puer.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "content_market",
+            "label": "Maart",
+            "type": "select",
+            "default": "sk",
+            "meaning": "content:value",
+            "content_extension": true,
+            "options": [
+              {
+                "value": "sk",
+                "label": "Heureka.sk",
+                "meaning": "content:value",
+                "text": "Wielt Maart, ursprénglech Produit-/Kombinatiouns-IDen, Feld a verifizéierte Wäert. Kombinatioun 0 ass fir einfach Produiten. D'Kategorie muss dem gewielten offizielle Bam entspriechen; EAN muss d'EAN-13-Kontrollsumm bestoen; Mark huet héchstens 100 Zeechen a Beschreiwung héchstens 8000. Ursprénglech Zougehéieregkeet gëtt gepréift; Ännerunge vun der Quellidentitéit maachen déi gespäichert Iwwerschreiwung ongülteg. Späicheren/Läschen beaflosst nëmmen XML; keng Katalogdate ginn editéiert.",
+                "text_language": "lb"
+              },
+              {
+                "value": "cz",
+                "label": "Heureka.cz",
+                "meaning": "content:value",
+                "text": "Wielt Maart, ursprénglech Produit-/Kombinatiouns-IDen, Feld a verifizéierte Wäert. Kombinatioun 0 ass fir einfach Produiten. D'Kategorie muss dem gewielten offizielle Bam entspriechen; EAN muss d'EAN-13-Kontrollsumm bestoen; Mark huet héchstens 100 Zeechen a Beschreiwung héchstens 8000. Ursprénglech Zougehéieregkeet gëtt gepréift; Ännerunge vun der Quellidentitéit maachen déi gespäichert Iwwerschreiwung ongülteg. Späicheren/Läschen beaflosst nëmmen XML; keng Katalogdate ginn editéiert.",
+                "text_language": "lb"
+              }
+            ],
+            "text": "Wielt Maart, ursprénglech Produit-/Kombinatiouns-IDen, Feld a verifizéierte Wäert. Kombinatioun 0 ass fir einfach Produiten. D'Kategorie muss dem gewielten offizielle Bam entspriechen; EAN muss d'EAN-13-Kontrollsumm bestoen; Mark huet héchstens 100 Zeechen a Beschreiwung héchstens 8000. Ursprénglech Zougehéieregkeet gëtt gepréift; Ännerunge vun der Quellidentitéit maachen déi gespäichert Iwwerschreiwung ongülteg. Späicheren/Läschen beaflosst nëmmen XML; keng Katalogdate ginn editéiert.",
+            "text_language": "lb"
+          },
+          {
+            "name": "content_product",
+            "label": "Produit-ID",
+            "type": "text",
+            "default": "",
+            "meaning": "content:value",
+            "content_extension": true,
+            "text": "Wielt Maart, ursprénglech Produit-/Kombinatiouns-IDen, Feld a verifizéierte Wäert. Kombinatioun 0 ass fir einfach Produiten. D'Kategorie muss dem gewielten offizielle Bam entspriechen; EAN muss d'EAN-13-Kontrollsumm bestoen; Mark huet héchstens 100 Zeechen a Beschreiwung héchstens 8000. Ursprénglech Zougehéieregkeet gëtt gepréift; Ännerunge vun der Quellidentitéit maachen déi gespäichert Iwwerschreiwung ongülteg. Späicheren/Läschen beaflosst nëmmen XML; keng Katalogdate ginn editéiert.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "content_attribute",
+            "label": "Kombinatiouns-ID (null fir en einfache Produit)",
+            "type": "text",
+            "default": "0",
+            "meaning": "content:value",
+            "content_extension": true,
+            "text": "Wielt Maart, ursprénglech Produit-/Kombinatiouns-IDen, Feld a verifizéierte Wäert. Kombinatioun 0 ass fir einfach Produiten. D'Kategorie muss dem gewielten offizielle Bam entspriechen; EAN muss d'EAN-13-Kontrollsumm bestoen; Mark huet héchstens 100 Zeechen a Beschreiwung héchstens 8000. Ursprénglech Zougehéieregkeet gëtt gepréift; Ännerunge vun der Quellidentitéit maachen déi gespäichert Iwwerschreiwung ongülteg. Späicheren/Läschen beaflosst nëmmen XML; keng Katalogdate ginn editéiert.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "content_field",
+            "label": "Feedfeld",
+            "type": "select",
+            "default": "category",
+            "meaning": "content:value",
+            "content_extension": true,
+            "options": [
+              {
+                "value": "category",
+                "label": "CATEGORYTEXT",
+                "meaning": "content:value",
+                "text": "Wielt Maart, ursprénglech Produit-/Kombinatiouns-IDen, Feld a verifizéierte Wäert. Kombinatioun 0 ass fir einfach Produiten. D'Kategorie muss dem gewielten offizielle Bam entspriechen; EAN muss d'EAN-13-Kontrollsumm bestoen; Mark huet héchstens 100 Zeechen a Beschreiwung héchstens 8000. Ursprénglech Zougehéieregkeet gëtt gepréift; Ännerunge vun der Quellidentitéit maachen déi gespäichert Iwwerschreiwung ongülteg. Späicheren/Läschen beaflosst nëmmen XML; keng Katalogdate ginn editéiert.",
+                "text_language": "lb"
+              },
+              {
+                "value": "description",
+                "label": "DESCRIPTION",
+                "meaning": "content:value",
+                "text": "Wielt Maart, ursprénglech Produit-/Kombinatiouns-IDen, Feld a verifizéierte Wäert. Kombinatioun 0 ass fir einfach Produiten. D'Kategorie muss dem gewielten offizielle Bam entspriechen; EAN muss d'EAN-13-Kontrollsumm bestoen; Mark huet héchstens 100 Zeechen a Beschreiwung héchstens 8000. Ursprénglech Zougehéieregkeet gëtt gepréift; Ännerunge vun der Quellidentitéit maachen déi gespäichert Iwwerschreiwung ongülteg. Späicheren/Läschen beaflosst nëmmen XML; keng Katalogdate ginn editéiert.",
+                "text_language": "lb"
+              },
+              {
+                "value": "ean",
+                "label": "EAN",
+                "meaning": "content:value",
+                "text": "Wielt Maart, ursprénglech Produit-/Kombinatiouns-IDen, Feld a verifizéierte Wäert. Kombinatioun 0 ass fir einfach Produiten. D'Kategorie muss dem gewielten offizielle Bam entspriechen; EAN muss d'EAN-13-Kontrollsumm bestoen; Mark huet héchstens 100 Zeechen a Beschreiwung héchstens 8000. Ursprénglech Zougehéieregkeet gëtt gepréift; Ännerunge vun der Quellidentitéit maachen déi gespäichert Iwwerschreiwung ongülteg. Späicheren/Läschen beaflosst nëmmen XML; keng Katalogdate ginn editéiert.",
+                "text_language": "lb"
+              },
+              {
+                "value": "brand",
+                "label": "MANUFACTURER",
+                "meaning": "content:value",
+                "text": "Wielt Maart, ursprénglech Produit-/Kombinatiouns-IDen, Feld a verifizéierte Wäert. Kombinatioun 0 ass fir einfach Produiten. D'Kategorie muss dem gewielten offizielle Bam entspriechen; EAN muss d'EAN-13-Kontrollsumm bestoen; Mark huet héchstens 100 Zeechen a Beschreiwung héchstens 8000. Ursprénglech Zougehéieregkeet gëtt gepréift; Ännerunge vun der Quellidentitéit maachen déi gespäichert Iwwerschreiwung ongülteg. Späicheren/Läschen beaflosst nëmmen XML; keng Katalogdate ginn editéiert.",
+                "text_language": "lb"
+              }
+            ],
+            "text": "Wielt Maart, ursprénglech Produit-/Kombinatiouns-IDen, Feld a verifizéierte Wäert. Kombinatioun 0 ass fir einfach Produiten. D'Kategorie muss dem gewielten offizielle Bam entspriechen; EAN muss d'EAN-13-Kontrollsumm bestoen; Mark huet héchstens 100 Zeechen a Beschreiwung héchstens 8000. Ursprénglech Zougehéieregkeet gëtt gepréift; Ännerunge vun der Quellidentitéit maachen déi gespäichert Iwwerschreiwung ongülteg. Späicheren/Läschen beaflosst nëmmen XML; keng Katalogdate ginn editéiert.",
+            "text_language": "lb"
+          },
+          {
+            "name": "content_value",
+            "label": "Verifizéierte Wäert",
+            "type": "textarea",
+            "default": "",
+            "meaning": "content:value",
+            "content_extension": true,
+            "text": "Wielt Maart, ursprénglech Produit-/Kombinatiouns-IDen, Feld a verifizéierte Wäert. Kombinatioun 0 ass fir einfach Produiten. D'Kategorie muss dem gewielten offizielle Bam entspriechen; EAN muss d'EAN-13-Kontrollsumm bestoen; Mark huet héchstens 100 Zeechen a Beschreiwung héchstens 8000. Ursprénglech Zougehéieregkeet gëtt gepréift; Ännerunge vun der Quellidentitéit maachen déi gespäichert Iwwerschreiwung ongülteg. Späicheren/Läschen beaflosst nëmmen XML; keng Katalogdate ginn editéiert.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "content_csv",
+            "label": "CSV-Import vum Inhalt virweisen",
+            "type": "file",
+            "default": "",
+            "meaning": "content:csv",
+            "content_extension": true,
+            "text": "Inhalts-CSV benotzt scope,id,id_product_attribute,field,value,id_lang, mat optionalem value_encoding aus Modulexporter. Scope ass category oder product; field ass category, description, ean oder brand. UTF-8/BOM a Komma als Trennzeechen. D'Virschau validéiert all Rei an duebel Schlëssele virum ausdrécklechen Import. Déi ënnerschriwwe Virschau leeft no 15 Minutten of a refuséiert geännert Astellungen oder Produitidentitéiten. Keng deelweis Späicherung vun der Charge.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "qualityAction:content:chosen:product_save",
+            "label": "Verifizéierte Wäert späicheren",
+            "type": "action",
+            "default": null,
+            "meaning": "content:value",
+            "content_extension": true,
+            "text": "Wielt Maart, ursprénglech Produit-/Kombinatiouns-IDen, Feld a verifizéierte Wäert. Kombinatioun 0 ass fir einfach Produiten. D'Kategorie muss dem gewielten offizielle Bam entspriechen; EAN muss d'EAN-13-Kontrollsumm bestoen; Mark huet héchstens 100 Zeechen a Beschreiwung héchstens 8000. Ursprénglech Zougehéieregkeet gëtt gepréift; Ännerunge vun der Quellidentitéit maachen déi gespäichert Iwwerschreiwung ongülteg. Späicheren/Läschen beaflosst nëmmen XML; keng Katalogdate ginn editéiert.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "qualityAction:content:chosen:product_remove",
+            "label": "Verifizéierte Wäert läschen",
+            "type": "action",
+            "default": null,
+            "meaning": "content:value",
+            "content_extension": true,
+            "text": "Wielt Maart, ursprénglech Produit-/Kombinatiouns-IDen, Feld a verifizéierte Wäert. Kombinatioun 0 ass fir einfach Produiten. D'Kategorie muss dem gewielten offizielle Bam entspriechen; EAN muss d'EAN-13-Kontrollsumm bestoen; Mark huet héchstens 100 Zeechen a Beschreiwung héchstens 8000. Ursprénglech Zougehéieregkeet gëtt gepréift; Ännerunge vun der Quellidentitéit maachen déi gespäichert Iwwerschreiwung ongülteg. Späicheren/Läschen beaflosst nëmmen XML; keng Katalogdate ginn editéiert.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "qualityAction:content:chosen:list",
+            "label": "Verifizéiert Wäerter weisen",
+            "type": "action",
+            "default": null,
+            "meaning": "content:value",
+            "content_extension": true,
+            "text": "Wielt Maart, ursprénglech Produit-/Kombinatiouns-IDen, Feld a verifizéierte Wäert. Kombinatioun 0 ass fir einfach Produiten. D'Kategorie muss dem gewielten offizielle Bam entspriechen; EAN muss d'EAN-13-Kontrollsumm bestoen; Mark huet héchstens 100 Zeechen a Beschreiwung héchstens 8000. Ursprénglech Zougehéieregkeet gëtt gepréift; Ännerunge vun der Quellidentitéit maachen déi gespäichert Iwwerschreiwung ongülteg. Späicheren/Läschen beaflosst nëmmen XML; keng Katalogdate ginn editéiert.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "qualityAction:content:chosen:export",
+            "label": "Inhaltszouuerdnungen als CSV exportéieren",
+            "type": "action",
+            "default": null,
+            "meaning": "content:limits",
+            "content_extension": true,
+            "text": "Inhaltszouuerdnunge si limitéiert op 1000 ursprénglech Kategorieandréi an 1000 Produit-/Kombinatiounsandréi pro Maart, mat enger gesamter Konfiguratiounslimitt vun 1 MiB pro Maart. Importdatei-/Reielimitte gi mat Nummzouuerdnunge gedeelt. Den Export ënnerstëtzt tabelleséchert, verlustfräit value_encoding. Ze grouss Ännerungen/Importer ginn ofgewisen ier Astellunge geschriwwe ginn.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "qualityAction:content:chosen:import_preview",
+            "label": "CSV-Import vum Inhalt virweisen",
+            "type": "action",
+            "default": null,
+            "meaning": "content:csv",
+            "content_extension": true,
+            "text": "Inhalts-CSV benotzt scope,id,id_product_attribute,field,value,id_lang, mat optionalem value_encoding aus Modulexporter. Scope ass category oder product; field ass category, description, ean oder brand. UTF-8/BOM a Komma als Trennzeechen. D'Virschau validéiert all Rei an duebel Schlëssele virum ausdrécklechen Import. Déi ënnerschriwwe Virschau leeft no 15 Minutten of a refuséiert geännert Astellungen oder Produitidentitéiten. Keng deelweis Späicherung vun der Charge.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "qualityAction:content:chosen:import_commit",
+            "label": "Verifizéiert Wäerter importéieren",
+            "type": "action",
+            "default": null,
+            "meaning": "content:csv",
+            "content_extension": true,
+            "text": "Inhalts-CSV benotzt scope,id,id_product_attribute,field,value,id_lang, mat optionalem value_encoding aus Modulexporter. Scope ass category oder product; field ass category, description, ean oder brand. UTF-8/BOM a Komma als Trennzeechen. D'Virschau validéiert all Rei an duebel Schlëssele virum ausdrécklechen Import. Déi ënnerschriwwe Virschau leeft no 15 Minutten of a refuséiert geännert Astellungen oder Produitidentitéiten. Keng deelweis Späicherung vun der Charge.",
+            "text_language": "lb",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "cron",
+        "title": "Cron a Sécherheet",
+        "fields": [
+          {
+            "name": "CRON_ENABLED",
+            "label": "Geplangten Export aktivéieren",
+            "type": "switch",
+            "default": false,
+            "meaning": "field:CRON_ENABLED",
+            "text": "Un erlaabt Generatioun iwwer déi privat cron-URL; Dir musst nach en Hosting-Zäitplanger konfiguréieren. Aus deaktivéiert geplangte Generatioun, net manuell Generatioun oder d'Liwwere vum bestoende gëltege Feed.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "rotateHeureka",
+            "label": "Cron-Token nei erstellen",
+            "type": "action",
+            "default": null,
+            "meaning": "field:rotateHeureka",
+            "text": "Maacht déi al privat cron-URL ongëlteg a kopéiert den Ersatz an den Hosting-Zäitplanger. Ëffentlech SK/CZ-Feed-URLen si separat; schéckt déi privat cron-URL net un Heureka.",
+            "text_language": "lb",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "operations",
+        "title": "Operatiounen",
+        "fields": [
+          {
+            "name": "@save",
+            "label": "Späicheren",
+            "type": "action",
+            "default": null,
+            "meaning": "save",
+            "text": "Späicheren applizéiert den aktuelle Formular op de gewielte Buttek; nëmmen e Schalter oder eng Lëscht z'änneren späichert net. Am GA4 ginn Miessung, Bestellungen an Erweidert zesumme gespäichert; déi separat Formulare vum Banner ginn onofhängeg gespäichert.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "@updates",
+            "label": "Aktualiséierunge kontrolléieren",
+            "type": "action",
+            "default": null,
+            "meaning": "update",
+            "text": "Kontrolléiert d'Metadate vun der neister stabiler GitHub-Verëffentlechung. Et gëtt kee Code erofgelueden oder installéiert. Installéiert Versioun, neist Versioun an UTC-Kontrollzäit si verschidde Wäerter; net verfügbar heescht net aktuell. Installéiert nëmmen den Installatiouns-ZIP vun der Verëffentlechung mat sengem SHA256.",
+            "text_language": "lb",
+            "options": []
+          }
+        ]
+      }
+    ],
+    "captions": {
+      "intro": "Sicht déi selwecht Tab an Astellungsbezeechnung wéi am Konfiguratiounsformular. All Entrée erkläert d'Wierkung, wat anzeginn ass an déi verfügbar Optiounen. Ännert d'Astellunge fir ee Buttek a benotzt duerno de Späicheren-Knäppche vun där Sektioun.",
+      "default": "Standardwäert",
+      "expected": "Wat aginn / auswielen",
+      "choices": "Disponibel Optiounen",
+      "on": "Ugeschalt",
+      "off": "Ausgeschalt",
+      "empty": "Eidel",
+      "action": "Aktioun; kee gespäicherte Wäert",
+      "dynamic": "Ofhängeg vum Buttek / vun der gewielter Sprooch"
+    },
+    "missing_translations": [],
+    "source_language": "en"
+  }
+}

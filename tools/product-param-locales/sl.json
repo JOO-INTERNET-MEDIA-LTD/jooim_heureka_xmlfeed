@@ -1,0 +1,5 @@
+{
+  "messages": {
+    "hq:product_match": "Izklop izbere dosedanji vir za PRODUCT; vklop izbere optimizirani PRODUCTNAME kot vir. V obeh primerih sledi obvezno čiščenje samo polja PRODUCT, ki odstrani očitno okrasne elemente, HTML/entitete, odvečne presledke in krmilne znake XML. Čiščenje ne spreminja PRODUCTNAME ali shranjenih odobritev. Nejasni tehnični simboli ostanejo za pregled; preverite diagnostiko, kadar očiščeni PRODUCT ne vsebuje več natančnega PRODUCTNAME. PARAM združuje obstoječe značilnosti izdelka in atribute različice, pri čemer imajo ob sporu imen prednost vrednosti različice; pravila imen teh parametrov ne spreminjajo. Shranite in ponovno ustvarite."
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "labels": {
+    "Activate the shipping destination country.": "Aktivéiert d'Zilland vun der Liwwerung.",
+    "COD surcharge including tax": "Nohuelungszouschlag inklusiv Steier",
+    "Do not export this carrier": "Dëse Liwwerdéngscht net exportéieren",
+    "Export shipping prices": "Liwwerpräisser exportéieren",
+    "Heureka carrier code": "Heureka-Code vum Liwwerdéngscht",
+    "Invalid shipping settings.": "Ongülteg Liwwerastellungen.",
+    "Leave COD surcharge empty when cash on delivery is unavailable. Zero means COD costs the same as prepaid shipping. Enter only the verified surcharge in the market currency; the module adds shipping to it.": "Loosst den Nohuelungszouschlag eidel wann Nohuelung net disponibel ass. Null bedeit datt Nohuelung d'selwecht kascht wéi virbezuelt Liwwerung. Gitt nëmmen de verifizéierten Zouschlag an der Maartwährung an; de Modul addéiert d'Liwwerung.",
+    "Leave a carrier unmapped to exclude it. Repeated Heureka codes are exported once with the lowest available prepaid and COD totals.": "Loosst e Liwwerdéngscht ouni Zouuerdnung fir en auszeschléissen. Widderholl Heureka-Code ginn eemol mat den niddregste verfügbare Gesamtpräisser fir Virbezuelung an Nohuelung exportéiert.",
+    "Map shop carriers to official Heureka codes. Prices follow native shipping rules for the offer and its minimum order quantity. Save and regenerate. DELIVERY overrides shipping prices in Heureka administration.": "Uerdent Butteksliwwerdéngschter offiziellen Heureka-Coden zou. Präisser follegen den urspréngleche Liwwerreegele fir d'Offer an hir Mindestbestellquantitéit. Späichert a generéiert nei. DELIVERY ersetzt Liwwerpräisser an der Heureka-Administratioun.",
+    "Quotes use the market country without a customer address. Address-dependent carrier modules may be unavailable; check diagnostics. Customer coupons and personal discounts are not applied.": "Präisberechnunge benotzen d'Maartland ouni Clientadress. Adress-ofhängeg Liwwermoduler kënnen net disponibel sinn; kuckt d'Diagnostik. Clientbongen a perséinlech Remisë ginn net applizéiert.",
+    "Select at least one mapped carrier.": "Wielt op d'mannst een zougeuerdente Liwwerdéngscht.",
+    "Shipping prices for Heureka": "Liwwerpräisser fir Heureka",
+    "Shipping quote unavailable.": "Liwwerpräis net disponibel."
+  },
+  "messages": {
+    "shipping:enabled": "Aktivéiert den Export vun DELIVERY-Präisser fir dëse Maart nodeems op d'mannst ee Butteksliwwerdéngscht engem offiziellen Heureka-Code zougeuerdent gouf. Standard aus. Präisser gi mat den urspréngleche PrestaShop-Liwwerreegelen an EUR fir SK oder CZK fir CZ berechent. Späichert a generéiert nei; DELIVERY ersetzt d'Liwwerpräisser déi an der Heureka-Administratioun konfiguréiert sinn.",
+    "shipping:mapping": "Wielt fir all aktive Butteksliwwerdéngscht déi korrekt offiziell Heureka DELIVERY_ID; loosst ouni Zouuerdnung fir en auszeloossen. Referenze bleiwe stabil wann PrestaShop eng nei Versioun vum Liwwerdéngscht erstellt. Dat gewielte Maartland, anonym Clientsgrupp, Produit-Liwwerrestriktiounen, Dimensiounen, Variantgewiicht a Mindestbestellquantitéit bestëmmen d'Berechtegung. Wa méi Servicer e Code deelen, exportéiert déi niddregst verfügbar Gesamtpräisser fir Virbezuelung an Nohuelung eemol. Uerdent nëmme Servicer zou déi tatsächlech am ganzen Zilland disponibel sinn; keng Zouuerdnung gëtt geroden.",
+    "shipping:cod": "Optional verifizéierten Nohuelungszouschlag inklusiv uwendbarer Steier an der Maartwährung. Eidel bedeit Nohuelung net disponibel a léisst DELIVERY_PRICE_COD aus. Null widderhëlt de virbezuelte Liwwerpräis. Gitt nëmmen den Zouschlag an, net de Gesamtpräis; de Modul addéiert déi ursprénglech Liwwerkäschten. Net-negativ Wäerter bis 999999.99 mat héchstens zwou Dezimalstellen; Komma gëtt akzeptéiert. Fraise vu Bezuelmoduler hu keng universell PrestaShop-API; vergläicht dëse Wäert mam Bezuelprozess an aktualiséiert en wann d'Bezuelreegelen änneren.",
+    "shipping:rules": "Ursprénglech Präisberechnungen applizéieren d'Gewiichts-/Präisberäicher vum Liwwerdéngscht, Fräiliwwergrenzen, Veraarbechtungsfraisen, Produit-Liwwerzouschléi, Währungsëmrechnung a Steierreegelen. En temporären anonyme Weenche gëtt benotzt ouni Weenchen oder Bestellung ze späicheren; Clientbonge sinn ausgeschloss. D'Destinatioun ass d'Maartland ouni Staat/Postcode. Extern Liwwermoduler ginn iwwer déi ursprénglech Präisberechnungs-API ofgefrot; net disponibel/ongülteg Präisser ginn ausgelooss an an der privater Diagnostik-CSV dokumentéiert. Iwwerpréift Postcode-/Staat-ofhängeg Präisser, extern Moduler, Mindestquantitéiten, Steieren a gratis Liwwerung mam Bezuelprozess ier den Export aktivéiert gëtt."
+  }
+}

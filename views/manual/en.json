@@ -1,0 +1,1374 @@
+{
+  "language": "en",
+  "title": "Manual",
+  "settings": "Settings",
+  "scope": "",
+  "examples": "",
+  "sections": [
+    {
+      "id": "configuration",
+      "title": "Settings",
+      "text": ""
+    }
+  ],
+  "configuration": {
+    "schema": 2,
+    "groups": [
+      {
+        "id": "general",
+        "title": "General settings",
+        "fields": [
+          {
+            "name": "ENABLED",
+            "label": "Enable Heureka XML Feed",
+            "type": "switch",
+            "default": true,
+            "meaning": "field:ENABLED",
+            "text": "Allow public feed publication. Off preserves files and settings but disables publication. It does not disable unrelated storefront modules.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "SK_ENABLED",
+            "label": "Enable Heureka.sk",
+            "type": "switch",
+            "default": null,
+            "meaning": "field:SK_ENABLED",
+            "text": "Enable the Slovak market. EUR must be active for this shop. Initially enabled when the shop default currency is EUR. Off hides SK-specific configuration and disables its feed.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "CZ_ENABLED",
+            "label": "Enable Heureka.cz",
+            "type": "switch",
+            "default": null,
+            "meaning": "field:CZ_ENABLED",
+            "text": "Enable the Czech market. CZK must be active for this shop. Initially enabled when the shop default currency is CZK. Off hides CZ-specific configuration and disables its feed.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "SK_LANG",
+            "label": "Heureka.sk language",
+            "type": "select",
+            "default": null,
+            "meaning": "field:SK_LANG",
+            "text": "Choose an active shop language for product text in this market. Default is the shop default language; no automatic translation is performed.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "CZ_LANG",
+            "label": "Heureka.cz language",
+            "type": "select",
+            "default": null,
+            "meaning": "field:CZ_LANG",
+            "text": "Choose an active shop language for product text in this market. Default is the shop default language; no automatic translation is performed.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "LEGACY_MARKET",
+            "label": "Market for the original feed URL",
+            "type": "select",
+            "default": null,
+            "meaning": "field:LEGACY_MARKET",
+            "options": [
+              {
+                "value": "sk",
+                "label": "Heureka.sk",
+                "meaning": "option:LEGACY_MARKET:sk",
+                "text": "Use the SK snapshot for the old URL.",
+                "text_language": "en"
+              },
+              {
+                "value": "cz",
+                "label": "Heureka.cz",
+                "meaning": "option:LEGACY_MARKET:cz",
+                "text": "Use the CZ snapshot for the old URL.",
+                "text_language": "en"
+              }
+            ],
+            "text": "When both markets are enabled, choose which one the old URL without market= uses. With one enabled market it is selected automatically. Explicit market URLs are preferable.",
+            "text_language": "en"
+          }
+        ]
+      },
+      {
+        "id": "products",
+        "title": "Products and availability",
+        "fields": [
+          {
+            "name": "ONLY_STOCK",
+            "label": "Export only products in stock",
+            "type": "switch",
+            "default": true,
+            "meaning": "field:ONLY_STOCK",
+            "text": "On excludes unavailable products. Off permits unavailable products, subject to the backorder settings. Check actual stock and shop ordering rules.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "BACKORDER",
+            "label": "Include products available for backorder",
+            "type": "switch",
+            "default": false,
+            "meaning": "field:BACKORDER",
+            "text": "Works only with stock-only export off, native shop backorders permitted and a positive backorder delivery estimate. This switch does not enable ordering in the shop.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "IN_STOCK_DAYS",
+            "label": "Delivery days - In stock",
+            "type": "number",
+            "default": "0",
+            "meaning": "field:IN_STOCK_DAYS",
+            "text": "Whole days 0–365; 0 means in stock. Blank omits DELIVERY_DATE. Existing installations may retain their previous delivery value.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "OUT_STOCK_DAYS",
+            "label": "Delivery days - Backorder",
+            "type": "number",
+            "default": "7",
+            "meaning": "field:OUT_STOCK_DAYS",
+            "text": "Whole days 0–365. Backorder export requires at least one day. Enter a realistic fulfillment estimate, not an advertising promise.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "SK_QUALITY[policy]",
+            "label": "Heureka.sk — Product name optimization",
+            "type": "select",
+            "default": "legacy",
+            "meaning": "hq:policy",
+            "quality_extension": true,
+            "options": [
+              {
+                "value": "legacy",
+                "label": "Existing behavior",
+                "meaning": "hq:legacy",
+                "text": "Keep manufacturer prefix, product name and the existing combination attribute sequence. This is the compatibility default; optional normalization and EAN checks remain independent.",
+                "text_language": "en"
+              },
+              {
+                "value": "product",
+                "label": "Product name only",
+                "meaning": "hq:product",
+                "text": "Use the localized product name with the existing manufacturer prefix policy, without appending attributes. Variants may then have identical names; enable duplicate diagnostics.",
+                "text_language": "en"
+              },
+              {
+                "value": "all",
+                "label": "Product name and all attributes",
+                "meaning": "hq:all",
+                "text": "Append all distinct actual combination attribute values in stable attribute-group ID order. Values already fully represented in the base name are not repeated. Product features are not combination attributes.",
+                "text_language": "en"
+              },
+              {
+                "value": "selected",
+                "label": "Product name and selected attribute groups",
+                "meaning": "hq:selected",
+                "text": "Append only the selected attribute group IDs using this market language. Select enough groups to distinguish variants. Missing source properties cannot be recovered by the generator.",
+                "text_language": "en"
+              },
+              {
+                "value": "approved",
+                "label": "Use my approved feed names",
+                "meaning": "hq:approved",
+                "text": "Use a separately approved mapping for this shop, market, language, product and combination. Missing, disabled, unapproved or stale mappings use the fallback policy. Imported names are never approved automatically.",
+                "text_language": "en"
+              }
+            ],
+            "text": "Choose how PRODUCTNAME is constructed for this market and its selected language. Existing behavior preserves the previous output. Other policies never invent attributes. Save and regenerate to apply.",
+            "text_language": "en"
+          },
+          {
+            "name": "SK_QUALITY[fallback]",
+            "label": "Heureka.sk — Fallback name policy",
+            "type": "select",
+            "default": "all",
+            "meaning": "hq:fallback",
+            "quality_extension": true,
+            "options": [
+              {
+                "value": "legacy",
+                "label": "Existing behavior",
+                "meaning": "hq:legacy",
+                "text": "Keep manufacturer prefix, product name and the existing combination attribute sequence. This is the compatibility default; optional normalization and EAN checks remain independent.",
+                "text_language": "en"
+              },
+              {
+                "value": "product",
+                "label": "Product name only",
+                "meaning": "hq:product",
+                "text": "Use the localized product name with the existing manufacturer prefix policy, without appending attributes. Variants may then have identical names; enable duplicate diagnostics.",
+                "text_language": "en"
+              },
+              {
+                "value": "all",
+                "label": "Product name and all attributes",
+                "meaning": "hq:all",
+                "text": "Append all distinct actual combination attribute values in stable attribute-group ID order. Values already fully represented in the base name are not repeated. Product features are not combination attributes.",
+                "text_language": "en"
+              },
+              {
+                "value": "selected",
+                "label": "Product name and selected attribute groups",
+                "meaning": "hq:selected",
+                "text": "Append only the selected attribute group IDs using this market language. Select enough groups to distinguish variants. Missing source properties cannot be recovered by the generator.",
+                "text_language": "en"
+              }
+            ],
+            "text": "Choose the standard name policy used when no applicable approved name exists. The fallback never uses another shop, language or market mapping.",
+            "text_language": "en"
+          },
+          {
+            "name": "SK_QUALITY[groups]",
+            "label": "Heureka.sk — Selected attribute groups",
+            "type": "select",
+            "default": [],
+            "meaning": "hq:groups",
+            "quality_extension": true,
+            "text": "Choose one or more real PrestaShop attribute groups by ID. Labels and values follow the selected market language. Required for selected-group policies. Groups that do not distinguish variants can produce duplicate names.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "SK_QUALITY[normalize]",
+            "label": "Heureka.sk — Normalize product names in XML",
+            "type": "switch",
+            "default": false,
+            "meaning": "hq:normalize",
+            "quality_extension": true,
+            "text": "Off preserves existing formatting. On removes XML-invalid characters and trims and collapses whitespace. It removes all trailing spaces, periods, commas, semicolons and colons, including the final period of abbreviations (lit. → lit). Interior punctuation, decimals, model codes and diacritics remain unchanged. Save and regenerate the feed.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "SK_QUALITY[ean_checksum]",
+            "label": "Heureka.sk — Validate EAN-13 check digits",
+            "type": "switch",
+            "default": false,
+            "meaning": "hq:ean",
+            "quality_extension": true,
+            "text": "Off keeps the legacy 13-digit numeric rule. On additionally verifies the EAN-13 check digit. Invalid nonempty codes are reported and their EAN element is omitted; the product remains. Leading zeros are preserved. No check digit is repaired and validity does not prove product ownership.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "SK_QUALITY[duplicates]",
+            "label": "Heureka.sk — Detect duplicate product names",
+            "type": "switch",
+            "default": false,
+            "meaning": "hq:duplicates",
+            "quality_extension": true,
+            "text": "On compares final emitted PRODUCTNAME values using disk-backed sorting during authorized generation. Reports same-product variants, different products and insufficient name attributes. Products are not removed. Off disables duplicate analysis; other enabled quality checks still report issues.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "SK_QUALITY[product_match]",
+            "label": "Heureka.sk — Use optimized name in PRODUCT",
+            "type": "switch",
+            "default": false,
+            "meaning": "hq:product_match",
+            "quality_extension": true,
+            "text": "Off selects the legacy source for PRODUCT; on selects optimized PRODUCTNAME as its source. Both then undergo mandatory PRODUCT-only cleanup of clear decoration, HTML/entities, whitespace and XML controls. This cleanup does not change PRODUCTNAME or stored approvals. Uncertain technical symbols remain for review; check diagnostics when cleaned PRODUCT no longer contains exact PRODUCTNAME. PARAM combines existing product Features and variant attributes, with variant values winning name conflicts; name policies do not change these parameters. Save and regenerate.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "CZ_QUALITY[policy]",
+            "label": "Heureka.cz — Product name optimization",
+            "type": "select",
+            "default": "legacy",
+            "meaning": "hq:policy",
+            "quality_extension": true,
+            "options": [
+              {
+                "value": "legacy",
+                "label": "Existing behavior",
+                "meaning": "hq:legacy",
+                "text": "Keep manufacturer prefix, product name and the existing combination attribute sequence. This is the compatibility default; optional normalization and EAN checks remain independent.",
+                "text_language": "en"
+              },
+              {
+                "value": "product",
+                "label": "Product name only",
+                "meaning": "hq:product",
+                "text": "Use the localized product name with the existing manufacturer prefix policy, without appending attributes. Variants may then have identical names; enable duplicate diagnostics.",
+                "text_language": "en"
+              },
+              {
+                "value": "all",
+                "label": "Product name and all attributes",
+                "meaning": "hq:all",
+                "text": "Append all distinct actual combination attribute values in stable attribute-group ID order. Values already fully represented in the base name are not repeated. Product features are not combination attributes.",
+                "text_language": "en"
+              },
+              {
+                "value": "selected",
+                "label": "Product name and selected attribute groups",
+                "meaning": "hq:selected",
+                "text": "Append only the selected attribute group IDs using this market language. Select enough groups to distinguish variants. Missing source properties cannot be recovered by the generator.",
+                "text_language": "en"
+              },
+              {
+                "value": "approved",
+                "label": "Use my approved feed names",
+                "meaning": "hq:approved",
+                "text": "Use a separately approved mapping for this shop, market, language, product and combination. Missing, disabled, unapproved or stale mappings use the fallback policy. Imported names are never approved automatically.",
+                "text_language": "en"
+              }
+            ],
+            "text": "Choose how PRODUCTNAME is constructed for this market and its selected language. Existing behavior preserves the previous output. Other policies never invent attributes. Save and regenerate to apply.",
+            "text_language": "en"
+          },
+          {
+            "name": "CZ_QUALITY[fallback]",
+            "label": "Heureka.cz — Fallback name policy",
+            "type": "select",
+            "default": "all",
+            "meaning": "hq:fallback",
+            "quality_extension": true,
+            "options": [
+              {
+                "value": "legacy",
+                "label": "Existing behavior",
+                "meaning": "hq:legacy",
+                "text": "Keep manufacturer prefix, product name and the existing combination attribute sequence. This is the compatibility default; optional normalization and EAN checks remain independent.",
+                "text_language": "en"
+              },
+              {
+                "value": "product",
+                "label": "Product name only",
+                "meaning": "hq:product",
+                "text": "Use the localized product name with the existing manufacturer prefix policy, without appending attributes. Variants may then have identical names; enable duplicate diagnostics.",
+                "text_language": "en"
+              },
+              {
+                "value": "all",
+                "label": "Product name and all attributes",
+                "meaning": "hq:all",
+                "text": "Append all distinct actual combination attribute values in stable attribute-group ID order. Values already fully represented in the base name are not repeated. Product features are not combination attributes.",
+                "text_language": "en"
+              },
+              {
+                "value": "selected",
+                "label": "Product name and selected attribute groups",
+                "meaning": "hq:selected",
+                "text": "Append only the selected attribute group IDs using this market language. Select enough groups to distinguish variants. Missing source properties cannot be recovered by the generator.",
+                "text_language": "en"
+              }
+            ],
+            "text": "Choose the standard name policy used when no applicable approved name exists. The fallback never uses another shop, language or market mapping.",
+            "text_language": "en"
+          },
+          {
+            "name": "CZ_QUALITY[groups]",
+            "label": "Heureka.cz — Selected attribute groups",
+            "type": "select",
+            "default": [],
+            "meaning": "hq:groups",
+            "quality_extension": true,
+            "text": "Choose one or more real PrestaShop attribute groups by ID. Labels and values follow the selected market language. Required for selected-group policies. Groups that do not distinguish variants can produce duplicate names.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "CZ_QUALITY[normalize]",
+            "label": "Heureka.cz — Normalize product names in XML",
+            "type": "switch",
+            "default": false,
+            "meaning": "hq:normalize",
+            "quality_extension": true,
+            "text": "Off preserves existing formatting. On removes XML-invalid characters and trims and collapses whitespace. It removes all trailing spaces, periods, commas, semicolons and colons, including the final period of abbreviations (lit. → lit). Interior punctuation, decimals, model codes and diacritics remain unchanged. Save and regenerate the feed.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "CZ_QUALITY[ean_checksum]",
+            "label": "Heureka.cz — Validate EAN-13 check digits",
+            "type": "switch",
+            "default": false,
+            "meaning": "hq:ean",
+            "quality_extension": true,
+            "text": "Off keeps the legacy 13-digit numeric rule. On additionally verifies the EAN-13 check digit. Invalid nonempty codes are reported and their EAN element is omitted; the product remains. Leading zeros are preserved. No check digit is repaired and validity does not prove product ownership.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "CZ_QUALITY[duplicates]",
+            "label": "Heureka.cz — Detect duplicate product names",
+            "type": "switch",
+            "default": false,
+            "meaning": "hq:duplicates",
+            "quality_extension": true,
+            "text": "On compares final emitted PRODUCTNAME values using disk-backed sorting during authorized generation. Reports same-product variants, different products and insufficient name attributes. Products are not removed. Off disables duplicate analysis; other enabled quality checks still report issues.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "CZ_QUALITY[product_match]",
+            "label": "Heureka.cz — Use optimized name in PRODUCT",
+            "type": "switch",
+            "default": false,
+            "meaning": "hq:product_match",
+            "quality_extension": true,
+            "text": "Off selects the legacy source for PRODUCT; on selects optimized PRODUCTNAME as its source. Both then undergo mandatory PRODUCT-only cleanup of clear decoration, HTML/entities, whitespace and XML controls. This cleanup does not change PRODUCTNAME or stored approvals. Uncertain technical symbols remain for review; check diagnostics when cleaned PRODUCT no longer contains exact PRODUCTNAME. PARAM combines existing product Features and variant attributes, with variant values winning name conflicts; name policies do not change these parameters. Save and regenerate.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "SK_CONTENT[fallback_brand]",
+            "label": "Heureka.sk — Brand when missing in catalog",
+            "type": "text",
+            "default": "OEM",
+            "meaning": "content:brand",
+            "content_extension": true,
+            "text": "Brand used only when the native manufacturer and any verified feed override are empty. Default OEM is a placeholder, not a verified manufacturer. Leave empty to keep missing brands. This changes the XML and name prefix, never catalog brands or categories. Save and regenerate.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "SK_CONTENT[include_without_ean]",
+            "label": "Heureka.sk — Export products without a valid EAN",
+            "type": "switch",
+            "default": true,
+            "meaning": "content:ean",
+            "content_extension": true,
+            "text": "On exports eligible products even when EAN is missing or invalid and omits the EAN element. Off excludes such items after validation and verified feed overrides; the exclusion CSV records the reason. Default on. Never invent EAN or copy it from another variant.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "SK_CONTENT[description_source]",
+            "label": "Heureka.sk — Description source",
+            "type": "select",
+            "default": "smart",
+            "meaning": "content:description",
+            "content_extension": true,
+            "options": [
+              {
+                "value": "short",
+                "label": "Short description first",
+                "meaning": "content:description",
+                "text": "Choose short-first, full-first or smart text. Short/full modes fall back to the other native description when empty. Smart uses the full text when short text is below the configured threshold or equals the name. HTML block boundaries become spaces; scripts/styles and tags are removed. If both are empty, the name remains the fallback and is reported.",
+                "text_language": "en"
+              },
+              {
+                "value": "full",
+                "label": "Full description first",
+                "meaning": "content:description",
+                "text": "Choose short-first, full-first or smart text. Short/full modes fall back to the other native description when empty. Smart uses the full text when short text is below the configured threshold or equals the name. HTML block boundaries become spaces; scripts/styles and tags are removed. If both are empty, the name remains the fallback and is reported.",
+                "text_language": "en"
+              },
+              {
+                "value": "smart",
+                "label": "Use full description when short text is insufficient",
+                "meaning": "content:description",
+                "text": "Choose short-first, full-first or smart text. Short/full modes fall back to the other native description when empty. Smart uses the full text when short text is below the configured threshold or equals the name. HTML block boundaries become spaces; scripts/styles and tags are removed. If both are empty, the name remains the fallback and is reported.",
+                "text_language": "en"
+              }
+            ],
+            "text": "Choose short-first, full-first or smart text. Short/full modes fall back to the other native description when empty. Smart uses the full text when short text is below the configured threshold or equals the name. HTML block boundaries become spaces; scripts/styles and tags are removed. If both are empty, the name remains the fallback and is reported.",
+            "text_language": "en"
+          },
+          {
+            "name": "SK_CONTENT[description_min]",
+            "label": "Heureka.sk — Minimum description length for diagnostics",
+            "type": "number",
+            "default": 40,
+            "meaning": "content:minimum",
+            "content_extension": true,
+            "text": "Description warning threshold: default 40 characters, allowed 0–1000. A description identical to the name or empty is also insufficient. This is a configurable quality heuristic, not a universal Heureka rule. The separate exclusion switch decides whether to omit the item.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "SK_CONTENT[category_mode]",
+            "label": "Heureka.sk — Category source",
+            "type": "select",
+            "default": "legacy",
+            "meaning": "content:category",
+            "content_extension": true,
+            "options": [
+              {
+                "value": "legacy",
+                "label": "Shop category path",
+                "meaning": "content:category",
+                "text": "Shop category path preserves the native default-category hierarchy. Mapping uses a verified item override, then a mapped default category, then one unambiguous mapped assigned category. Ambiguous or missing mappings retain the native path and produce diagnostics. Category labels never become manufacturers. SK/CZ mappings and languages are separate.",
+                "text_language": "en"
+              },
+              {
+                "value": "mapped",
+                "label": "Heureka category mapping",
+                "meaning": "content:category",
+                "text": "Shop category path preserves the native default-category hierarchy. Mapping uses a verified item override, then a mapped default category, then one unambiguous mapped assigned category. Ambiguous or missing mappings retain the native path and produce diagnostics. Category labels never become manufacturers. SK/CZ mappings and languages are separate.",
+                "text_language": "en"
+              }
+            ],
+            "text": "Shop category path preserves the native default-category hierarchy. Mapping uses a verified item override, then a mapped default category, then one unambiguous mapped assigned category. Ambiguous or missing mappings retain the native path and produce diagnostics. Category labels never become manufacturers. SK/CZ mappings and languages are separate.",
+            "text_language": "en"
+          },
+          {
+            "name": "SK_CONTENT[exclude_missing_category]",
+            "label": "Heureka.sk — Exclude products without a category",
+            "type": "switch",
+            "default": false,
+            "meaning": "content:exclusions",
+            "content_extension": true,
+            "text": "All exclusion switches default off. A missing-category switch excludes only empty category paths, not every unmapped or single-level category. The description switch follows the configured diagnostic threshold. The missing-brand switch applies after OEM/custom fallback. Exclusions affect only this feed, never shop product activity. Save, regenerate and download the excluded-items CSV.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "SK_CONTENT[exclude_bad_description]",
+            "label": "Heureka.sk — Exclude products with an insufficient description",
+            "type": "switch",
+            "default": false,
+            "meaning": "content:exclusions",
+            "content_extension": true,
+            "text": "All exclusion switches default off. A missing-category switch excludes only empty category paths, not every unmapped or single-level category. The description switch follows the configured diagnostic threshold. The missing-brand switch applies after OEM/custom fallback. Exclusions affect only this feed, never shop product activity. Save, regenerate and download the excluded-items CSV.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "SK_CONTENT[exclude_missing_brand]",
+            "label": "Heureka.sk — Exclude products without a brand",
+            "type": "switch",
+            "default": false,
+            "meaning": "content:exclusions",
+            "content_extension": true,
+            "text": "All exclusion switches default off. A missing-category switch excludes only empty category paths, not every unmapped or single-level category. The description switch follows the configured diagnostic threshold. The missing-brand switch applies after OEM/custom fallback. Exclusions affect only this feed, never shop product activity. Save, regenerate and download the excluded-items CSV.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "CZ_CONTENT[fallback_brand]",
+            "label": "Heureka.cz — Brand when missing in catalog",
+            "type": "text",
+            "default": "OEM",
+            "meaning": "content:brand",
+            "content_extension": true,
+            "text": "Brand used only when the native manufacturer and any verified feed override are empty. Default OEM is a placeholder, not a verified manufacturer. Leave empty to keep missing brands. This changes the XML and name prefix, never catalog brands or categories. Save and regenerate.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "CZ_CONTENT[include_without_ean]",
+            "label": "Heureka.cz — Export products without a valid EAN",
+            "type": "switch",
+            "default": true,
+            "meaning": "content:ean",
+            "content_extension": true,
+            "text": "On exports eligible products even when EAN is missing or invalid and omits the EAN element. Off excludes such items after validation and verified feed overrides; the exclusion CSV records the reason. Default on. Never invent EAN or copy it from another variant.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "CZ_CONTENT[description_source]",
+            "label": "Heureka.cz — Description source",
+            "type": "select",
+            "default": "smart",
+            "meaning": "content:description",
+            "content_extension": true,
+            "options": [
+              {
+                "value": "short",
+                "label": "Short description first",
+                "meaning": "content:description",
+                "text": "Choose short-first, full-first or smart text. Short/full modes fall back to the other native description when empty. Smart uses the full text when short text is below the configured threshold or equals the name. HTML block boundaries become spaces; scripts/styles and tags are removed. If both are empty, the name remains the fallback and is reported.",
+                "text_language": "en"
+              },
+              {
+                "value": "full",
+                "label": "Full description first",
+                "meaning": "content:description",
+                "text": "Choose short-first, full-first or smart text. Short/full modes fall back to the other native description when empty. Smart uses the full text when short text is below the configured threshold or equals the name. HTML block boundaries become spaces; scripts/styles and tags are removed. If both are empty, the name remains the fallback and is reported.",
+                "text_language": "en"
+              },
+              {
+                "value": "smart",
+                "label": "Use full description when short text is insufficient",
+                "meaning": "content:description",
+                "text": "Choose short-first, full-first or smart text. Short/full modes fall back to the other native description when empty. Smart uses the full text when short text is below the configured threshold or equals the name. HTML block boundaries become spaces; scripts/styles and tags are removed. If both are empty, the name remains the fallback and is reported.",
+                "text_language": "en"
+              }
+            ],
+            "text": "Choose short-first, full-first or smart text. Short/full modes fall back to the other native description when empty. Smart uses the full text when short text is below the configured threshold or equals the name. HTML block boundaries become spaces; scripts/styles and tags are removed. If both are empty, the name remains the fallback and is reported.",
+            "text_language": "en"
+          },
+          {
+            "name": "CZ_CONTENT[description_min]",
+            "label": "Heureka.cz — Minimum description length for diagnostics",
+            "type": "number",
+            "default": 40,
+            "meaning": "content:minimum",
+            "content_extension": true,
+            "text": "Description warning threshold: default 40 characters, allowed 0–1000. A description identical to the name or empty is also insufficient. This is a configurable quality heuristic, not a universal Heureka rule. The separate exclusion switch decides whether to omit the item.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "CZ_CONTENT[category_mode]",
+            "label": "Heureka.cz — Category source",
+            "type": "select",
+            "default": "legacy",
+            "meaning": "content:category",
+            "content_extension": true,
+            "options": [
+              {
+                "value": "legacy",
+                "label": "Shop category path",
+                "meaning": "content:category",
+                "text": "Shop category path preserves the native default-category hierarchy. Mapping uses a verified item override, then a mapped default category, then one unambiguous mapped assigned category. Ambiguous or missing mappings retain the native path and produce diagnostics. Category labels never become manufacturers. SK/CZ mappings and languages are separate.",
+                "text_language": "en"
+              },
+              {
+                "value": "mapped",
+                "label": "Heureka category mapping",
+                "meaning": "content:category",
+                "text": "Shop category path preserves the native default-category hierarchy. Mapping uses a verified item override, then a mapped default category, then one unambiguous mapped assigned category. Ambiguous or missing mappings retain the native path and produce diagnostics. Category labels never become manufacturers. SK/CZ mappings and languages are separate.",
+                "text_language": "en"
+              }
+            ],
+            "text": "Shop category path preserves the native default-category hierarchy. Mapping uses a verified item override, then a mapped default category, then one unambiguous mapped assigned category. Ambiguous or missing mappings retain the native path and produce diagnostics. Category labels never become manufacturers. SK/CZ mappings and languages are separate.",
+            "text_language": "en"
+          },
+          {
+            "name": "CZ_CONTENT[exclude_missing_category]",
+            "label": "Heureka.cz — Exclude products without a category",
+            "type": "switch",
+            "default": false,
+            "meaning": "content:exclusions",
+            "content_extension": true,
+            "text": "All exclusion switches default off. A missing-category switch excludes only empty category paths, not every unmapped or single-level category. The description switch follows the configured diagnostic threshold. The missing-brand switch applies after OEM/custom fallback. Exclusions affect only this feed, never shop product activity. Save, regenerate and download the excluded-items CSV.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "CZ_CONTENT[exclude_bad_description]",
+            "label": "Heureka.cz — Exclude products with an insufficient description",
+            "type": "switch",
+            "default": false,
+            "meaning": "content:exclusions",
+            "content_extension": true,
+            "text": "All exclusion switches default off. A missing-category switch excludes only empty category paths, not every unmapped or single-level category. The description switch follows the configured diagnostic threshold. The missing-brand switch applies after OEM/custom fallback. Exclusions affect only this feed, never shop product activity. Save, regenerate and download the excluded-items CSV.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "CZ_CONTENT[exclude_missing_brand]",
+            "label": "Heureka.cz — Exclude products without a brand",
+            "type": "switch",
+            "default": false,
+            "meaning": "content:exclusions",
+            "content_extension": true,
+            "text": "All exclusion switches default off. A missing-category switch excludes only empty category paths, not every unmapped or single-level category. The description switch follows the configured diagnostic threshold. The missing-brand switch applies after OEM/custom fallback. Exclusions affect only this feed, never shop product activity. Save, regenerate and download the excluded-items CSV.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "SK_SHIPPING[enabled]",
+            "label": "Heureka.sk — Export shipping prices",
+            "type": "switch",
+            "default": false,
+            "meaning": "shipping:enabled",
+            "shipping_extension": true,
+            "text": "Enable DELIVERY price export for this market after assigning at least one shop carrier to an official Heureka code. Default off. Prices are calculated by native PrestaShop shipping rules in EUR for SK or CZK for CZ. Save and regenerate; DELIVERY replaces shipping prices configured in Heureka administration.\n\nNative quotes apply carrier weight/price ranges, free-shipping thresholds, handling fees, product shipping surcharges, currency conversion and tax rules. A temporary anonymous cart is used without saving a cart or order; customer coupons are excluded. The destination is the market country without state/postcode. External carrier modules are queried through the native quote API; unavailable/invalid quotes are omitted and recorded in the private diagnostics CSV. Check postal/state-dependent rates, external modules, minimum quantities, taxes and free delivery against checkout before enabling export.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "SK_SHIPPING[carriers][reference][code]",
+            "label": "Heureka.sk — Heureka carrier code",
+            "type": "select",
+            "default": "",
+            "meaning": "shipping:mapping",
+            "shipping_extension": true,
+            "options": [
+              {
+                "value": "",
+                "label": "Do not export this carrier",
+                "meaning": "shipping:mapping",
+                "text": "For each active shop carrier, choose its correct official Heureka DELIVERY_ID; leave unmapped to omit it. References remain stable when PrestaShop creates a new carrier version. The selected market country, anonymous customer group, product carrier restrictions, dimensions, variant weight and minimum order quantity determine eligibility. If several services share a code, export the lowest available prepaid and COD totals once. Only map services actually available throughout the destination country; no mapping is guessed.",
+                "text_language": "en"
+              }
+            ],
+            "text": "For each active shop carrier, choose its correct official Heureka DELIVERY_ID; leave unmapped to omit it. References remain stable when PrestaShop creates a new carrier version. The selected market country, anonymous customer group, product carrier restrictions, dimensions, variant weight and minimum order quantity determine eligibility. If several services share a code, export the lowest available prepaid and COD totals once. Only map services actually available throughout the destination country; no mapping is guessed.",
+            "text_language": "en"
+          },
+          {
+            "name": "SK_SHIPPING[carriers][reference][cod]",
+            "label": "Heureka.sk — COD surcharge including tax",
+            "type": "text",
+            "default": "",
+            "meaning": "shipping:cod",
+            "shipping_extension": true,
+            "text": "Optional verified cash-on-delivery surcharge, including applicable tax, in the market currency. Empty means COD unavailable and omits DELIVERY_PRICE_COD. Zero repeats the prepaid shipping price. Enter only the surcharge, not the total; the module adds the native shipping cost. Nonnegative values up to 999999.99 with at most two decimals; comma is accepted. Payment-module fees have no universal PrestaShop API, so verify this value against checkout and update it when payment rules change.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "CZ_SHIPPING[enabled]",
+            "label": "Heureka.cz — Export shipping prices",
+            "type": "switch",
+            "default": false,
+            "meaning": "shipping:enabled",
+            "shipping_extension": true,
+            "text": "Enable DELIVERY price export for this market after assigning at least one shop carrier to an official Heureka code. Default off. Prices are calculated by native PrestaShop shipping rules in EUR for SK or CZK for CZ. Save and regenerate; DELIVERY replaces shipping prices configured in Heureka administration.\n\nNative quotes apply carrier weight/price ranges, free-shipping thresholds, handling fees, product shipping surcharges, currency conversion and tax rules. A temporary anonymous cart is used without saving a cart or order; customer coupons are excluded. The destination is the market country without state/postcode. External carrier modules are queried through the native quote API; unavailable/invalid quotes are omitted and recorded in the private diagnostics CSV. Check postal/state-dependent rates, external modules, minimum quantities, taxes and free delivery against checkout before enabling export.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "CZ_SHIPPING[carriers][reference][code]",
+            "label": "Heureka.cz — Heureka carrier code",
+            "type": "select",
+            "default": "",
+            "meaning": "shipping:mapping",
+            "shipping_extension": true,
+            "options": [
+              {
+                "value": "",
+                "label": "Do not export this carrier",
+                "meaning": "shipping:mapping",
+                "text": "For each active shop carrier, choose its correct official Heureka DELIVERY_ID; leave unmapped to omit it. References remain stable when PrestaShop creates a new carrier version. The selected market country, anonymous customer group, product carrier restrictions, dimensions, variant weight and minimum order quantity determine eligibility. If several services share a code, export the lowest available prepaid and COD totals once. Only map services actually available throughout the destination country; no mapping is guessed.",
+                "text_language": "en"
+              }
+            ],
+            "text": "For each active shop carrier, choose its correct official Heureka DELIVERY_ID; leave unmapped to omit it. References remain stable when PrestaShop creates a new carrier version. The selected market country, anonymous customer group, product carrier restrictions, dimensions, variant weight and minimum order quantity determine eligibility. If several services share a code, export the lowest available prepaid and COD totals once. Only map services actually available throughout the destination country; no mapping is guessed.",
+            "text_language": "en"
+          },
+          {
+            "name": "CZ_SHIPPING[carriers][reference][cod]",
+            "label": "Heureka.cz — COD surcharge including tax",
+            "type": "text",
+            "default": "",
+            "meaning": "shipping:cod",
+            "shipping_extension": true,
+            "text": "Optional verified cash-on-delivery surcharge, including applicable tax, in the market currency. Empty means COD unavailable and omits DELIVERY_PRICE_COD. Zero repeats the prepaid shipping price. Enter only the surcharge, not the total; the module adds the native shipping cost. Nonnegative values up to 999999.99 with at most two decimals; comma is accepted. Payment-module fees have no universal PrestaShop API, so verify this value against checkout and update it when payment rules change.",
+            "text_language": "en",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "export",
+        "title": "Export and storage",
+        "fields": [
+          {
+            "name": "EXPORT_DIR",
+            "label": "XML export directory",
+            "type": "text",
+            "default": "jooimxml/jooim_heureka_xmlfeed",
+            "meaning": "field:EXPORT_DIR",
+            "text": "Relative export directory under the shop root, without another module subfolder. This is storage, not the public URL. Copy the full public SK/CZ URL using its copy icon. The public URL serves the last valid snapshot and never triggers generation.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "generateHeureka",
+            "label": "Generate feed",
+            "type": "action",
+            "default": null,
+            "meaning": "field:generateHeureka",
+            "text": "Choose SK, CZ or both enabled markets. Generate after saving settings. Failed generation retains the last valid file; check the generation status and time before submitting the URL to Heureka.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "quality_market",
+            "label": "Market",
+            "type": "select",
+            "default": null,
+            "meaning": "hq:market",
+            "quality_extension": true,
+            "options": [
+              {
+                "value": "sk",
+                "label": "Heureka.sk",
+                "meaning": "hq:market",
+                "text": "Choose an enabled market. Mapping language is the saved language of that market; shop comes from the selected Back Office context. Settings must be saved before preview, import or generation.",
+                "text_language": "en"
+              },
+              {
+                "value": "cz",
+                "label": "Heureka.cz",
+                "meaning": "hq:market",
+                "text": "Choose an enabled market. Mapping language is the saved language of that market; shop comes from the selected Back Office context. Settings must be saved before preview, import or generation.",
+                "text_language": "en"
+              }
+            ],
+            "text": "Choose an enabled market. Mapping language is the saved language of that market; shop comes from the selected Back Office context. Settings must be saved before preview, import or generation.",
+            "text_language": "en"
+          },
+          {
+            "name": "quality_product",
+            "label": "Product ID",
+            "type": "text",
+            "default": "",
+            "meaning": "hq:identity",
+            "quality_extension": true,
+            "text": "Enter native product and combination IDs. Use combination ID zero only for a simple product. The product and combination must belong to the selected shop. No catalog records are modified.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "quality_attribute",
+            "label": "Combination ID (zero for a simple product)",
+            "type": "text",
+            "default": "0",
+            "meaning": "hq:identity",
+            "quality_extension": true,
+            "text": "Enter native product and combination IDs. Use combination ID zero only for a simple product. The product and combination must belong to the selected shop. No catalog records are modified.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "quality_name",
+            "label": "Name used only in the feed",
+            "type": "text",
+            "default": "",
+            "meaning": "content:names",
+            "quality_extension": true,
+            "text": "Optional custom names apply only to XML, never the shop product name. Save a draft, preview it, approve it and select Use my approved feed names for the market; unapproved or stale names use the configured fallback. Skip this collapsed section when ordinary catalog names are sufficient. Use the existing PRODUCT synchronization switch to update both XML name fields.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "qualityAction:preview",
+            "label": "Preview product names",
+            "type": "action",
+            "default": null,
+            "meaning": "hq:preview",
+            "quality_extension": true,
+            "text": "Preview the saved name policy for an eligible product/combination without publishing XML. An entered proposed name is displayed separately. Save settings first. Products excluded by current stock/price/image rules do not appear in this preview.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "qualityAction:save",
+            "label": "Save name draft",
+            "type": "action",
+            "default": null,
+            "meaning": "hq:save",
+            "quality_extension": true,
+            "text": "Save or replace a proposed name for the entered identity. Existing approval is removed. After inspecting the mapping, approve it explicitly and regenerate the feed. No product names in PrestaShop are overwritten.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "qualityAction:list",
+            "label": "Show saved feed names",
+            "type": "action",
+            "default": null,
+            "meaning": "hq:list",
+            "quality_extension": true,
+            "text": "Show up to 100 mappings for the selected market and language. Use the full CSV export for backup. To edit a name, enter its product/combination IDs and the new text, then save a proposal.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "qualityAction:approve",
+            "label": "Approve",
+            "type": "action",
+            "default": null,
+            "meaning": "hq:approve",
+            "quality_extension": true,
+            "text": "Approve the stored proposal only after checking its name against the actual product. Catalog identity is revalidated; stale mappings must be saved again as proposals. Approval changes the feed fingerprint and requires regeneration.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "qualityAction:disable",
+            "label": "Disable",
+            "type": "action",
+            "default": null,
+            "meaning": "hq:disable",
+            "quality_extension": true,
+            "text": "Disable the stored override or remove its mapping to restore the configured fallback after regeneration. Removal deletes only module-owned mapping data; the product and previous private snapshots are retained.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "qualityAction:delete",
+            "label": "Remove mapping",
+            "type": "action",
+            "default": null,
+            "meaning": "hq:disable",
+            "quality_extension": true,
+            "text": "Disable the stored override or remove its mapping to restore the configured fallback after regeneration. Removal deletes only module-owned mapping data; the product and previous private snapshots are retained.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "qualityAction:export",
+            "label": "Export mappings CSV",
+            "type": "action",
+            "default": null,
+            "meaning": "hq:export",
+            "quality_extension": true,
+            "text": "Download mappings for the selected shop, market and language as UTF-8 CSV. Spreadsheet formula prefixes are neutralized; the name_encoding column preserves names exactly when re-importing this backup. Imports restore proposals, never approvals. Do not remove or edit the name_encoding column when restoring a backup.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "qualityAction:report",
+            "label": "Export diagnostic CSV",
+            "type": "action",
+            "default": null,
+            "meaning": "hq:report",
+            "quality_extension": true,
+            "text": "Download the private diagnostic CSV belonging to the last successfully published snapshot, not an unfinished attempt. It contains catalog identities, final names and technical reason codes. Reports are available only to authorized module editors; old files are pruned after a one-day grace period on successful generation.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "quality_delimiter",
+            "label": "CSV delimiter",
+            "type": "select",
+            "default": ",",
+            "meaning": "hq:delimiter",
+            "quality_extension": true,
+            "options": [
+              {
+                "value": ",",
+                "label": ",",
+                "meaning": "hq:delimiter",
+                "text": "Explicitly select comma, semicolon or tab to match the uploaded UTF-8 CSV. UTF-8 BOM is accepted. Required columns: id_product,id_product_attribute,id_shop,id_lang,market,override_name. Optional columns include reference, combination_reference, ean, approval_status and name_encoding. Names are always imported as unapproved proposals.",
+                "text_language": "en"
+              },
+              {
+                "value": ";",
+                "label": ";",
+                "meaning": "hq:delimiter",
+                "text": "Explicitly select comma, semicolon or tab to match the uploaded UTF-8 CSV. UTF-8 BOM is accepted. Required columns: id_product,id_product_attribute,id_shop,id_lang,market,override_name. Optional columns include reference, combination_reference, ean, approval_status and name_encoding. Names are always imported as unapproved proposals.",
+                "text_language": "en"
+              },
+              {
+                "value": "tab",
+                "label": "TAB",
+                "meaning": "hq:delimiter",
+                "text": "Explicitly select comma, semicolon or tab to match the uploaded UTF-8 CSV. UTF-8 BOM is accepted. Required columns: id_product,id_product_attribute,id_shop,id_lang,market,override_name. Optional columns include reference, combination_reference, ean, approval_status and name_encoding. Names are always imported as unapproved proposals.",
+                "text_language": "en"
+              }
+            ],
+            "text": "Explicitly select comma, semicolon or tab to match the uploaded UTF-8 CSV. UTF-8 BOM is accepted. Required columns: id_product,id_product_attribute,id_shop,id_lang,market,override_name. Optional columns include reference, combination_reference, ean, approval_status and name_encoding. Names are always imported as unapproved proposals.",
+            "text_language": "en"
+          },
+          {
+            "name": "quality_csv",
+            "label": "Import mappings with preview",
+            "type": "file",
+            "default": "",
+            "meaning": "hq:import_preview",
+            "quality_extension": true,
+            "text": "Upload a universal mapping CSV. Preview reports each row, missing identities, duplicates, invalid names and shop/language mismatches. No mappings are changed yet. All rows must pass before the commit button appears.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "qualityAction:import_preview",
+            "label": "Preview CSV import",
+            "type": "action",
+            "default": null,
+            "meaning": "hq:import_preview",
+            "quality_extension": true,
+            "text": "Upload a universal mapping CSV. Preview reports each row, missing identities, duplicates, invalid names and shop/language mismatches. No mappings are changed yet. All rows must pass before the commit button appears.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "qualityAction:import_commit",
+            "label": "Import proposals",
+            "type": "action",
+            "default": null,
+            "meaning": "hq:import_commit",
+            "quality_extension": true,
+            "text": "Import the previewed rows as proposals only. The signed preview expires after 15 minutes and is rejected after mapping revisions or catalog identities change. The complete batch is transactional; preview again after an error.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "QUALITY_CSV_MAX_ROWS",
+            "label": "CSV maximum rows",
+            "type": "number",
+            "default": 500,
+            "meaning": "hq:rows",
+            "quality_extension": true,
+            "text": "Maximum CSV import rows: default 500; allowed 1–5000. The header does not count. Larger files are rejected, not partially imported. Save this limit before uploading.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "QUALITY_CSV_MAX_BYTES",
+            "label": "CSV maximum bytes",
+            "type": "number",
+            "default": 2097152,
+            "meaning": "hq:bytes",
+            "quality_extension": true,
+            "text": "Maximum CSV upload bytes: default 2097152 (2 MiB); allowed 1024–10485760. The server upload and POST limits also apply. Save this limit before uploading.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "content_category_sk",
+            "label": "Shop category",
+            "type": "text",
+            "default": "",
+            "meaning": "content:mapping",
+            "content_extension": true,
+            "text": "Select a native shop category, type/search an official Heureka path and explicitly save or remove its mapping for the chosen market. The bundled official SK/CZ tree is dated 2026-11-11. No arbitrary URL is fetched at runtime. Enabling mapping in Products is separate from saving a mapping. After a market language change, re-save mappings in that language.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "content_path_sk",
+            "label": "Heureka category path",
+            "type": "text",
+            "default": "",
+            "meaning": "content:mapping",
+            "content_extension": true,
+            "text": "Select a native shop category, type/search an official Heureka path and explicitly save or remove its mapping for the chosen market. The bundled official SK/CZ tree is dated 2026-11-11. No arbitrary URL is fetched at runtime. Enabling mapping in Products is separate from saving a mapping. After a market language change, re-save mappings in that language.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "qualityAction:content:sk:category_save",
+            "label": "Save category mapping",
+            "type": "action",
+            "default": null,
+            "meaning": "content:mapping",
+            "content_extension": true,
+            "text": "Select a native shop category, type/search an official Heureka path and explicitly save or remove its mapping for the chosen market. The bundled official SK/CZ tree is dated 2026-11-11. No arbitrary URL is fetched at runtime. Enabling mapping in Products is separate from saving a mapping. After a market language change, re-save mappings in that language.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "qualityAction:content:sk:category_remove",
+            "label": "Remove category mapping",
+            "type": "action",
+            "default": null,
+            "meaning": "content:mapping",
+            "content_extension": true,
+            "text": "Select a native shop category, type/search an official Heureka path and explicitly save or remove its mapping for the chosen market. The bundled official SK/CZ tree is dated 2026-11-11. No arbitrary URL is fetched at runtime. Enabling mapping in Products is separate from saving a mapping. After a market language change, re-save mappings in that language.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "qualityAction:excluded:sk",
+            "label": "Download excluded products CSV",
+            "type": "action",
+            "default": null,
+            "meaning": "content:download",
+            "content_extension": true,
+            "text": "After successful generation, download excluded items for the chosen market from Export and storage. Rows identify native product/combination and one exclusion reason, including inactive/not orderable, visibility, stock/backorder policy, price/image, missing valid EAN or enabled content exclusions. A product-level row with combination 0 can represent all variants of a rejected product. The report is private and belongs to that exact XML snapshot; older reports are pruned after the existing one-day grace period. Failed generation preserves the prior XML/report pair.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "content_category_cz",
+            "label": "Shop category",
+            "type": "text",
+            "default": "",
+            "meaning": "content:mapping",
+            "content_extension": true,
+            "text": "Select a native shop category, type/search an official Heureka path and explicitly save or remove its mapping for the chosen market. The bundled official SK/CZ tree is dated 2026-11-11. No arbitrary URL is fetched at runtime. Enabling mapping in Products is separate from saving a mapping. After a market language change, re-save mappings in that language.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "content_path_cz",
+            "label": "Heureka category path",
+            "type": "text",
+            "default": "",
+            "meaning": "content:mapping",
+            "content_extension": true,
+            "text": "Select a native shop category, type/search an official Heureka path and explicitly save or remove its mapping for the chosen market. The bundled official SK/CZ tree is dated 2026-11-11. No arbitrary URL is fetched at runtime. Enabling mapping in Products is separate from saving a mapping. After a market language change, re-save mappings in that language.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "qualityAction:content:cz:category_save",
+            "label": "Save category mapping",
+            "type": "action",
+            "default": null,
+            "meaning": "content:mapping",
+            "content_extension": true,
+            "text": "Select a native shop category, type/search an official Heureka path and explicitly save or remove its mapping for the chosen market. The bundled official SK/CZ tree is dated 2026-11-11. No arbitrary URL is fetched at runtime. Enabling mapping in Products is separate from saving a mapping. After a market language change, re-save mappings in that language.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "qualityAction:content:cz:category_remove",
+            "label": "Remove category mapping",
+            "type": "action",
+            "default": null,
+            "meaning": "content:mapping",
+            "content_extension": true,
+            "text": "Select a native shop category, type/search an official Heureka path and explicitly save or remove its mapping for the chosen market. The bundled official SK/CZ tree is dated 2026-11-11. No arbitrary URL is fetched at runtime. Enabling mapping in Products is separate from saving a mapping. After a market language change, re-save mappings in that language.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "qualityAction:excluded:cz",
+            "label": "Download excluded products CSV",
+            "type": "action",
+            "default": null,
+            "meaning": "content:download",
+            "content_extension": true,
+            "text": "After successful generation, download excluded items for the chosen market from Export and storage. Rows identify native product/combination and one exclusion reason, including inactive/not orderable, visibility, stock/backorder policy, price/image, missing valid EAN or enabled content exclusions. A product-level row with combination 0 can represent all variants of a rejected product. The report is private and belongs to that exact XML snapshot; older reports are pruned after the existing one-day grace period. Failed generation preserves the prior XML/report pair.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "content_market",
+            "label": "Market",
+            "type": "select",
+            "default": "sk",
+            "meaning": "content:value",
+            "content_extension": true,
+            "options": [
+              {
+                "value": "sk",
+                "label": "Heureka.sk",
+                "meaning": "content:value",
+                "text": "Choose market, native product/combination IDs, field and verified value. Combination 0 is for simple products. Category must match the selected official tree; EAN must pass EAN-13 checksum; brand is at most 100 characters and description at most 8000. Native membership is checked; source-identity changes invalidate the saved override. Save/remove affects only XML; no catalog data is edited.",
+                "text_language": "en"
+              },
+              {
+                "value": "cz",
+                "label": "Heureka.cz",
+                "meaning": "content:value",
+                "text": "Choose market, native product/combination IDs, field and verified value. Combination 0 is for simple products. Category must match the selected official tree; EAN must pass EAN-13 checksum; brand is at most 100 characters and description at most 8000. Native membership is checked; source-identity changes invalidate the saved override. Save/remove affects only XML; no catalog data is edited.",
+                "text_language": "en"
+              }
+            ],
+            "text": "Choose market, native product/combination IDs, field and verified value. Combination 0 is for simple products. Category must match the selected official tree; EAN must pass EAN-13 checksum; brand is at most 100 characters and description at most 8000. Native membership is checked; source-identity changes invalidate the saved override. Save/remove affects only XML; no catalog data is edited.",
+            "text_language": "en"
+          },
+          {
+            "name": "content_product",
+            "label": "Product ID",
+            "type": "text",
+            "default": "",
+            "meaning": "content:value",
+            "content_extension": true,
+            "text": "Choose market, native product/combination IDs, field and verified value. Combination 0 is for simple products. Category must match the selected official tree; EAN must pass EAN-13 checksum; brand is at most 100 characters and description at most 8000. Native membership is checked; source-identity changes invalidate the saved override. Save/remove affects only XML; no catalog data is edited.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "content_attribute",
+            "label": "Combination ID (zero for a simple product)",
+            "type": "text",
+            "default": "0",
+            "meaning": "content:value",
+            "content_extension": true,
+            "text": "Choose market, native product/combination IDs, field and verified value. Combination 0 is for simple products. Category must match the selected official tree; EAN must pass EAN-13 checksum; brand is at most 100 characters and description at most 8000. Native membership is checked; source-identity changes invalidate the saved override. Save/remove affects only XML; no catalog data is edited.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "content_field",
+            "label": "Feed field",
+            "type": "select",
+            "default": "category",
+            "meaning": "content:value",
+            "content_extension": true,
+            "options": [
+              {
+                "value": "category",
+                "label": "CATEGORYTEXT",
+                "meaning": "content:value",
+                "text": "Choose market, native product/combination IDs, field and verified value. Combination 0 is for simple products. Category must match the selected official tree; EAN must pass EAN-13 checksum; brand is at most 100 characters and description at most 8000. Native membership is checked; source-identity changes invalidate the saved override. Save/remove affects only XML; no catalog data is edited.",
+                "text_language": "en"
+              },
+              {
+                "value": "description",
+                "label": "DESCRIPTION",
+                "meaning": "content:value",
+                "text": "Choose market, native product/combination IDs, field and verified value. Combination 0 is for simple products. Category must match the selected official tree; EAN must pass EAN-13 checksum; brand is at most 100 characters and description at most 8000. Native membership is checked; source-identity changes invalidate the saved override. Save/remove affects only XML; no catalog data is edited.",
+                "text_language": "en"
+              },
+              {
+                "value": "ean",
+                "label": "EAN",
+                "meaning": "content:value",
+                "text": "Choose market, native product/combination IDs, field and verified value. Combination 0 is for simple products. Category must match the selected official tree; EAN must pass EAN-13 checksum; brand is at most 100 characters and description at most 8000. Native membership is checked; source-identity changes invalidate the saved override. Save/remove affects only XML; no catalog data is edited.",
+                "text_language": "en"
+              },
+              {
+                "value": "brand",
+                "label": "MANUFACTURER",
+                "meaning": "content:value",
+                "text": "Choose market, native product/combination IDs, field and verified value. Combination 0 is for simple products. Category must match the selected official tree; EAN must pass EAN-13 checksum; brand is at most 100 characters and description at most 8000. Native membership is checked; source-identity changes invalidate the saved override. Save/remove affects only XML; no catalog data is edited.",
+                "text_language": "en"
+              }
+            ],
+            "text": "Choose market, native product/combination IDs, field and verified value. Combination 0 is for simple products. Category must match the selected official tree; EAN must pass EAN-13 checksum; brand is at most 100 characters and description at most 8000. Native membership is checked; source-identity changes invalidate the saved override. Save/remove affects only XML; no catalog data is edited.",
+            "text_language": "en"
+          },
+          {
+            "name": "content_value",
+            "label": "Verified value",
+            "type": "textarea",
+            "default": "",
+            "meaning": "content:value",
+            "content_extension": true,
+            "text": "Choose market, native product/combination IDs, field and verified value. Combination 0 is for simple products. Category must match the selected official tree; EAN must pass EAN-13 checksum; brand is at most 100 characters and description at most 8000. Native membership is checked; source-identity changes invalidate the saved override. Save/remove affects only XML; no catalog data is edited.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "content_csv",
+            "label": "Preview content CSV import",
+            "type": "file",
+            "default": "",
+            "meaning": "content:csv",
+            "content_extension": true,
+            "text": "Content CSV uses scope,id,id_product_attribute,field,value,id_lang, with optional value_encoding from module exports. Scope is category or product; field is category, description, ean or brand. UTF-8/BOM and comma delimiter. Preview validates every row and duplicate key before explicit import. Signed preview expires in 15 minutes and rejects changed settings or product identities. No partial batch persistence.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "qualityAction:content:chosen:product_save",
+            "label": "Save verified value",
+            "type": "action",
+            "default": null,
+            "meaning": "content:value",
+            "content_extension": true,
+            "text": "Choose market, native product/combination IDs, field and verified value. Combination 0 is for simple products. Category must match the selected official tree; EAN must pass EAN-13 checksum; brand is at most 100 characters and description at most 8000. Native membership is checked; source-identity changes invalidate the saved override. Save/remove affects only XML; no catalog data is edited.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "qualityAction:content:chosen:product_remove",
+            "label": "Remove verified value",
+            "type": "action",
+            "default": null,
+            "meaning": "content:value",
+            "content_extension": true,
+            "text": "Choose market, native product/combination IDs, field and verified value. Combination 0 is for simple products. Category must match the selected official tree; EAN must pass EAN-13 checksum; brand is at most 100 characters and description at most 8000. Native membership is checked; source-identity changes invalidate the saved override. Save/remove affects only XML; no catalog data is edited.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "qualityAction:content:chosen:list",
+            "label": "Show verified values",
+            "type": "action",
+            "default": null,
+            "meaning": "content:value",
+            "content_extension": true,
+            "text": "Choose market, native product/combination IDs, field and verified value. Combination 0 is for simple products. Category must match the selected official tree; EAN must pass EAN-13 checksum; brand is at most 100 characters and description at most 8000. Native membership is checked; source-identity changes invalidate the saved override. Save/remove affects only XML; no catalog data is edited.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "qualityAction:content:chosen:export",
+            "label": "Export content mappings CSV",
+            "type": "action",
+            "default": null,
+            "meaning": "content:limits",
+            "content_extension": true,
+            "text": "Content mappings are limited to 1000 native category entries and 1000 product/combination entries per market, with a total 1 MiB configuration limit per market. Import file/row limits are shared with name mappings. Export supports spreadsheet-safe, lossless value_encoding. Oversized edits/imports fail before settings are written.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "qualityAction:content:chosen:import_preview",
+            "label": "Preview content CSV import",
+            "type": "action",
+            "default": null,
+            "meaning": "content:csv",
+            "content_extension": true,
+            "text": "Content CSV uses scope,id,id_product_attribute,field,value,id_lang, with optional value_encoding from module exports. Scope is category or product; field is category, description, ean or brand. UTF-8/BOM and comma delimiter. Preview validates every row and duplicate key before explicit import. Signed preview expires in 15 minutes and rejects changed settings or product identities. No partial batch persistence.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "qualityAction:content:chosen:import_commit",
+            "label": "Import verified values",
+            "type": "action",
+            "default": null,
+            "meaning": "content:csv",
+            "content_extension": true,
+            "text": "Content CSV uses scope,id,id_product_attribute,field,value,id_lang, with optional value_encoding from module exports. Scope is category or product; field is category, description, ean or brand. UTF-8/BOM and comma delimiter. Preview validates every row and duplicate key before explicit import. Signed preview expires in 15 minutes and rejects changed settings or product identities. No partial batch persistence.",
+            "text_language": "en",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "cron",
+        "title": "Cron and security",
+        "fields": [
+          {
+            "name": "CRON_ENABLED",
+            "label": "Enable scheduled generation",
+            "type": "switch",
+            "default": false,
+            "meaning": "field:CRON_ENABLED",
+            "text": "On allows generation through the private cron URL; you must still configure a hosting scheduler. Off disables scheduled generation, not manual generation or serving the existing valid feed.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "rotateHeureka",
+            "label": "Regenerate cron token",
+            "type": "action",
+            "default": null,
+            "meaning": "field:rotateHeureka",
+            "text": "Invalidate the old private cron URL and copy the replacement into the hosting scheduler. Public SK/CZ feed URLs are separate; do not send the private cron URL to Heureka.",
+            "text_language": "en",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "operations",
+        "title": "Operations",
+        "fields": [
+          {
+            "name": "@save",
+            "label": "Save",
+            "type": "action",
+            "default": null,
+            "meaning": "save",
+            "text": "Save applies the current form to the selected shop; changing a switch/select alone does not save. In GA4 the save covers Measurement, Orders and Advanced together; the banner’s separate forms are saved independently.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "@updates",
+            "label": "Update check",
+            "type": "action",
+            "default": null,
+            "meaning": "update",
+            "text": "Check the latest stable GitHub release metadata. It does not download or install code. The installed version, latest version and UTC check time are different values; unavailable is not the same as up to date. Install only the release installation ZIP with its SHA256.",
+            "text_language": "en",
+            "options": []
+          }
+        ]
+      }
+    ],
+    "captions": {
+      "intro": "Find the same tab and setting name as in the configuration form. Each entry explains its effect, what to enter and the available choices. Change settings for one shop, then use the Save button of that section.",
+      "default": "Default",
+      "expected": "What to enter / choose",
+      "choices": "Available choices",
+      "on": "On",
+      "off": "Off",
+      "empty": "Empty",
+      "action": "Action; no saved value",
+      "dynamic": "Depends on the shop / selected language"
+    },
+    "missing_translations": [],
+    "source_language": "en"
+  }
+}

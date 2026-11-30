@@ -1,0 +1,5 @@
+{
+  "messages": {
+    "hq:product_match": "Off selects the legacy source for PRODUCT; on selects optimized PRODUCTNAME as its source. Both then undergo mandatory PRODUCT-only cleanup of clear decoration, HTML/entities, whitespace and XML controls. This cleanup does not change PRODUCTNAME or stored approvals. Uncertain technical symbols remain for review; check diagnostics when cleaned PRODUCT no longer contains exact PRODUCTNAME. PARAM combines existing product Features and variant attributes, with variant values winning name conflicts; name policies do not change these parameters. Save and regenerate."
+  }
+}

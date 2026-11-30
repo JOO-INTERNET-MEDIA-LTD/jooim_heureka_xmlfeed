@@ -1,0 +1,5 @@
+{
+  "messages": {
+    "hq:product_match": "Desativado seleciona a origem anterior para PRODUCT; ativado seleciona PRODUCTNAME otimizado como origem. Em ambos os casos, segue-se uma limpeza obrigatória apenas de PRODUCT para remover decorações inequívocas, HTML/entidades, espaços supérfluos e carateres de controlo XML. Esta limpeza não altera PRODUCTNAME nem as aprovações guardadas. Os símbolos técnicos ambíguos mantêm-se para revisão; verifique o diagnóstico quando PRODUCT limpo já não contiver exatamente PRODUCTNAME. PARAM combina as características existentes do produto e os atributos da variante, com prioridade para os valores da variante em conflitos de nomes; as regras de nomes não alteram estes parâmetros. Guarde e gere novamente."
+  }
+}

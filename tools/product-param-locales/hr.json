@@ -1,0 +1,5 @@
+{
+  "messages": {
+    "hq:product_match": "Isključeno odabire dosadašnji izvor za PRODUCT; uključeno odabire optimizirani PRODUCTNAME kao izvor. U oba slučaja slijedi obavezno čišćenje samo polja PRODUCT od jasno ukrasnih elemenata, HTML-a/entiteta, suvišnih razmaka i kontrolnih znakova XML-a. Čišćenje ne mijenja PRODUCTNAME ni spremljena odobrenja. Nejasni tehnički simboli ostaju za pregled; provjerite dijagnostiku kad očišćeni PRODUCT više ne sadrži točan PRODUCTNAME. PARAM spaja postojeće značajke proizvoda i atribute varijante, pri čemu vrijednosti varijante imaju prednost kod sukoba naziva; pravila naziva ne mijenjaju te parametre. Spremite i ponovno generirajte."
+  }
+}
