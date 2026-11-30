@@ -9,7 +9,9 @@ class Jooim_Heureka_XmlfeedFeedModuleFrontController extends ModuleFrontControll
     public $ssl = true;
     public function initContent()
     {
-        parent::initContent();
+        // Machine response: parent::initContent() renders storefront variables and
+        // executes displayHeader hooks, which must not run before XML/JSON output.
+        // Native controller init/access checks still run through the dispatcher.
         $stream = null;
         try {
             if (Tools::getValue('id_shop', null) !== null) { throw new RuntimeException('Invalid request.'); }

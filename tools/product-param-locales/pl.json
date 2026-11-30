@@ -1,0 +1,5 @@
+{
+  "messages": {
+    "hq:product_match": "Wyłączone wybiera dotychczasowe źródło dla PRODUCT; włączone wybiera jako źródło zoptymalizowane PRODUCTNAME. W obu przypadkach następuje obowiązkowe czyszczenie wyłącznie PRODUCT z jednoznacznych ozdobników, HTML i encji, nadmiarowych białych znaków oraz znaków sterujących XML. Czyszczenie nie zmienia PRODUCTNAME ani zapisanych zatwierdzeń. Niejednoznaczne symbole techniczne pozostają do sprawdzenia; sprawdź diagnostykę, gdy oczyszczony PRODUCT nie zawiera już dokładnego PRODUCTNAME. PARAM łączy istniejące cechy produktu i atrybuty wariantu, przy czym wartości wariantu mają pierwszeństwo w przypadku konfliktu nazw; reguły nazw nie zmieniają tych parametrów. Zapisz i wygeneruj ponownie."
+  }
+}

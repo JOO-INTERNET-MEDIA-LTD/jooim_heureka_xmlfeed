@@ -1,0 +1,1374 @@
+{
+  "language": "ga",
+  "title": "Lámhleabhar",
+  "settings": "Socruithe",
+  "scope": "",
+  "examples": "",
+  "sections": [
+    {
+      "id": "configuration",
+      "title": "Socruithe",
+      "text": ""
+    }
+  ],
+  "configuration": {
+    "schema": 2,
+    "groups": [
+      {
+        "id": "general",
+        "title": "Socruithe ginearálta",
+        "fields": [
+          {
+            "name": "ENABLED",
+            "label": "Cumasaigh Heureka XML Feed",
+            "type": "switch",
+            "default": true,
+            "meaning": "field:ENABLED",
+            "text": "Ceadaigh foilsiú fotha poiblí. Coinníonn As comhaid agus socruithe ach díchumasaíonn sé foilsiú. Ní dhíchumasaíonn sé modúil eile éadan an tsiopa.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "SK_ENABLED",
+            "label": "Cumasaigh Heureka.sk",
+            "type": "switch",
+            "default": null,
+            "meaning": "field:SK_ENABLED",
+            "text": "Cumasaigh margadh na Slóvaice. Caithfidh EUR a bheith gníomhach don siopa seo. Cumasaithe ar dtús nuair is EUR airgeadra réamhshocraithe an tsiopa. Folaíonn As cumraíocht shonrach SK agus díchumasaíonn sé a fhotha.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "CZ_ENABLED",
+            "label": "Cumasaigh Heureka.cz",
+            "type": "switch",
+            "default": null,
+            "meaning": "field:CZ_ENABLED",
+            "text": "Cumasaigh margadh na Seice. Caithfidh CZK a bheith gníomhach don siopa seo. Cumasaithe ar dtús nuair is CZK airgeadra réamhshocraithe an tsiopa. Folaíonn As cumraíocht shonrach CZ agus díchumasaíonn sé a fhotha.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "SK_LANG",
+            "label": "Teanga Heureka.sk",
+            "type": "select",
+            "default": null,
+            "meaning": "field:SK_LANG",
+            "text": "Roghnaigh teanga ghníomhach siopa do théacs táirgí sa mhargadh seo. Is í teanga réamhshocraithe an tsiopa an réamhshocrú; ní dhéantar aon aistriúchán uathoibríoch.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "CZ_LANG",
+            "label": "Teanga Heureka.cz",
+            "type": "select",
+            "default": null,
+            "meaning": "field:CZ_LANG",
+            "text": "Roghnaigh teanga ghníomhach siopa do théacs táirgí sa mhargadh seo. Is í teanga réamhshocraithe an tsiopa an réamhshocrú; ní dhéantar aon aistriúchán uathoibríoch.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "LEGACY_MARKET",
+            "label": "Margadh do URL bunaidh an fhotha",
+            "type": "select",
+            "default": null,
+            "meaning": "field:LEGACY_MARKET",
+            "options": [
+              {
+                "value": "sk",
+                "label": "Heureka.sk",
+                "meaning": "option:LEGACY_MARKET:sk",
+                "text": "Úsáid cóip SK don sean-URL.",
+                "text_language": "ga"
+              },
+              {
+                "value": "cz",
+                "label": "Heureka.cz",
+                "meaning": "option:LEGACY_MARKET:cz",
+                "text": "Úsáid cóip CZ don sean-URL.",
+                "text_language": "ga"
+              }
+            ],
+            "text": "Nuair atá an dá mhargadh cumasaithe, roghnaigh cé acu a úsáideann an sean-URL gan market=. Le margadh cumasaithe amháin roghnaítear é go huathoibríoch. Is fearr URLanna margaidh sainráite.",
+            "text_language": "ga"
+          }
+        ]
+      },
+      {
+        "id": "products",
+        "title": "Táirgí agus infhaighteacht",
+        "fields": [
+          {
+            "name": "ONLY_STOCK",
+            "label": "Easpórtáil táirgí i stoc amháin",
+            "type": "switch",
+            "default": true,
+            "meaning": "field:ONLY_STOCK",
+            "text": "Eisiann Ar siúl táirgí nach bhfuil ar fáil. Ceadaíonn As táirgí nach bhfuil ar fáil, faoi réir socruithe iar-orduithe. Seiceáil stoc iarbhír agus rialacha ordaithe an tsiopa.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "BACKORDER",
+            "label": "Cuir táirgí atá ar fáil ar chúl-ordú san áireamh",
+            "type": "switch",
+            "default": false,
+            "meaning": "field:BACKORDER",
+            "text": "Ní oibríonn sé ach le heaspórtáil stoc amháin múchta, iar-orduithe ceadaithe go dúchasach sa siopa agus meastachán seachadta iar-ordaithe deimhneach. Ní chumasaíonn an lasc seo ordú sa siopa.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "IN_STOCK_DAYS",
+            "label": "Laethanta seachadta – I stoc",
+            "type": "number",
+            "default": "0",
+            "meaning": "field:IN_STOCK_DAYS",
+            "text": "Laethanta iomlána 0–365; ciallaíonn 0 i stoc. Fágann folamh DELIVERY_DATE ar lár. Féadfaidh suiteálacha atá ann a luach seachadta roimhe seo a choinneáil.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "OUT_STOCK_DAYS",
+            "label": "Laethanta seachadta – Cúl-ordú",
+            "type": "number",
+            "default": "7",
+            "meaning": "field:OUT_STOCK_DAYS",
+            "text": "Laethanta iomlána 0–365. Éilíonn easpórtáil iar-orduithe lá amháin ar a laghad. Iontráil meastachán réalaíoch comhlíonta, ní gealltanas fógraíochta.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "SK_QUALITY[policy]",
+            "label": "Heureka.sk — Barrfheabhsú ainmneacha táirge",
+            "type": "select",
+            "default": "legacy",
+            "meaning": "hq:policy",
+            "quality_extension": true,
+            "options": [
+              {
+                "value": "legacy",
+                "label": "Iompar reatha",
+                "meaning": "hq:legacy",
+                "text": "Coinnigh réimír an mhonaróra, ainm an táirge agus ord reatha thréithe na teaglaime. Seo an réamhshocrú comhoiriúnachta; fanann normalú roghnach agus seiceálacha EAN neamhspleách.",
+                "text_language": "ga"
+              },
+              {
+                "value": "product",
+                "label": "Ainm táirge amháin",
+                "meaning": "hq:product",
+                "text": "Úsáid ainm áitiúlaithe an táirge leis an mbeartas reatha do réimír an mhonaróra, gan tréithe a chur leis. D’fhéadfadh ainmneacha comhionanna a bheith ar athraithigh ansin; cumasaigh diagnóisic dúblach.",
+                "text_language": "ga"
+              },
+              {
+                "value": "all",
+                "label": "Ainm táirge agus gach tréith",
+                "meaning": "hq:all",
+                "text": "Cuir gach luach iarbhír ar leith de thréithe na teaglaime leis in ord cobhsaí de réir ID an ghrúpa tréithe. Ní dhéantar luachanna atá léirithe go hiomlán sa bhunainm a athrá. Ní tréithe teaglaime iad gnéithe táirge.",
+                "text_language": "ga"
+              },
+              {
+                "value": "selected",
+                "label": "Ainm táirge agus grúpaí tréithe roghnaithe",
+                "meaning": "hq:selected",
+                "text": "Cuir leis na IDanna grúpaí tréithe roghnaithe amháin i dteanga an mhargaidh seo. Roghnaigh go leor grúpaí chun athraithigh a idirdhealú. Ní féidir leis an ngineadóir airíonna foinse atá ar iarraidh a aisghabháil.",
+                "text_language": "ga"
+              },
+              {
+                "value": "approved",
+                "label": "Úsáid m'ainmneacha fotha ceadaithe",
+                "meaning": "hq:approved",
+                "text": "Úsáid mapáil arna ceadú ar leith don siopa, don mhargadh, don teanga, don táirge agus don teaglaim seo. Úsáideann mapálacha atá ar iarraidh, díchumasaithe, neamhcheadaithe nó as dáta an beartas cúltaca. Ní cheadaítear ainmneacha iompórtáilte go huathoibríoch riamh.",
+                "text_language": "ga"
+              }
+            ],
+            "text": "Roghnaigh conas PRODUCTNAME a thógáil don mhargadh seo agus dá theanga roghnaithe. Caomhnaíonn an t-iompar reatha an t-aschur roimhe seo. Ní chumann beartais eile tréithe riamh. Sábháil agus gin arís lena chur i bhfeidhm.",
+            "text_language": "ga"
+          },
+          {
+            "name": "SK_QUALITY[fallback]",
+            "label": "Heureka.sk — Beartas cúltaca ainmneacha",
+            "type": "select",
+            "default": "all",
+            "meaning": "hq:fallback",
+            "quality_extension": true,
+            "options": [
+              {
+                "value": "legacy",
+                "label": "Iompar reatha",
+                "meaning": "hq:legacy",
+                "text": "Coinnigh réimír an mhonaróra, ainm an táirge agus ord reatha thréithe na teaglaime. Seo an réamhshocrú comhoiriúnachta; fanann normalú roghnach agus seiceálacha EAN neamhspleách.",
+                "text_language": "ga"
+              },
+              {
+                "value": "product",
+                "label": "Ainm táirge amháin",
+                "meaning": "hq:product",
+                "text": "Úsáid ainm áitiúlaithe an táirge leis an mbeartas reatha do réimír an mhonaróra, gan tréithe a chur leis. D’fhéadfadh ainmneacha comhionanna a bheith ar athraithigh ansin; cumasaigh diagnóisic dúblach.",
+                "text_language": "ga"
+              },
+              {
+                "value": "all",
+                "label": "Ainm táirge agus gach tréith",
+                "meaning": "hq:all",
+                "text": "Cuir gach luach iarbhír ar leith de thréithe na teaglaime leis in ord cobhsaí de réir ID an ghrúpa tréithe. Ní dhéantar luachanna atá léirithe go hiomlán sa bhunainm a athrá. Ní tréithe teaglaime iad gnéithe táirge.",
+                "text_language": "ga"
+              },
+              {
+                "value": "selected",
+                "label": "Ainm táirge agus grúpaí tréithe roghnaithe",
+                "meaning": "hq:selected",
+                "text": "Cuir leis na IDanna grúpaí tréithe roghnaithe amháin i dteanga an mhargaidh seo. Roghnaigh go leor grúpaí chun athraithigh a idirdhealú. Ní féidir leis an ngineadóir airíonna foinse atá ar iarraidh a aisghabháil.",
+                "text_language": "ga"
+              }
+            ],
+            "text": "Roghnaigh an gnáthbheartas ainmneacha a úsáidtear nuair nach bhfuil ainm ceadaithe infheidhme ann. Ní úsáideann an cúltaca mapáil siopa, teanga ná margaidh eile riamh.",
+            "text_language": "ga"
+          },
+          {
+            "name": "SK_QUALITY[groups]",
+            "label": "Heureka.sk — Grúpaí tréithe roghnaithe",
+            "type": "select",
+            "default": [],
+            "meaning": "hq:groups",
+            "quality_extension": true,
+            "text": "Roghnaigh fíorghrúpa tréithe PrestaShop amháin nó níos mó de réir ID. Leanann lipéid agus luachanna teanga roghnaithe an mhargaidh. Riachtanach do bheartais grúpaí roghnaithe. Féadfaidh grúpaí nach n-idirdhealaíonn athraithigh ainmneacha dúblacha a chruthú.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "SK_QUALITY[normalize]",
+            "label": "Heureka.sk — Normalú ainmneacha táirge in XML",
+            "type": "switch",
+            "default": false,
+            "meaning": "hq:normalize",
+            "quality_extension": true,
+            "text": "Coinníonn Múchta an fhormáidiú reatha. Baineann Casta air carachtair XML neamhbhailí agus normalú ar spásanna. Baintear gach spás, lánstad, camóg, leathstad agus idirstad ag an deireadh, an lánstad deiridh i ngiorrúcháin san áireamh (lit. → lit). Coinnítear poncaíocht inmheánach, deachúlacha, cóid mhúnla agus síntí fada. Sábháil agus gintear an fotha arís.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "SK_QUALITY[ean_checksum]",
+            "label": "Heureka.sk — Bailíochtaigh digití seiceála EAN-13",
+            "type": "switch",
+            "default": false,
+            "meaning": "hq:ean",
+            "quality_extension": true,
+            "text": "Coinníonn As an riail oidhreachta de 13 dhigit uimhriúla. Fíoraíonn Air digit seiceála EAN-13 freisin. Tuairiscítear cóid neamhfholmha neamhbhailí agus fágtar a n-eilimint EAN ar lár; fanann an táirge. Caomhnaítear nialais tosaigh. Ní dheisítear digit seiceála agus ní chruthaíonn bailíocht úinéireacht táirge.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "SK_QUALITY[duplicates]",
+            "label": "Heureka.sk — Braith ainmneacha táirge dúblacha",
+            "type": "switch",
+            "default": false,
+            "meaning": "hq:duplicates",
+            "quality_extension": true,
+            "text": "Déanann Air comparáid idir luachanna deiridh aschurtha PRODUCTNAME trí shórtáil ar dhiosca le linn giniúna údaraithe. Tuairiscítear athraithigh den táirge céanna, táirgí éagsúla agus tréithe ainmneacha neamhleora. Ní bhaintear táirgí. Díchumasaíonn As anailís dúblach; tuairiscíonn seiceálacha cáilíochta cumasaithe eile fadhbanna fós.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "SK_QUALITY[product_match]",
+            "label": "Heureka.sk — Úsáid ainm barrfheabhsaithe in PRODUCT",
+            "type": "switch",
+            "default": false,
+            "meaning": "hq:product_match",
+            "quality_extension": true,
+            "text": "Roghnaíonn As an fhoinse oidhreachta do PRODUCT; roghnaíonn Air PRODUCTNAME barrfheabhsaithe mar fhoinse. Déantar glanadh éigeantach ansin ar PRODUCT amháin sa dá chás, ar mhaisiú follasach, HTML/eintitis, spásanna bána agus carachtair rialaithe XML. Ní athraíonn an glanadh seo PRODUCTNAME ná ceaduithe stóráilte. Coinnítear siombailí teicniúla éiginnte lena n-athbhreithniú; seiceáil diagnóisic nuair nach bhfuil PRODUCTNAME beacht in PRODUCT glanta a thuilleadh. Comhcheanglaíonn PARAM gnéithe táirge atá ann agus tréithe athraithigh, agus bíonn tosaíocht ag luachanna athraithigh i gcoinbhleachtaí ainmneacha; ní athraíonn beartais ainmneacha na paraiméadair seo. Sábháil agus athghin.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "CZ_QUALITY[policy]",
+            "label": "Heureka.cz — Barrfheabhsú ainmneacha táirge",
+            "type": "select",
+            "default": "legacy",
+            "meaning": "hq:policy",
+            "quality_extension": true,
+            "options": [
+              {
+                "value": "legacy",
+                "label": "Iompar reatha",
+                "meaning": "hq:legacy",
+                "text": "Coinnigh réimír an mhonaróra, ainm an táirge agus ord reatha thréithe na teaglaime. Seo an réamhshocrú comhoiriúnachta; fanann normalú roghnach agus seiceálacha EAN neamhspleách.",
+                "text_language": "ga"
+              },
+              {
+                "value": "product",
+                "label": "Ainm táirge amháin",
+                "meaning": "hq:product",
+                "text": "Úsáid ainm áitiúlaithe an táirge leis an mbeartas reatha do réimír an mhonaróra, gan tréithe a chur leis. D’fhéadfadh ainmneacha comhionanna a bheith ar athraithigh ansin; cumasaigh diagnóisic dúblach.",
+                "text_language": "ga"
+              },
+              {
+                "value": "all",
+                "label": "Ainm táirge agus gach tréith",
+                "meaning": "hq:all",
+                "text": "Cuir gach luach iarbhír ar leith de thréithe na teaglaime leis in ord cobhsaí de réir ID an ghrúpa tréithe. Ní dhéantar luachanna atá léirithe go hiomlán sa bhunainm a athrá. Ní tréithe teaglaime iad gnéithe táirge.",
+                "text_language": "ga"
+              },
+              {
+                "value": "selected",
+                "label": "Ainm táirge agus grúpaí tréithe roghnaithe",
+                "meaning": "hq:selected",
+                "text": "Cuir leis na IDanna grúpaí tréithe roghnaithe amháin i dteanga an mhargaidh seo. Roghnaigh go leor grúpaí chun athraithigh a idirdhealú. Ní féidir leis an ngineadóir airíonna foinse atá ar iarraidh a aisghabháil.",
+                "text_language": "ga"
+              },
+              {
+                "value": "approved",
+                "label": "Úsáid m'ainmneacha fotha ceadaithe",
+                "meaning": "hq:approved",
+                "text": "Úsáid mapáil arna ceadú ar leith don siopa, don mhargadh, don teanga, don táirge agus don teaglaim seo. Úsáideann mapálacha atá ar iarraidh, díchumasaithe, neamhcheadaithe nó as dáta an beartas cúltaca. Ní cheadaítear ainmneacha iompórtáilte go huathoibríoch riamh.",
+                "text_language": "ga"
+              }
+            ],
+            "text": "Roghnaigh conas PRODUCTNAME a thógáil don mhargadh seo agus dá theanga roghnaithe. Caomhnaíonn an t-iompar reatha an t-aschur roimhe seo. Ní chumann beartais eile tréithe riamh. Sábháil agus gin arís lena chur i bhfeidhm.",
+            "text_language": "ga"
+          },
+          {
+            "name": "CZ_QUALITY[fallback]",
+            "label": "Heureka.cz — Beartas cúltaca ainmneacha",
+            "type": "select",
+            "default": "all",
+            "meaning": "hq:fallback",
+            "quality_extension": true,
+            "options": [
+              {
+                "value": "legacy",
+                "label": "Iompar reatha",
+                "meaning": "hq:legacy",
+                "text": "Coinnigh réimír an mhonaróra, ainm an táirge agus ord reatha thréithe na teaglaime. Seo an réamhshocrú comhoiriúnachta; fanann normalú roghnach agus seiceálacha EAN neamhspleách.",
+                "text_language": "ga"
+              },
+              {
+                "value": "product",
+                "label": "Ainm táirge amháin",
+                "meaning": "hq:product",
+                "text": "Úsáid ainm áitiúlaithe an táirge leis an mbeartas reatha do réimír an mhonaróra, gan tréithe a chur leis. D’fhéadfadh ainmneacha comhionanna a bheith ar athraithigh ansin; cumasaigh diagnóisic dúblach.",
+                "text_language": "ga"
+              },
+              {
+                "value": "all",
+                "label": "Ainm táirge agus gach tréith",
+                "meaning": "hq:all",
+                "text": "Cuir gach luach iarbhír ar leith de thréithe na teaglaime leis in ord cobhsaí de réir ID an ghrúpa tréithe. Ní dhéantar luachanna atá léirithe go hiomlán sa bhunainm a athrá. Ní tréithe teaglaime iad gnéithe táirge.",
+                "text_language": "ga"
+              },
+              {
+                "value": "selected",
+                "label": "Ainm táirge agus grúpaí tréithe roghnaithe",
+                "meaning": "hq:selected",
+                "text": "Cuir leis na IDanna grúpaí tréithe roghnaithe amháin i dteanga an mhargaidh seo. Roghnaigh go leor grúpaí chun athraithigh a idirdhealú. Ní féidir leis an ngineadóir airíonna foinse atá ar iarraidh a aisghabháil.",
+                "text_language": "ga"
+              }
+            ],
+            "text": "Roghnaigh an gnáthbheartas ainmneacha a úsáidtear nuair nach bhfuil ainm ceadaithe infheidhme ann. Ní úsáideann an cúltaca mapáil siopa, teanga ná margaidh eile riamh.",
+            "text_language": "ga"
+          },
+          {
+            "name": "CZ_QUALITY[groups]",
+            "label": "Heureka.cz — Grúpaí tréithe roghnaithe",
+            "type": "select",
+            "default": [],
+            "meaning": "hq:groups",
+            "quality_extension": true,
+            "text": "Roghnaigh fíorghrúpa tréithe PrestaShop amháin nó níos mó de réir ID. Leanann lipéid agus luachanna teanga roghnaithe an mhargaidh. Riachtanach do bheartais grúpaí roghnaithe. Féadfaidh grúpaí nach n-idirdhealaíonn athraithigh ainmneacha dúblacha a chruthú.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "CZ_QUALITY[normalize]",
+            "label": "Heureka.cz — Normalú ainmneacha táirge in XML",
+            "type": "switch",
+            "default": false,
+            "meaning": "hq:normalize",
+            "quality_extension": true,
+            "text": "Coinníonn Múchta an fhormáidiú reatha. Baineann Casta air carachtair XML neamhbhailí agus normalú ar spásanna. Baintear gach spás, lánstad, camóg, leathstad agus idirstad ag an deireadh, an lánstad deiridh i ngiorrúcháin san áireamh (lit. → lit). Coinnítear poncaíocht inmheánach, deachúlacha, cóid mhúnla agus síntí fada. Sábháil agus gintear an fotha arís.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "CZ_QUALITY[ean_checksum]",
+            "label": "Heureka.cz — Bailíochtaigh digití seiceála EAN-13",
+            "type": "switch",
+            "default": false,
+            "meaning": "hq:ean",
+            "quality_extension": true,
+            "text": "Coinníonn As an riail oidhreachta de 13 dhigit uimhriúla. Fíoraíonn Air digit seiceála EAN-13 freisin. Tuairiscítear cóid neamhfholmha neamhbhailí agus fágtar a n-eilimint EAN ar lár; fanann an táirge. Caomhnaítear nialais tosaigh. Ní dheisítear digit seiceála agus ní chruthaíonn bailíocht úinéireacht táirge.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "CZ_QUALITY[duplicates]",
+            "label": "Heureka.cz — Braith ainmneacha táirge dúblacha",
+            "type": "switch",
+            "default": false,
+            "meaning": "hq:duplicates",
+            "quality_extension": true,
+            "text": "Déanann Air comparáid idir luachanna deiridh aschurtha PRODUCTNAME trí shórtáil ar dhiosca le linn giniúna údaraithe. Tuairiscítear athraithigh den táirge céanna, táirgí éagsúla agus tréithe ainmneacha neamhleora. Ní bhaintear táirgí. Díchumasaíonn As anailís dúblach; tuairiscíonn seiceálacha cáilíochta cumasaithe eile fadhbanna fós.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "CZ_QUALITY[product_match]",
+            "label": "Heureka.cz — Úsáid ainm barrfheabhsaithe in PRODUCT",
+            "type": "switch",
+            "default": false,
+            "meaning": "hq:product_match",
+            "quality_extension": true,
+            "text": "Roghnaíonn As an fhoinse oidhreachta do PRODUCT; roghnaíonn Air PRODUCTNAME barrfheabhsaithe mar fhoinse. Déantar glanadh éigeantach ansin ar PRODUCT amháin sa dá chás, ar mhaisiú follasach, HTML/eintitis, spásanna bána agus carachtair rialaithe XML. Ní athraíonn an glanadh seo PRODUCTNAME ná ceaduithe stóráilte. Coinnítear siombailí teicniúla éiginnte lena n-athbhreithniú; seiceáil diagnóisic nuair nach bhfuil PRODUCTNAME beacht in PRODUCT glanta a thuilleadh. Comhcheanglaíonn PARAM gnéithe táirge atá ann agus tréithe athraithigh, agus bíonn tosaíocht ag luachanna athraithigh i gcoinbhleachtaí ainmneacha; ní athraíonn beartais ainmneacha na paraiméadair seo. Sábháil agus athghin.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "SK_CONTENT[fallback_brand]",
+            "label": "Heureka.sk — Branda nuair atá sé ar iarraidh sa chatalóg",
+            "type": "text",
+            "default": "OEM",
+            "meaning": "content:brand",
+            "content_extension": true,
+            "text": "Branda a úsáidtear ach amháin nuair atá an monaróir dúchasach agus aon sárú fíoraithe fotha folamh. Is ionadchoinneálaí é OEM réamhshocraithe, ní monaróir fíoraithe. Fág folamh chun brandaí atá ar iarraidh a choinneáil. Athraíonn sé seo XML agus réimír ainmneacha, ní brandaí ná catagóirí catalóige riamh. Sábháil agus athghin.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "SK_CONTENT[include_without_ean]",
+            "label": "Heureka.sk — Easpórtáil táirgí gan EAN bailí",
+            "type": "switch",
+            "default": true,
+            "meaning": "content:ean",
+            "content_extension": true,
+            "text": "Easpórtálann Air táirgí incháilithe fiú nuair atá EAN ar iarraidh nó neamhbhailí agus fágtar an eilimint EAN ar lár. Eisiaíonn As na míreanna sin tar éis bailíochtaithe agus sáruithe fíoraithe fotha; taifeadann an CSV eisiata an chúis. Air de réir réamhshocraithe. Ná cum EAN ná cóipeáil é ó athraitheach eile riamh.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "SK_CONTENT[description_source]",
+            "label": "Heureka.sk — Foinse an chur síos",
+            "type": "select",
+            "default": "smart",
+            "meaning": "content:description",
+            "content_extension": true,
+            "options": [
+              {
+                "value": "short",
+                "label": "Cur síos gairid ar dtús",
+                "meaning": "content:description",
+                "text": "Roghnaigh gairid ar dtús, iomlán ar dtús nó téacs cliste. Úsáideann modhanna gairid/iomlán an cur síos dúchasach eile nuair atá an chéad cheann folamh. Úsáideann cliste an téacs iomlán nuair atá an téacs gairid faoi bhun na tairsí cumraithe nó comhionann leis an ainm. Déantar spásanna de theorainneacha bloc HTML; baintear scripteanna/stíleanna agus clibeanna. Má tá an dá cheann folamh, fanann an t-ainm mar chúltaca agus tuairiscítear é.",
+                "text_language": "ga"
+              },
+              {
+                "value": "full",
+                "label": "Cur síos iomlán ar dtús",
+                "meaning": "content:description",
+                "text": "Roghnaigh gairid ar dtús, iomlán ar dtús nó téacs cliste. Úsáideann modhanna gairid/iomlán an cur síos dúchasach eile nuair atá an chéad cheann folamh. Úsáideann cliste an téacs iomlán nuair atá an téacs gairid faoi bhun na tairsí cumraithe nó comhionann leis an ainm. Déantar spásanna de theorainneacha bloc HTML; baintear scripteanna/stíleanna agus clibeanna. Má tá an dá cheann folamh, fanann an t-ainm mar chúltaca agus tuairiscítear é.",
+                "text_language": "ga"
+              },
+              {
+                "value": "smart",
+                "label": "Úsáid cur síos iomlán nuair atá an téacs gairid neamhleor",
+                "meaning": "content:description",
+                "text": "Roghnaigh gairid ar dtús, iomlán ar dtús nó téacs cliste. Úsáideann modhanna gairid/iomlán an cur síos dúchasach eile nuair atá an chéad cheann folamh. Úsáideann cliste an téacs iomlán nuair atá an téacs gairid faoi bhun na tairsí cumraithe nó comhionann leis an ainm. Déantar spásanna de theorainneacha bloc HTML; baintear scripteanna/stíleanna agus clibeanna. Má tá an dá cheann folamh, fanann an t-ainm mar chúltaca agus tuairiscítear é.",
+                "text_language": "ga"
+              }
+            ],
+            "text": "Roghnaigh gairid ar dtús, iomlán ar dtús nó téacs cliste. Úsáideann modhanna gairid/iomlán an cur síos dúchasach eile nuair atá an chéad cheann folamh. Úsáideann cliste an téacs iomlán nuair atá an téacs gairid faoi bhun na tairsí cumraithe nó comhionann leis an ainm. Déantar spásanna de theorainneacha bloc HTML; baintear scripteanna/stíleanna agus clibeanna. Má tá an dá cheann folamh, fanann an t-ainm mar chúltaca agus tuairiscítear é.",
+            "text_language": "ga"
+          },
+          {
+            "name": "SK_CONTENT[description_min]",
+            "label": "Heureka.sk — Íosfhad cur síos don diagnóisic",
+            "type": "number",
+            "default": 40,
+            "meaning": "content:minimum",
+            "content_extension": true,
+            "text": "Tairseach rabhaidh cur síos: réamhshocrú 40 carachtar, ceadaithe 0–1000. Tá cur síos comhionann leis an ainm nó folamh neamhleor freisin. Is heorastach cáilíochta inchumraithe é seo, ní riail uilíoch Heureka. Cinneann an lasc eisiata ar leith ar cheart an mhír a fhágáil ar lár.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "SK_CONTENT[category_mode]",
+            "label": "Heureka.sk — Foinse na catagóire",
+            "type": "select",
+            "default": "legacy",
+            "meaning": "content:category",
+            "content_extension": true,
+            "options": [
+              {
+                "value": "legacy",
+                "label": "Conair chatagóire an tsiopa",
+                "meaning": "content:category",
+                "text": "Caomhnaíonn conair chatagóire an tsiopa ordlathas dúchasach na catagóire réamhshocraithe. Úsáideann mapáil sárú fíoraithe míre, ansin catagóir réamhshocraithe mapáilte, ansin catagóir shannta mhapáilte aonchiallach amháin. Coinníonn mapálacha débhríocha nó ar iarraidh an chonair dhúchasach agus cruthaíonn siad diagnóisic. Ní dhéantar monaróirí de lipéid chatagóire riamh. Tá mapálacha SK/CZ agus teangacha ar leith.",
+                "text_language": "ga"
+              },
+              {
+                "value": "mapped",
+                "label": "Mapáil catagóirí Heureka",
+                "meaning": "content:category",
+                "text": "Caomhnaíonn conair chatagóire an tsiopa ordlathas dúchasach na catagóire réamhshocraithe. Úsáideann mapáil sárú fíoraithe míre, ansin catagóir réamhshocraithe mapáilte, ansin catagóir shannta mhapáilte aonchiallach amháin. Coinníonn mapálacha débhríocha nó ar iarraidh an chonair dhúchasach agus cruthaíonn siad diagnóisic. Ní dhéantar monaróirí de lipéid chatagóire riamh. Tá mapálacha SK/CZ agus teangacha ar leith.",
+                "text_language": "ga"
+              }
+            ],
+            "text": "Caomhnaíonn conair chatagóire an tsiopa ordlathas dúchasach na catagóire réamhshocraithe. Úsáideann mapáil sárú fíoraithe míre, ansin catagóir réamhshocraithe mapáilte, ansin catagóir shannta mhapáilte aonchiallach amháin. Coinníonn mapálacha débhríocha nó ar iarraidh an chonair dhúchasach agus cruthaíonn siad diagnóisic. Ní dhéantar monaróirí de lipéid chatagóire riamh. Tá mapálacha SK/CZ agus teangacha ar leith.",
+            "text_language": "ga"
+          },
+          {
+            "name": "SK_CONTENT[exclude_missing_category]",
+            "label": "Heureka.sk — Eisiaigh táirgí gan chatagóir",
+            "type": "switch",
+            "default": false,
+            "meaning": "content:exclusions",
+            "content_extension": true,
+            "text": "Tá gach lasc eisiata as de réir réamhshocraithe. Ní eisiaíonn an lasc catagóire ar iarraidh ach conairí catagóire folmha, ní gach catagóir neamh-mhapáilte nó aonleibhéil. Leanann an lasc cur síos an tairseach dhiagnóiseach chumraithe. Cuirtear an lasc branda ar iarraidh i bhfeidhm tar éis cúltaca OEM/saincheaptha. Ní théann eisiaimh i bhfeidhm ach ar an bhfotha seo, ní ar ghníomhaíocht táirge sa siopa riamh. Sábháil, athghin agus íoslódáil CSV na míreanna eisiata.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "SK_CONTENT[exclude_bad_description]",
+            "label": "Heureka.sk — Eisiaigh táirgí a bhfuil cur síos neamhleor orthu",
+            "type": "switch",
+            "default": false,
+            "meaning": "content:exclusions",
+            "content_extension": true,
+            "text": "Tá gach lasc eisiata as de réir réamhshocraithe. Ní eisiaíonn an lasc catagóire ar iarraidh ach conairí catagóire folmha, ní gach catagóir neamh-mhapáilte nó aonleibhéil. Leanann an lasc cur síos an tairseach dhiagnóiseach chumraithe. Cuirtear an lasc branda ar iarraidh i bhfeidhm tar éis cúltaca OEM/saincheaptha. Ní théann eisiaimh i bhfeidhm ach ar an bhfotha seo, ní ar ghníomhaíocht táirge sa siopa riamh. Sábháil, athghin agus íoslódáil CSV na míreanna eisiata.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "SK_CONTENT[exclude_missing_brand]",
+            "label": "Heureka.sk — Eisiaigh táirgí gan bhranda",
+            "type": "switch",
+            "default": false,
+            "meaning": "content:exclusions",
+            "content_extension": true,
+            "text": "Tá gach lasc eisiata as de réir réamhshocraithe. Ní eisiaíonn an lasc catagóire ar iarraidh ach conairí catagóire folmha, ní gach catagóir neamh-mhapáilte nó aonleibhéil. Leanann an lasc cur síos an tairseach dhiagnóiseach chumraithe. Cuirtear an lasc branda ar iarraidh i bhfeidhm tar éis cúltaca OEM/saincheaptha. Ní théann eisiaimh i bhfeidhm ach ar an bhfotha seo, ní ar ghníomhaíocht táirge sa siopa riamh. Sábháil, athghin agus íoslódáil CSV na míreanna eisiata.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "CZ_CONTENT[fallback_brand]",
+            "label": "Heureka.cz — Branda nuair atá sé ar iarraidh sa chatalóg",
+            "type": "text",
+            "default": "OEM",
+            "meaning": "content:brand",
+            "content_extension": true,
+            "text": "Branda a úsáidtear ach amháin nuair atá an monaróir dúchasach agus aon sárú fíoraithe fotha folamh. Is ionadchoinneálaí é OEM réamhshocraithe, ní monaróir fíoraithe. Fág folamh chun brandaí atá ar iarraidh a choinneáil. Athraíonn sé seo XML agus réimír ainmneacha, ní brandaí ná catagóirí catalóige riamh. Sábháil agus athghin.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "CZ_CONTENT[include_without_ean]",
+            "label": "Heureka.cz — Easpórtáil táirgí gan EAN bailí",
+            "type": "switch",
+            "default": true,
+            "meaning": "content:ean",
+            "content_extension": true,
+            "text": "Easpórtálann Air táirgí incháilithe fiú nuair atá EAN ar iarraidh nó neamhbhailí agus fágtar an eilimint EAN ar lár. Eisiaíonn As na míreanna sin tar éis bailíochtaithe agus sáruithe fíoraithe fotha; taifeadann an CSV eisiata an chúis. Air de réir réamhshocraithe. Ná cum EAN ná cóipeáil é ó athraitheach eile riamh.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "CZ_CONTENT[description_source]",
+            "label": "Heureka.cz — Foinse an chur síos",
+            "type": "select",
+            "default": "smart",
+            "meaning": "content:description",
+            "content_extension": true,
+            "options": [
+              {
+                "value": "short",
+                "label": "Cur síos gairid ar dtús",
+                "meaning": "content:description",
+                "text": "Roghnaigh gairid ar dtús, iomlán ar dtús nó téacs cliste. Úsáideann modhanna gairid/iomlán an cur síos dúchasach eile nuair atá an chéad cheann folamh. Úsáideann cliste an téacs iomlán nuair atá an téacs gairid faoi bhun na tairsí cumraithe nó comhionann leis an ainm. Déantar spásanna de theorainneacha bloc HTML; baintear scripteanna/stíleanna agus clibeanna. Má tá an dá cheann folamh, fanann an t-ainm mar chúltaca agus tuairiscítear é.",
+                "text_language": "ga"
+              },
+              {
+                "value": "full",
+                "label": "Cur síos iomlán ar dtús",
+                "meaning": "content:description",
+                "text": "Roghnaigh gairid ar dtús, iomlán ar dtús nó téacs cliste. Úsáideann modhanna gairid/iomlán an cur síos dúchasach eile nuair atá an chéad cheann folamh. Úsáideann cliste an téacs iomlán nuair atá an téacs gairid faoi bhun na tairsí cumraithe nó comhionann leis an ainm. Déantar spásanna de theorainneacha bloc HTML; baintear scripteanna/stíleanna agus clibeanna. Má tá an dá cheann folamh, fanann an t-ainm mar chúltaca agus tuairiscítear é.",
+                "text_language": "ga"
+              },
+              {
+                "value": "smart",
+                "label": "Úsáid cur síos iomlán nuair atá an téacs gairid neamhleor",
+                "meaning": "content:description",
+                "text": "Roghnaigh gairid ar dtús, iomlán ar dtús nó téacs cliste. Úsáideann modhanna gairid/iomlán an cur síos dúchasach eile nuair atá an chéad cheann folamh. Úsáideann cliste an téacs iomlán nuair atá an téacs gairid faoi bhun na tairsí cumraithe nó comhionann leis an ainm. Déantar spásanna de theorainneacha bloc HTML; baintear scripteanna/stíleanna agus clibeanna. Má tá an dá cheann folamh, fanann an t-ainm mar chúltaca agus tuairiscítear é.",
+                "text_language": "ga"
+              }
+            ],
+            "text": "Roghnaigh gairid ar dtús, iomlán ar dtús nó téacs cliste. Úsáideann modhanna gairid/iomlán an cur síos dúchasach eile nuair atá an chéad cheann folamh. Úsáideann cliste an téacs iomlán nuair atá an téacs gairid faoi bhun na tairsí cumraithe nó comhionann leis an ainm. Déantar spásanna de theorainneacha bloc HTML; baintear scripteanna/stíleanna agus clibeanna. Má tá an dá cheann folamh, fanann an t-ainm mar chúltaca agus tuairiscítear é.",
+            "text_language": "ga"
+          },
+          {
+            "name": "CZ_CONTENT[description_min]",
+            "label": "Heureka.cz — Íosfhad cur síos don diagnóisic",
+            "type": "number",
+            "default": 40,
+            "meaning": "content:minimum",
+            "content_extension": true,
+            "text": "Tairseach rabhaidh cur síos: réamhshocrú 40 carachtar, ceadaithe 0–1000. Tá cur síos comhionann leis an ainm nó folamh neamhleor freisin. Is heorastach cáilíochta inchumraithe é seo, ní riail uilíoch Heureka. Cinneann an lasc eisiata ar leith ar cheart an mhír a fhágáil ar lár.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "CZ_CONTENT[category_mode]",
+            "label": "Heureka.cz — Foinse na catagóire",
+            "type": "select",
+            "default": "legacy",
+            "meaning": "content:category",
+            "content_extension": true,
+            "options": [
+              {
+                "value": "legacy",
+                "label": "Conair chatagóire an tsiopa",
+                "meaning": "content:category",
+                "text": "Caomhnaíonn conair chatagóire an tsiopa ordlathas dúchasach na catagóire réamhshocraithe. Úsáideann mapáil sárú fíoraithe míre, ansin catagóir réamhshocraithe mapáilte, ansin catagóir shannta mhapáilte aonchiallach amháin. Coinníonn mapálacha débhríocha nó ar iarraidh an chonair dhúchasach agus cruthaíonn siad diagnóisic. Ní dhéantar monaróirí de lipéid chatagóire riamh. Tá mapálacha SK/CZ agus teangacha ar leith.",
+                "text_language": "ga"
+              },
+              {
+                "value": "mapped",
+                "label": "Mapáil catagóirí Heureka",
+                "meaning": "content:category",
+                "text": "Caomhnaíonn conair chatagóire an tsiopa ordlathas dúchasach na catagóire réamhshocraithe. Úsáideann mapáil sárú fíoraithe míre, ansin catagóir réamhshocraithe mapáilte, ansin catagóir shannta mhapáilte aonchiallach amháin. Coinníonn mapálacha débhríocha nó ar iarraidh an chonair dhúchasach agus cruthaíonn siad diagnóisic. Ní dhéantar monaróirí de lipéid chatagóire riamh. Tá mapálacha SK/CZ agus teangacha ar leith.",
+                "text_language": "ga"
+              }
+            ],
+            "text": "Caomhnaíonn conair chatagóire an tsiopa ordlathas dúchasach na catagóire réamhshocraithe. Úsáideann mapáil sárú fíoraithe míre, ansin catagóir réamhshocraithe mapáilte, ansin catagóir shannta mhapáilte aonchiallach amháin. Coinníonn mapálacha débhríocha nó ar iarraidh an chonair dhúchasach agus cruthaíonn siad diagnóisic. Ní dhéantar monaróirí de lipéid chatagóire riamh. Tá mapálacha SK/CZ agus teangacha ar leith.",
+            "text_language": "ga"
+          },
+          {
+            "name": "CZ_CONTENT[exclude_missing_category]",
+            "label": "Heureka.cz — Eisiaigh táirgí gan chatagóir",
+            "type": "switch",
+            "default": false,
+            "meaning": "content:exclusions",
+            "content_extension": true,
+            "text": "Tá gach lasc eisiata as de réir réamhshocraithe. Ní eisiaíonn an lasc catagóire ar iarraidh ach conairí catagóire folmha, ní gach catagóir neamh-mhapáilte nó aonleibhéil. Leanann an lasc cur síos an tairseach dhiagnóiseach chumraithe. Cuirtear an lasc branda ar iarraidh i bhfeidhm tar éis cúltaca OEM/saincheaptha. Ní théann eisiaimh i bhfeidhm ach ar an bhfotha seo, ní ar ghníomhaíocht táirge sa siopa riamh. Sábháil, athghin agus íoslódáil CSV na míreanna eisiata.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "CZ_CONTENT[exclude_bad_description]",
+            "label": "Heureka.cz — Eisiaigh táirgí a bhfuil cur síos neamhleor orthu",
+            "type": "switch",
+            "default": false,
+            "meaning": "content:exclusions",
+            "content_extension": true,
+            "text": "Tá gach lasc eisiata as de réir réamhshocraithe. Ní eisiaíonn an lasc catagóire ar iarraidh ach conairí catagóire folmha, ní gach catagóir neamh-mhapáilte nó aonleibhéil. Leanann an lasc cur síos an tairseach dhiagnóiseach chumraithe. Cuirtear an lasc branda ar iarraidh i bhfeidhm tar éis cúltaca OEM/saincheaptha. Ní théann eisiaimh i bhfeidhm ach ar an bhfotha seo, ní ar ghníomhaíocht táirge sa siopa riamh. Sábháil, athghin agus íoslódáil CSV na míreanna eisiata.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "CZ_CONTENT[exclude_missing_brand]",
+            "label": "Heureka.cz — Eisiaigh táirgí gan bhranda",
+            "type": "switch",
+            "default": false,
+            "meaning": "content:exclusions",
+            "content_extension": true,
+            "text": "Tá gach lasc eisiata as de réir réamhshocraithe. Ní eisiaíonn an lasc catagóire ar iarraidh ach conairí catagóire folmha, ní gach catagóir neamh-mhapáilte nó aonleibhéil. Leanann an lasc cur síos an tairseach dhiagnóiseach chumraithe. Cuirtear an lasc branda ar iarraidh i bhfeidhm tar éis cúltaca OEM/saincheaptha. Ní théann eisiaimh i bhfeidhm ach ar an bhfotha seo, ní ar ghníomhaíocht táirge sa siopa riamh. Sábháil, athghin agus íoslódáil CSV na míreanna eisiata.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "SK_SHIPPING[enabled]",
+            "label": "Heureka.sk — Easpórtáil praghsanna seachadta",
+            "type": "switch",
+            "default": false,
+            "meaning": "shipping:enabled",
+            "shipping_extension": true,
+            "text": "Cumasaigh easpórtáil praghsanna DELIVERY don mhargadh seo tar éis iompróir siopa amháin ar a laghad a shannadh do chód oifigiúil Heureka. As de réir réamhshocraithe. Ríomhtar praghsanna le rialacha dúchasacha seachadta PrestaShop in EUR do SK nó CZK do CZ. Sábháil agus athghin; cuireann DELIVERY praghsanna in áit na bpraghsanna seachadta cumraithe i riarachán Heureka.\n\nCuireann ríomhanna dúchasacha praghais raonta meáchain/praghais iompróra, tairseacha seachadta in aisce, táillí láimhseála, formhuirir seachadta táirge, comhshó airgeadra agus rialacha cánach i bhfeidhm. Úsáidtear cairt shealadach gan ainm gan cairt ná ordú a shábháil; eisiaitear cúpóin chustaiméara. Is í tír an mhargaidh an ceann scríbe gan stát/cód poist. Iarrtar praghsanna ó mhodúil sheachtracha iompróra tríd an API dúchasach ríofa praghais; fágtar praghsanna nach bhfuil ar fáil/neamhbhailí ar lár agus taifeadtar sa CSV diagnóiseach príobháideach iad. Seiceáil rátaí atá ag brath ar chód poist/stát, modúil sheachtracha, íosmhéideanna, cánacha agus seachadadh in aisce i gcoinne an tseiceáil amach sula gcumasaíonn tú easpórtáil.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "SK_SHIPPING[carriers][reference][code]",
+            "label": "Heureka.sk — Cód iompróra Heureka",
+            "type": "select",
+            "default": "",
+            "meaning": "shipping:mapping",
+            "shipping_extension": true,
+            "options": [
+              {
+                "value": "",
+                "label": "Ná heaspórtáil an t-iompróir seo",
+                "meaning": "shipping:mapping",
+                "text": "Roghnaigh an DELIVERY_ID oifigiúil ceart Heureka do gach iompróir gníomhach siopa; fág neamh-mhapáilte lena fhágáil ar lár. Fanann tagairtí seasmhach nuair a chruthaíonn PrestaShop leagan nua iompróra. Cinneann tír roghnaithe an mhargaidh, grúpa custaiméirí gan ainm, srianta iompróra an táirge, toisí, meáchan an athraithigh agus íosmhéid ordaithe incháilitheacht. Má roinneann roinnt seirbhísí cód, easpórtáil na hiomláin réamhíoctha agus íocaíochta ar sheachadadh is ísle atá ar fáil uair amháin. Ná mapáil ach seirbhísí atá ar fáil go hiarbhír ar fud na tíre cinn scríbe; ní dhéantar buille faoi thuairim ar mhapáil.",
+                "text_language": "ga"
+              }
+            ],
+            "text": "Roghnaigh an DELIVERY_ID oifigiúil ceart Heureka do gach iompróir gníomhach siopa; fág neamh-mhapáilte lena fhágáil ar lár. Fanann tagairtí seasmhach nuair a chruthaíonn PrestaShop leagan nua iompróra. Cinneann tír roghnaithe an mhargaidh, grúpa custaiméirí gan ainm, srianta iompróra an táirge, toisí, meáchan an athraithigh agus íosmhéid ordaithe incháilitheacht. Má roinneann roinnt seirbhísí cód, easpórtáil na hiomláin réamhíoctha agus íocaíochta ar sheachadadh is ísle atá ar fáil uair amháin. Ná mapáil ach seirbhísí atá ar fáil go hiarbhír ar fud na tíre cinn scríbe; ní dhéantar buille faoi thuairim ar mhapáil.",
+            "text_language": "ga"
+          },
+          {
+            "name": "SK_SHIPPING[carriers][reference][cod]",
+            "label": "Heureka.sk — Formhuirear íocaíochta ar sheachadadh, cáin san áireamh",
+            "type": "text",
+            "default": "",
+            "meaning": "shipping:cod",
+            "shipping_extension": true,
+            "text": "Formhuirear roghnach fíoraithe íocaíochta ar sheachadadh, cáin infheidhme san áireamh, in airgeadra an mhargaidh. Ciallaíonn folamh nach bhfuil íocaíocht ar sheachadadh ar fáil agus fágtar DELIVERY_PRICE_COD ar lár. Athdhéanann náid an praghas seachadta réamhíoctha. Cuir isteach an formhuirear amháin, ní an t-iomlán; cuireann an modúl an costas dúchasach seachadta leis. Luachanna neamh-dhiúltacha suas le 999999.99 le dhá ionad dheachúlacha ar a mhéad; glactar le camóg. Níl API uilíoch PrestaShop ag táillí modúil íocaíochta, mar sin fíoraigh an luach seo i gcoinne an tseiceáil amach agus nuashonraigh é nuair a athraíonn rialacha íocaíochta.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "CZ_SHIPPING[enabled]",
+            "label": "Heureka.cz — Easpórtáil praghsanna seachadta",
+            "type": "switch",
+            "default": false,
+            "meaning": "shipping:enabled",
+            "shipping_extension": true,
+            "text": "Cumasaigh easpórtáil praghsanna DELIVERY don mhargadh seo tar éis iompróir siopa amháin ar a laghad a shannadh do chód oifigiúil Heureka. As de réir réamhshocraithe. Ríomhtar praghsanna le rialacha dúchasacha seachadta PrestaShop in EUR do SK nó CZK do CZ. Sábháil agus athghin; cuireann DELIVERY praghsanna in áit na bpraghsanna seachadta cumraithe i riarachán Heureka.\n\nCuireann ríomhanna dúchasacha praghais raonta meáchain/praghais iompróra, tairseacha seachadta in aisce, táillí láimhseála, formhuirir seachadta táirge, comhshó airgeadra agus rialacha cánach i bhfeidhm. Úsáidtear cairt shealadach gan ainm gan cairt ná ordú a shábháil; eisiaitear cúpóin chustaiméara. Is í tír an mhargaidh an ceann scríbe gan stát/cód poist. Iarrtar praghsanna ó mhodúil sheachtracha iompróra tríd an API dúchasach ríofa praghais; fágtar praghsanna nach bhfuil ar fáil/neamhbhailí ar lár agus taifeadtar sa CSV diagnóiseach príobháideach iad. Seiceáil rátaí atá ag brath ar chód poist/stát, modúil sheachtracha, íosmhéideanna, cánacha agus seachadadh in aisce i gcoinne an tseiceáil amach sula gcumasaíonn tú easpórtáil.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "CZ_SHIPPING[carriers][reference][code]",
+            "label": "Heureka.cz — Cód iompróra Heureka",
+            "type": "select",
+            "default": "",
+            "meaning": "shipping:mapping",
+            "shipping_extension": true,
+            "options": [
+              {
+                "value": "",
+                "label": "Ná heaspórtáil an t-iompróir seo",
+                "meaning": "shipping:mapping",
+                "text": "Roghnaigh an DELIVERY_ID oifigiúil ceart Heureka do gach iompróir gníomhach siopa; fág neamh-mhapáilte lena fhágáil ar lár. Fanann tagairtí seasmhach nuair a chruthaíonn PrestaShop leagan nua iompróra. Cinneann tír roghnaithe an mhargaidh, grúpa custaiméirí gan ainm, srianta iompróra an táirge, toisí, meáchan an athraithigh agus íosmhéid ordaithe incháilitheacht. Má roinneann roinnt seirbhísí cód, easpórtáil na hiomláin réamhíoctha agus íocaíochta ar sheachadadh is ísle atá ar fáil uair amháin. Ná mapáil ach seirbhísí atá ar fáil go hiarbhír ar fud na tíre cinn scríbe; ní dhéantar buille faoi thuairim ar mhapáil.",
+                "text_language": "ga"
+              }
+            ],
+            "text": "Roghnaigh an DELIVERY_ID oifigiúil ceart Heureka do gach iompróir gníomhach siopa; fág neamh-mhapáilte lena fhágáil ar lár. Fanann tagairtí seasmhach nuair a chruthaíonn PrestaShop leagan nua iompróra. Cinneann tír roghnaithe an mhargaidh, grúpa custaiméirí gan ainm, srianta iompróra an táirge, toisí, meáchan an athraithigh agus íosmhéid ordaithe incháilitheacht. Má roinneann roinnt seirbhísí cód, easpórtáil na hiomláin réamhíoctha agus íocaíochta ar sheachadadh is ísle atá ar fáil uair amháin. Ná mapáil ach seirbhísí atá ar fáil go hiarbhír ar fud na tíre cinn scríbe; ní dhéantar buille faoi thuairim ar mhapáil.",
+            "text_language": "ga"
+          },
+          {
+            "name": "CZ_SHIPPING[carriers][reference][cod]",
+            "label": "Heureka.cz — Formhuirear íocaíochta ar sheachadadh, cáin san áireamh",
+            "type": "text",
+            "default": "",
+            "meaning": "shipping:cod",
+            "shipping_extension": true,
+            "text": "Formhuirear roghnach fíoraithe íocaíochta ar sheachadadh, cáin infheidhme san áireamh, in airgeadra an mhargaidh. Ciallaíonn folamh nach bhfuil íocaíocht ar sheachadadh ar fáil agus fágtar DELIVERY_PRICE_COD ar lár. Athdhéanann náid an praghas seachadta réamhíoctha. Cuir isteach an formhuirear amháin, ní an t-iomlán; cuireann an modúl an costas dúchasach seachadta leis. Luachanna neamh-dhiúltacha suas le 999999.99 le dhá ionad dheachúlacha ar a mhéad; glactar le camóg. Níl API uilíoch PrestaShop ag táillí modúil íocaíochta, mar sin fíoraigh an luach seo i gcoinne an tseiceáil amach agus nuashonraigh é nuair a athraíonn rialacha íocaíochta.",
+            "text_language": "ga",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "export",
+        "title": "Easpórtáil agus stóráil",
+        "fields": [
+          {
+            "name": "EXPORT_DIR",
+            "label": "Eolaire easpórtála XML",
+            "type": "text",
+            "default": "jooimxml/jooim_heureka_xmlfeed",
+            "meaning": "field:EXPORT_DIR",
+            "text": "Comhadlann easpórtála choibhneasta faoi fhréamh an tsiopa, gan fo-fhillteán modúil eile. Stóráil í seo, ní an URL poiblí. Cóipeáil an URL iomlán poiblí SK/CZ lena dheilbhín cóipeála. Freastalaíonn an URL poiblí ar an gcóip bhailí dheireanach agus ní thionscnaíonn sé giniúint riamh.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "generateHeureka",
+            "label": "Gin fotha",
+            "type": "action",
+            "default": null,
+            "meaning": "field:generateHeureka",
+            "text": "Roghnaigh SK, CZ nó an dá mhargadh cumasaithe. Gin tar éis na socruithe a shábháil. Coinníonn giniúint theipthe an comhad bailí deireanach; seiceáil stádas agus am na giniúna sula gcuireann tú an URL chuig Heureka.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "quality_market",
+            "label": "Margadh",
+            "type": "select",
+            "default": null,
+            "meaning": "hq:market",
+            "quality_extension": true,
+            "options": [
+              {
+                "value": "sk",
+                "label": "Heureka.sk",
+                "meaning": "hq:market",
+                "text": "Roghnaigh margadh cumasaithe. Is í teanga shábháilte an mhargaidh teanga na mapála; tagann an siopa ón gcomhthéacs roghnaithe sa chúlriarachán. Ní mór socruithe a shábháil roimh réamhamharc, iompórtáil nó giniúint.",
+                "text_language": "ga"
+              },
+              {
+                "value": "cz",
+                "label": "Heureka.cz",
+                "meaning": "hq:market",
+                "text": "Roghnaigh margadh cumasaithe. Is í teanga shábháilte an mhargaidh teanga na mapála; tagann an siopa ón gcomhthéacs roghnaithe sa chúlriarachán. Ní mór socruithe a shábháil roimh réamhamharc, iompórtáil nó giniúint.",
+                "text_language": "ga"
+              }
+            ],
+            "text": "Roghnaigh margadh cumasaithe. Is í teanga shábháilte an mhargaidh teanga na mapála; tagann an siopa ón gcomhthéacs roghnaithe sa chúlriarachán. Ní mór socruithe a shábháil roimh réamhamharc, iompórtáil nó giniúint.",
+            "text_language": "ga"
+          },
+          {
+            "name": "quality_product",
+            "label": "ID táirge",
+            "type": "text",
+            "default": "",
+            "meaning": "hq:identity",
+            "quality_extension": true,
+            "text": "Cuir isteach IDanna dúchasacha táirge agus teaglaime. Úsáid ID teaglaim náid do tháirge simplí amháin. Ní mór don táirge agus don teaglaim baint leis an siopa roghnaithe. Ní athraítear taifid chatalóige.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "quality_attribute",
+            "label": "ID teaglaim (náid do tháirge simplí)",
+            "type": "text",
+            "default": "0",
+            "meaning": "hq:identity",
+            "quality_extension": true,
+            "text": "Cuir isteach IDanna dúchasacha táirge agus teaglaime. Úsáid ID teaglaim náid do tháirge simplí amháin. Ní mór don táirge agus don teaglaim baint leis an siopa roghnaithe. Ní athraítear taifid chatalóige.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "quality_name",
+            "label": "Ainm a úsáidtear san fhotha amháin",
+            "type": "text",
+            "default": "",
+            "meaning": "content:names",
+            "quality_extension": true,
+            "text": "Baineann ainmneacha saincheaptha roghnacha le XML amháin, ní le hainm táirge an tsiopa riamh. Sábháil dréacht, réamhamharc air, ceadaigh é agus roghnaigh Úsáid m’ainmneacha fotha ceadaithe don mhargadh; úsáideann ainmneacha neamhcheadaithe nó as dáta an cúltaca cumraithe. Scipeáil an rannán fillte seo nuair is leor gnáthainmneacha catalóige. Úsáid an lasc sioncrónaithe PRODUCT atá ann chun an dá réimse ainmneacha XML a nuashonrú.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "qualityAction:preview",
+            "label": "Réamhamharc ar ainmneacha táirge",
+            "type": "action",
+            "default": null,
+            "meaning": "hq:preview",
+            "quality_extension": true,
+            "text": "Réamhamharc ar an mbeartas ainmneacha sábháilte do tháirge/teaglaim incháilithe gan XML a fhoilsiú. Taispeántar ainm molta iontráilte ar leith. Sábháil socruithe ar dtús. Ní thaispeántar anseo táirgí eisiata ag rialacha reatha stoic/praghais/íomhá.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "qualityAction:save",
+            "label": "Sábháil dréacht ainm",
+            "type": "action",
+            "default": null,
+            "meaning": "hq:save",
+            "quality_extension": true,
+            "text": "Sábháil nó athsholáthair ainm molta don aitheantas iontráilte. Baintear an ceadú reatha. Tar éis an mhapáil a scrúdú, ceadaigh í go sainráite agus athghin an fotha. Ní fhorscríobhtar ainmneacha táirge in PrestaShop.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "qualityAction:list",
+            "label": "Taispeáin ainmneacha fotha sábháilte",
+            "type": "action",
+            "default": null,
+            "meaning": "hq:list",
+            "quality_extension": true,
+            "text": "Taispeáin suas le 100 mapáil don mhargadh agus don teanga roghnaithe. Úsáid an easpórtáil iomlán CSV mar chúltaca. Chun ainm a athrú, cuir a IDanna táirge/teaglaime agus an téacs nua isteach, ansin sábháil moladh.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "qualityAction:approve",
+            "label": "Ceadaigh",
+            "type": "action",
+            "default": null,
+            "meaning": "hq:approve",
+            "quality_extension": true,
+            "text": "Ceadaigh an moladh stóráilte ach amháin tar éis a ainm a sheiceáil i gcoinne an fhíortháirge. Athbhailíochtaítear aitheantas catalóige; ní mór mapálacha as dáta a shábháil arís mar mholtaí. Athraíonn ceadú méarlorg an fhotha agus éilíonn sé athghiniúint.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "qualityAction:disable",
+            "label": "Díchumasaigh",
+            "type": "action",
+            "default": null,
+            "meaning": "hq:disable",
+            "quality_extension": true,
+            "text": "Díchumasaigh an sárú stóráilte nó bain a mhapáil chun an cúltaca cumraithe a athbhunú tar éis athghiniúna. Ní scriosann baint ach sonraí mapála an mhodúil; coinnítear an táirge agus seatanna príobháideacha roimhe seo.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "qualityAction:delete",
+            "label": "Bain mapáil",
+            "type": "action",
+            "default": null,
+            "meaning": "hq:disable",
+            "quality_extension": true,
+            "text": "Díchumasaigh an sárú stóráilte nó bain a mhapáil chun an cúltaca cumraithe a athbhunú tar éis athghiniúna. Ní scriosann baint ach sonraí mapála an mhodúil; coinnítear an táirge agus seatanna príobháideacha roimhe seo.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "qualityAction:export",
+            "label": "Easpórtáil mapálacha CSV",
+            "type": "action",
+            "default": null,
+            "meaning": "hq:export",
+            "quality_extension": true,
+            "text": "Íoslódáil mapálacha don siopa, don mhargadh agus don teanga roghnaithe mar CSV UTF-8. Neodraítear réimíreanna foirmlí scarbhileoige; caomhnaíonn an colún name_encoding ainmneacha go beacht agus an cúltaca seo á athiompórtáil. Athbhunaíonn iompórtálacha moltaí, ní ceaduithe riamh. Ná bain ná athraigh an colún name_encoding agus cúltaca á athbhunú.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "qualityAction:report",
+            "label": "Easpórtáil CSV diagnóiseach",
+            "type": "action",
+            "default": null,
+            "meaning": "hq:report",
+            "quality_extension": true,
+            "text": "Íoslódáil an CSV diagnóiseach príobháideach a bhaineann leis an seat deireanach a foilsíodh go rathúil, ní iarracht neamhchríochnaithe. Cuimsíonn sé aitheantais chatalóige, ainmneacha deiridh agus cóid theicniúla cúise. Níl tuairiscí ar fáil ach d’eagarthóirí modúil údaraithe; glantar seanchomhaid tar éis tréimhse cairde aon lae le linn giniúna rathúla.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "quality_delimiter",
+            "label": "Teormharcóir CSV",
+            "type": "select",
+            "default": ",",
+            "meaning": "hq:delimiter",
+            "quality_extension": true,
+            "options": [
+              {
+                "value": ",",
+                "label": ",",
+                "meaning": "hq:delimiter",
+                "text": "Roghnaigh camóg, leathstad nó táb go sainráite chun an CSV UTF-8 uaslódáilte a mheaitseáil. Glactar le UTF-8 BOM. Colúin riachtanacha: id_product,id_product_attribute,id_shop,id_lang,market,override_name. Áirítear reference, combination_reference, ean, approval_status agus name_encoding ar cholúin roghnacha. Iompórtáiltear ainmneacha mar mholtaí neamhcheadaithe i gcónaí.",
+                "text_language": "ga"
+              },
+              {
+                "value": ";",
+                "label": ";",
+                "meaning": "hq:delimiter",
+                "text": "Roghnaigh camóg, leathstad nó táb go sainráite chun an CSV UTF-8 uaslódáilte a mheaitseáil. Glactar le UTF-8 BOM. Colúin riachtanacha: id_product,id_product_attribute,id_shop,id_lang,market,override_name. Áirítear reference, combination_reference, ean, approval_status agus name_encoding ar cholúin roghnacha. Iompórtáiltear ainmneacha mar mholtaí neamhcheadaithe i gcónaí.",
+                "text_language": "ga"
+              },
+              {
+                "value": "tab",
+                "label": "TAB",
+                "meaning": "hq:delimiter",
+                "text": "Roghnaigh camóg, leathstad nó táb go sainráite chun an CSV UTF-8 uaslódáilte a mheaitseáil. Glactar le UTF-8 BOM. Colúin riachtanacha: id_product,id_product_attribute,id_shop,id_lang,market,override_name. Áirítear reference, combination_reference, ean, approval_status agus name_encoding ar cholúin roghnacha. Iompórtáiltear ainmneacha mar mholtaí neamhcheadaithe i gcónaí.",
+                "text_language": "ga"
+              }
+            ],
+            "text": "Roghnaigh camóg, leathstad nó táb go sainráite chun an CSV UTF-8 uaslódáilte a mheaitseáil. Glactar le UTF-8 BOM. Colúin riachtanacha: id_product,id_product_attribute,id_shop,id_lang,market,override_name. Áirítear reference, combination_reference, ean, approval_status agus name_encoding ar cholúin roghnacha. Iompórtáiltear ainmneacha mar mholtaí neamhcheadaithe i gcónaí.",
+            "text_language": "ga"
+          },
+          {
+            "name": "quality_csv",
+            "label": "Iompórtáil mapálacha le réamhamharc",
+            "type": "file",
+            "default": "",
+            "meaning": "hq:import_preview",
+            "quality_extension": true,
+            "text": "Uaslódáil CSV mapála uilíoch. Tuairiscíonn an réamhamharc gach ró, aitheantais ar iarraidh, dúblaigh, ainmneacha neamhbhailí agus neamhréireanna siopa/teanga. Ní athraítear mapálacha fós. Ní mór do gach ró pas a fháil sula bhfeictear an cnaipe iompórtála.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "qualityAction:import_preview",
+            "label": "Réamhamharc ar iompórtáil CSV",
+            "type": "action",
+            "default": null,
+            "meaning": "hq:import_preview",
+            "quality_extension": true,
+            "text": "Uaslódáil CSV mapála uilíoch. Tuairiscíonn an réamhamharc gach ró, aitheantais ar iarraidh, dúblaigh, ainmneacha neamhbhailí agus neamhréireanna siopa/teanga. Ní athraítear mapálacha fós. Ní mór do gach ró pas a fháil sula bhfeictear an cnaipe iompórtála.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "qualityAction:import_commit",
+            "label": "Iompórtáil moltaí",
+            "type": "action",
+            "default": null,
+            "meaning": "hq:import_commit",
+            "quality_extension": true,
+            "text": "Iompórtáil na rónna réamhamhairc mar mholtaí amháin. Téann an réamhamharc sínithe in éag tar éis 15 nóiméad agus diúltaítear dó má athraíonn leasuithe mapála nó aitheantais chatalóige. Is idirbheart iomlán an baisc ar fad; déan réamhamharc arís tar éis earráide.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "QUALITY_CSV_MAX_ROWS",
+            "label": "Uaslíon rónna CSV",
+            "type": "number",
+            "default": 500,
+            "meaning": "hq:rows",
+            "quality_extension": true,
+            "text": "Uaslíon rónna iompórtála CSV: réamhshocrú 500; ceadaithe 1–5000. Ní áirítear an ceanntásc. Diúltaítear comhaid níos mó; ní iompórtáiltear go páirteach iad. Sábháil an teorainn sula n-uaslódálann tú.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "QUALITY_CSV_MAX_BYTES",
+            "label": "Uaslíon beart CSV",
+            "type": "number",
+            "default": 2097152,
+            "meaning": "hq:bytes",
+            "quality_extension": true,
+            "text": "Uaslíon beart uaslódála CSV: réamhshocrú 2097152 (2 MiB); ceadaithe 1024–10485760. Tá teorainneacha uaslódála agus POST an fhreastalaí i bhfeidhm freisin. Sábháil an teorainn sula n-uaslódálann tú.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "content_category_sk",
+            "label": "Catagóir an tsiopa",
+            "type": "text",
+            "default": "",
+            "meaning": "content:mapping",
+            "content_extension": true,
+            "text": "Roghnaigh catagóir dhúchasach siopa, clóscríobh/cuardaigh conair oifigiúil Heureka agus sábháil nó bain a mapáil go sainráite don mhargadh roghnaithe. Tá dáta 2026-11-11 ar an gcrann oifigiúil SK/CZ cuachta. Ní aisghabhtar URL treallach ag am rite. Tá cumasú mapála in Táirgí ar leith ó mhapáil a shábháil. Tar éis teanga margaidh a athrú, sábháil mapálacha arís sa teanga sin.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "content_path_sk",
+            "label": "Conair chatagóire Heureka",
+            "type": "text",
+            "default": "",
+            "meaning": "content:mapping",
+            "content_extension": true,
+            "text": "Roghnaigh catagóir dhúchasach siopa, clóscríobh/cuardaigh conair oifigiúil Heureka agus sábháil nó bain a mapáil go sainráite don mhargadh roghnaithe. Tá dáta 2026-11-11 ar an gcrann oifigiúil SK/CZ cuachta. Ní aisghabhtar URL treallach ag am rite. Tá cumasú mapála in Táirgí ar leith ó mhapáil a shábháil. Tar éis teanga margaidh a athrú, sábháil mapálacha arís sa teanga sin.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "qualityAction:content:sk:category_save",
+            "label": "Sábháil mapáil catagóire",
+            "type": "action",
+            "default": null,
+            "meaning": "content:mapping",
+            "content_extension": true,
+            "text": "Roghnaigh catagóir dhúchasach siopa, clóscríobh/cuardaigh conair oifigiúil Heureka agus sábháil nó bain a mapáil go sainráite don mhargadh roghnaithe. Tá dáta 2026-11-11 ar an gcrann oifigiúil SK/CZ cuachta. Ní aisghabhtar URL treallach ag am rite. Tá cumasú mapála in Táirgí ar leith ó mhapáil a shábháil. Tar éis teanga margaidh a athrú, sábháil mapálacha arís sa teanga sin.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "qualityAction:content:sk:category_remove",
+            "label": "Bain mapáil catagóire",
+            "type": "action",
+            "default": null,
+            "meaning": "content:mapping",
+            "content_extension": true,
+            "text": "Roghnaigh catagóir dhúchasach siopa, clóscríobh/cuardaigh conair oifigiúil Heureka agus sábháil nó bain a mapáil go sainráite don mhargadh roghnaithe. Tá dáta 2026-11-11 ar an gcrann oifigiúil SK/CZ cuachta. Ní aisghabhtar URL treallach ag am rite. Tá cumasú mapála in Táirgí ar leith ó mhapáil a shábháil. Tar éis teanga margaidh a athrú, sábháil mapálacha arís sa teanga sin.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "qualityAction:excluded:sk",
+            "label": "Íoslódáil CSV táirgí eisiata",
+            "type": "action",
+            "default": null,
+            "meaning": "content:download",
+            "content_extension": true,
+            "text": "Tar éis giniúna rathúla, íoslódáil míreanna eisiata don mhargadh roghnaithe ó Easpórtáil agus stóráil. Aithníonn rónna táirge/teaglaim dhúchasach agus cúis eisiata amháin, lena n-áirítear neamhghníomhach/ní féidir a ordú, infheictheacht, beartas stoic/cúl-ordaithe, praghas/íomhá, EAN bailí ar iarraidh nó eisiaimh ábhair chumasaithe. Is féidir le ró ar leibhéal táirge le teaglaim 0 gach athraitheach de tháirge diúltaithe a léiriú. Tá an tuairisc príobháideach agus baineann sí leis an seat XML beacht sin; glantar seantuairiscí tar éis na tréimhse cairde aon lae atá ann. Caomhnaíonn giniúint theipthe an péire XML/tuairisc roimhe seo.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "content_category_cz",
+            "label": "Catagóir an tsiopa",
+            "type": "text",
+            "default": "",
+            "meaning": "content:mapping",
+            "content_extension": true,
+            "text": "Roghnaigh catagóir dhúchasach siopa, clóscríobh/cuardaigh conair oifigiúil Heureka agus sábháil nó bain a mapáil go sainráite don mhargadh roghnaithe. Tá dáta 2026-11-11 ar an gcrann oifigiúil SK/CZ cuachta. Ní aisghabhtar URL treallach ag am rite. Tá cumasú mapála in Táirgí ar leith ó mhapáil a shábháil. Tar éis teanga margaidh a athrú, sábháil mapálacha arís sa teanga sin.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "content_path_cz",
+            "label": "Conair chatagóire Heureka",
+            "type": "text",
+            "default": "",
+            "meaning": "content:mapping",
+            "content_extension": true,
+            "text": "Roghnaigh catagóir dhúchasach siopa, clóscríobh/cuardaigh conair oifigiúil Heureka agus sábháil nó bain a mapáil go sainráite don mhargadh roghnaithe. Tá dáta 2026-11-11 ar an gcrann oifigiúil SK/CZ cuachta. Ní aisghabhtar URL treallach ag am rite. Tá cumasú mapála in Táirgí ar leith ó mhapáil a shábháil. Tar éis teanga margaidh a athrú, sábháil mapálacha arís sa teanga sin.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "qualityAction:content:cz:category_save",
+            "label": "Sábháil mapáil catagóire",
+            "type": "action",
+            "default": null,
+            "meaning": "content:mapping",
+            "content_extension": true,
+            "text": "Roghnaigh catagóir dhúchasach siopa, clóscríobh/cuardaigh conair oifigiúil Heureka agus sábháil nó bain a mapáil go sainráite don mhargadh roghnaithe. Tá dáta 2026-11-11 ar an gcrann oifigiúil SK/CZ cuachta. Ní aisghabhtar URL treallach ag am rite. Tá cumasú mapála in Táirgí ar leith ó mhapáil a shábháil. Tar éis teanga margaidh a athrú, sábháil mapálacha arís sa teanga sin.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "qualityAction:content:cz:category_remove",
+            "label": "Bain mapáil catagóire",
+            "type": "action",
+            "default": null,
+            "meaning": "content:mapping",
+            "content_extension": true,
+            "text": "Roghnaigh catagóir dhúchasach siopa, clóscríobh/cuardaigh conair oifigiúil Heureka agus sábháil nó bain a mapáil go sainráite don mhargadh roghnaithe. Tá dáta 2026-11-11 ar an gcrann oifigiúil SK/CZ cuachta. Ní aisghabhtar URL treallach ag am rite. Tá cumasú mapála in Táirgí ar leith ó mhapáil a shábháil. Tar éis teanga margaidh a athrú, sábháil mapálacha arís sa teanga sin.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "qualityAction:excluded:cz",
+            "label": "Íoslódáil CSV táirgí eisiata",
+            "type": "action",
+            "default": null,
+            "meaning": "content:download",
+            "content_extension": true,
+            "text": "Tar éis giniúna rathúla, íoslódáil míreanna eisiata don mhargadh roghnaithe ó Easpórtáil agus stóráil. Aithníonn rónna táirge/teaglaim dhúchasach agus cúis eisiata amháin, lena n-áirítear neamhghníomhach/ní féidir a ordú, infheictheacht, beartas stoic/cúl-ordaithe, praghas/íomhá, EAN bailí ar iarraidh nó eisiaimh ábhair chumasaithe. Is féidir le ró ar leibhéal táirge le teaglaim 0 gach athraitheach de tháirge diúltaithe a léiriú. Tá an tuairisc príobháideach agus baineann sí leis an seat XML beacht sin; glantar seantuairiscí tar éis na tréimhse cairde aon lae atá ann. Caomhnaíonn giniúint theipthe an péire XML/tuairisc roimhe seo.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "content_market",
+            "label": "Margadh",
+            "type": "select",
+            "default": "sk",
+            "meaning": "content:value",
+            "content_extension": true,
+            "options": [
+              {
+                "value": "sk",
+                "label": "Heureka.sk",
+                "meaning": "content:value",
+                "text": "Roghnaigh margadh, IDanna dúchasacha táirge/teaglaime, réimse agus luach fíoraithe. Tá teaglaim 0 do tháirgí simplí. Ní mór don chatagóir an crann oifigiúil roghnaithe a mheaitseáil; ní mór do EAN suim sheiceála EAN-13 a rith; tá branda ar a mhéad 100 carachtar agus cur síos ar a mhéad 8000. Seiceáiltear ballraíocht dhúchasach; neamhbhailíochtaíonn athruithe ar aitheantas foinse an sárú sábháilte. Ní théann sábháil/baint i bhfeidhm ach ar XML; ní chuirtear sonraí catalóige in eagar.",
+                "text_language": "ga"
+              },
+              {
+                "value": "cz",
+                "label": "Heureka.cz",
+                "meaning": "content:value",
+                "text": "Roghnaigh margadh, IDanna dúchasacha táirge/teaglaime, réimse agus luach fíoraithe. Tá teaglaim 0 do tháirgí simplí. Ní mór don chatagóir an crann oifigiúil roghnaithe a mheaitseáil; ní mór do EAN suim sheiceála EAN-13 a rith; tá branda ar a mhéad 100 carachtar agus cur síos ar a mhéad 8000. Seiceáiltear ballraíocht dhúchasach; neamhbhailíochtaíonn athruithe ar aitheantas foinse an sárú sábháilte. Ní théann sábháil/baint i bhfeidhm ach ar XML; ní chuirtear sonraí catalóige in eagar.",
+                "text_language": "ga"
+              }
+            ],
+            "text": "Roghnaigh margadh, IDanna dúchasacha táirge/teaglaime, réimse agus luach fíoraithe. Tá teaglaim 0 do tháirgí simplí. Ní mór don chatagóir an crann oifigiúil roghnaithe a mheaitseáil; ní mór do EAN suim sheiceála EAN-13 a rith; tá branda ar a mhéad 100 carachtar agus cur síos ar a mhéad 8000. Seiceáiltear ballraíocht dhúchasach; neamhbhailíochtaíonn athruithe ar aitheantas foinse an sárú sábháilte. Ní théann sábháil/baint i bhfeidhm ach ar XML; ní chuirtear sonraí catalóige in eagar.",
+            "text_language": "ga"
+          },
+          {
+            "name": "content_product",
+            "label": "ID táirge",
+            "type": "text",
+            "default": "",
+            "meaning": "content:value",
+            "content_extension": true,
+            "text": "Roghnaigh margadh, IDanna dúchasacha táirge/teaglaime, réimse agus luach fíoraithe. Tá teaglaim 0 do tháirgí simplí. Ní mór don chatagóir an crann oifigiúil roghnaithe a mheaitseáil; ní mór do EAN suim sheiceála EAN-13 a rith; tá branda ar a mhéad 100 carachtar agus cur síos ar a mhéad 8000. Seiceáiltear ballraíocht dhúchasach; neamhbhailíochtaíonn athruithe ar aitheantas foinse an sárú sábháilte. Ní théann sábháil/baint i bhfeidhm ach ar XML; ní chuirtear sonraí catalóige in eagar.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "content_attribute",
+            "label": "ID teaglaim (náid do tháirge simplí)",
+            "type": "text",
+            "default": "0",
+            "meaning": "content:value",
+            "content_extension": true,
+            "text": "Roghnaigh margadh, IDanna dúchasacha táirge/teaglaime, réimse agus luach fíoraithe. Tá teaglaim 0 do tháirgí simplí. Ní mór don chatagóir an crann oifigiúil roghnaithe a mheaitseáil; ní mór do EAN suim sheiceála EAN-13 a rith; tá branda ar a mhéad 100 carachtar agus cur síos ar a mhéad 8000. Seiceáiltear ballraíocht dhúchasach; neamhbhailíochtaíonn athruithe ar aitheantas foinse an sárú sábháilte. Ní théann sábháil/baint i bhfeidhm ach ar XML; ní chuirtear sonraí catalóige in eagar.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "content_field",
+            "label": "Réimse fotha",
+            "type": "select",
+            "default": "category",
+            "meaning": "content:value",
+            "content_extension": true,
+            "options": [
+              {
+                "value": "category",
+                "label": "CATEGORYTEXT",
+                "meaning": "content:value",
+                "text": "Roghnaigh margadh, IDanna dúchasacha táirge/teaglaime, réimse agus luach fíoraithe. Tá teaglaim 0 do tháirgí simplí. Ní mór don chatagóir an crann oifigiúil roghnaithe a mheaitseáil; ní mór do EAN suim sheiceála EAN-13 a rith; tá branda ar a mhéad 100 carachtar agus cur síos ar a mhéad 8000. Seiceáiltear ballraíocht dhúchasach; neamhbhailíochtaíonn athruithe ar aitheantas foinse an sárú sábháilte. Ní théann sábháil/baint i bhfeidhm ach ar XML; ní chuirtear sonraí catalóige in eagar.",
+                "text_language": "ga"
+              },
+              {
+                "value": "description",
+                "label": "DESCRIPTION",
+                "meaning": "content:value",
+                "text": "Roghnaigh margadh, IDanna dúchasacha táirge/teaglaime, réimse agus luach fíoraithe. Tá teaglaim 0 do tháirgí simplí. Ní mór don chatagóir an crann oifigiúil roghnaithe a mheaitseáil; ní mór do EAN suim sheiceála EAN-13 a rith; tá branda ar a mhéad 100 carachtar agus cur síos ar a mhéad 8000. Seiceáiltear ballraíocht dhúchasach; neamhbhailíochtaíonn athruithe ar aitheantas foinse an sárú sábháilte. Ní théann sábháil/baint i bhfeidhm ach ar XML; ní chuirtear sonraí catalóige in eagar.",
+                "text_language": "ga"
+              },
+              {
+                "value": "ean",
+                "label": "EAN",
+                "meaning": "content:value",
+                "text": "Roghnaigh margadh, IDanna dúchasacha táirge/teaglaime, réimse agus luach fíoraithe. Tá teaglaim 0 do tháirgí simplí. Ní mór don chatagóir an crann oifigiúil roghnaithe a mheaitseáil; ní mór do EAN suim sheiceála EAN-13 a rith; tá branda ar a mhéad 100 carachtar agus cur síos ar a mhéad 8000. Seiceáiltear ballraíocht dhúchasach; neamhbhailíochtaíonn athruithe ar aitheantas foinse an sárú sábháilte. Ní théann sábháil/baint i bhfeidhm ach ar XML; ní chuirtear sonraí catalóige in eagar.",
+                "text_language": "ga"
+              },
+              {
+                "value": "brand",
+                "label": "MANUFACTURER",
+                "meaning": "content:value",
+                "text": "Roghnaigh margadh, IDanna dúchasacha táirge/teaglaime, réimse agus luach fíoraithe. Tá teaglaim 0 do tháirgí simplí. Ní mór don chatagóir an crann oifigiúil roghnaithe a mheaitseáil; ní mór do EAN suim sheiceála EAN-13 a rith; tá branda ar a mhéad 100 carachtar agus cur síos ar a mhéad 8000. Seiceáiltear ballraíocht dhúchasach; neamhbhailíochtaíonn athruithe ar aitheantas foinse an sárú sábháilte. Ní théann sábháil/baint i bhfeidhm ach ar XML; ní chuirtear sonraí catalóige in eagar.",
+                "text_language": "ga"
+              }
+            ],
+            "text": "Roghnaigh margadh, IDanna dúchasacha táirge/teaglaime, réimse agus luach fíoraithe. Tá teaglaim 0 do tháirgí simplí. Ní mór don chatagóir an crann oifigiúil roghnaithe a mheaitseáil; ní mór do EAN suim sheiceála EAN-13 a rith; tá branda ar a mhéad 100 carachtar agus cur síos ar a mhéad 8000. Seiceáiltear ballraíocht dhúchasach; neamhbhailíochtaíonn athruithe ar aitheantas foinse an sárú sábháilte. Ní théann sábháil/baint i bhfeidhm ach ar XML; ní chuirtear sonraí catalóige in eagar.",
+            "text_language": "ga"
+          },
+          {
+            "name": "content_value",
+            "label": "Luach fíoraithe",
+            "type": "textarea",
+            "default": "",
+            "meaning": "content:value",
+            "content_extension": true,
+            "text": "Roghnaigh margadh, IDanna dúchasacha táirge/teaglaime, réimse agus luach fíoraithe. Tá teaglaim 0 do tháirgí simplí. Ní mór don chatagóir an crann oifigiúil roghnaithe a mheaitseáil; ní mór do EAN suim sheiceála EAN-13 a rith; tá branda ar a mhéad 100 carachtar agus cur síos ar a mhéad 8000. Seiceáiltear ballraíocht dhúchasach; neamhbhailíochtaíonn athruithe ar aitheantas foinse an sárú sábháilte. Ní théann sábháil/baint i bhfeidhm ach ar XML; ní chuirtear sonraí catalóige in eagar.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "content_csv",
+            "label": "Réamhamharc ar iompórtáil CSV ábhair",
+            "type": "file",
+            "default": "",
+            "meaning": "content:csv",
+            "content_extension": true,
+            "text": "Úsáideann CSV ábhair scope,id,id_product_attribute,field,value,id_lang, le value_encoding roghnach ó easpórtálacha modúil. Is é category nó product an scope; is é category, description, ean nó brand an field. UTF-8/BOM agus camóg mar theormharcóir. Bailíochtaíonn réamhamharc gach ró agus eochair dhúblach roimh iompórtáil shainráite. Téann an réamhamharc sínithe in éag i 15 nóiméad agus diúltaíonn sé socruithe nó aitheantais táirge athraithe. Ní shábháiltear baisc go páirteach.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "qualityAction:content:chosen:product_save",
+            "label": "Sábháil luach fíoraithe",
+            "type": "action",
+            "default": null,
+            "meaning": "content:value",
+            "content_extension": true,
+            "text": "Roghnaigh margadh, IDanna dúchasacha táirge/teaglaime, réimse agus luach fíoraithe. Tá teaglaim 0 do tháirgí simplí. Ní mór don chatagóir an crann oifigiúil roghnaithe a mheaitseáil; ní mór do EAN suim sheiceála EAN-13 a rith; tá branda ar a mhéad 100 carachtar agus cur síos ar a mhéad 8000. Seiceáiltear ballraíocht dhúchasach; neamhbhailíochtaíonn athruithe ar aitheantas foinse an sárú sábháilte. Ní théann sábháil/baint i bhfeidhm ach ar XML; ní chuirtear sonraí catalóige in eagar.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "qualityAction:content:chosen:product_remove",
+            "label": "Bain luach fíoraithe",
+            "type": "action",
+            "default": null,
+            "meaning": "content:value",
+            "content_extension": true,
+            "text": "Roghnaigh margadh, IDanna dúchasacha táirge/teaglaime, réimse agus luach fíoraithe. Tá teaglaim 0 do tháirgí simplí. Ní mór don chatagóir an crann oifigiúil roghnaithe a mheaitseáil; ní mór do EAN suim sheiceála EAN-13 a rith; tá branda ar a mhéad 100 carachtar agus cur síos ar a mhéad 8000. Seiceáiltear ballraíocht dhúchasach; neamhbhailíochtaíonn athruithe ar aitheantas foinse an sárú sábháilte. Ní théann sábháil/baint i bhfeidhm ach ar XML; ní chuirtear sonraí catalóige in eagar.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "qualityAction:content:chosen:list",
+            "label": "Taispeáin luachanna fíoraithe",
+            "type": "action",
+            "default": null,
+            "meaning": "content:value",
+            "content_extension": true,
+            "text": "Roghnaigh margadh, IDanna dúchasacha táirge/teaglaime, réimse agus luach fíoraithe. Tá teaglaim 0 do tháirgí simplí. Ní mór don chatagóir an crann oifigiúil roghnaithe a mheaitseáil; ní mór do EAN suim sheiceála EAN-13 a rith; tá branda ar a mhéad 100 carachtar agus cur síos ar a mhéad 8000. Seiceáiltear ballraíocht dhúchasach; neamhbhailíochtaíonn athruithe ar aitheantas foinse an sárú sábháilte. Ní théann sábháil/baint i bhfeidhm ach ar XML; ní chuirtear sonraí catalóige in eagar.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "qualityAction:content:chosen:export",
+            "label": "Easpórtáil mapálacha ábhair CSV",
+            "type": "action",
+            "default": null,
+            "meaning": "content:limits",
+            "content_extension": true,
+            "text": "Tá mapálacha ábhair teoranta do 1000 iontráil catagóire dhúchasach agus 1000 iontráil táirge/teaglaime in aghaidh an mhargaidh, le teorainn chumraíochta iomlán 1 MiB in aghaidh an mhargaidh. Roinntear teorainneacha comhaid/rónna iompórtála le mapálacha ainmneacha. Tacaíonn easpórtáil le value_encoding atá sábháilte do scarbhileoga agus gan chaillteanas. Teipeann ar athruithe/iompórtálacha rómhóra sula scríobhtar socruithe.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "qualityAction:content:chosen:import_preview",
+            "label": "Réamhamharc ar iompórtáil CSV ábhair",
+            "type": "action",
+            "default": null,
+            "meaning": "content:csv",
+            "content_extension": true,
+            "text": "Úsáideann CSV ábhair scope,id,id_product_attribute,field,value,id_lang, le value_encoding roghnach ó easpórtálacha modúil. Is é category nó product an scope; is é category, description, ean nó brand an field. UTF-8/BOM agus camóg mar theormharcóir. Bailíochtaíonn réamhamharc gach ró agus eochair dhúblach roimh iompórtáil shainráite. Téann an réamhamharc sínithe in éag i 15 nóiméad agus diúltaíonn sé socruithe nó aitheantais táirge athraithe. Ní shábháiltear baisc go páirteach.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "qualityAction:content:chosen:import_commit",
+            "label": "Iompórtáil luachanna fíoraithe",
+            "type": "action",
+            "default": null,
+            "meaning": "content:csv",
+            "content_extension": true,
+            "text": "Úsáideann CSV ábhair scope,id,id_product_attribute,field,value,id_lang, le value_encoding roghnach ó easpórtálacha modúil. Is é category nó product an scope; is é category, description, ean nó brand an field. UTF-8/BOM agus camóg mar theormharcóir. Bailíochtaíonn réamhamharc gach ró agus eochair dhúblach roimh iompórtáil shainráite. Téann an réamhamharc sínithe in éag i 15 nóiméad agus diúltaíonn sé socruithe nó aitheantais táirge athraithe. Ní shábháiltear baisc go páirteach.",
+            "text_language": "ga",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "cron",
+        "title": "Cron agus slándáil",
+        "fields": [
+          {
+            "name": "CRON_ENABLED",
+            "label": "Cumasaigh giniúint sceidealaithe",
+            "type": "switch",
+            "default": false,
+            "meaning": "field:CRON_ENABLED",
+            "text": "Ceadaíonn Ar siúl giniúint tríd an URL cron príobháideach; caithfidh tú sceidealóir óstála a chumrú fós. Díchumasaíonn As giniúint sceidealaithe, ní giniúint láimhe ná freastal an fhotha bhailí atá ann.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "rotateHeureka",
+            "label": "Athghin comhartha cron",
+            "type": "action",
+            "default": null,
+            "meaning": "field:rotateHeureka",
+            "text": "Déan an sean-URL cron príobháideach neamhbhailí agus cóipeáil a ionadach chuig sceidealóir na hóstála. Tá URLanna poiblí fotha SK/CZ ar leithligh; ná seol an URL cron príobháideach chuig Heureka.",
+            "text_language": "ga",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "operations",
+        "title": "Oibríochtaí",
+        "fields": [
+          {
+            "name": "@save",
+            "label": "Sábháil",
+            "type": "action",
+            "default": null,
+            "meaning": "save",
+            "text": "Cuireann Sábháil an fhoirm reatha i bhfeidhm ar an siopa roghnaithe; ní shábhálann athrú lasca nó roghnóra amháin aon rud. In GA4 sábháiltear Tomhas, Orduithe agus Ardroghanna le chéile; sábháiltear foirmeacha ar leith na meirge go neamhspleách.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "@updates",
+            "label": "Seiceáil nuashonruithe",
+            "type": "action",
+            "default": null,
+            "meaning": "update",
+            "text": "Seiceáil meiteashonraí an eisiúna chobhsaí is déanaí ar GitHub. Ní íoslódálann ná ní shuiteálann sé cód. Is luachanna éagsúla iad an leagan suiteáilte, an leagan is déanaí agus am seiceála UTC; ní chiallaíonn faisnéis nach bhfuil ar fáil go bhfuil tú cothrom le dáta. Suiteáil ZIP suiteála an eisiúna lena SHA256 amháin.",
+            "text_language": "ga",
+            "options": []
+          }
+        ]
+      }
+    ],
+    "captions": {
+      "intro": "Aimsigh an cluaisín agus ainm an tsocraithe céanna atá san fhoirm chumraíochta. Míníonn gach iontráil a héifeacht, cad atá le hiontráil agus na roghanna atá ar fáil. Athraigh socruithe do shiopa amháin agus ansin úsáid cnaipe Sábháil na rannóige sin.",
+      "default": "Réamhshocrú",
+      "expected": "Cad ba cheart a iontráil / a roghnú",
+      "choices": "Roghanna atá ar fáil",
+      "on": "Ar siúl",
+      "off": "Múchta",
+      "empty": "Folamh",
+      "action": "Gníomh; ní stóráiltear luach",
+      "dynamic": "Ag brath ar an siopa / ar an teanga roghnaithe"
+    },
+    "missing_translations": [],
+    "source_language": "en"
+  }
+}

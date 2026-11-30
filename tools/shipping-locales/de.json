@@ -1,0 +1,23 @@
+{
+  "labels": {
+    "Activate the shipping destination country.": "Aktivieren Sie das Versandzielland.",
+    "COD surcharge including tax": "Nachnahmezuschlag einschließlich Steuern",
+    "Do not export this carrier": "Diesen Versanddienst nicht exportieren",
+    "Export shipping prices": "Versandpreise exportieren",
+    "Heureka carrier code": "Heureka-Versanddienstcode",
+    "Invalid shipping settings.": "Ungültige Versandeinstellungen.",
+    "Leave COD surcharge empty when cash on delivery is unavailable. Zero means COD costs the same as prepaid shipping. Enter only the verified surcharge in the market currency; the module adds shipping to it.": "Lassen Sie den Nachnahmezuschlag leer, wenn Nachnahme nicht verfügbar ist. Null bedeutet dieselben Kosten wie bei vorausbezahltem Versand. Geben Sie nur den geprüften Zuschlag in der Marktwährung ein; das Modul addiert die Versandkosten.",
+    "Leave a carrier unmapped to exclude it. Repeated Heureka codes are exported once with the lowest available prepaid and COD totals.": "Lassen Sie einen Versanddienst ohne Zuordnung, um ihn auszuschließen. Wiederholte Heureka-Codes werden einmal mit den niedrigsten verfügbaren Gesamtpreisen für Vorauszahlung und Nachnahme exportiert.",
+    "Map shop carriers to official Heureka codes. Prices follow native shipping rules for the offer and its minimum order quantity. Save and regenerate. DELIVERY overrides shipping prices in Heureka administration.": "Ordnen Sie Shopversanddienste offiziellen Heureka-Codes zu. Preise folgen den nativen Versandregeln für das Angebot und dessen Mindestbestellmenge. Speichern und neu erzeugen. DELIVERY ersetzt Versandpreise in der Heureka-Verwaltung.",
+    "Quotes use the market country without a customer address. Address-dependent carrier modules may be unavailable; check diagnostics. Customer coupons and personal discounts are not applied.": "Berechnungen verwenden das Marktland ohne Kundenadresse. Adressabhängige Versandmodule sind möglicherweise nicht verfügbar; prüfen Sie die Diagnose. Kundengutscheine und persönliche Rabatte werden nicht angewendet.",
+    "Select at least one mapped carrier.": "Wählen Sie mindestens einen zugeordneten Versanddienst.",
+    "Shipping prices for Heureka": "Versandpreise für Heureka",
+    "Shipping quote unavailable.": "Versandpreisberechnung nicht verfügbar."
+  },
+  "messages": {
+    "shipping:enabled": "Aktivieren Sie den DELIVERY-Preisexport für diesen Markt, nachdem mindestens ein Shopversanddienst einem offiziellen Heureka-Code zugeordnet wurde. Standardmäßig aus. Preise werden nach den nativen PrestaShop-Versandregeln in EUR für SK oder CZK für CZ berechnet. Speichern und neu erzeugen; DELIVERY ersetzt die in der Heureka-Verwaltung konfigurierten Versandpreise.",
+    "shipping:mapping": "Wählen Sie für jeden aktiven Shopversanddienst die richtige offizielle Heureka-DELIVERY_ID; ohne Zuordnung wird er ausgelassen. Referenzen bleiben stabil, wenn PrestaShop eine neue Versanddienstversion erstellt. Das gewählte Marktland, die anonyme Kundengruppe, Produkt-Versanddienstbeschränkungen, Abmessungen, Variantengewicht und Mindestbestellmenge bestimmen die Zulässigkeit. Teilen mehrere Dienste einen Code, werden die niedrigsten verfügbaren Gesamtpreise für Vorauszahlung und Nachnahme einmal exportiert. Ordnen Sie nur Dienste zu, die tatsächlich im gesamten Zielland verfügbar sind; keine Zuordnung wird geraten.",
+    "shipping:cod": "Optionaler geprüfter Nachnahmezuschlag einschließlich zutreffender Steuern in der Marktwährung. Leer bedeutet Nachnahme nicht verfügbar und lässt DELIVERY_PRICE_COD weg. Null wiederholt den vorausbezahlten Versandpreis. Geben Sie nur den Zuschlag ein, nicht die Gesamtsumme; das Modul addiert die nativen Versandkosten. Nicht negative Werte bis 999999.99 mit höchstens zwei Dezimalstellen; Komma wird akzeptiert. Gebühren von Zahlungsmodulen haben keine universelle PrestaShop-API. Prüfen Sie den Wert daher anhand der Kasse und aktualisieren Sie ihn bei Änderungen der Zahlungsregeln.",
+    "shipping:rules": "Native Berechnungen berücksichtigen Gewichts-/Preisbereiche der Versanddienste, Freiversandgrenzen, Bearbeitungsgebühren, Produktversandzuschläge, Währungsumrechnung und Steuerregeln. Ein temporärer anonymer Warenkorb wird verwendet, ohne Warenkorb oder Bestellung zu speichern; Kundengutscheine sind ausgeschlossen. Das Ziel ist das Marktland ohne Bundesland/Postleitzahl. Externe Versandmodule werden über die native Berechnungs-API abgefragt; nicht verfügbare/ungültige Preise werden ausgelassen und in der privaten Diagnose-CSV erfasst. Prüfen Sie vor Aktivierung des Exports postleitzahl-/bundeslandabhängige Tarife, externe Module, Mindestmengen, Steuern und kostenlosen Versand anhand der Kasse."
+  }
+}

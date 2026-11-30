@@ -1,0 +1,23 @@
+{
+  "labels": {
+    "Activate the shipping destination country.": "Aktivirajte ciljno državo dostave.",
+    "COD surcharge including tax": "Doplačilo za plačilo po povzetju z davkom",
+    "Do not export this carrier": "Ne izvažaj tega prevoznika",
+    "Export shipping prices": "Izvažaj cene dostave",
+    "Heureka carrier code": "Koda prevoznika Heureka",
+    "Invalid shipping settings.": "Neveljavne nastavitve dostave.",
+    "Leave COD surcharge empty when cash on delivery is unavailable. Zero means COD costs the same as prepaid shipping. Enter only the verified surcharge in the market currency; the module adds shipping to it.": "Doplačilo pustite prazno, če plačilo po povzetju ni na voljo. Nič pomeni enako ceno kot pri vnaprej plačani dostavi. Vnesite samo preverjeno doplačilo v valuti trga; modul mu doda dostavo.",
+    "Leave a carrier unmapped to exclude it. Repeated Heureka codes are exported once with the lowest available prepaid and COD totals.": "Prevoznika pustite nepreslikanega, da ga izločite. Ponavljajoče se kode Heureka se izvozijo enkrat z najnižjimi razpoložljivimi skupnimi cenami za vnaprejšnje plačilo in povzetje.",
+    "Map shop carriers to official Heureka codes. Prices follow native shipping rules for the offer and its minimum order quantity. Save and regenerate. DELIVERY overrides shipping prices in Heureka administration.": "Preslikajte prevoznike trgovine na uradne kode Heureka. Cene sledijo izvornim pravilom dostave za ponudbo in njeno najmanjšo količino naročila. Shranite in ponovno ustvarite. DELIVERY nadomesti cene dostave v administraciji Heureka.",
+    "Quotes use the market country without a customer address. Address-dependent carrier modules may be unavailable; check diagnostics. Customer coupons and personal discounts are not applied.": "Izračuni uporabijo državo trga brez naslova stranke. Moduli prevoznikov, odvisni od naslova, morda niso na voljo; preverite diagnostiko. Kuponi strank in osebni popusti se ne uporabijo.",
+    "Select at least one mapped carrier.": "Izberite vsaj enega preslikanega prevoznika.",
+    "Shipping prices for Heureka": "Cene dostave za Heureko",
+    "Shipping quote unavailable.": "Izračun dostave ni na voljo."
+  },
+  "messages": {
+    "shipping:enabled": "Omogočite izvoz cen DELIVERY za ta trg, ko vsaj enega prevoznika trgovine preslikate na uradno kodo Heureka. Privzeto izklopljeno. Cene se izračunajo po izvornih pravilih dostave PrestaShop v EUR za SK ali CZK za CZ. Shranite in ponovno ustvarite; DELIVERY nadomesti cene dostave, nastavljene v administraciji Heureka.",
+    "shipping:mapping": "Za vsakega aktivnega prevoznika izberite pravilen uradni Heureka DELIVERY_ID; za izpustitev pustite nepreslikano. Reference ostanejo stalne, ko PrestaShop ustvari novo različico prevoznika. Upravičenost določajo izbrana država trga, skupina anonimnih strank, omejitve prevoznikov izdelka, mere, teža različice in najmanjša količina naročila. Če več storitev deli kodo, enkrat izvozite najnižji razpoložljivi skupni ceni za vnaprejšnje plačilo in povzetje. Preslikajte samo storitve, dejansko dostopne po vsej ciljni državi; preslikave se ne ugibajo.",
+    "shipping:cod": "Izbirno preverjeno doplačilo za plačilo po povzetju z veljavnim davkom v valuti trga. Prazno pomeni, da povzetje ni na voljo, in izpusti DELIVERY_PRICE_COD. Nič ponovi ceno vnaprej plačane dostave. Vnesite samo doplačilo, ne skupne cene; modul doda izvorni strošek dostave. Nenegativne vrednosti do 999999.99 z največ dvema decimalkama; vejica je sprejeta. Provizije plačilnih modulov nimajo univerzalnega API-ja PrestaShop, zato vrednost preverite na blagajni in jo posodobite ob spremembah pravil plačila.",
+    "shipping:rules": "Izvorni izračuni uporabijo razpone teže/cene prevoznika, pragove brezplačne dostave, stroške obdelave, doplačila dostave izdelkov, pretvorbo valut in davčna pravila. Uporabi se začasna anonimna košarica brez shranjevanja košarice ali naročila; kuponi strank so izključeni. Cilj je država trga brez regije/poštne številke. Zunanji moduli prevoznikov se poizvedujejo prek izvornega API-ja za izračun; nedostopni/neveljavni izračuni se izpustijo in zabeležijo v zasebnem diagnostičnem CSV. Pred izvozom na blagajni preverite tarife, odvisne od poštne številke/regije, zunanje module, najmanjše količine, davke in brezplačno dostavo."
+  }
+}

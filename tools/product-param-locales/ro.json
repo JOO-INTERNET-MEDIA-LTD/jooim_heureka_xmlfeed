@@ -1,0 +1,5 @@
+{
+  "messages": {
+    "hq:product_match": "Dezactivat selectează sursa anterioară pentru PRODUCT; activat selectează PRODUCTNAME optimizat ca sursă. În ambele cazuri urmează curățarea obligatorie exclusiv a câmpului PRODUCT de elementele clar decorative, HTML/entități, spații inutile și caractere de control XML. Curățarea nu modifică PRODUCTNAME sau aprobările salvate. Simbolurile tehnice incerte rămân pentru verificare; consultați diagnosticarea când PRODUCT curățat nu mai conține exact PRODUCTNAME. PARAM combină caracteristicile existente ale produsului și atributele variantei, valorile variantei având prioritate la conflictele de nume; regulile de denumire nu modifică acești parametri. Salvați și regenerați."
+  }
+}

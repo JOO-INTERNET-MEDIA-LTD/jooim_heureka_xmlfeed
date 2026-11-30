@@ -1,0 +1,1374 @@
+{
+  "language": "da",
+  "title": "Vejledning",
+  "settings": "Indstillinger",
+  "scope": "",
+  "examples": "",
+  "sections": [
+    {
+      "id": "configuration",
+      "title": "Indstillinger",
+      "text": ""
+    }
+  ],
+  "configuration": {
+    "schema": 2,
+    "groups": [
+      {
+        "id": "general",
+        "title": "Generelle indstillinger",
+        "fields": [
+          {
+            "name": "ENABLED",
+            "label": "Aktivér Heureka XML Feed",
+            "type": "switch",
+            "default": true,
+            "meaning": "field:ENABLED",
+            "text": "Tillad offentlig feedpublicering. Fra bevarer filer og indstillinger, men deaktiverer publicering. Andre butiksmoduler deaktiveres ikke.",
+            "text_language": "da",
+            "options": []
+          },
+          {
+            "name": "SK_ENABLED",
+            "label": "Aktivér Heureka.sk",
+            "type": "switch",
+            "default": null,
+            "meaning": "field:SK_ENABLED",
+            "text": "Aktivér det slovakiske marked. EUR skal være aktiv i butikken. Oprindeligt aktiveret, når butikkens standardvaluta er EUR. Fra skjuler SK-specifik konfiguration og deaktiverer feedet.",
+            "text_language": "da",
+            "options": []
+          },
+          {
+            "name": "CZ_ENABLED",
+            "label": "Aktivér Heureka.cz",
+            "type": "switch",
+            "default": null,
+            "meaning": "field:CZ_ENABLED",
+            "text": "Aktivér det tjekkiske marked. CZK skal være aktiv i butikken. Oprindeligt aktiveret, når butikkens standardvaluta er CZK. Fra skjuler CZ-specifik konfiguration og deaktiverer feedet.",
+            "text_language": "da",
+            "options": []
+          },
+          {
+            "name": "SK_LANG",
+            "label": "Sprog for Heureka.sk",
+            "type": "select",
+            "default": null,
+            "meaning": "field:SK_LANG",
+            "text": "Vælg et aktivt butikssprog til produkttekst på markedet. Standard er butikkens standardsprog; der udføres ingen automatisk oversættelse.",
+            "text_language": "da",
+            "options": []
+          },
+          {
+            "name": "CZ_LANG",
+            "label": "Sprog for Heureka.cz",
+            "type": "select",
+            "default": null,
+            "meaning": "field:CZ_LANG",
+            "text": "Vælg et aktivt butikssprog til produkttekst på markedet. Standard er butikkens standardsprog; der udføres ingen automatisk oversættelse.",
+            "text_language": "da",
+            "options": []
+          },
+          {
+            "name": "LEGACY_MARKET",
+            "label": "Marked for den oprindelige feed-URL",
+            "type": "select",
+            "default": null,
+            "meaning": "field:LEGACY_MARKET",
+            "options": [
+              {
+                "value": "sk",
+                "label": "Heureka.sk",
+                "meaning": "option:LEGACY_MARKET:sk",
+                "text": "Brug SK-øjebliksbilledet til den gamle URL.",
+                "text_language": "da"
+              },
+              {
+                "value": "cz",
+                "label": "Heureka.cz",
+                "meaning": "option:LEGACY_MARKET:cz",
+                "text": "Brug CZ-øjebliksbilledet til den gamle URL.",
+                "text_language": "da"
+              }
+            ],
+            "text": "Når begge markeder er aktive, vælger du, hvilket den gamle URL uden market= bruger. Med ét aktivt marked vælges det automatisk. Eksplicitte markeds-URL'er foretrækkes.",
+            "text_language": "da"
+          }
+        ]
+      },
+      {
+        "id": "products",
+        "title": "Produkter og tilgængelighed",
+        "fields": [
+          {
+            "name": "ONLY_STOCK",
+            "label": "Eksporter kun produkter på lager",
+            "type": "switch",
+            "default": true,
+            "meaning": "field:ONLY_STOCK",
+            "text": "Til udelader utilgængelige produkter. Fra tillader dem under hensyn til restordreindstillingerne. Kontrollér faktisk lager og butikkens bestillingsregler.",
+            "text_language": "da",
+            "options": []
+          },
+          {
+            "name": "BACKORDER",
+            "label": "Medtag produkter, der kan bestilles i restordre",
+            "type": "switch",
+            "default": false,
+            "meaning": "field:BACKORDER",
+            "text": "Virker kun med eksport af kun lagervarer slået fra, restordrer tilladt i butikkens egne indstillinger og et positivt leveringstidsestimat for restordrer. Kontakten aktiverer ikke bestilling i butikken.",
+            "text_language": "da",
+            "options": []
+          },
+          {
+            "name": "IN_STOCK_DAYS",
+            "label": "Leveringsdage – På lager",
+            "type": "number",
+            "default": "0",
+            "meaning": "field:IN_STOCK_DAYS",
+            "text": "Hele dage 0–365; 0 betyder på lager. Tomt udelader DELIVERY_DATE. Eksisterende installationer kan beholde den tidligere leveringsværdi.",
+            "text_language": "da",
+            "options": []
+          },
+          {
+            "name": "OUT_STOCK_DAYS",
+            "label": "Leveringsdage – Restordre",
+            "type": "number",
+            "default": "7",
+            "meaning": "field:OUT_STOCK_DAYS",
+            "text": "Hele dage 0–365. Restordreeksport kræver mindst én dag. Angiv et realistisk leveringsestimat, ikke et reklameløfte.",
+            "text_language": "da",
+            "options": []
+          },
+          {
+            "name": "SK_QUALITY[policy]",
+            "label": "Heureka.sk — Optimering af produktnavne",
+            "type": "select",
+            "default": "legacy",
+            "meaning": "hq:policy",
+            "quality_extension": true,
+            "options": [
+              {
+                "value": "legacy",
+                "label": "Eksisterende adfærd",
+                "meaning": "hq:legacy",
+                "text": "Behold producentpræfiks, produktnavn og den eksisterende rækkefølge af kombinationsattributter. Dette er standarden for kompatibilitet; valgfri normalisering og EAN-kontrol er fortsat uafhængige.",
+                "text_language": "da"
+              },
+              {
+                "value": "product",
+                "label": "Kun produktnavn",
+                "meaning": "hq:product",
+                "text": "Brug det lokaliserede produktnavn med den eksisterende politik for producentpræfiks uden at tilføje attributter. Varianter kan dermed få identiske navne; aktivér dubletdiagnostik.",
+                "text_language": "da"
+              },
+              {
+                "value": "all",
+                "label": "Produktnavn og alle attributter",
+                "meaning": "hq:all",
+                "text": "Tilføj alle forskellige faktiske kombinationsattributværdier i stabil rækkefølge efter attributgruppens ID. Værdier, som allerede er fuldt repræsenteret i grundnavnet, gentages ikke. Produktegenskaber er ikke kombinationsattributter.",
+                "text_language": "da"
+              },
+              {
+                "value": "selected",
+                "label": "Produktnavn og valgte attributgrupper",
+                "meaning": "hq:selected",
+                "text": "Tilføj kun de valgte attributgruppe-ID’er på dette markeds sprog. Vælg nok grupper til at skelne varianterne. Generatoren kan ikke genskabe manglende kildeegenskaber.",
+                "text_language": "da"
+              },
+              {
+                "value": "approved",
+                "label": "Brug mine godkendte feednavne",
+                "meaning": "hq:approved",
+                "text": "Brug en særskilt godkendt tilknytning til denne butik, dette marked, sprog, produkt og denne kombination. Manglende, deaktiverede, ikke-godkendte eller forældede tilknytninger bruger reservepolitikken. Importerede navne godkendes aldrig automatisk.",
+                "text_language": "da"
+              }
+            ],
+            "text": "Vælg, hvordan PRODUCTNAME opbygges for dette marked og det valgte sprog. Eksisterende adfærd bevarer det tidligere output. Andre politikker opfinder aldrig attributter. Gem og generér igen for at anvende.",
+            "text_language": "da"
+          },
+          {
+            "name": "SK_QUALITY[fallback]",
+            "label": "Heureka.sk — Reservepolitik for navne",
+            "type": "select",
+            "default": "all",
+            "meaning": "hq:fallback",
+            "quality_extension": true,
+            "options": [
+              {
+                "value": "legacy",
+                "label": "Eksisterende adfærd",
+                "meaning": "hq:legacy",
+                "text": "Behold producentpræfiks, produktnavn og den eksisterende rækkefølge af kombinationsattributter. Dette er standarden for kompatibilitet; valgfri normalisering og EAN-kontrol er fortsat uafhængige.",
+                "text_language": "da"
+              },
+              {
+                "value": "product",
+                "label": "Kun produktnavn",
+                "meaning": "hq:product",
+                "text": "Brug det lokaliserede produktnavn med den eksisterende politik for producentpræfiks uden at tilføje attributter. Varianter kan dermed få identiske navne; aktivér dubletdiagnostik.",
+                "text_language": "da"
+              },
+              {
+                "value": "all",
+                "label": "Produktnavn og alle attributter",
+                "meaning": "hq:all",
+                "text": "Tilføj alle forskellige faktiske kombinationsattributværdier i stabil rækkefølge efter attributgruppens ID. Værdier, som allerede er fuldt repræsenteret i grundnavnet, gentages ikke. Produktegenskaber er ikke kombinationsattributter.",
+                "text_language": "da"
+              },
+              {
+                "value": "selected",
+                "label": "Produktnavn og valgte attributgrupper",
+                "meaning": "hq:selected",
+                "text": "Tilføj kun de valgte attributgruppe-ID’er på dette markeds sprog. Vælg nok grupper til at skelne varianterne. Generatoren kan ikke genskabe manglende kildeegenskaber.",
+                "text_language": "da"
+              }
+            ],
+            "text": "Vælg den almindelige navnepolitik, der bruges, når der ikke findes et relevant godkendt navn. Reserven bruger aldrig en tilknytning fra en anden butik, et andet sprog eller marked.",
+            "text_language": "da"
+          },
+          {
+            "name": "SK_QUALITY[groups]",
+            "label": "Heureka.sk — Valgte attributgrupper",
+            "type": "select",
+            "default": [],
+            "meaning": "hq:groups",
+            "quality_extension": true,
+            "text": "Vælg én eller flere faktiske PrestaShop-attributgrupper efter ID. Betegnelser og værdier følger det valgte markedssprog. Påkrævet for politikker med valgte grupper. Grupper, der ikke skelner varianter, kan give dublerede navne.",
+            "text_language": "da",
+            "options": []
+          },
+          {
+            "name": "SK_QUALITY[normalize]",
+            "label": "Heureka.sk — Normalisér produktnavne i XML",
+            "type": "switch",
+            "default": false,
+            "meaning": "hq:normalize",
+            "quality_extension": true,
+            "text": "Fra bevarer den eksisterende formatering. Til fjerner ugyldige XML-tegn og normaliserer mellemrum. Alle afsluttende mellemrum, punktummer, kommaer, semikoloner og koloner fjernes, også det sidste punktum i forkortelser (lit. → lit). Intern tegnsætning, decimaltal, modelkoder og diakritiske tegn bevares. Gem og generér feedet igen.",
+            "text_language": "da",
+            "options": []
+          },
+          {
+            "name": "SK_QUALITY[ean_checksum]",
+            "label": "Heureka.sk — Kontrollér EAN-13-kontrolcifre",
+            "type": "switch",
+            "default": false,
+            "meaning": "hq:ean",
+            "quality_extension": true,
+            "text": "Fra bevarer den hidtidige regel om 13 numeriske cifre. Til kontrollerer også EAN-13-kontrolcifret. Ugyldige ikke-tomme koder rapporteres, og deres EAN-element udelades; produktet bevares. Indledende nuller bevares. Kontrolcifre repareres ikke, og gyldighed beviser ikke produktejerskab.",
+            "text_language": "da",
+            "options": []
+          },
+          {
+            "name": "SK_QUALITY[duplicates]",
+            "label": "Heureka.sk — Find dublerede produktnavne",
+            "type": "switch",
+            "default": false,
+            "meaning": "hq:duplicates",
+            "quality_extension": true,
+            "text": "Til sammenligner de endelige udskrevne PRODUCTNAME-værdier via disksortering under autoriseret generering. Rapporterer varianter af samme produkt, forskellige produkter og utilstrækkelige navneattributter. Produkter fjernes ikke. Fra deaktiverer dubletanalysen; andre aktiverede kvalitetskontroller rapporterer stadig problemer.",
+            "text_language": "da",
+            "options": []
+          },
+          {
+            "name": "SK_QUALITY[product_match]",
+            "label": "Heureka.sk — Brug optimeret navn i PRODUCT",
+            "type": "switch",
+            "default": false,
+            "meaning": "hq:product_match",
+            "quality_extension": true,
+            "text": "Fra vælger den hidtidige kilde til PRODUCT; til vælger optimeret PRODUCTNAME som kilde. Begge gennemgår derefter obligatorisk oprydning kun i PRODUCT af tydelig dekoration, HTML/entiteter, blanktegn og XML-kontroltegn. Oprydningen ændrer ikke PRODUCTNAME eller gemte godkendelser. Usikre tekniske symboler bevares til gennemgang; kontrollér diagnostik, når renset PRODUCT ikke længere indeholder det nøjagtige PRODUCTNAME. PARAM kombinerer eksisterende produktegenskaber og variantattributter, hvor variantværdier har forrang ved navnekonflikter; navnepolitikker ændrer ikke disse parametre. Gem og generér igen.",
+            "text_language": "da",
+            "options": []
+          },
+          {
+            "name": "CZ_QUALITY[policy]",
+            "label": "Heureka.cz — Optimering af produktnavne",
+            "type": "select",
+            "default": "legacy",
+            "meaning": "hq:policy",
+            "quality_extension": true,
+            "options": [
+              {
+                "value": "legacy",
+                "label": "Eksisterende adfærd",
+                "meaning": "hq:legacy",
+                "text": "Behold producentpræfiks, produktnavn og den eksisterende rækkefølge af kombinationsattributter. Dette er standarden for kompatibilitet; valgfri normalisering og EAN-kontrol er fortsat uafhængige.",
+                "text_language": "da"
+              },
+              {
+                "value": "product",
+                "label": "Kun produktnavn",
+                "meaning": "hq:product",
+                "text": "Brug det lokaliserede produktnavn med den eksisterende politik for producentpræfiks uden at tilføje attributter. Varianter kan dermed få identiske navne; aktivér dubletdiagnostik.",
+                "text_language": "da"
+              },
+              {
+                "value": "all",
+                "label": "Produktnavn og alle attributter",
+                "meaning": "hq:all",
+                "text": "Tilføj alle forskellige faktiske kombinationsattributværdier i stabil rækkefølge efter attributgruppens ID. Værdier, som allerede er fuldt repræsenteret i grundnavnet, gentages ikke. Produktegenskaber er ikke kombinationsattributter.",
+                "text_language": "da"
+              },
+              {
+                "value": "selected",
+                "label": "Produktnavn og valgte attributgrupper",
+                "meaning": "hq:selected",
+                "text": "Tilføj kun de valgte attributgruppe-ID’er på dette markeds sprog. Vælg nok grupper til at skelne varianterne. Generatoren kan ikke genskabe manglende kildeegenskaber.",
+                "text_language": "da"
+              },
+              {
+                "value": "approved",
+                "label": "Brug mine godkendte feednavne",
+                "meaning": "hq:approved",
+                "text": "Brug en særskilt godkendt tilknytning til denne butik, dette marked, sprog, produkt og denne kombination. Manglende, deaktiverede, ikke-godkendte eller forældede tilknytninger bruger reservepolitikken. Importerede navne godkendes aldrig automatisk.",
+                "text_language": "da"
+              }
+            ],
+            "text": "Vælg, hvordan PRODUCTNAME opbygges for dette marked og det valgte sprog. Eksisterende adfærd bevarer det tidligere output. Andre politikker opfinder aldrig attributter. Gem og generér igen for at anvende.",
+            "text_language": "da"
+          },
+          {
+            "name": "CZ_QUALITY[fallback]",
+            "label": "Heureka.cz — Reservepolitik for navne",
+            "type": "select",
+            "default": "all",
+            "meaning": "hq:fallback",
+            "quality_extension": true,
+            "options": [
+              {
+                "value": "legacy",
+                "label": "Eksisterende adfærd",
+                "meaning": "hq:legacy",
+                "text": "Behold producentpræfiks, produktnavn og den eksisterende rækkefølge af kombinationsattributter. Dette er standarden for kompatibilitet; valgfri normalisering og EAN-kontrol er fortsat uafhængige.",
+                "text_language": "da"
+              },
+              {
+                "value": "product",
+                "label": "Kun produktnavn",
+                "meaning": "hq:product",
+                "text": "Brug det lokaliserede produktnavn med den eksisterende politik for producentpræfiks uden at tilføje attributter. Varianter kan dermed få identiske navne; aktivér dubletdiagnostik.",
+                "text_language": "da"
+              },
+              {
+                "value": "all",
+                "label": "Produktnavn og alle attributter",
+                "meaning": "hq:all",
+                "text": "Tilføj alle forskellige faktiske kombinationsattributværdier i stabil rækkefølge efter attributgruppens ID. Værdier, som allerede er fuldt repræsenteret i grundnavnet, gentages ikke. Produktegenskaber er ikke kombinationsattributter.",
+                "text_language": "da"
+              },
+              {
+                "value": "selected",
+                "label": "Produktnavn og valgte attributgrupper",
+                "meaning": "hq:selected",
+                "text": "Tilføj kun de valgte attributgruppe-ID’er på dette markeds sprog. Vælg nok grupper til at skelne varianterne. Generatoren kan ikke genskabe manglende kildeegenskaber.",
+                "text_language": "da"
+              }
+            ],
+            "text": "Vælg den almindelige navnepolitik, der bruges, når der ikke findes et relevant godkendt navn. Reserven bruger aldrig en tilknytning fra en anden butik, et andet sprog eller marked.",
+            "text_language": "da"
+          },
+          {
+            "name": "CZ_QUALITY[groups]",
+            "label": "Heureka.cz — Valgte attributgrupper",
+            "type": "select",
+            "default": [],
+            "meaning": "hq:groups",
+            "quality_extension": true,
+            "text": "Vælg én eller flere faktiske PrestaShop-attributgrupper efter ID. Betegnelser og værdier følger det valgte markedssprog. Påkrævet for politikker med valgte grupper. Grupper, der ikke skelner varianter, kan give dublerede navne.",
+            "text_language": "da",
+            "options": []
+          },
+          {
+            "name": "CZ_QUALITY[normalize]",
+            "label": "Heureka.cz — Normalisér produktnavne i XML",
+            "type": "switch",
+            "default": false,
+            "meaning": "hq:normalize",
+            "quality_extension": true,
+            "text": "Fra bevarer den eksisterende formatering. Til fjerner ugyldige XML-tegn og normaliserer mellemrum. Alle afsluttende mellemrum, punktummer, kommaer, semikoloner og koloner fjernes, også det sidste punktum i forkortelser (lit. → lit). Intern tegnsætning, decimaltal, modelkoder og diakritiske tegn bevares. Gem og generér feedet igen.",
+            "text_language": "da",
+            "options": []
+          },
+          {
+            "name": "CZ_QUALITY[ean_checksum]",
+            "label": "Heureka.cz — Kontrollér EAN-13-kontrolcifre",
+            "type": "switch",
+            "default": false,
+            "meaning": "hq:ean",
+            "quality_extension": true,
+            "text": "Fra bevarer den hidtidige regel om 13 numeriske cifre. Til kontrollerer også EAN-13-kontrolcifret. Ugyldige ikke-tomme koder rapporteres, og deres EAN-element udelades; produktet bevares. Indledende nuller bevares. Kontrolcifre repareres ikke, og gyldighed beviser ikke produktejerskab.",
+            "text_language": "da",
+            "options": []
+          },
+          {
+            "name": "CZ_QUALITY[duplicates]",
+            "label": "Heureka.cz — Find dublerede produktnavne",
+            "type": "switch",
+            "default": false,
+            "meaning": "hq:duplicates",
+            "quality_extension": true,
+            "text": "Til sammenligner de endelige udskrevne PRODUCTNAME-værdier via disksortering under autoriseret generering. Rapporterer varianter af samme produkt, forskellige produkter og utilstrækkelige navneattributter. Produkter fjernes ikke. Fra deaktiverer dubletanalysen; andre aktiverede kvalitetskontroller rapporterer stadig problemer.",
+            "text_language": "da",
+            "options": []
+          },
+          {
+            "name": "CZ_QUALITY[product_match]",
+            "label": "Heureka.cz — Brug optimeret navn i PRODUCT",
+            "type": "switch",
+            "default": false,
+            "meaning": "hq:product_match",
+            "quality_extension": true,
+            "text": "Fra vælger den hidtidige kilde til PRODUCT; til vælger optimeret PRODUCTNAME som kilde. Begge gennemgår derefter obligatorisk oprydning kun i PRODUCT af tydelig dekoration, HTML/entiteter, blanktegn og XML-kontroltegn. Oprydningen ændrer ikke PRODUCTNAME eller gemte godkendelser. Usikre tekniske symboler bevares til gennemgang; kontrollér diagnostik, når renset PRODUCT ikke længere indeholder det nøjagtige PRODUCTNAME. PARAM kombinerer eksisterende produktegenskaber og variantattributter, hvor variantværdier har forrang ved navnekonflikter; navnepolitikker ændrer ikke disse parametre. Gem og generér igen.",
+            "text_language": "da",
+            "options": []
+          },
+          {
+            "name": "SK_CONTENT[fallback_brand]",
+            "label": "Heureka.sk — Mærke, når det mangler i kataloget",
+            "type": "text",
+            "default": "OEM",
+            "meaning": "content:brand",
+            "content_extension": true,
+            "text": "Mærke bruges kun, når den oprindelige producent og enhver verificeret feedoverskrivning er tomme. Standardværdien OEM er en pladsholder, ikke en verificeret producent. Lad feltet være tomt for at bevare manglende mærker. Dette ændrer XML og navnepræfikset, aldrig katalogmærker eller kategorier. Gem og generér igen.",
+            "text_language": "da",
+            "options": []
+          },
+          {
+            "name": "SK_CONTENT[include_without_ean]",
+            "label": "Heureka.sk — Eksportér produkter uden gyldig EAN",
+            "type": "switch",
+            "default": true,
+            "meaning": "content:ean",
+            "content_extension": true,
+            "text": "Til eksporterer egnede produkter, selv når EAN mangler eller er ugyldig, og udelader EAN-elementet. Fra udelukker sådanne varer efter validering og verificerede feedoverskrivninger; udelukkelses-CSV registrerer årsagen. Som standard til. Opfind aldrig EAN eller kopier den fra en anden variant.",
+            "text_language": "da",
+            "options": []
+          },
+          {
+            "name": "SK_CONTENT[description_source]",
+            "label": "Heureka.sk — Beskrivelseskilde",
+            "type": "select",
+            "default": "smart",
+            "meaning": "content:description",
+            "content_extension": true,
+            "options": [
+              {
+                "value": "short",
+                "label": "Kort beskrivelse først",
+                "meaning": "content:description",
+                "text": "Vælg kort først, fuld først eller intelligent tekst. Kort/fuld bruger den anden oprindelige beskrivelse, hvis den første er tom. Intelligent bruger fuld tekst, når kort tekst er under den konfigurerede grænse eller er lig navnet. HTML-blokgrænser bliver mellemrum; scripts, typografier og tags fjernes. Er begge tomme, bruges navnet som reserve, og det rapporteres.",
+                "text_language": "da"
+              },
+              {
+                "value": "full",
+                "label": "Fuld beskrivelse først",
+                "meaning": "content:description",
+                "text": "Vælg kort først, fuld først eller intelligent tekst. Kort/fuld bruger den anden oprindelige beskrivelse, hvis den første er tom. Intelligent bruger fuld tekst, når kort tekst er under den konfigurerede grænse eller er lig navnet. HTML-blokgrænser bliver mellemrum; scripts, typografier og tags fjernes. Er begge tomme, bruges navnet som reserve, og det rapporteres.",
+                "text_language": "da"
+              },
+              {
+                "value": "smart",
+                "label": "Brug fuld beskrivelse, når kort tekst er utilstrækkelig",
+                "meaning": "content:description",
+                "text": "Vælg kort først, fuld først eller intelligent tekst. Kort/fuld bruger den anden oprindelige beskrivelse, hvis den første er tom. Intelligent bruger fuld tekst, når kort tekst er under den konfigurerede grænse eller er lig navnet. HTML-blokgrænser bliver mellemrum; scripts, typografier og tags fjernes. Er begge tomme, bruges navnet som reserve, og det rapporteres.",
+                "text_language": "da"
+              }
+            ],
+            "text": "Vælg kort først, fuld først eller intelligent tekst. Kort/fuld bruger den anden oprindelige beskrivelse, hvis den første er tom. Intelligent bruger fuld tekst, når kort tekst er under den konfigurerede grænse eller er lig navnet. HTML-blokgrænser bliver mellemrum; scripts, typografier og tags fjernes. Er begge tomme, bruges navnet som reserve, og det rapporteres.",
+            "text_language": "da"
+          },
+          {
+            "name": "SK_CONTENT[description_min]",
+            "label": "Heureka.sk — Mindste beskrivelseslængde til diagnostik",
+            "type": "number",
+            "default": 40,
+            "meaning": "content:minimum",
+            "content_extension": true,
+            "text": "Advarselsgrænse for beskrivelse: standard 40 tegn, tilladt 0–1000. En tom beskrivelse eller en beskrivelse identisk med navnet er også utilstrækkelig. Dette er en konfigurerbar kvalitetsindikator, ikke en universel Heureka-regel. Den separate udelukkelseskontakt bestemmer, om varen udelades.",
+            "text_language": "da",
+            "options": []
+          },
+          {
+            "name": "SK_CONTENT[category_mode]",
+            "label": "Heureka.sk — Kategorikilde",
+            "type": "select",
+            "default": "legacy",
+            "meaning": "content:category",
+            "content_extension": true,
+            "options": [
+              {
+                "value": "legacy",
+                "label": "Butikskategoristi",
+                "meaning": "content:category",
+                "text": "Butikskategoristi bevarer det oprindelige hierarki for standardkategorien. Tilknytning bruger en verificeret vareoverskrivning, dernæst en tilknyttet standardkategori og dernæst én entydig tilknyttet tildelt kategori. Tvetydige eller manglende tilknytninger bevarer den oprindelige sti og giver diagnostik. Kategoribetegnelser bliver aldrig producenter. SK/CZ-tilknytninger og sprog er separate.",
+                "text_language": "da"
+              },
+              {
+                "value": "mapped",
+                "label": "Heureka-kategoritilknytning",
+                "meaning": "content:category",
+                "text": "Butikskategoristi bevarer det oprindelige hierarki for standardkategorien. Tilknytning bruger en verificeret vareoverskrivning, dernæst en tilknyttet standardkategori og dernæst én entydig tilknyttet tildelt kategori. Tvetydige eller manglende tilknytninger bevarer den oprindelige sti og giver diagnostik. Kategoribetegnelser bliver aldrig producenter. SK/CZ-tilknytninger og sprog er separate.",
+                "text_language": "da"
+              }
+            ],
+            "text": "Butikskategoristi bevarer det oprindelige hierarki for standardkategorien. Tilknytning bruger en verificeret vareoverskrivning, dernæst en tilknyttet standardkategori og dernæst én entydig tilknyttet tildelt kategori. Tvetydige eller manglende tilknytninger bevarer den oprindelige sti og giver diagnostik. Kategoribetegnelser bliver aldrig producenter. SK/CZ-tilknytninger og sprog er separate.",
+            "text_language": "da"
+          },
+          {
+            "name": "SK_CONTENT[exclude_missing_category]",
+            "label": "Heureka.sk — Udeluk produkter uden kategori",
+            "type": "switch",
+            "default": false,
+            "meaning": "content:exclusions",
+            "content_extension": true,
+            "text": "Alle udelukkelseskontakter er som standard fra. Manglende kategori udelukker kun tomme kategoristier, ikke enhver ikke-tilknyttet kategori eller kategori med ét niveau. Beskrivelseskontakten følger den konfigurerede diagnostikgrænse. Manglende mærke anvendes efter OEM/brugerdefineret reserve. Udelukkelser påvirker kun dette feed, aldrig produkters aktivitet i butikken. Gem, generér igen og download CSV med udelukkede varer.",
+            "text_language": "da",
+            "options": []
+          },
+          {
+            "name": "SK_CONTENT[exclude_bad_description]",
+            "label": "Heureka.sk — Udeluk produkter med utilstrækkelig beskrivelse",
+            "type": "switch",
+            "default": false,
+            "meaning": "content:exclusions",
+            "content_extension": true,
+            "text": "Alle udelukkelseskontakter er som standard fra. Manglende kategori udelukker kun tomme kategoristier, ikke enhver ikke-tilknyttet kategori eller kategori med ét niveau. Beskrivelseskontakten følger den konfigurerede diagnostikgrænse. Manglende mærke anvendes efter OEM/brugerdefineret reserve. Udelukkelser påvirker kun dette feed, aldrig produkters aktivitet i butikken. Gem, generér igen og download CSV med udelukkede varer.",
+            "text_language": "da",
+            "options": []
+          },
+          {
+            "name": "SK_CONTENT[exclude_missing_brand]",
+            "label": "Heureka.sk — Udeluk produkter uden mærke",
+            "type": "switch",
+            "default": false,
+            "meaning": "content:exclusions",
+            "content_extension": true,
+            "text": "Alle udelukkelseskontakter er som standard fra. Manglende kategori udelukker kun tomme kategoristier, ikke enhver ikke-tilknyttet kategori eller kategori med ét niveau. Beskrivelseskontakten følger den konfigurerede diagnostikgrænse. Manglende mærke anvendes efter OEM/brugerdefineret reserve. Udelukkelser påvirker kun dette feed, aldrig produkters aktivitet i butikken. Gem, generér igen og download CSV med udelukkede varer.",
+            "text_language": "da",
+            "options": []
+          },
+          {
+            "name": "CZ_CONTENT[fallback_brand]",
+            "label": "Heureka.cz — Mærke, når det mangler i kataloget",
+            "type": "text",
+            "default": "OEM",
+            "meaning": "content:brand",
+            "content_extension": true,
+            "text": "Mærke bruges kun, når den oprindelige producent og enhver verificeret feedoverskrivning er tomme. Standardværdien OEM er en pladsholder, ikke en verificeret producent. Lad feltet være tomt for at bevare manglende mærker. Dette ændrer XML og navnepræfikset, aldrig katalogmærker eller kategorier. Gem og generér igen.",
+            "text_language": "da",
+            "options": []
+          },
+          {
+            "name": "CZ_CONTENT[include_without_ean]",
+            "label": "Heureka.cz — Eksportér produkter uden gyldig EAN",
+            "type": "switch",
+            "default": true,
+            "meaning": "content:ean",
+            "content_extension": true,
+            "text": "Til eksporterer egnede produkter, selv når EAN mangler eller er ugyldig, og udelader EAN-elementet. Fra udelukker sådanne varer efter validering og verificerede feedoverskrivninger; udelukkelses-CSV registrerer årsagen. Som standard til. Opfind aldrig EAN eller kopier den fra en anden variant.",
+            "text_language": "da",
+            "options": []
+          },
+          {
+            "name": "CZ_CONTENT[description_source]",
+            "label": "Heureka.cz — Beskrivelseskilde",
+            "type": "select",
+            "default": "smart",
+            "meaning": "content:description",
+            "content_extension": true,
+            "options": [
+              {
+                "value": "short",
+                "label": "Kort beskrivelse først",
+                "meaning": "content:description",
+                "text": "Vælg kort først, fuld først eller intelligent tekst. Kort/fuld bruger den anden oprindelige beskrivelse, hvis den første er tom. Intelligent bruger fuld tekst, når kort tekst er under den konfigurerede grænse eller er lig navnet. HTML-blokgrænser bliver mellemrum; scripts, typografier og tags fjernes. Er begge tomme, bruges navnet som reserve, og det rapporteres.",
+                "text_language": "da"
+              },
+              {
+                "value": "full",
+                "label": "Fuld beskrivelse først",
+                "meaning": "content:description",
+                "text": "Vælg kort først, fuld først eller intelligent tekst. Kort/fuld bruger den anden oprindelige beskrivelse, hvis den første er tom. Intelligent bruger fuld tekst, når kort tekst er under den konfigurerede grænse eller er lig navnet. HTML-blokgrænser bliver mellemrum; scripts, typografier og tags fjernes. Er begge tomme, bruges navnet som reserve, og det rapporteres.",
+                "text_language": "da"
+              },
+              {
+                "value": "smart",
+                "label": "Brug fuld beskrivelse, når kort tekst er utilstrækkelig",
+                "meaning": "content:description",
+                "text": "Vælg kort først, fuld først eller intelligent tekst. Kort/fuld bruger den anden oprindelige beskrivelse, hvis den første er tom. Intelligent bruger fuld tekst, når kort tekst er under den konfigurerede grænse eller er lig navnet. HTML-blokgrænser bliver mellemrum; scripts, typografier og tags fjernes. Er begge tomme, bruges navnet som reserve, og det rapporteres.",
+                "text_language": "da"
+              }
+            ],
+            "text": "Vælg kort først, fuld først eller intelligent tekst. Kort/fuld bruger den anden oprindelige beskrivelse, hvis den første er tom. Intelligent bruger fuld tekst, når kort tekst er under den konfigurerede grænse eller er lig navnet. HTML-blokgrænser bliver mellemrum; scripts, typografier og tags fjernes. Er begge tomme, bruges navnet som reserve, og det rapporteres.",
+            "text_language": "da"
+          },
+          {
+            "name": "CZ_CONTENT[description_min]",
+            "label": "Heureka.cz — Mindste beskrivelseslængde til diagnostik",
+            "type": "number",
+            "default": 40,
+            "meaning": "content:minimum",
+            "content_extension": true,
+            "text": "Advarselsgrænse for beskrivelse: standard 40 tegn, tilladt 0–1000. En tom beskrivelse eller en beskrivelse identisk med navnet er også utilstrækkelig. Dette er en konfigurerbar kvalitetsindikator, ikke en universel Heureka-regel. Den separate udelukkelseskontakt bestemmer, om varen udelades.",
+            "text_language": "da",
+            "options": []
+          },
+          {
+            "name": "CZ_CONTENT[category_mode]",
+            "label": "Heureka.cz — Kategorikilde",
+            "type": "select",
+            "default": "legacy",
+            "meaning": "content:category",
+            "content_extension": true,
+            "options": [
+              {
+                "value": "legacy",
+                "label": "Butikskategoristi",
+                "meaning": "content:category",
+                "text": "Butikskategoristi bevarer det oprindelige hierarki for standardkategorien. Tilknytning bruger en verificeret vareoverskrivning, dernæst en tilknyttet standardkategori og dernæst én entydig tilknyttet tildelt kategori. Tvetydige eller manglende tilknytninger bevarer den oprindelige sti og giver diagnostik. Kategoribetegnelser bliver aldrig producenter. SK/CZ-tilknytninger og sprog er separate.",
+                "text_language": "da"
+              },
+              {
+                "value": "mapped",
+                "label": "Heureka-kategoritilknytning",
+                "meaning": "content:category",
+                "text": "Butikskategoristi bevarer det oprindelige hierarki for standardkategorien. Tilknytning bruger en verificeret vareoverskrivning, dernæst en tilknyttet standardkategori og dernæst én entydig tilknyttet tildelt kategori. Tvetydige eller manglende tilknytninger bevarer den oprindelige sti og giver diagnostik. Kategoribetegnelser bliver aldrig producenter. SK/CZ-tilknytninger og sprog er separate.",
+                "text_language": "da"
+              }
+            ],
+            "text": "Butikskategoristi bevarer det oprindelige hierarki for standardkategorien. Tilknytning bruger en verificeret vareoverskrivning, dernæst en tilknyttet standardkategori og dernæst én entydig tilknyttet tildelt kategori. Tvetydige eller manglende tilknytninger bevarer den oprindelige sti og giver diagnostik. Kategoribetegnelser bliver aldrig producenter. SK/CZ-tilknytninger og sprog er separate.",
+            "text_language": "da"
+          },
+          {
+            "name": "CZ_CONTENT[exclude_missing_category]",
+            "label": "Heureka.cz — Udeluk produkter uden kategori",
+            "type": "switch",
+            "default": false,
+            "meaning": "content:exclusions",
+            "content_extension": true,
+            "text": "Alle udelukkelseskontakter er som standard fra. Manglende kategori udelukker kun tomme kategoristier, ikke enhver ikke-tilknyttet kategori eller kategori med ét niveau. Beskrivelseskontakten følger den konfigurerede diagnostikgrænse. Manglende mærke anvendes efter OEM/brugerdefineret reserve. Udelukkelser påvirker kun dette feed, aldrig produkters aktivitet i butikken. Gem, generér igen og download CSV med udelukkede varer.",
+            "text_language": "da",
+            "options": []
+          },
+          {
+            "name": "CZ_CONTENT[exclude_bad_description]",
+            "label": "Heureka.cz — Udeluk produkter med utilstrækkelig beskrivelse",
+            "type": "switch",
+            "default": false,
+            "meaning": "content:exclusions",
+            "content_extension": true,
+            "text": "Alle udelukkelseskontakter er som standard fra. Manglende kategori udelukker kun tomme kategoristier, ikke enhver ikke-tilknyttet kategori eller kategori med ét niveau. Beskrivelseskontakten følger den konfigurerede diagnostikgrænse. Manglende mærke anvendes efter OEM/brugerdefineret reserve. Udelukkelser påvirker kun dette feed, aldrig produkters aktivitet i butikken. Gem, generér igen og download CSV med udelukkede varer.",
+            "text_language": "da",
+            "options": []
+          },
+          {
+            "name": "CZ_CONTENT[exclude_missing_brand]",
+            "label": "Heureka.cz — Udeluk produkter uden mærke",
+            "type": "switch",
+            "default": false,
+            "meaning": "content:exclusions",
+            "content_extension": true,
+            "text": "Alle udelukkelseskontakter er som standard fra. Manglende kategori udelukker kun tomme kategoristier, ikke enhver ikke-tilknyttet kategori eller kategori med ét niveau. Beskrivelseskontakten følger den konfigurerede diagnostikgrænse. Manglende mærke anvendes efter OEM/brugerdefineret reserve. Udelukkelser påvirker kun dette feed, aldrig produkters aktivitet i butikken. Gem, generér igen og download CSV med udelukkede varer.",
+            "text_language": "da",
+            "options": []
+          },
+          {
+            "name": "SK_SHIPPING[enabled]",
+            "label": "Heureka.sk — Eksportér fragtpriser",
+            "type": "switch",
+            "default": false,
+            "meaning": "shipping:enabled",
+            "shipping_extension": true,
+            "text": "Aktivér eksport af DELIVERY-priser for dette marked efter tilknytning af mindst én butikstransportør til en officiel Heureka-kode. Som standard fra. Priser beregnes efter PrestaShops oprindelige fragtregler i EUR for SK eller CZK for CZ. Gem og generér igen; DELIVERY erstatter fragtpriser konfigureret i Heureka-administrationen.\n\nOprindelige fragtberegninger anvender transportørens vægt-/prisintervaller, grænser for gratis fragt, håndteringsgebyrer, produktfragtstillæg, valutaomregning og skatteregler. En midlertidig anonym kurv bruges uden at gemme kurv eller ordre; kundekuponer udelades. Destinationen er markedets land uden delstat/postnummer. Eksterne transportørmoduler forespørges via det oprindelige API til fragtberegning; utilgængelige/ugyldige priser udelades og registreres i den private diagnostik-CSV. Kontrollér postnummer-/delstatsafhængige priser, eksterne moduler, mindste antal, skatter og gratis levering mod checkout før eksport aktiveres.",
+            "text_language": "da",
+            "options": []
+          },
+          {
+            "name": "SK_SHIPPING[carriers][reference][code]",
+            "label": "Heureka.sk — Heureka-transportørkode",
+            "type": "select",
+            "default": "",
+            "meaning": "shipping:mapping",
+            "shipping_extension": true,
+            "options": [
+              {
+                "value": "",
+                "label": "Eksportér ikke denne transportør",
+                "meaning": "shipping:mapping",
+                "text": "Vælg den korrekte officielle Heureka DELIVERY_ID for hver aktiv butikstransportør; lad være uden tilknytning for at udelade den. Referencer forbliver stabile, når PrestaShop opretter en ny transportørversion. Det valgte markedsland, den anonyme kundegruppe, produktets transportørbegrænsninger, dimensioner, variantvægt og mindste bestillingsantal bestemmer berettigelsen. Hvis flere tjenester deler kode, eksporteres de laveste tilgængelige totalpriser for forudbetaling og efterkrav én gang. Tilknyt kun tjenester, der faktisk er tilgængelige i hele destinationslandet; ingen tilknytning gættes.",
+                "text_language": "da"
+              }
+            ],
+            "text": "Vælg den korrekte officielle Heureka DELIVERY_ID for hver aktiv butikstransportør; lad være uden tilknytning for at udelade den. Referencer forbliver stabile, når PrestaShop opretter en ny transportørversion. Det valgte markedsland, den anonyme kundegruppe, produktets transportørbegrænsninger, dimensioner, variantvægt og mindste bestillingsantal bestemmer berettigelsen. Hvis flere tjenester deler kode, eksporteres de laveste tilgængelige totalpriser for forudbetaling og efterkrav én gang. Tilknyt kun tjenester, der faktisk er tilgængelige i hele destinationslandet; ingen tilknytning gættes.",
+            "text_language": "da"
+          },
+          {
+            "name": "SK_SHIPPING[carriers][reference][cod]",
+            "label": "Heureka.sk — Efterkravstillæg inklusive moms",
+            "type": "text",
+            "default": "",
+            "meaning": "shipping:cod",
+            "shipping_extension": true,
+            "text": "Valgfrit verificeret efterkravstillæg inklusive gældende moms i markedets valuta. Tomt betyder, at efterkrav ikke er tilgængeligt, og DELIVERY_PRICE_COD udelades. Nul gentager den forudbetalte fragtpris. Angiv kun tillægget, ikke totalen; modulet tilføjer den oprindelige fragtpris. Ikke-negative værdier op til 999999.99 med højst to decimaler; komma accepteres. Betalingsmodulgebyrer har ingen universel PrestaShop-API, så kontrollér værdien mod checkout og opdatér den, når betalingsregler ændres.",
+            "text_language": "da",
+            "options": []
+          },
+          {
+            "name": "CZ_SHIPPING[enabled]",
+            "label": "Heureka.cz — Eksportér fragtpriser",
+            "type": "switch",
+            "default": false,
+            "meaning": "shipping:enabled",
+            "shipping_extension": true,
+            "text": "Aktivér eksport af DELIVERY-priser for dette marked efter tilknytning af mindst én butikstransportør til en officiel Heureka-kode. Som standard fra. Priser beregnes efter PrestaShops oprindelige fragtregler i EUR for SK eller CZK for CZ. Gem og generér igen; DELIVERY erstatter fragtpriser konfigureret i Heureka-administrationen.\n\nOprindelige fragtberegninger anvender transportørens vægt-/prisintervaller, grænser for gratis fragt, håndteringsgebyrer, produktfragtstillæg, valutaomregning og skatteregler. En midlertidig anonym kurv bruges uden at gemme kurv eller ordre; kundekuponer udelades. Destinationen er markedets land uden delstat/postnummer. Eksterne transportørmoduler forespørges via det oprindelige API til fragtberegning; utilgængelige/ugyldige priser udelades og registreres i den private diagnostik-CSV. Kontrollér postnummer-/delstatsafhængige priser, eksterne moduler, mindste antal, skatter og gratis levering mod checkout før eksport aktiveres.",
+            "text_language": "da",
+            "options": []
+          },
+          {
+            "name": "CZ_SHIPPING[carriers][reference][code]",
+            "label": "Heureka.cz — Heureka-transportørkode",
+            "type": "select",
+            "default": "",
+            "meaning": "shipping:mapping",
+            "shipping_extension": true,
+            "options": [
+              {
+                "value": "",
+                "label": "Eksportér ikke denne transportør",
+                "meaning": "shipping:mapping",
+                "text": "Vælg den korrekte officielle Heureka DELIVERY_ID for hver aktiv butikstransportør; lad være uden tilknytning for at udelade den. Referencer forbliver stabile, når PrestaShop opretter en ny transportørversion. Det valgte markedsland, den anonyme kundegruppe, produktets transportørbegrænsninger, dimensioner, variantvægt og mindste bestillingsantal bestemmer berettigelsen. Hvis flere tjenester deler kode, eksporteres de laveste tilgængelige totalpriser for forudbetaling og efterkrav én gang. Tilknyt kun tjenester, der faktisk er tilgængelige i hele destinationslandet; ingen tilknytning gættes.",
+                "text_language": "da"
+              }
+            ],
+            "text": "Vælg den korrekte officielle Heureka DELIVERY_ID for hver aktiv butikstransportør; lad være uden tilknytning for at udelade den. Referencer forbliver stabile, når PrestaShop opretter en ny transportørversion. Det valgte markedsland, den anonyme kundegruppe, produktets transportørbegrænsninger, dimensioner, variantvægt og mindste bestillingsantal bestemmer berettigelsen. Hvis flere tjenester deler kode, eksporteres de laveste tilgængelige totalpriser for forudbetaling og efterkrav én gang. Tilknyt kun tjenester, der faktisk er tilgængelige i hele destinationslandet; ingen tilknytning gættes.",
+            "text_language": "da"
+          },
+          {
+            "name": "CZ_SHIPPING[carriers][reference][cod]",
+            "label": "Heureka.cz — Efterkravstillæg inklusive moms",
+            "type": "text",
+            "default": "",
+            "meaning": "shipping:cod",
+            "shipping_extension": true,
+            "text": "Valgfrit verificeret efterkravstillæg inklusive gældende moms i markedets valuta. Tomt betyder, at efterkrav ikke er tilgængeligt, og DELIVERY_PRICE_COD udelades. Nul gentager den forudbetalte fragtpris. Angiv kun tillægget, ikke totalen; modulet tilføjer den oprindelige fragtpris. Ikke-negative værdier op til 999999.99 med højst to decimaler; komma accepteres. Betalingsmodulgebyrer har ingen universel PrestaShop-API, så kontrollér værdien mod checkout og opdatér den, når betalingsregler ændres.",
+            "text_language": "da",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "export",
+        "title": "Eksport og lagring",
+        "fields": [
+          {
+            "name": "EXPORT_DIR",
+            "label": "XML-eksportmappe",
+            "type": "text",
+            "default": "jooimxml/jooim_heureka_xmlfeed",
+            "meaning": "field:EXPORT_DIR",
+            "text": "Relativ eksportmappe under butikkens rod uden endnu en modulundermappe. Dette er lagring, ikke den offentlige URL. Kopiér hele den offentlige SK-/CZ-URL med kopiikonet. Den offentlige URL leverer seneste gyldige øjebliksbillede og starter aldrig generering.",
+            "text_language": "da",
+            "options": []
+          },
+          {
+            "name": "generateHeureka",
+            "label": "Generér feed",
+            "type": "action",
+            "default": null,
+            "meaning": "field:generateHeureka",
+            "text": "Vælg SK, CZ eller begge aktiverede markeder. Generér efter lagring af indstillinger. Mislykket generering bevarer seneste gyldige fil; kontrollér genereringsstatus og tidspunkt, før URL'en sendes til Heureka.",
+            "text_language": "da",
+            "options": []
+          },
+          {
+            "name": "quality_market",
+            "label": "Marked",
+            "type": "select",
+            "default": null,
+            "meaning": "hq:market",
+            "quality_extension": true,
+            "options": [
+              {
+                "value": "sk",
+                "label": "Heureka.sk",
+                "meaning": "hq:market",
+                "text": "Vælg et aktiveret marked. Tilknytningssproget er det gemte sprog for markedet; butikken følger den valgte administrationskontekst. Indstillinger skal gemmes før forhåndsvisning, import eller generering.",
+                "text_language": "da"
+              },
+              {
+                "value": "cz",
+                "label": "Heureka.cz",
+                "meaning": "hq:market",
+                "text": "Vælg et aktiveret marked. Tilknytningssproget er det gemte sprog for markedet; butikken følger den valgte administrationskontekst. Indstillinger skal gemmes før forhåndsvisning, import eller generering.",
+                "text_language": "da"
+              }
+            ],
+            "text": "Vælg et aktiveret marked. Tilknytningssproget er det gemte sprog for markedet; butikken følger den valgte administrationskontekst. Indstillinger skal gemmes før forhåndsvisning, import eller generering.",
+            "text_language": "da"
+          },
+          {
+            "name": "quality_product",
+            "label": "Produkt-ID",
+            "type": "text",
+            "default": "",
+            "meaning": "hq:identity",
+            "quality_extension": true,
+            "text": "Indtast de oprindelige produkt- og kombinations-ID’er. Brug kun kombinations-ID nul til et enkelt produkt. Produktet og kombinationen skal tilhøre den valgte butik. Ingen katalogposter ændres.",
+            "text_language": "da",
+            "options": []
+          },
+          {
+            "name": "quality_attribute",
+            "label": "Kombinations-ID (nul for et enkelt produkt)",
+            "type": "text",
+            "default": "0",
+            "meaning": "hq:identity",
+            "quality_extension": true,
+            "text": "Indtast de oprindelige produkt- og kombinations-ID’er. Brug kun kombinations-ID nul til et enkelt produkt. Produktet og kombinationen skal tilhøre den valgte butik. Ingen katalogposter ændres.",
+            "text_language": "da",
+            "options": []
+          },
+          {
+            "name": "quality_name",
+            "label": "Navn, der kun bruges i feedet",
+            "type": "text",
+            "default": "",
+            "meaning": "content:names",
+            "quality_extension": true,
+            "text": "Valgfrie brugerdefinerede navne gælder kun XML, aldrig butikkens produktnavn. Gem et udkast, forhåndsvis, godkend og vælg Brug mine godkendte feednavne for markedet; ikke-godkendte eller forældede navne bruger den konfigurerede reserve. Spring dette sammenfoldede afsnit over, hvis almindelige katalognavne er tilstrækkelige. Brug den eksisterende PRODUCT-synkroniseringskontakt til at opdatere begge XML-navnefelter.",
+            "text_language": "da",
+            "options": []
+          },
+          {
+            "name": "qualityAction:preview",
+            "label": "Forhåndsvis produktnavne",
+            "type": "action",
+            "default": null,
+            "meaning": "hq:preview",
+            "quality_extension": true,
+            "text": "Forhåndsvis den gemte navnepolitik for et berettiget produkt/en kombination uden at offentliggøre XML. Et indtastet foreslået navn vises separat. Gem først indstillingerne. Produkter udelukket af aktuelle lager-, pris- eller billedregler vises ikke her.",
+            "text_language": "da",
+            "options": []
+          },
+          {
+            "name": "qualityAction:save",
+            "label": "Gem navneudkast",
+            "type": "action",
+            "default": null,
+            "meaning": "hq:save",
+            "quality_extension": true,
+            "text": "Gem eller erstat et foreslået navn for den indtastede identitet. Eksisterende godkendelse fjernes. Kontrollér tilknytningen, godkend den udtrykkeligt, og generér feedet igen. Ingen produktnavne i PrestaShop overskrives.",
+            "text_language": "da",
+            "options": []
+          },
+          {
+            "name": "qualityAction:list",
+            "label": "Vis gemte feednavne",
+            "type": "action",
+            "default": null,
+            "meaning": "hq:list",
+            "quality_extension": true,
+            "text": "Vis op til 100 tilknytninger for det valgte marked og sprog. Brug fuld CSV-eksport til sikkerhedskopiering. For at redigere et navn skal du indtaste dets produkt-/kombinations-ID’er og den nye tekst og gemme et forslag.",
+            "text_language": "da",
+            "options": []
+          },
+          {
+            "name": "qualityAction:approve",
+            "label": "Godkend",
+            "type": "action",
+            "default": null,
+            "meaning": "hq:approve",
+            "quality_extension": true,
+            "text": "Godkend først det gemte forslag efter at have kontrolleret navnet mod det faktiske produkt. Katalogidentiteten valideres igen; forældede tilknytninger skal gemmes igen som forslag. Godkendelse ændrer feedets fingeraftryk og kræver ny generering.",
+            "text_language": "da",
+            "options": []
+          },
+          {
+            "name": "qualityAction:disable",
+            "label": "Deaktiver",
+            "type": "action",
+            "default": null,
+            "meaning": "hq:disable",
+            "quality_extension": true,
+            "text": "Deaktivér den gemte overskrivning eller fjern tilknytningen for at gendanne den konfigurerede reserve efter ny generering. Fjernelse sletter kun modulets tilknytningsdata; produktet og tidligere private øjebliksbilleder bevares.",
+            "text_language": "da",
+            "options": []
+          },
+          {
+            "name": "qualityAction:delete",
+            "label": "Fjern tilknytning",
+            "type": "action",
+            "default": null,
+            "meaning": "hq:disable",
+            "quality_extension": true,
+            "text": "Deaktivér den gemte overskrivning eller fjern tilknytningen for at gendanne den konfigurerede reserve efter ny generering. Fjernelse sletter kun modulets tilknytningsdata; produktet og tidligere private øjebliksbilleder bevares.",
+            "text_language": "da",
+            "options": []
+          },
+          {
+            "name": "qualityAction:export",
+            "label": "Eksportér tilknytninger som CSV",
+            "type": "action",
+            "default": null,
+            "meaning": "hq:export",
+            "quality_extension": true,
+            "text": "Download tilknytninger for valgt butik, marked og sprog som UTF-8 CSV. Regnearksformelpræfikser neutraliseres; kolonnen name_encoding bevarer navnene nøjagtigt ved genimport af denne sikkerhedskopi. Import gendanner forslag, aldrig godkendelser. Fjern eller rediger ikke kolonnen name_encoding ved gendannelse af en sikkerhedskopi.",
+            "text_language": "da",
+            "options": []
+          },
+          {
+            "name": "qualityAction:report",
+            "label": "Eksportér diagnostisk CSV",
+            "type": "action",
+            "default": null,
+            "meaning": "hq:report",
+            "quality_extension": true,
+            "text": "Download den private diagnostiske CSV til det senest offentliggjorte øjebliksbillede, ikke et uafsluttet forsøg. Den indeholder katalogidentiteter, endelige navne og tekniske årsagskoder. Rapporter er kun tilgængelige for autoriserede modulredaktører; gamle filer ryddes efter en frist på én dag ved vellykket generering.",
+            "text_language": "da",
+            "options": []
+          },
+          {
+            "name": "quality_delimiter",
+            "label": "CSV-separator",
+            "type": "select",
+            "default": ",",
+            "meaning": "hq:delimiter",
+            "quality_extension": true,
+            "options": [
+              {
+                "value": ",",
+                "label": ",",
+                "meaning": "hq:delimiter",
+                "text": "Vælg udtrykkeligt komma, semikolon eller tabulator, så det passer til den uploadede UTF-8 CSV. UTF-8 BOM accepteres. Obligatoriske kolonner: id_product,id_product_attribute,id_shop,id_lang,market,override_name. Valgfrie kolonner omfatter reference, combination_reference, ean, approval_status og name_encoding. Navne importeres altid som ikke-godkendte forslag.",
+                "text_language": "da"
+              },
+              {
+                "value": ";",
+                "label": ";",
+                "meaning": "hq:delimiter",
+                "text": "Vælg udtrykkeligt komma, semikolon eller tabulator, så det passer til den uploadede UTF-8 CSV. UTF-8 BOM accepteres. Obligatoriske kolonner: id_product,id_product_attribute,id_shop,id_lang,market,override_name. Valgfrie kolonner omfatter reference, combination_reference, ean, approval_status og name_encoding. Navne importeres altid som ikke-godkendte forslag.",
+                "text_language": "da"
+              },
+              {
+                "value": "tab",
+                "label": "TAB",
+                "meaning": "hq:delimiter",
+                "text": "Vælg udtrykkeligt komma, semikolon eller tabulator, så det passer til den uploadede UTF-8 CSV. UTF-8 BOM accepteres. Obligatoriske kolonner: id_product,id_product_attribute,id_shop,id_lang,market,override_name. Valgfrie kolonner omfatter reference, combination_reference, ean, approval_status og name_encoding. Navne importeres altid som ikke-godkendte forslag.",
+                "text_language": "da"
+              }
+            ],
+            "text": "Vælg udtrykkeligt komma, semikolon eller tabulator, så det passer til den uploadede UTF-8 CSV. UTF-8 BOM accepteres. Obligatoriske kolonner: id_product,id_product_attribute,id_shop,id_lang,market,override_name. Valgfrie kolonner omfatter reference, combination_reference, ean, approval_status og name_encoding. Navne importeres altid som ikke-godkendte forslag.",
+            "text_language": "da"
+          },
+          {
+            "name": "quality_csv",
+            "label": "Importér tilknytninger med forhåndsvisning",
+            "type": "file",
+            "default": "",
+            "meaning": "hq:import_preview",
+            "quality_extension": true,
+            "text": "Upload en universel tilknytnings-CSV. Forhåndsvisningen rapporterer hver række, manglende identiteter, dubletter, ugyldige navne og uoverensstemmelser i butik/sprog. Ingen tilknytninger ændres endnu. Alle rækker skal godkendes, før importknappen vises.",
+            "text_language": "da",
+            "options": []
+          },
+          {
+            "name": "qualityAction:import_preview",
+            "label": "Forhåndsvis CSV-import",
+            "type": "action",
+            "default": null,
+            "meaning": "hq:import_preview",
+            "quality_extension": true,
+            "text": "Upload en universel tilknytnings-CSV. Forhåndsvisningen rapporterer hver række, manglende identiteter, dubletter, ugyldige navne og uoverensstemmelser i butik/sprog. Ingen tilknytninger ændres endnu. Alle rækker skal godkendes, før importknappen vises.",
+            "text_language": "da",
+            "options": []
+          },
+          {
+            "name": "qualityAction:import_commit",
+            "label": "Importér forslag",
+            "type": "action",
+            "default": null,
+            "meaning": "hq:import_commit",
+            "quality_extension": true,
+            "text": "Importér de forhåndsviste rækker udelukkende som forslag. Den signerede forhåndsvisning udløber efter 15 minutter og afvises, hvis tilknytningsrevisioner eller katalogidentiteter ændres. Hele importen er transaktionel; forhåndsvis igen efter fejl.",
+            "text_language": "da",
+            "options": []
+          },
+          {
+            "name": "QUALITY_CSV_MAX_ROWS",
+            "label": "Maksimalt antal CSV-rækker",
+            "type": "number",
+            "default": 500,
+            "meaning": "hq:rows",
+            "quality_extension": true,
+            "text": "Maksimalt antal CSV-importrækker: standard 500; tilladt 1–5000. Overskriften tæller ikke med. Større filer afvises og importeres ikke delvist. Gem grænsen før upload.",
+            "text_language": "da",
+            "options": []
+          },
+          {
+            "name": "QUALITY_CSV_MAX_BYTES",
+            "label": "Maksimalt antal CSV-byte",
+            "type": "number",
+            "default": 2097152,
+            "meaning": "hq:bytes",
+            "quality_extension": true,
+            "text": "Maksimalt antal CSV-uploadbyte: standard 2097152 (2 MiB); tilladt 1024–10485760. Serverens upload- og POST-grænser gælder også. Gem grænsen før upload.",
+            "text_language": "da",
+            "options": []
+          },
+          {
+            "name": "content_category_sk",
+            "label": "Butikskategori",
+            "type": "text",
+            "default": "",
+            "meaning": "content:mapping",
+            "content_extension": true,
+            "text": "Vælg en oprindelig butikskategori, skriv/søg efter en officiel Heureka-sti, og gem eller fjern udtrykkeligt tilknytningen for det valgte marked. Det medfølgende officielle SK/CZ-træ er dateret 2026-11-11. Ingen vilkårlig URL hentes under kørsel. Aktivering af tilknytning under Produkter er adskilt fra lagring af en tilknytning. Efter ændring af markedssprog skal tilknytninger gemmes igen på det sprog.",
+            "text_language": "da",
+            "options": []
+          },
+          {
+            "name": "content_path_sk",
+            "label": "Heureka-kategoristi",
+            "type": "text",
+            "default": "",
+            "meaning": "content:mapping",
+            "content_extension": true,
+            "text": "Vælg en oprindelig butikskategori, skriv/søg efter en officiel Heureka-sti, og gem eller fjern udtrykkeligt tilknytningen for det valgte marked. Det medfølgende officielle SK/CZ-træ er dateret 2026-11-11. Ingen vilkårlig URL hentes under kørsel. Aktivering af tilknytning under Produkter er adskilt fra lagring af en tilknytning. Efter ændring af markedssprog skal tilknytninger gemmes igen på det sprog.",
+            "text_language": "da",
+            "options": []
+          },
+          {
+            "name": "qualityAction:content:sk:category_save",
+            "label": "Gem kategoritilknytning",
+            "type": "action",
+            "default": null,
+            "meaning": "content:mapping",
+            "content_extension": true,
+            "text": "Vælg en oprindelig butikskategori, skriv/søg efter en officiel Heureka-sti, og gem eller fjern udtrykkeligt tilknytningen for det valgte marked. Det medfølgende officielle SK/CZ-træ er dateret 2026-11-11. Ingen vilkårlig URL hentes under kørsel. Aktivering af tilknytning under Produkter er adskilt fra lagring af en tilknytning. Efter ændring af markedssprog skal tilknytninger gemmes igen på det sprog.",
+            "text_language": "da",
+            "options": []
+          },
+          {
+            "name": "qualityAction:content:sk:category_remove",
+            "label": "Fjern kategoritilknytning",
+            "type": "action",
+            "default": null,
+            "meaning": "content:mapping",
+            "content_extension": true,
+            "text": "Vælg en oprindelig butikskategori, skriv/søg efter en officiel Heureka-sti, og gem eller fjern udtrykkeligt tilknytningen for det valgte marked. Det medfølgende officielle SK/CZ-træ er dateret 2026-11-11. Ingen vilkårlig URL hentes under kørsel. Aktivering af tilknytning under Produkter er adskilt fra lagring af en tilknytning. Efter ændring af markedssprog skal tilknytninger gemmes igen på det sprog.",
+            "text_language": "da",
+            "options": []
+          },
+          {
+            "name": "qualityAction:excluded:sk",
+            "label": "Download CSV med udelukkede produkter",
+            "type": "action",
+            "default": null,
+            "meaning": "content:download",
+            "content_extension": true,
+            "text": "Efter vellykket generering downloades udelukkede varer for valgt marked under Eksport og lagring. Rækker identificerer oprindeligt produkt/kombination og én udelukkelsesårsag, herunder inaktiv/kan ikke bestilles, synlighed, lager/restordrepolitik, pris/billede, manglende gyldig EAN eller aktiverede indholdsudelukkelser. En produktrække med kombination 0 kan repræsentere alle varianter af et afvist produkt. Rapporten er privat og tilhører netop dette XML-øjebliksbillede; ældre rapporter ryddes efter den eksisterende frist på én dag. Mislykket generering bevarer det tidligere XML/rapport-par.",
+            "text_language": "da",
+            "options": []
+          },
+          {
+            "name": "content_category_cz",
+            "label": "Butikskategori",
+            "type": "text",
+            "default": "",
+            "meaning": "content:mapping",
+            "content_extension": true,
+            "text": "Vælg en oprindelig butikskategori, skriv/søg efter en officiel Heureka-sti, og gem eller fjern udtrykkeligt tilknytningen for det valgte marked. Det medfølgende officielle SK/CZ-træ er dateret 2026-11-11. Ingen vilkårlig URL hentes under kørsel. Aktivering af tilknytning under Produkter er adskilt fra lagring af en tilknytning. Efter ændring af markedssprog skal tilknytninger gemmes igen på det sprog.",
+            "text_language": "da",
+            "options": []
+          },
+          {
+            "name": "content_path_cz",
+            "label": "Heureka-kategoristi",
+            "type": "text",
+            "default": "",
+            "meaning": "content:mapping",
+            "content_extension": true,
+            "text": "Vælg en oprindelig butikskategori, skriv/søg efter en officiel Heureka-sti, og gem eller fjern udtrykkeligt tilknytningen for det valgte marked. Det medfølgende officielle SK/CZ-træ er dateret 2026-11-11. Ingen vilkårlig URL hentes under kørsel. Aktivering af tilknytning under Produkter er adskilt fra lagring af en tilknytning. Efter ændring af markedssprog skal tilknytninger gemmes igen på det sprog.",
+            "text_language": "da",
+            "options": []
+          },
+          {
+            "name": "qualityAction:content:cz:category_save",
+            "label": "Gem kategoritilknytning",
+            "type": "action",
+            "default": null,
+            "meaning": "content:mapping",
+            "content_extension": true,
+            "text": "Vælg en oprindelig butikskategori, skriv/søg efter en officiel Heureka-sti, og gem eller fjern udtrykkeligt tilknytningen for det valgte marked. Det medfølgende officielle SK/CZ-træ er dateret 2026-11-11. Ingen vilkårlig URL hentes under kørsel. Aktivering af tilknytning under Produkter er adskilt fra lagring af en tilknytning. Efter ændring af markedssprog skal tilknytninger gemmes igen på det sprog.",
+            "text_language": "da",
+            "options": []
+          },
+          {
+            "name": "qualityAction:content:cz:category_remove",
+            "label": "Fjern kategoritilknytning",
+            "type": "action",
+            "default": null,
+            "meaning": "content:mapping",
+            "content_extension": true,
+            "text": "Vælg en oprindelig butikskategori, skriv/søg efter en officiel Heureka-sti, og gem eller fjern udtrykkeligt tilknytningen for det valgte marked. Det medfølgende officielle SK/CZ-træ er dateret 2026-11-11. Ingen vilkårlig URL hentes under kørsel. Aktivering af tilknytning under Produkter er adskilt fra lagring af en tilknytning. Efter ændring af markedssprog skal tilknytninger gemmes igen på det sprog.",
+            "text_language": "da",
+            "options": []
+          },
+          {
+            "name": "qualityAction:excluded:cz",
+            "label": "Download CSV med udelukkede produkter",
+            "type": "action",
+            "default": null,
+            "meaning": "content:download",
+            "content_extension": true,
+            "text": "Efter vellykket generering downloades udelukkede varer for valgt marked under Eksport og lagring. Rækker identificerer oprindeligt produkt/kombination og én udelukkelsesårsag, herunder inaktiv/kan ikke bestilles, synlighed, lager/restordrepolitik, pris/billede, manglende gyldig EAN eller aktiverede indholdsudelukkelser. En produktrække med kombination 0 kan repræsentere alle varianter af et afvist produkt. Rapporten er privat og tilhører netop dette XML-øjebliksbillede; ældre rapporter ryddes efter den eksisterende frist på én dag. Mislykket generering bevarer det tidligere XML/rapport-par.",
+            "text_language": "da",
+            "options": []
+          },
+          {
+            "name": "content_market",
+            "label": "Marked",
+            "type": "select",
+            "default": "sk",
+            "meaning": "content:value",
+            "content_extension": true,
+            "options": [
+              {
+                "value": "sk",
+                "label": "Heureka.sk",
+                "meaning": "content:value",
+                "text": "Vælg marked, oprindelige produkt-/kombinations-ID’er, felt og verificeret værdi. Kombination 0 er til simple produkter. Kategorien skal matche det valgte officielle træ; EAN skal bestå EAN-13-kontrolsummen; mærke er højst 100 tegn og beskrivelse højst 8000. Oprindeligt tilhørsforhold kontrolleres; ændret kildeidentitet ugyldiggør den gemte overskrivning. Gem/fjern påvirker kun XML; ingen katalogdata redigeres.",
+                "text_language": "da"
+              },
+              {
+                "value": "cz",
+                "label": "Heureka.cz",
+                "meaning": "content:value",
+                "text": "Vælg marked, oprindelige produkt-/kombinations-ID’er, felt og verificeret værdi. Kombination 0 er til simple produkter. Kategorien skal matche det valgte officielle træ; EAN skal bestå EAN-13-kontrolsummen; mærke er højst 100 tegn og beskrivelse højst 8000. Oprindeligt tilhørsforhold kontrolleres; ændret kildeidentitet ugyldiggør den gemte overskrivning. Gem/fjern påvirker kun XML; ingen katalogdata redigeres.",
+                "text_language": "da"
+              }
+            ],
+            "text": "Vælg marked, oprindelige produkt-/kombinations-ID’er, felt og verificeret værdi. Kombination 0 er til simple produkter. Kategorien skal matche det valgte officielle træ; EAN skal bestå EAN-13-kontrolsummen; mærke er højst 100 tegn og beskrivelse højst 8000. Oprindeligt tilhørsforhold kontrolleres; ændret kildeidentitet ugyldiggør den gemte overskrivning. Gem/fjern påvirker kun XML; ingen katalogdata redigeres.",
+            "text_language": "da"
+          },
+          {
+            "name": "content_product",
+            "label": "Produkt-ID",
+            "type": "text",
+            "default": "",
+            "meaning": "content:value",
+            "content_extension": true,
+            "text": "Vælg marked, oprindelige produkt-/kombinations-ID’er, felt og verificeret værdi. Kombination 0 er til simple produkter. Kategorien skal matche det valgte officielle træ; EAN skal bestå EAN-13-kontrolsummen; mærke er højst 100 tegn og beskrivelse højst 8000. Oprindeligt tilhørsforhold kontrolleres; ændret kildeidentitet ugyldiggør den gemte overskrivning. Gem/fjern påvirker kun XML; ingen katalogdata redigeres.",
+            "text_language": "da",
+            "options": []
+          },
+          {
+            "name": "content_attribute",
+            "label": "Kombinations-ID (nul for et enkelt produkt)",
+            "type": "text",
+            "default": "0",
+            "meaning": "content:value",
+            "content_extension": true,
+            "text": "Vælg marked, oprindelige produkt-/kombinations-ID’er, felt og verificeret værdi. Kombination 0 er til simple produkter. Kategorien skal matche det valgte officielle træ; EAN skal bestå EAN-13-kontrolsummen; mærke er højst 100 tegn og beskrivelse højst 8000. Oprindeligt tilhørsforhold kontrolleres; ændret kildeidentitet ugyldiggør den gemte overskrivning. Gem/fjern påvirker kun XML; ingen katalogdata redigeres.",
+            "text_language": "da",
+            "options": []
+          },
+          {
+            "name": "content_field",
+            "label": "Feedfelt",
+            "type": "select",
+            "default": "category",
+            "meaning": "content:value",
+            "content_extension": true,
+            "options": [
+              {
+                "value": "category",
+                "label": "CATEGORYTEXT",
+                "meaning": "content:value",
+                "text": "Vælg marked, oprindelige produkt-/kombinations-ID’er, felt og verificeret værdi. Kombination 0 er til simple produkter. Kategorien skal matche det valgte officielle træ; EAN skal bestå EAN-13-kontrolsummen; mærke er højst 100 tegn og beskrivelse højst 8000. Oprindeligt tilhørsforhold kontrolleres; ændret kildeidentitet ugyldiggør den gemte overskrivning. Gem/fjern påvirker kun XML; ingen katalogdata redigeres.",
+                "text_language": "da"
+              },
+              {
+                "value": "description",
+                "label": "DESCRIPTION",
+                "meaning": "content:value",
+                "text": "Vælg marked, oprindelige produkt-/kombinations-ID’er, felt og verificeret værdi. Kombination 0 er til simple produkter. Kategorien skal matche det valgte officielle træ; EAN skal bestå EAN-13-kontrolsummen; mærke er højst 100 tegn og beskrivelse højst 8000. Oprindeligt tilhørsforhold kontrolleres; ændret kildeidentitet ugyldiggør den gemte overskrivning. Gem/fjern påvirker kun XML; ingen katalogdata redigeres.",
+                "text_language": "da"
+              },
+              {
+                "value": "ean",
+                "label": "EAN",
+                "meaning": "content:value",
+                "text": "Vælg marked, oprindelige produkt-/kombinations-ID’er, felt og verificeret værdi. Kombination 0 er til simple produkter. Kategorien skal matche det valgte officielle træ; EAN skal bestå EAN-13-kontrolsummen; mærke er højst 100 tegn og beskrivelse højst 8000. Oprindeligt tilhørsforhold kontrolleres; ændret kildeidentitet ugyldiggør den gemte overskrivning. Gem/fjern påvirker kun XML; ingen katalogdata redigeres.",
+                "text_language": "da"
+              },
+              {
+                "value": "brand",
+                "label": "MANUFACTURER",
+                "meaning": "content:value",
+                "text": "Vælg marked, oprindelige produkt-/kombinations-ID’er, felt og verificeret værdi. Kombination 0 er til simple produkter. Kategorien skal matche det valgte officielle træ; EAN skal bestå EAN-13-kontrolsummen; mærke er højst 100 tegn og beskrivelse højst 8000. Oprindeligt tilhørsforhold kontrolleres; ændret kildeidentitet ugyldiggør den gemte overskrivning. Gem/fjern påvirker kun XML; ingen katalogdata redigeres.",
+                "text_language": "da"
+              }
+            ],
+            "text": "Vælg marked, oprindelige produkt-/kombinations-ID’er, felt og verificeret værdi. Kombination 0 er til simple produkter. Kategorien skal matche det valgte officielle træ; EAN skal bestå EAN-13-kontrolsummen; mærke er højst 100 tegn og beskrivelse højst 8000. Oprindeligt tilhørsforhold kontrolleres; ændret kildeidentitet ugyldiggør den gemte overskrivning. Gem/fjern påvirker kun XML; ingen katalogdata redigeres.",
+            "text_language": "da"
+          },
+          {
+            "name": "content_value",
+            "label": "Verificeret værdi",
+            "type": "textarea",
+            "default": "",
+            "meaning": "content:value",
+            "content_extension": true,
+            "text": "Vælg marked, oprindelige produkt-/kombinations-ID’er, felt og verificeret værdi. Kombination 0 er til simple produkter. Kategorien skal matche det valgte officielle træ; EAN skal bestå EAN-13-kontrolsummen; mærke er højst 100 tegn og beskrivelse højst 8000. Oprindeligt tilhørsforhold kontrolleres; ændret kildeidentitet ugyldiggør den gemte overskrivning. Gem/fjern påvirker kun XML; ingen katalogdata redigeres.",
+            "text_language": "da",
+            "options": []
+          },
+          {
+            "name": "content_csv",
+            "label": "Forhåndsvis CSV-import af indhold",
+            "type": "file",
+            "default": "",
+            "meaning": "content:csv",
+            "content_extension": true,
+            "text": "Indholds-CSV bruger scope,id,id_product_attribute,field,value,id_lang, med valgfri value_encoding fra moduleksporter. Scope er category eller product; field er category, description, ean eller brand. UTF-8/BOM og kommaseparator. Forhåndsvisning validerer hver række og dubletnøgle før udtrykkelig import. Signeret forhåndsvisning udløber efter 15 minutter og afviser ændrede indstillinger eller produktidentiteter. Ingen delvis lagring af importen.",
+            "text_language": "da",
+            "options": []
+          },
+          {
+            "name": "qualityAction:content:chosen:product_save",
+            "label": "Gem verificeret værdi",
+            "type": "action",
+            "default": null,
+            "meaning": "content:value",
+            "content_extension": true,
+            "text": "Vælg marked, oprindelige produkt-/kombinations-ID’er, felt og verificeret værdi. Kombination 0 er til simple produkter. Kategorien skal matche det valgte officielle træ; EAN skal bestå EAN-13-kontrolsummen; mærke er højst 100 tegn og beskrivelse højst 8000. Oprindeligt tilhørsforhold kontrolleres; ændret kildeidentitet ugyldiggør den gemte overskrivning. Gem/fjern påvirker kun XML; ingen katalogdata redigeres.",
+            "text_language": "da",
+            "options": []
+          },
+          {
+            "name": "qualityAction:content:chosen:product_remove",
+            "label": "Fjern verificeret værdi",
+            "type": "action",
+            "default": null,
+            "meaning": "content:value",
+            "content_extension": true,
+            "text": "Vælg marked, oprindelige produkt-/kombinations-ID’er, felt og verificeret værdi. Kombination 0 er til simple produkter. Kategorien skal matche det valgte officielle træ; EAN skal bestå EAN-13-kontrolsummen; mærke er højst 100 tegn og beskrivelse højst 8000. Oprindeligt tilhørsforhold kontrolleres; ændret kildeidentitet ugyldiggør den gemte overskrivning. Gem/fjern påvirker kun XML; ingen katalogdata redigeres.",
+            "text_language": "da",
+            "options": []
+          },
+          {
+            "name": "qualityAction:content:chosen:list",
+            "label": "Vis verificerede værdier",
+            "type": "action",
+            "default": null,
+            "meaning": "content:value",
+            "content_extension": true,
+            "text": "Vælg marked, oprindelige produkt-/kombinations-ID’er, felt og verificeret værdi. Kombination 0 er til simple produkter. Kategorien skal matche det valgte officielle træ; EAN skal bestå EAN-13-kontrolsummen; mærke er højst 100 tegn og beskrivelse højst 8000. Oprindeligt tilhørsforhold kontrolleres; ændret kildeidentitet ugyldiggør den gemte overskrivning. Gem/fjern påvirker kun XML; ingen katalogdata redigeres.",
+            "text_language": "da",
+            "options": []
+          },
+          {
+            "name": "qualityAction:content:chosen:export",
+            "label": "Eksportér indholdstilknytninger som CSV",
+            "type": "action",
+            "default": null,
+            "meaning": "content:limits",
+            "content_extension": true,
+            "text": "Indholdstilknytninger er begrænset til 1000 oprindelige kategoriposter og 1000 produkt-/kombinationsposter pr. marked med en samlet konfigurationsgrænse på 1 MiB pr. marked. Importfil-/rækkegrænser deles med navnetilknytninger. Eksport understøtter regnearkssikker, tabsfri value_encoding. For store ændringer/importer afvises før indstillinger skrives.",
+            "text_language": "da",
+            "options": []
+          },
+          {
+            "name": "qualityAction:content:chosen:import_preview",
+            "label": "Forhåndsvis CSV-import af indhold",
+            "type": "action",
+            "default": null,
+            "meaning": "content:csv",
+            "content_extension": true,
+            "text": "Indholds-CSV bruger scope,id,id_product_attribute,field,value,id_lang, med valgfri value_encoding fra moduleksporter. Scope er category eller product; field er category, description, ean eller brand. UTF-8/BOM og kommaseparator. Forhåndsvisning validerer hver række og dubletnøgle før udtrykkelig import. Signeret forhåndsvisning udløber efter 15 minutter og afviser ændrede indstillinger eller produktidentiteter. Ingen delvis lagring af importen.",
+            "text_language": "da",
+            "options": []
+          },
+          {
+            "name": "qualityAction:content:chosen:import_commit",
+            "label": "Importér verificerede værdier",
+            "type": "action",
+            "default": null,
+            "meaning": "content:csv",
+            "content_extension": true,
+            "text": "Indholds-CSV bruger scope,id,id_product_attribute,field,value,id_lang, med valgfri value_encoding fra moduleksporter. Scope er category eller product; field er category, description, ean eller brand. UTF-8/BOM og kommaseparator. Forhåndsvisning validerer hver række og dubletnøgle før udtrykkelig import. Signeret forhåndsvisning udløber efter 15 minutter og afviser ændrede indstillinger eller produktidentiteter. Ingen delvis lagring af importen.",
+            "text_language": "da",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "cron",
+        "title": "Cron og sikkerhed",
+        "fields": [
+          {
+            "name": "CRON_ENABLED",
+            "label": "Aktivér planlagt generering",
+            "type": "switch",
+            "default": false,
+            "meaning": "field:CRON_ENABLED",
+            "text": "Til tillader generering gennem den private cron-URL; du skal stadig konfigurere en planlægger på webhotellet. Fra deaktiverer planlagt generering, ikke manuel generering eller levering af det eksisterende gyldige feed.",
+            "text_language": "da",
+            "options": []
+          },
+          {
+            "name": "rotateHeureka",
+            "label": "Generér cron-token igen",
+            "type": "action",
+            "default": null,
+            "meaning": "field:rotateHeureka",
+            "text": "Ugyldiggør den gamle private cron-URL, og kopiér erstatningen til webhotellets planlægger. Offentlige SK-/CZ-feed-URL'er er separate; send ikke den private cron-URL til Heureka.",
+            "text_language": "da",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "operations",
+        "title": "Handlinger",
+        "fields": [
+          {
+            "name": "@save",
+            "label": "Gem",
+            "type": "action",
+            "default": null,
+            "meaning": "save",
+            "text": "Gem anvender den aktuelle formular på den valgte butik; alene at ændre en kontakt eller et valg gemmer ikke. I GA4 gemmes Måling, Ordrer og Avanceret samlet; bannerets separate formularer gemmes uafhængigt.",
+            "text_language": "da",
+            "options": []
+          },
+          {
+            "name": "@updates",
+            "label": "Søg efter opdateringer",
+            "type": "action",
+            "default": null,
+            "meaning": "update",
+            "text": "Kontrollér metadata for den seneste stabile GitHub-udgivelse. Der hentes eller installeres ingen kode. Installeret version, seneste version og UTC-kontroltid er forskellige værdier; utilgængelig betyder ikke opdateret. Installér kun udgivelsens installations-ZIP med dens SHA256.",
+            "text_language": "da",
+            "options": []
+          }
+        ]
+      }
+    ],
+    "captions": {
+      "intro": "Find samme fane og indstillingsnavn som i konfigurationsformularen. Hver post forklarer virkningen, hvad der skal indtastes, og de tilgængelige valg. Ret indstillinger for én butik, og brug derefter afsnittets Gem-knap.",
+      "default": "Standardværdi",
+      "expected": "Hvad du skal indtaste / vælge",
+      "choices": "Tilgængelige valg",
+      "on": "Til",
+      "off": "Fra",
+      "empty": "Tom",
+      "action": "Handling; ingen gemt værdi",
+      "dynamic": "Afhænger af butikken / det valgte sprog"
+    },
+    "missing_translations": [],
+    "source_language": "en"
+  }
+}

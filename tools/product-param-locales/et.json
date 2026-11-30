@@ -1,0 +1,5 @@
+{
+  "messages": {
+    "hq:product_match": "Väljas valib PRODUCT jaoks senise allika; sees valib allikaks optimeeritud PRODUCTNAME. Mõlemal juhul järgneb kohustuslik ainult PRODUCT puhastamine selgetest kaunistustest, HTML-ist/olemitest, liigsetest tühikutest ja XML-i juhtmärkidest. Puhastamine ei muuda PRODUCTNAME väärtust ega salvestatud kinnitusi. Ebaselged tehnilised sümbolid jäetakse ülevaatuseks alles; kontrollige diagnostikat, kui puhastatud PRODUCT ei sisalda enam täpset PRODUCTNAME väärtust. PARAM ühendab olemasolevad toote omadused ja variandi atribuudid, nimekonfliktide korral on variandi väärtustel eelis; nimereeglid neid parameetreid ei muuda. Salvestage ja genereerige uuesti."
+  }
+}

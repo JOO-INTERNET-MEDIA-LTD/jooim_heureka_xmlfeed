@@ -1,0 +1,5 @@
+{
+  "messages": {
+    "hq:product_match": "Pois valitsee PRODUCT-kentän aiemman lähteen; päällä valitsee lähteeksi optimoidun PRODUCTNAME-arvon. Molemmille tehdään sitten pakollinen, vain PRODUCT-kenttään kohdistuva siivous, joka poistaa selkeät koristeet, käsittelee HTML:n ja entiteetit sekä siivoaa tyhjät merkit ja XML-ohjausmerkit. Siivous ei muuta PRODUCTNAME-kenttää tai tallennettuja hyväksyntöjä. Epäselvät tekniset symbolit säilytetään tarkistettaviksi; tarkista diagnostiikka, kun siivottu PRODUCT ei enää sisällä täsmällistä PRODUCTNAME-arvoa. PARAM yhdistää olemassa olevat tuotteen lisätiedot ja muunnelman ominaisuudet, ja muunnelman arvot ovat etusijalla nimiristiriidoissa; nimikäytännöt eivät muuta näitä parametreja. Tallenna ja luo uudelleen."
+  }
+}

@@ -1,0 +1,1374 @@
+{
+  "language": "sl",
+  "title": "Priročnik",
+  "settings": "Nastavitve",
+  "scope": "",
+  "examples": "",
+  "sections": [
+    {
+      "id": "configuration",
+      "title": "Nastavitve",
+      "text": ""
+    }
+  ],
+  "configuration": {
+    "schema": 2,
+    "groups": [
+      {
+        "id": "general",
+        "title": "Splošne nastavitve",
+        "fields": [
+          {
+            "name": "ENABLED",
+            "label": "Omogoči Heureka XML Feed",
+            "type": "switch",
+            "default": true,
+            "meaning": "field:ENABLED",
+            "text": "Dovolite javno objavo vira. Izključeno ohrani datoteke in nastavitve, a izključi objavo. Ne izključi nepovezanih modulov trgovine.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "SK_ENABLED",
+            "label": "Omogoči Heureka.sk",
+            "type": "switch",
+            "default": null,
+            "meaning": "field:SK_ENABLED",
+            "text": "Vključite slovaški trg. EUR mora biti aktiven za trgovino. Začetno vključeno, kadar je privzeta valuta EUR. Izključeno skrije nastavitve SK in izključi njegov vir.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "CZ_ENABLED",
+            "label": "Omogoči Heureka.cz",
+            "type": "switch",
+            "default": null,
+            "meaning": "field:CZ_ENABLED",
+            "text": "Vključite češki trg. CZK mora biti aktiven za trgovino. Začetno vključeno, kadar je privzeta valuta CZK. Izključeno skrije nastavitve CZ in izključi njegov vir.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "SK_LANG",
+            "label": "Jezik Heureka.sk",
+            "type": "select",
+            "default": null,
+            "meaning": "field:SK_LANG",
+            "text": "Izberite aktivni jezik trgovine za besedila izdelkov tega trga. Privzet je privzeti jezik trgovine; samodejnega prevoda ni.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "CZ_LANG",
+            "label": "Jezik Heureka.cz",
+            "type": "select",
+            "default": null,
+            "meaning": "field:CZ_LANG",
+            "text": "Izberite aktivni jezik trgovine za besedila izdelkov tega trga. Privzet je privzeti jezik trgovine; samodejnega prevoda ni.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "LEGACY_MARKET",
+            "label": "Trg za izvirni URL vira",
+            "type": "select",
+            "default": null,
+            "meaning": "field:LEGACY_MARKET",
+            "options": [
+              {
+                "value": "sk",
+                "label": "Heureka.sk",
+                "meaning": "option:LEGACY_MARKET:sk",
+                "text": "Uporabite posnetek SK za stari URL.",
+                "text_language": "sl"
+              },
+              {
+                "value": "cz",
+                "label": "Heureka.cz",
+                "meaning": "option:LEGACY_MARKET:cz",
+                "text": "Uporabite posnetek CZ za stari URL.",
+                "text_language": "sl"
+              }
+            ],
+            "text": "Če sta vključena oba trga, izberite, katerega uporablja stari URL brez market=. Pri enem vključenem trgu se izbere samodejno. Priporočljivi so izrecni URL-ji trgov.",
+            "text_language": "sl"
+          }
+        ]
+      },
+      {
+        "id": "products",
+        "title": "Izdelki in razpoložljivost",
+        "fields": [
+          {
+            "name": "ONLY_STOCK",
+            "label": "Izvozi samo izdelke na zalogi",
+            "type": "switch",
+            "default": true,
+            "meaning": "field:ONLY_STOCK",
+            "text": "Vključeno izloči nedobavljive izdelke. Izključeno jih dovoli glede na nastavitve naročil brez zaloge. Preverite dejansko zalogo in pravila naročanja trgovine.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "BACKORDER",
+            "label": "Vključi izdelke, ki jih je mogoče naknadno naročiti",
+            "type": "switch",
+            "default": false,
+            "meaning": "field:BACKORDER",
+            "text": "Deluje samo ob izključenem izvozu samo zaloge, izvorno dovoljenih naročilih brez zaloge v trgovini in pozitivni oceni njihove dostave. To stikalo ne omogoči naročanja v trgovini.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "IN_STOCK_DAYS",
+            "label": "Dobavni dnevi – Na zalogi",
+            "type": "number",
+            "default": "0",
+            "meaning": "field:IN_STOCK_DAYS",
+            "text": "Celi dnevi 0–365; 0 pomeni na zalogi. Prazno izpusti DELIVERY_DATE. Obstoječe namestitve lahko ohranijo prejšnjo vrednost dostave.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "OUT_STOCK_DAYS",
+            "label": "Dobavni dnevi – Po naročilu",
+            "type": "number",
+            "default": "7",
+            "meaning": "field:OUT_STOCK_DAYS",
+            "text": "Celi dnevi 0–365. Izvoz naročil brez zaloge zahteva vsaj en dan. Vnesite realistično oceno izpolnitve, ne oglaševalske obljube.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "SK_QUALITY[policy]",
+            "label": "Heureka.sk — Optimizacija imen izdelkov",
+            "type": "select",
+            "default": "legacy",
+            "meaning": "hq:policy",
+            "quality_extension": true,
+            "options": [
+              {
+                "value": "legacy",
+                "label": "Dosedanje delovanje",
+                "meaning": "hq:legacy",
+                "text": "Ohrani predpono proizvajalca, ime izdelka in obstoječe zaporedje atributov kombinacije. To je privzeto zaradi združljivosti; izbirna normalizacija in preverjanja EAN ostajajo neodvisni.",
+                "text_language": "sl"
+              },
+              {
+                "value": "product",
+                "label": "Samo ime izdelka",
+                "meaning": "hq:product",
+                "text": "Uporabi lokalizirano ime izdelka z obstoječim pravilom predpone proizvajalca brez dodajanja atributov. Različice imajo lahko enaka imena; omogočite diagnostiko dvojnikov.",
+                "text_language": "sl"
+              },
+              {
+                "value": "all",
+                "label": "Ime izdelka in vsi atributi",
+                "meaning": "hq:all",
+                "text": "Doda vse različne dejanske vrednosti atributov kombinacije v stalnem vrstnem redu ID-jev skupin atributov. Vrednosti, ki so v celoti že v osnovnem imenu, se ne ponavljajo. Značilnosti izdelka niso atributi kombinacije.",
+                "text_language": "sl"
+              },
+              {
+                "value": "selected",
+                "label": "Ime izdelka in izbrane skupine atributov",
+                "meaning": "hq:selected",
+                "text": "Doda samo izbrane ID-je skupin atributov v jeziku tega trga. Izberite dovolj skupin za razlikovanje različic. Generator ne more obnoviti manjkajočih izvornih lastnosti.",
+                "text_language": "sl"
+              },
+              {
+                "value": "approved",
+                "label": "Uporabi moja odobrena imena vira",
+                "meaning": "hq:approved",
+                "text": "Uporabi posebej odobreno preslikavo za to trgovino, trg, jezik, izdelek in kombinacijo. Manjkajoče, onemogočene, neodobrene ali zastarele preslikave uporabijo nadomestno pravilo. Uvožena imena se nikoli ne odobrijo samodejno.",
+                "text_language": "sl"
+              }
+            ],
+            "text": "Izberite sestavljanje PRODUCTNAME za ta trg in izbrani jezik. Dosedanje delovanje ohrani prejšnji izhod. Druga pravila nikoli ne izmišljajo atributov. Za uveljavitev shranite in ponovno ustvarite vir.",
+            "text_language": "sl"
+          },
+          {
+            "name": "SK_QUALITY[fallback]",
+            "label": "Heureka.sk — Nadomestno pravilo imen",
+            "type": "select",
+            "default": "all",
+            "meaning": "hq:fallback",
+            "quality_extension": true,
+            "options": [
+              {
+                "value": "legacy",
+                "label": "Dosedanje delovanje",
+                "meaning": "hq:legacy",
+                "text": "Ohrani predpono proizvajalca, ime izdelka in obstoječe zaporedje atributov kombinacije. To je privzeto zaradi združljivosti; izbirna normalizacija in preverjanja EAN ostajajo neodvisni.",
+                "text_language": "sl"
+              },
+              {
+                "value": "product",
+                "label": "Samo ime izdelka",
+                "meaning": "hq:product",
+                "text": "Uporabi lokalizirano ime izdelka z obstoječim pravilom predpone proizvajalca brez dodajanja atributov. Različice imajo lahko enaka imena; omogočite diagnostiko dvojnikov.",
+                "text_language": "sl"
+              },
+              {
+                "value": "all",
+                "label": "Ime izdelka in vsi atributi",
+                "meaning": "hq:all",
+                "text": "Doda vse različne dejanske vrednosti atributov kombinacije v stalnem vrstnem redu ID-jev skupin atributov. Vrednosti, ki so v celoti že v osnovnem imenu, se ne ponavljajo. Značilnosti izdelka niso atributi kombinacije.",
+                "text_language": "sl"
+              },
+              {
+                "value": "selected",
+                "label": "Ime izdelka in izbrane skupine atributov",
+                "meaning": "hq:selected",
+                "text": "Doda samo izbrane ID-je skupin atributov v jeziku tega trga. Izberite dovolj skupin za razlikovanje različic. Generator ne more obnoviti manjkajočih izvornih lastnosti.",
+                "text_language": "sl"
+              }
+            ],
+            "text": "Izberite običajno pravilo imen, ko ni ustreznega odobrenega imena. Nadomestno pravilo nikoli ne uporabi preslikave druge trgovine, jezika ali trga.",
+            "text_language": "sl"
+          },
+          {
+            "name": "SK_QUALITY[groups]",
+            "label": "Heureka.sk — Izbrane skupine atributov",
+            "type": "select",
+            "default": [],
+            "meaning": "hq:groups",
+            "quality_extension": true,
+            "text": "Izberite eno ali več dejanskih skupin atributov PrestaShop po ID-ju. Oznake in vrednosti sledijo izbranemu jeziku trga. Obvezno za pravila izbranih skupin. Skupine, ki ne razlikujejo različic, lahko ustvarijo enaka imena.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "SK_QUALITY[normalize]",
+            "label": "Heureka.sk — Normaliziraj imena izdelkov v XML",
+            "type": "switch",
+            "default": false,
+            "meaning": "hq:normalize",
+            "quality_extension": true,
+            "text": "Izklopljeno ohrani obstoječe oblikovanje. Vklopljeno odstrani neveljavne znake XML in normalizira presledke. Odstrani vse končne presledke, pike, vejice, podpičja in dvopičja, vključno z zadnjo piko okrajšav (lit. → lit). Notranja ločila, decimalna števila, oznake modelov in diakritična znamenja ostanejo nespremenjeni. Shranite in znova ustvarite vir.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "SK_QUALITY[ean_checksum]",
+            "label": "Heureka.sk — Preveri kontrolne številke EAN-13",
+            "type": "switch",
+            "default": false,
+            "meaning": "hq:ean",
+            "quality_extension": true,
+            "text": "Izklop ohrani staro pravilo 13-mestne številčne kode. Vklop dodatno preveri kontrolno številko EAN-13. Neveljavne neprazne kode se poročajo in njihov element EAN izpusti; izdelek ostane. Začetne ničle ostanejo. Kontrolne številke se ne popravljajo in veljavnost ne dokazuje pripadnosti kode izdelku.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "SK_QUALITY[duplicates]",
+            "label": "Heureka.sk — Odkrivaj podvojena imena izdelkov",
+            "type": "switch",
+            "default": false,
+            "meaning": "hq:duplicates",
+            "quality_extension": true,
+            "text": "Vklop primerja končne vrednosti PRODUCTNAME z razvrščanjem na disku med pooblaščenim ustvarjanjem. Poroča o različicah istega izdelka, različnih izdelkih in nezadostnih atributih imen. Izdelki se ne odstranijo. Izklop onemogoči analizo dvojnikov; druga omogočena preverjanja kakovosti še poročajo o težavah.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "SK_QUALITY[product_match]",
+            "label": "Heureka.sk — Uporabi optimizirano ime v PRODUCT",
+            "type": "switch",
+            "default": false,
+            "meaning": "hq:product_match",
+            "quality_extension": true,
+            "text": "Izklop izbere dosedanji vir za PRODUCT; vklop izbere optimizirani PRODUCTNAME kot vir. V obeh primerih sledi obvezno čiščenje samo polja PRODUCT, ki odstrani očitno okrasne elemente, HTML/entitete, odvečne presledke in krmilne znake XML. Čiščenje ne spreminja PRODUCTNAME ali shranjenih odobritev. Nejasni tehnični simboli ostanejo za pregled; preverite diagnostiko, kadar očiščeni PRODUCT ne vsebuje več natančnega PRODUCTNAME. PARAM združuje obstoječe značilnosti izdelka in atribute različice, pri čemer imajo ob sporu imen prednost vrednosti različice; pravila imen teh parametrov ne spreminjajo. Shranite in ponovno ustvarite.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "CZ_QUALITY[policy]",
+            "label": "Heureka.cz — Optimizacija imen izdelkov",
+            "type": "select",
+            "default": "legacy",
+            "meaning": "hq:policy",
+            "quality_extension": true,
+            "options": [
+              {
+                "value": "legacy",
+                "label": "Dosedanje delovanje",
+                "meaning": "hq:legacy",
+                "text": "Ohrani predpono proizvajalca, ime izdelka in obstoječe zaporedje atributov kombinacije. To je privzeto zaradi združljivosti; izbirna normalizacija in preverjanja EAN ostajajo neodvisni.",
+                "text_language": "sl"
+              },
+              {
+                "value": "product",
+                "label": "Samo ime izdelka",
+                "meaning": "hq:product",
+                "text": "Uporabi lokalizirano ime izdelka z obstoječim pravilom predpone proizvajalca brez dodajanja atributov. Različice imajo lahko enaka imena; omogočite diagnostiko dvojnikov.",
+                "text_language": "sl"
+              },
+              {
+                "value": "all",
+                "label": "Ime izdelka in vsi atributi",
+                "meaning": "hq:all",
+                "text": "Doda vse različne dejanske vrednosti atributov kombinacije v stalnem vrstnem redu ID-jev skupin atributov. Vrednosti, ki so v celoti že v osnovnem imenu, se ne ponavljajo. Značilnosti izdelka niso atributi kombinacije.",
+                "text_language": "sl"
+              },
+              {
+                "value": "selected",
+                "label": "Ime izdelka in izbrane skupine atributov",
+                "meaning": "hq:selected",
+                "text": "Doda samo izbrane ID-je skupin atributov v jeziku tega trga. Izberite dovolj skupin za razlikovanje različic. Generator ne more obnoviti manjkajočih izvornih lastnosti.",
+                "text_language": "sl"
+              },
+              {
+                "value": "approved",
+                "label": "Uporabi moja odobrena imena vira",
+                "meaning": "hq:approved",
+                "text": "Uporabi posebej odobreno preslikavo za to trgovino, trg, jezik, izdelek in kombinacijo. Manjkajoče, onemogočene, neodobrene ali zastarele preslikave uporabijo nadomestno pravilo. Uvožena imena se nikoli ne odobrijo samodejno.",
+                "text_language": "sl"
+              }
+            ],
+            "text": "Izberite sestavljanje PRODUCTNAME za ta trg in izbrani jezik. Dosedanje delovanje ohrani prejšnji izhod. Druga pravila nikoli ne izmišljajo atributov. Za uveljavitev shranite in ponovno ustvarite vir.",
+            "text_language": "sl"
+          },
+          {
+            "name": "CZ_QUALITY[fallback]",
+            "label": "Heureka.cz — Nadomestno pravilo imen",
+            "type": "select",
+            "default": "all",
+            "meaning": "hq:fallback",
+            "quality_extension": true,
+            "options": [
+              {
+                "value": "legacy",
+                "label": "Dosedanje delovanje",
+                "meaning": "hq:legacy",
+                "text": "Ohrani predpono proizvajalca, ime izdelka in obstoječe zaporedje atributov kombinacije. To je privzeto zaradi združljivosti; izbirna normalizacija in preverjanja EAN ostajajo neodvisni.",
+                "text_language": "sl"
+              },
+              {
+                "value": "product",
+                "label": "Samo ime izdelka",
+                "meaning": "hq:product",
+                "text": "Uporabi lokalizirano ime izdelka z obstoječim pravilom predpone proizvajalca brez dodajanja atributov. Različice imajo lahko enaka imena; omogočite diagnostiko dvojnikov.",
+                "text_language": "sl"
+              },
+              {
+                "value": "all",
+                "label": "Ime izdelka in vsi atributi",
+                "meaning": "hq:all",
+                "text": "Doda vse različne dejanske vrednosti atributov kombinacije v stalnem vrstnem redu ID-jev skupin atributov. Vrednosti, ki so v celoti že v osnovnem imenu, se ne ponavljajo. Značilnosti izdelka niso atributi kombinacije.",
+                "text_language": "sl"
+              },
+              {
+                "value": "selected",
+                "label": "Ime izdelka in izbrane skupine atributov",
+                "meaning": "hq:selected",
+                "text": "Doda samo izbrane ID-je skupin atributov v jeziku tega trga. Izberite dovolj skupin za razlikovanje različic. Generator ne more obnoviti manjkajočih izvornih lastnosti.",
+                "text_language": "sl"
+              }
+            ],
+            "text": "Izberite običajno pravilo imen, ko ni ustreznega odobrenega imena. Nadomestno pravilo nikoli ne uporabi preslikave druge trgovine, jezika ali trga.",
+            "text_language": "sl"
+          },
+          {
+            "name": "CZ_QUALITY[groups]",
+            "label": "Heureka.cz — Izbrane skupine atributov",
+            "type": "select",
+            "default": [],
+            "meaning": "hq:groups",
+            "quality_extension": true,
+            "text": "Izberite eno ali več dejanskih skupin atributov PrestaShop po ID-ju. Oznake in vrednosti sledijo izbranemu jeziku trga. Obvezno za pravila izbranih skupin. Skupine, ki ne razlikujejo različic, lahko ustvarijo enaka imena.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "CZ_QUALITY[normalize]",
+            "label": "Heureka.cz — Normaliziraj imena izdelkov v XML",
+            "type": "switch",
+            "default": false,
+            "meaning": "hq:normalize",
+            "quality_extension": true,
+            "text": "Izklopljeno ohrani obstoječe oblikovanje. Vklopljeno odstrani neveljavne znake XML in normalizira presledke. Odstrani vse končne presledke, pike, vejice, podpičja in dvopičja, vključno z zadnjo piko okrajšav (lit. → lit). Notranja ločila, decimalna števila, oznake modelov in diakritična znamenja ostanejo nespremenjeni. Shranite in znova ustvarite vir.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "CZ_QUALITY[ean_checksum]",
+            "label": "Heureka.cz — Preveri kontrolne številke EAN-13",
+            "type": "switch",
+            "default": false,
+            "meaning": "hq:ean",
+            "quality_extension": true,
+            "text": "Izklop ohrani staro pravilo 13-mestne številčne kode. Vklop dodatno preveri kontrolno številko EAN-13. Neveljavne neprazne kode se poročajo in njihov element EAN izpusti; izdelek ostane. Začetne ničle ostanejo. Kontrolne številke se ne popravljajo in veljavnost ne dokazuje pripadnosti kode izdelku.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "CZ_QUALITY[duplicates]",
+            "label": "Heureka.cz — Odkrivaj podvojena imena izdelkov",
+            "type": "switch",
+            "default": false,
+            "meaning": "hq:duplicates",
+            "quality_extension": true,
+            "text": "Vklop primerja končne vrednosti PRODUCTNAME z razvrščanjem na disku med pooblaščenim ustvarjanjem. Poroča o različicah istega izdelka, različnih izdelkih in nezadostnih atributih imen. Izdelki se ne odstranijo. Izklop onemogoči analizo dvojnikov; druga omogočena preverjanja kakovosti še poročajo o težavah.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "CZ_QUALITY[product_match]",
+            "label": "Heureka.cz — Uporabi optimizirano ime v PRODUCT",
+            "type": "switch",
+            "default": false,
+            "meaning": "hq:product_match",
+            "quality_extension": true,
+            "text": "Izklop izbere dosedanji vir za PRODUCT; vklop izbere optimizirani PRODUCTNAME kot vir. V obeh primerih sledi obvezno čiščenje samo polja PRODUCT, ki odstrani očitno okrasne elemente, HTML/entitete, odvečne presledke in krmilne znake XML. Čiščenje ne spreminja PRODUCTNAME ali shranjenih odobritev. Nejasni tehnični simboli ostanejo za pregled; preverite diagnostiko, kadar očiščeni PRODUCT ne vsebuje več natančnega PRODUCTNAME. PARAM združuje obstoječe značilnosti izdelka in atribute različice, pri čemer imajo ob sporu imen prednost vrednosti različice; pravila imen teh parametrov ne spreminjajo. Shranite in ponovno ustvarite.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "SK_CONTENT[fallback_brand]",
+            "label": "Heureka.sk — Znamka, kadar manjka v katalogu",
+            "type": "text",
+            "default": "OEM",
+            "meaning": "content:brand",
+            "content_extension": true,
+            "text": "Znamka se uporabi le, ko sta izvorni proizvajalec in vsaka preverjena zamenjava vira prazna. Privzeti OEM je nadomestna vrednost, ne preverjen proizvajalec. Za ohranitev manjkajočih znamk pustite prazno. Spremeni XML in predpono imena, nikoli znamk ali kategorij kataloga. Shranite in ponovno ustvarite.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "SK_CONTENT[include_without_ean]",
+            "label": "Heureka.sk — Izvažaj izdelke brez veljavnega EAN",
+            "type": "switch",
+            "default": true,
+            "meaning": "content:ean",
+            "content_extension": true,
+            "text": "Vklop izvozi ustrezne izdelke tudi z manjkajočim ali neveljavnim EAN in izpusti element EAN. Izklop takšne postavke izloči po preverjanju in preverjenih zamenjavah vira; CSV izločitev zabeleži razlog. Privzeto vklopljeno. Nikoli ne izmišljajte EAN ali ga kopirajte iz druge različice.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "SK_CONTENT[description_source]",
+            "label": "Heureka.sk — Vir opisa",
+            "type": "select",
+            "default": "smart",
+            "meaning": "content:description",
+            "content_extension": true,
+            "options": [
+              {
+                "value": "short",
+                "label": "Najprej kratki opis",
+                "meaning": "content:description",
+                "text": "Izberite prednost kratkega, polnega ali pametnega besedila. Kratki/polni način ob praznem uporabi drugi izvorni opis. Pametni uporabi polno besedilo, ko je kratko pod nastavljenim pragom ali enako imenu. Meje blokov HTML postanejo presledki; skripti, slogi in oznake se odstranijo. Če sta oba prazna, ime ostane nadomestilo in to se zabeleži.",
+                "text_language": "sl"
+              },
+              {
+                "value": "full",
+                "label": "Najprej polni opis",
+                "meaning": "content:description",
+                "text": "Izberite prednost kratkega, polnega ali pametnega besedila. Kratki/polni način ob praznem uporabi drugi izvorni opis. Pametni uporabi polno besedilo, ko je kratko pod nastavljenim pragom ali enako imenu. Meje blokov HTML postanejo presledki; skripti, slogi in oznake se odstranijo. Če sta oba prazna, ime ostane nadomestilo in to se zabeleži.",
+                "text_language": "sl"
+              },
+              {
+                "value": "smart",
+                "label": "Uporabi polni opis, če kratko besedilo ne zadostuje",
+                "meaning": "content:description",
+                "text": "Izberite prednost kratkega, polnega ali pametnega besedila. Kratki/polni način ob praznem uporabi drugi izvorni opis. Pametni uporabi polno besedilo, ko je kratko pod nastavljenim pragom ali enako imenu. Meje blokov HTML postanejo presledki; skripti, slogi in oznake se odstranijo. Če sta oba prazna, ime ostane nadomestilo in to se zabeleži.",
+                "text_language": "sl"
+              }
+            ],
+            "text": "Izberite prednost kratkega, polnega ali pametnega besedila. Kratki/polni način ob praznem uporabi drugi izvorni opis. Pametni uporabi polno besedilo, ko je kratko pod nastavljenim pragom ali enako imenu. Meje blokov HTML postanejo presledki; skripti, slogi in oznake se odstranijo. Če sta oba prazna, ime ostane nadomestilo in to se zabeleži.",
+            "text_language": "sl"
+          },
+          {
+            "name": "SK_CONTENT[description_min]",
+            "label": "Heureka.sk — Najmanjša dolžina opisa za diagnostiko",
+            "type": "number",
+            "default": 40,
+            "meaning": "content:minimum",
+            "content_extension": true,
+            "text": "Prag opozorila za opis: privzeto 40 znakov, dovoljeno 0–1000. Tudi prazen opis ali opis enak imenu je pomanjkljiv. To je nastavljiva hevristika kakovosti, ne univerzalno pravilo Heureke. Ločeno stikalo izločitve določa, ali se postavka izpusti.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "SK_CONTENT[category_mode]",
+            "label": "Heureka.sk — Vir kategorije",
+            "type": "select",
+            "default": "legacy",
+            "meaning": "content:category",
+            "content_extension": true,
+            "options": [
+              {
+                "value": "legacy",
+                "label": "Pot kategorije trgovine",
+                "meaning": "content:category",
+                "text": "Pot kategorije trgovine ohrani izvorno hierarhijo privzete kategorije. Preslikava uporabi preverjeno zamenjavo postavke, nato preslikano privzeto kategorijo, nato eno nedvoumno preslikano dodeljeno kategorijo. Dvoumne ali manjkajoče preslikave ohranijo izvorno pot in ustvarijo diagnostiko. Imena kategorij nikoli ne postanejo proizvajalci. Preslikave in jeziki SK/CZ so ločeni.",
+                "text_language": "sl"
+              },
+              {
+                "value": "mapped",
+                "label": "Preslikava kategorij Heureka",
+                "meaning": "content:category",
+                "text": "Pot kategorije trgovine ohrani izvorno hierarhijo privzete kategorije. Preslikava uporabi preverjeno zamenjavo postavke, nato preslikano privzeto kategorijo, nato eno nedvoumno preslikano dodeljeno kategorijo. Dvoumne ali manjkajoče preslikave ohranijo izvorno pot in ustvarijo diagnostiko. Imena kategorij nikoli ne postanejo proizvajalci. Preslikave in jeziki SK/CZ so ločeni.",
+                "text_language": "sl"
+              }
+            ],
+            "text": "Pot kategorije trgovine ohrani izvorno hierarhijo privzete kategorije. Preslikava uporabi preverjeno zamenjavo postavke, nato preslikano privzeto kategorijo, nato eno nedvoumno preslikano dodeljeno kategorijo. Dvoumne ali manjkajoče preslikave ohranijo izvorno pot in ustvarijo diagnostiko. Imena kategorij nikoli ne postanejo proizvajalci. Preslikave in jeziki SK/CZ so ločeni.",
+            "text_language": "sl"
+          },
+          {
+            "name": "SK_CONTENT[exclude_missing_category]",
+            "label": "Heureka.sk — Izloči izdelke brez kategorije",
+            "type": "switch",
+            "default": false,
+            "meaning": "content:exclusions",
+            "content_extension": true,
+            "text": "Vsa stikala izločitev so privzeto izklopljena. Stikalo manjkajoče kategorije izloči samo prazne poti, ne vsake nepreslikane ali enonivojske kategorije. Stikalo opisa sledi nastavljenemu diagnostičnemu pragu. Stikalo manjkajoče znamke velja po OEM/prilagojenem nadomestilu. Izločitve vplivajo le na ta vir, nikoli na aktivnost izdelkov trgovine. Shranite, ponovno ustvarite in prenesite CSV izločenih postavk.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "SK_CONTENT[exclude_bad_description]",
+            "label": "Heureka.sk — Izloči izdelke s pomanjkljivim opisom",
+            "type": "switch",
+            "default": false,
+            "meaning": "content:exclusions",
+            "content_extension": true,
+            "text": "Vsa stikala izločitev so privzeto izklopljena. Stikalo manjkajoče kategorije izloči samo prazne poti, ne vsake nepreslikane ali enonivojske kategorije. Stikalo opisa sledi nastavljenemu diagnostičnemu pragu. Stikalo manjkajoče znamke velja po OEM/prilagojenem nadomestilu. Izločitve vplivajo le na ta vir, nikoli na aktivnost izdelkov trgovine. Shranite, ponovno ustvarite in prenesite CSV izločenih postavk.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "SK_CONTENT[exclude_missing_brand]",
+            "label": "Heureka.sk — Izloči izdelke brez znamke",
+            "type": "switch",
+            "default": false,
+            "meaning": "content:exclusions",
+            "content_extension": true,
+            "text": "Vsa stikala izločitev so privzeto izklopljena. Stikalo manjkajoče kategorije izloči samo prazne poti, ne vsake nepreslikane ali enonivojske kategorije. Stikalo opisa sledi nastavljenemu diagnostičnemu pragu. Stikalo manjkajoče znamke velja po OEM/prilagojenem nadomestilu. Izločitve vplivajo le na ta vir, nikoli na aktivnost izdelkov trgovine. Shranite, ponovno ustvarite in prenesite CSV izločenih postavk.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "CZ_CONTENT[fallback_brand]",
+            "label": "Heureka.cz — Znamka, kadar manjka v katalogu",
+            "type": "text",
+            "default": "OEM",
+            "meaning": "content:brand",
+            "content_extension": true,
+            "text": "Znamka se uporabi le, ko sta izvorni proizvajalec in vsaka preverjena zamenjava vira prazna. Privzeti OEM je nadomestna vrednost, ne preverjen proizvajalec. Za ohranitev manjkajočih znamk pustite prazno. Spremeni XML in predpono imena, nikoli znamk ali kategorij kataloga. Shranite in ponovno ustvarite.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "CZ_CONTENT[include_without_ean]",
+            "label": "Heureka.cz — Izvažaj izdelke brez veljavnega EAN",
+            "type": "switch",
+            "default": true,
+            "meaning": "content:ean",
+            "content_extension": true,
+            "text": "Vklop izvozi ustrezne izdelke tudi z manjkajočim ali neveljavnim EAN in izpusti element EAN. Izklop takšne postavke izloči po preverjanju in preverjenih zamenjavah vira; CSV izločitev zabeleži razlog. Privzeto vklopljeno. Nikoli ne izmišljajte EAN ali ga kopirajte iz druge različice.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "CZ_CONTENT[description_source]",
+            "label": "Heureka.cz — Vir opisa",
+            "type": "select",
+            "default": "smart",
+            "meaning": "content:description",
+            "content_extension": true,
+            "options": [
+              {
+                "value": "short",
+                "label": "Najprej kratki opis",
+                "meaning": "content:description",
+                "text": "Izberite prednost kratkega, polnega ali pametnega besedila. Kratki/polni način ob praznem uporabi drugi izvorni opis. Pametni uporabi polno besedilo, ko je kratko pod nastavljenim pragom ali enako imenu. Meje blokov HTML postanejo presledki; skripti, slogi in oznake se odstranijo. Če sta oba prazna, ime ostane nadomestilo in to se zabeleži.",
+                "text_language": "sl"
+              },
+              {
+                "value": "full",
+                "label": "Najprej polni opis",
+                "meaning": "content:description",
+                "text": "Izberite prednost kratkega, polnega ali pametnega besedila. Kratki/polni način ob praznem uporabi drugi izvorni opis. Pametni uporabi polno besedilo, ko je kratko pod nastavljenim pragom ali enako imenu. Meje blokov HTML postanejo presledki; skripti, slogi in oznake se odstranijo. Če sta oba prazna, ime ostane nadomestilo in to se zabeleži.",
+                "text_language": "sl"
+              },
+              {
+                "value": "smart",
+                "label": "Uporabi polni opis, če kratko besedilo ne zadostuje",
+                "meaning": "content:description",
+                "text": "Izberite prednost kratkega, polnega ali pametnega besedila. Kratki/polni način ob praznem uporabi drugi izvorni opis. Pametni uporabi polno besedilo, ko je kratko pod nastavljenim pragom ali enako imenu. Meje blokov HTML postanejo presledki; skripti, slogi in oznake se odstranijo. Če sta oba prazna, ime ostane nadomestilo in to se zabeleži.",
+                "text_language": "sl"
+              }
+            ],
+            "text": "Izberite prednost kratkega, polnega ali pametnega besedila. Kratki/polni način ob praznem uporabi drugi izvorni opis. Pametni uporabi polno besedilo, ko je kratko pod nastavljenim pragom ali enako imenu. Meje blokov HTML postanejo presledki; skripti, slogi in oznake se odstranijo. Če sta oba prazna, ime ostane nadomestilo in to se zabeleži.",
+            "text_language": "sl"
+          },
+          {
+            "name": "CZ_CONTENT[description_min]",
+            "label": "Heureka.cz — Najmanjša dolžina opisa za diagnostiko",
+            "type": "number",
+            "default": 40,
+            "meaning": "content:minimum",
+            "content_extension": true,
+            "text": "Prag opozorila za opis: privzeto 40 znakov, dovoljeno 0–1000. Tudi prazen opis ali opis enak imenu je pomanjkljiv. To je nastavljiva hevristika kakovosti, ne univerzalno pravilo Heureke. Ločeno stikalo izločitve določa, ali se postavka izpusti.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "CZ_CONTENT[category_mode]",
+            "label": "Heureka.cz — Vir kategorije",
+            "type": "select",
+            "default": "legacy",
+            "meaning": "content:category",
+            "content_extension": true,
+            "options": [
+              {
+                "value": "legacy",
+                "label": "Pot kategorije trgovine",
+                "meaning": "content:category",
+                "text": "Pot kategorije trgovine ohrani izvorno hierarhijo privzete kategorije. Preslikava uporabi preverjeno zamenjavo postavke, nato preslikano privzeto kategorijo, nato eno nedvoumno preslikano dodeljeno kategorijo. Dvoumne ali manjkajoče preslikave ohranijo izvorno pot in ustvarijo diagnostiko. Imena kategorij nikoli ne postanejo proizvajalci. Preslikave in jeziki SK/CZ so ločeni.",
+                "text_language": "sl"
+              },
+              {
+                "value": "mapped",
+                "label": "Preslikava kategorij Heureka",
+                "meaning": "content:category",
+                "text": "Pot kategorije trgovine ohrani izvorno hierarhijo privzete kategorije. Preslikava uporabi preverjeno zamenjavo postavke, nato preslikano privzeto kategorijo, nato eno nedvoumno preslikano dodeljeno kategorijo. Dvoumne ali manjkajoče preslikave ohranijo izvorno pot in ustvarijo diagnostiko. Imena kategorij nikoli ne postanejo proizvajalci. Preslikave in jeziki SK/CZ so ločeni.",
+                "text_language": "sl"
+              }
+            ],
+            "text": "Pot kategorije trgovine ohrani izvorno hierarhijo privzete kategorije. Preslikava uporabi preverjeno zamenjavo postavke, nato preslikano privzeto kategorijo, nato eno nedvoumno preslikano dodeljeno kategorijo. Dvoumne ali manjkajoče preslikave ohranijo izvorno pot in ustvarijo diagnostiko. Imena kategorij nikoli ne postanejo proizvajalci. Preslikave in jeziki SK/CZ so ločeni.",
+            "text_language": "sl"
+          },
+          {
+            "name": "CZ_CONTENT[exclude_missing_category]",
+            "label": "Heureka.cz — Izloči izdelke brez kategorije",
+            "type": "switch",
+            "default": false,
+            "meaning": "content:exclusions",
+            "content_extension": true,
+            "text": "Vsa stikala izločitev so privzeto izklopljena. Stikalo manjkajoče kategorije izloči samo prazne poti, ne vsake nepreslikane ali enonivojske kategorije. Stikalo opisa sledi nastavljenemu diagnostičnemu pragu. Stikalo manjkajoče znamke velja po OEM/prilagojenem nadomestilu. Izločitve vplivajo le na ta vir, nikoli na aktivnost izdelkov trgovine. Shranite, ponovno ustvarite in prenesite CSV izločenih postavk.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "CZ_CONTENT[exclude_bad_description]",
+            "label": "Heureka.cz — Izloči izdelke s pomanjkljivim opisom",
+            "type": "switch",
+            "default": false,
+            "meaning": "content:exclusions",
+            "content_extension": true,
+            "text": "Vsa stikala izločitev so privzeto izklopljena. Stikalo manjkajoče kategorije izloči samo prazne poti, ne vsake nepreslikane ali enonivojske kategorije. Stikalo opisa sledi nastavljenemu diagnostičnemu pragu. Stikalo manjkajoče znamke velja po OEM/prilagojenem nadomestilu. Izločitve vplivajo le na ta vir, nikoli na aktivnost izdelkov trgovine. Shranite, ponovno ustvarite in prenesite CSV izločenih postavk.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "CZ_CONTENT[exclude_missing_brand]",
+            "label": "Heureka.cz — Izloči izdelke brez znamke",
+            "type": "switch",
+            "default": false,
+            "meaning": "content:exclusions",
+            "content_extension": true,
+            "text": "Vsa stikala izločitev so privzeto izklopljena. Stikalo manjkajoče kategorije izloči samo prazne poti, ne vsake nepreslikane ali enonivojske kategorije. Stikalo opisa sledi nastavljenemu diagnostičnemu pragu. Stikalo manjkajoče znamke velja po OEM/prilagojenem nadomestilu. Izločitve vplivajo le na ta vir, nikoli na aktivnost izdelkov trgovine. Shranite, ponovno ustvarite in prenesite CSV izločenih postavk.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "SK_SHIPPING[enabled]",
+            "label": "Heureka.sk — Izvažaj cene dostave",
+            "type": "switch",
+            "default": false,
+            "meaning": "shipping:enabled",
+            "shipping_extension": true,
+            "text": "Omogočite izvoz cen DELIVERY za ta trg, ko vsaj enega prevoznika trgovine preslikate na uradno kodo Heureka. Privzeto izklopljeno. Cene se izračunajo po izvornih pravilih dostave PrestaShop v EUR za SK ali CZK za CZ. Shranite in ponovno ustvarite; DELIVERY nadomesti cene dostave, nastavljene v administraciji Heureka.\n\nIzvorni izračuni uporabijo razpone teže/cene prevoznika, pragove brezplačne dostave, stroške obdelave, doplačila dostave izdelkov, pretvorbo valut in davčna pravila. Uporabi se začasna anonimna košarica brez shranjevanja košarice ali naročila; kuponi strank so izključeni. Cilj je država trga brez regije/poštne številke. Zunanji moduli prevoznikov se poizvedujejo prek izvornega API-ja za izračun; nedostopni/neveljavni izračuni se izpustijo in zabeležijo v zasebnem diagnostičnem CSV. Pred izvozom na blagajni preverite tarife, odvisne od poštne številke/regije, zunanje module, najmanjše količine, davke in brezplačno dostavo.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "SK_SHIPPING[carriers][reference][code]",
+            "label": "Heureka.sk — Koda prevoznika Heureka",
+            "type": "select",
+            "default": "",
+            "meaning": "shipping:mapping",
+            "shipping_extension": true,
+            "options": [
+              {
+                "value": "",
+                "label": "Ne izvažaj tega prevoznika",
+                "meaning": "shipping:mapping",
+                "text": "Za vsakega aktivnega prevoznika izberite pravilen uradni Heureka DELIVERY_ID; za izpustitev pustite nepreslikano. Reference ostanejo stalne, ko PrestaShop ustvari novo različico prevoznika. Upravičenost določajo izbrana država trga, skupina anonimnih strank, omejitve prevoznikov izdelka, mere, teža različice in najmanjša količina naročila. Če več storitev deli kodo, enkrat izvozite najnižji razpoložljivi skupni ceni za vnaprejšnje plačilo in povzetje. Preslikajte samo storitve, dejansko dostopne po vsej ciljni državi; preslikave se ne ugibajo.",
+                "text_language": "sl"
+              }
+            ],
+            "text": "Za vsakega aktivnega prevoznika izberite pravilen uradni Heureka DELIVERY_ID; za izpustitev pustite nepreslikano. Reference ostanejo stalne, ko PrestaShop ustvari novo različico prevoznika. Upravičenost določajo izbrana država trga, skupina anonimnih strank, omejitve prevoznikov izdelka, mere, teža različice in najmanjša količina naročila. Če več storitev deli kodo, enkrat izvozite najnižji razpoložljivi skupni ceni za vnaprejšnje plačilo in povzetje. Preslikajte samo storitve, dejansko dostopne po vsej ciljni državi; preslikave se ne ugibajo.",
+            "text_language": "sl"
+          },
+          {
+            "name": "SK_SHIPPING[carriers][reference][cod]",
+            "label": "Heureka.sk — Doplačilo za plačilo po povzetju z davkom",
+            "type": "text",
+            "default": "",
+            "meaning": "shipping:cod",
+            "shipping_extension": true,
+            "text": "Izbirno preverjeno doplačilo za plačilo po povzetju z veljavnim davkom v valuti trga. Prazno pomeni, da povzetje ni na voljo, in izpusti DELIVERY_PRICE_COD. Nič ponovi ceno vnaprej plačane dostave. Vnesite samo doplačilo, ne skupne cene; modul doda izvorni strošek dostave. Nenegativne vrednosti do 999999.99 z največ dvema decimalkama; vejica je sprejeta. Provizije plačilnih modulov nimajo univerzalnega API-ja PrestaShop, zato vrednost preverite na blagajni in jo posodobite ob spremembah pravil plačila.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "CZ_SHIPPING[enabled]",
+            "label": "Heureka.cz — Izvažaj cene dostave",
+            "type": "switch",
+            "default": false,
+            "meaning": "shipping:enabled",
+            "shipping_extension": true,
+            "text": "Omogočite izvoz cen DELIVERY za ta trg, ko vsaj enega prevoznika trgovine preslikate na uradno kodo Heureka. Privzeto izklopljeno. Cene se izračunajo po izvornih pravilih dostave PrestaShop v EUR za SK ali CZK za CZ. Shranite in ponovno ustvarite; DELIVERY nadomesti cene dostave, nastavljene v administraciji Heureka.\n\nIzvorni izračuni uporabijo razpone teže/cene prevoznika, pragove brezplačne dostave, stroške obdelave, doplačila dostave izdelkov, pretvorbo valut in davčna pravila. Uporabi se začasna anonimna košarica brez shranjevanja košarice ali naročila; kuponi strank so izključeni. Cilj je država trga brez regije/poštne številke. Zunanji moduli prevoznikov se poizvedujejo prek izvornega API-ja za izračun; nedostopni/neveljavni izračuni se izpustijo in zabeležijo v zasebnem diagnostičnem CSV. Pred izvozom na blagajni preverite tarife, odvisne od poštne številke/regije, zunanje module, najmanjše količine, davke in brezplačno dostavo.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "CZ_SHIPPING[carriers][reference][code]",
+            "label": "Heureka.cz — Koda prevoznika Heureka",
+            "type": "select",
+            "default": "",
+            "meaning": "shipping:mapping",
+            "shipping_extension": true,
+            "options": [
+              {
+                "value": "",
+                "label": "Ne izvažaj tega prevoznika",
+                "meaning": "shipping:mapping",
+                "text": "Za vsakega aktivnega prevoznika izberite pravilen uradni Heureka DELIVERY_ID; za izpustitev pustite nepreslikano. Reference ostanejo stalne, ko PrestaShop ustvari novo različico prevoznika. Upravičenost določajo izbrana država trga, skupina anonimnih strank, omejitve prevoznikov izdelka, mere, teža različice in najmanjša količina naročila. Če več storitev deli kodo, enkrat izvozite najnižji razpoložljivi skupni ceni za vnaprejšnje plačilo in povzetje. Preslikajte samo storitve, dejansko dostopne po vsej ciljni državi; preslikave se ne ugibajo.",
+                "text_language": "sl"
+              }
+            ],
+            "text": "Za vsakega aktivnega prevoznika izberite pravilen uradni Heureka DELIVERY_ID; za izpustitev pustite nepreslikano. Reference ostanejo stalne, ko PrestaShop ustvari novo različico prevoznika. Upravičenost določajo izbrana država trga, skupina anonimnih strank, omejitve prevoznikov izdelka, mere, teža različice in najmanjša količina naročila. Če več storitev deli kodo, enkrat izvozite najnižji razpoložljivi skupni ceni za vnaprejšnje plačilo in povzetje. Preslikajte samo storitve, dejansko dostopne po vsej ciljni državi; preslikave se ne ugibajo.",
+            "text_language": "sl"
+          },
+          {
+            "name": "CZ_SHIPPING[carriers][reference][cod]",
+            "label": "Heureka.cz — Doplačilo za plačilo po povzetju z davkom",
+            "type": "text",
+            "default": "",
+            "meaning": "shipping:cod",
+            "shipping_extension": true,
+            "text": "Izbirno preverjeno doplačilo za plačilo po povzetju z veljavnim davkom v valuti trga. Prazno pomeni, da povzetje ni na voljo, in izpusti DELIVERY_PRICE_COD. Nič ponovi ceno vnaprej plačane dostave. Vnesite samo doplačilo, ne skupne cene; modul doda izvorni strošek dostave. Nenegativne vrednosti do 999999.99 z največ dvema decimalkama; vejica je sprejeta. Provizije plačilnih modulov nimajo univerzalnega API-ja PrestaShop, zato vrednost preverite na blagajni in jo posodobite ob spremembah pravil plačila.",
+            "text_language": "sl",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "export",
+        "title": "Izvoz in shranjevanje",
+        "fields": [
+          {
+            "name": "EXPORT_DIR",
+            "label": "Mapa za izvoz XML",
+            "type": "text",
+            "default": "jooimxml/jooim_heureka_xmlfeed",
+            "meaning": "field:EXPORT_DIR",
+            "text": "Relativni izvozni imenik pod korenom trgovine brez podmape drugega modula. To je shramba, ne javni URL. Celotni javni SK/CZ URL kopirajte z njegovo ikono. Javni URL streže zadnji veljavni posnetek in nikoli ne sproži ustvarjanja.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "generateHeureka",
+            "label": "Ustvari vir",
+            "type": "action",
+            "default": null,
+            "meaning": "field:generateHeureka",
+            "text": "Izberite SK, CZ ali oba vključena trga. Ustvarite po shranjevanju nastavitev. Neuspeh ohrani zadnjo veljavno datoteko; pred oddajo URL-ja Heureki preverite stanje in čas ustvarjanja.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "quality_market",
+            "label": "Trg",
+            "type": "select",
+            "default": null,
+            "meaning": "hq:market",
+            "quality_extension": true,
+            "options": [
+              {
+                "value": "sk",
+                "label": "Heureka.sk",
+                "meaning": "hq:market",
+                "text": "Izberite omogočen trg. Jezik preslikave je shranjeni jezik trga; trgovina izhaja iz izbranega konteksta administracije. Pred predogledom, uvozom ali ustvarjanjem shranite nastavitve.",
+                "text_language": "sl"
+              },
+              {
+                "value": "cz",
+                "label": "Heureka.cz",
+                "meaning": "hq:market",
+                "text": "Izberite omogočen trg. Jezik preslikave je shranjeni jezik trga; trgovina izhaja iz izbranega konteksta administracije. Pred predogledom, uvozom ali ustvarjanjem shranite nastavitve.",
+                "text_language": "sl"
+              }
+            ],
+            "text": "Izberite omogočen trg. Jezik preslikave je shranjeni jezik trga; trgovina izhaja iz izbranega konteksta administracije. Pred predogledom, uvozom ali ustvarjanjem shranite nastavitve.",
+            "text_language": "sl"
+          },
+          {
+            "name": "quality_product",
+            "label": "ID izdelka",
+            "type": "text",
+            "default": "",
+            "meaning": "hq:identity",
+            "quality_extension": true,
+            "text": "Vnesite izvorne ID-je izdelka in kombinacije v PrestaShop. ID kombinacije nič uporabite samo za preprost izdelek. Izdelek in kombinacija morata pripadati izbrani trgovini. Zapisi kataloga se ne spreminjajo.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "quality_attribute",
+            "label": "ID kombinacije (nič za preprost izdelek)",
+            "type": "text",
+            "default": "0",
+            "meaning": "hq:identity",
+            "quality_extension": true,
+            "text": "Vnesite izvorne ID-je izdelka in kombinacije v PrestaShop. ID kombinacije nič uporabite samo za preprost izdelek. Izdelek in kombinacija morata pripadati izbrani trgovini. Zapisi kataloga se ne spreminjajo.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "quality_name",
+            "label": "Ime samo za vir",
+            "type": "text",
+            "default": "",
+            "meaning": "content:names",
+            "quality_extension": true,
+            "text": "Izbirna prilagojena imena veljajo samo za XML, nikoli za ime izdelka v trgovini. Shranite osnutek, ga predoglejte, odobrite in za trg izberite uporabo svojih odobrenih imen vira; neodobrena ali zastarela imena uporabijo nastavljeno nadomestilo. Če običajna imena kataloga zadostujejo, preskočite ta strnjeni razdelek. Za posodobitev obeh polj imen XML uporabite obstoječe stikalo sinhronizacije PRODUCT.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "qualityAction:preview",
+            "label": "Predogled imen izdelkov",
+            "type": "action",
+            "default": null,
+            "meaning": "hq:preview",
+            "quality_extension": true,
+            "text": "Predoglejte shranjeno pravilo imen za ustrezen izdelek/kombinacijo brez objave XML. Vneseno predlagano ime je prikazano posebej. Najprej shranite nastavitve. Izdelki, izločeni s trenutnimi pravili zaloge/cene/slike, se v predogledu ne prikažejo.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "qualityAction:save",
+            "label": "Shrani osnutek imena",
+            "type": "action",
+            "default": null,
+            "meaning": "hq:save",
+            "quality_extension": true,
+            "text": "Shranite ali zamenjajte predlagano ime za vnesene identifikatorje. Obstoječa odobritev se odstrani. Po pregledu preslikavo izrecno odobrite in ponovno ustvarite vir. Imena izdelkov v PrestaShop se ne prepišejo.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "qualityAction:list",
+            "label": "Prikaži shranjena imena vira",
+            "type": "action",
+            "default": null,
+            "meaning": "hq:list",
+            "quality_extension": true,
+            "text": "Prikaže do 100 preslikav izbranega trga in jezika. Za varnostno kopijo uporabite celoten izvoz CSV. Za urejanje vnesite ID-je izdelka/kombinacije in novo besedilo ter shranite predlog.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "qualityAction:approve",
+            "label": "Odobri",
+            "type": "action",
+            "default": null,
+            "meaning": "hq:approve",
+            "quality_extension": true,
+            "text": "Shranjeni predlog odobrite šele po preverjanju imena glede na dejanski izdelek. Identifikatorji kataloga se ponovno preverijo; zastarele preslikave je treba znova shraniti kot predloge. Odobritev spremeni kontrolni odtis vira in zahteva ponovno ustvarjanje.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "qualityAction:disable",
+            "label": "Onemogoči",
+            "type": "action",
+            "default": null,
+            "meaning": "hq:disable",
+            "quality_extension": true,
+            "text": "Onemogočite shranjeno zamenjavo ali odstranite njeno preslikavo, da se po ponovnem ustvarjanju obnovi nastavljeno nadomestno pravilo. Odstranijo se le podatki preslikave modula; izdelek in prejšnji zasebni posnetki ostanejo.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "qualityAction:delete",
+            "label": "Odstrani preslikavo",
+            "type": "action",
+            "default": null,
+            "meaning": "hq:disable",
+            "quality_extension": true,
+            "text": "Onemogočite shranjeno zamenjavo ali odstranite njeno preslikavo, da se po ponovnem ustvarjanju obnovi nastavljeno nadomestno pravilo. Odstranijo se le podatki preslikave modula; izdelek in prejšnji zasebni posnetki ostanejo.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "qualityAction:export",
+            "label": "Izvozi preslikave CSV",
+            "type": "action",
+            "default": null,
+            "meaning": "hq:export",
+            "quality_extension": true,
+            "text": "Prenesite preslikave izbrane trgovine, trga in jezika kot UTF-8 CSV. Predpone formul preglednic se nevtralizirajo; stolpec name_encoding natančno ohrani imena pri ponovnem uvozu te varnostne kopije. Uvoz obnovi predloge, nikoli odobritev. Pri obnovi varnostne kopije stolpca name_encoding ne odstranite ali spreminjajte.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "qualityAction:report",
+            "label": "Izvozi diagnostični CSV",
+            "type": "action",
+            "default": null,
+            "meaning": "hq:report",
+            "quality_extension": true,
+            "text": "Prenesite zasebni diagnostični CSV zadnjega uspešno objavljenega posnetka, ne nedokončanega poskusa. Vsebuje identifikatorje kataloga, končna imena in tehnične kode razlogov. Poročila so na voljo samo pooblaščenim urednikom modula; stare datoteke se ob uspešnem ustvarjanju odstranijo po enodnevnem prehodnem obdobju.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "quality_delimiter",
+            "label": "Ločilo CSV",
+            "type": "select",
+            "default": ",",
+            "meaning": "hq:delimiter",
+            "quality_extension": true,
+            "options": [
+              {
+                "value": ",",
+                "label": ",",
+                "meaning": "hq:delimiter",
+                "text": "Izrecno izberite vejico, podpičje ali tabulator glede na naloženi UTF-8 CSV. UTF-8 BOM je dovoljen. Obvezni stolpci: id_product,id_product_attribute,id_shop,id_lang,market,override_name. Izbirni stolpci vključujejo reference, combination_reference, ean, approval_status in name_encoding. Imena se vedno uvozijo kot neodobreni predlogi.",
+                "text_language": "sl"
+              },
+              {
+                "value": ";",
+                "label": ";",
+                "meaning": "hq:delimiter",
+                "text": "Izrecno izberite vejico, podpičje ali tabulator glede na naloženi UTF-8 CSV. UTF-8 BOM je dovoljen. Obvezni stolpci: id_product,id_product_attribute,id_shop,id_lang,market,override_name. Izbirni stolpci vključujejo reference, combination_reference, ean, approval_status in name_encoding. Imena se vedno uvozijo kot neodobreni predlogi.",
+                "text_language": "sl"
+              },
+              {
+                "value": "tab",
+                "label": "TAB",
+                "meaning": "hq:delimiter",
+                "text": "Izrecno izberite vejico, podpičje ali tabulator glede na naloženi UTF-8 CSV. UTF-8 BOM je dovoljen. Obvezni stolpci: id_product,id_product_attribute,id_shop,id_lang,market,override_name. Izbirni stolpci vključujejo reference, combination_reference, ean, approval_status in name_encoding. Imena se vedno uvozijo kot neodobreni predlogi.",
+                "text_language": "sl"
+              }
+            ],
+            "text": "Izrecno izberite vejico, podpičje ali tabulator glede na naloženi UTF-8 CSV. UTF-8 BOM je dovoljen. Obvezni stolpci: id_product,id_product_attribute,id_shop,id_lang,market,override_name. Izbirni stolpci vključujejo reference, combination_reference, ean, approval_status in name_encoding. Imena se vedno uvozijo kot neodobreni predlogi.",
+            "text_language": "sl"
+          },
+          {
+            "name": "quality_csv",
+            "label": "Uvozi preslikave s predogledom",
+            "type": "file",
+            "default": "",
+            "meaning": "hq:import_preview",
+            "quality_extension": true,
+            "text": "Naložite univerzalni CSV preslikav. Predogled poroča o vsaki vrstici, manjkajočih identifikatorjih, dvojnikih, neveljavnih imenih in neujemanjih trgovine/jezika. Preslikave se še ne spremenijo. Pred prikazom gumba za potrditev uvoza morajo biti vse vrstice veljavne.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "qualityAction:import_preview",
+            "label": "Predogled uvoza CSV",
+            "type": "action",
+            "default": null,
+            "meaning": "hq:import_preview",
+            "quality_extension": true,
+            "text": "Naložite univerzalni CSV preslikav. Predogled poroča o vsaki vrstici, manjkajočih identifikatorjih, dvojnikih, neveljavnih imenih in neujemanjih trgovine/jezika. Preslikave se še ne spremenijo. Pred prikazom gumba za potrditev uvoza morajo biti vse vrstice veljavne.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "qualityAction:import_commit",
+            "label": "Uvozi predloge",
+            "type": "action",
+            "default": null,
+            "meaning": "hq:import_commit",
+            "quality_extension": true,
+            "text": "Predogledane vrstice uvozite samo kot predloge. Podpisani predogled poteče po 15 minutah in se zavrne po spremembah revizij preslikav ali identifikatorjev kataloga. Celoten paket je transakcijski; po napaki ponovite predogled.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "QUALITY_CSV_MAX_ROWS",
+            "label": "Največje število vrstic CSV",
+            "type": "number",
+            "default": 500,
+            "meaning": "hq:rows",
+            "quality_extension": true,
+            "text": "Največ vrstic uvoza CSV: privzeto 500; dovoljeno 1–5000. Glava se ne šteje. Večje datoteke se zavrnejo, ne uvozijo delno. Omejitev shranite pred nalaganjem.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "QUALITY_CSV_MAX_BYTES",
+            "label": "Največja velikost CSV v bajtih",
+            "type": "number",
+            "default": 2097152,
+            "meaning": "hq:bytes",
+            "quality_extension": true,
+            "text": "Največ bajtov nalaganja CSV: privzeto 2097152 (2 MiB); dovoljeno 1024–10485760. Veljajo tudi strežniške omejitve nalaganja in POST. Omejitev shranite pred nalaganjem.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "content_category_sk",
+            "label": "Kategorija trgovine",
+            "type": "text",
+            "default": "",
+            "meaning": "content:mapping",
+            "content_extension": true,
+            "text": "Izberite izvorno kategorijo trgovine, vnesite/poiščite uradno pot Heureka in izrecno shranite ali odstranite preslikavo za izbrani trg. Priloženo uradno drevo SK/CZ je z dne 2026-11-11. Med izvajanjem se poljubni URL-ji ne pridobivajo. Omogočanje preslikave v Izdelkih je ločeno od shranjevanja preslikave. Po spremembi jezika trga ponovno shranite preslikave v tem jeziku.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "content_path_sk",
+            "label": "Pot kategorije Heureka",
+            "type": "text",
+            "default": "",
+            "meaning": "content:mapping",
+            "content_extension": true,
+            "text": "Izberite izvorno kategorijo trgovine, vnesite/poiščite uradno pot Heureka in izrecno shranite ali odstranite preslikavo za izbrani trg. Priloženo uradno drevo SK/CZ je z dne 2026-11-11. Med izvajanjem se poljubni URL-ji ne pridobivajo. Omogočanje preslikave v Izdelkih je ločeno od shranjevanja preslikave. Po spremembi jezika trga ponovno shranite preslikave v tem jeziku.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "qualityAction:content:sk:category_save",
+            "label": "Shrani preslikavo kategorije",
+            "type": "action",
+            "default": null,
+            "meaning": "content:mapping",
+            "content_extension": true,
+            "text": "Izberite izvorno kategorijo trgovine, vnesite/poiščite uradno pot Heureka in izrecno shranite ali odstranite preslikavo za izbrani trg. Priloženo uradno drevo SK/CZ je z dne 2026-11-11. Med izvajanjem se poljubni URL-ji ne pridobivajo. Omogočanje preslikave v Izdelkih je ločeno od shranjevanja preslikave. Po spremembi jezika trga ponovno shranite preslikave v tem jeziku.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "qualityAction:content:sk:category_remove",
+            "label": "Odstrani preslikavo kategorije",
+            "type": "action",
+            "default": null,
+            "meaning": "content:mapping",
+            "content_extension": true,
+            "text": "Izberite izvorno kategorijo trgovine, vnesite/poiščite uradno pot Heureka in izrecno shranite ali odstranite preslikavo za izbrani trg. Priloženo uradno drevo SK/CZ je z dne 2026-11-11. Med izvajanjem se poljubni URL-ji ne pridobivajo. Omogočanje preslikave v Izdelkih je ločeno od shranjevanja preslikave. Po spremembi jezika trga ponovno shranite preslikave v tem jeziku.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "qualityAction:excluded:sk",
+            "label": "Prenesi CSV izločenih izdelkov",
+            "type": "action",
+            "default": null,
+            "meaning": "content:download",
+            "content_extension": true,
+            "text": "Po uspešnem ustvarjanju prenesite izločene postavke izbranega trga iz Izvoza in shrambe. Vrstice določajo izvorni izdelek/kombinacijo in en razlog izločitve: neaktiven/ni mogoče naročiti, vidnost, zaloga/pravilo naročanja brez zaloge, cena/slika, manjkajoč veljaven EAN ali omogočene izločitve vsebine. Vrstica izdelka s kombinacijo 0 lahko predstavlja vse različice zavrnjenega izdelka. Poročilo je zasebno in pripada točno temu posnetku XML; starejša se odstranijo po obstoječem enodnevnem prehodnem obdobju. Neuspešno ustvarjanje ohrani prejšnji par XML/poročilo.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "content_category_cz",
+            "label": "Kategorija trgovine",
+            "type": "text",
+            "default": "",
+            "meaning": "content:mapping",
+            "content_extension": true,
+            "text": "Izberite izvorno kategorijo trgovine, vnesite/poiščite uradno pot Heureka in izrecno shranite ali odstranite preslikavo za izbrani trg. Priloženo uradno drevo SK/CZ je z dne 2026-11-11. Med izvajanjem se poljubni URL-ji ne pridobivajo. Omogočanje preslikave v Izdelkih je ločeno od shranjevanja preslikave. Po spremembi jezika trga ponovno shranite preslikave v tem jeziku.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "content_path_cz",
+            "label": "Pot kategorije Heureka",
+            "type": "text",
+            "default": "",
+            "meaning": "content:mapping",
+            "content_extension": true,
+            "text": "Izberite izvorno kategorijo trgovine, vnesite/poiščite uradno pot Heureka in izrecno shranite ali odstranite preslikavo za izbrani trg. Priloženo uradno drevo SK/CZ je z dne 2026-11-11. Med izvajanjem se poljubni URL-ji ne pridobivajo. Omogočanje preslikave v Izdelkih je ločeno od shranjevanja preslikave. Po spremembi jezika trga ponovno shranite preslikave v tem jeziku.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "qualityAction:content:cz:category_save",
+            "label": "Shrani preslikavo kategorije",
+            "type": "action",
+            "default": null,
+            "meaning": "content:mapping",
+            "content_extension": true,
+            "text": "Izberite izvorno kategorijo trgovine, vnesite/poiščite uradno pot Heureka in izrecno shranite ali odstranite preslikavo za izbrani trg. Priloženo uradno drevo SK/CZ je z dne 2026-11-11. Med izvajanjem se poljubni URL-ji ne pridobivajo. Omogočanje preslikave v Izdelkih je ločeno od shranjevanja preslikave. Po spremembi jezika trga ponovno shranite preslikave v tem jeziku.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "qualityAction:content:cz:category_remove",
+            "label": "Odstrani preslikavo kategorije",
+            "type": "action",
+            "default": null,
+            "meaning": "content:mapping",
+            "content_extension": true,
+            "text": "Izberite izvorno kategorijo trgovine, vnesite/poiščite uradno pot Heureka in izrecno shranite ali odstranite preslikavo za izbrani trg. Priloženo uradno drevo SK/CZ je z dne 2026-11-11. Med izvajanjem se poljubni URL-ji ne pridobivajo. Omogočanje preslikave v Izdelkih je ločeno od shranjevanja preslikave. Po spremembi jezika trga ponovno shranite preslikave v tem jeziku.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "qualityAction:excluded:cz",
+            "label": "Prenesi CSV izločenih izdelkov",
+            "type": "action",
+            "default": null,
+            "meaning": "content:download",
+            "content_extension": true,
+            "text": "Po uspešnem ustvarjanju prenesite izločene postavke izbranega trga iz Izvoza in shrambe. Vrstice določajo izvorni izdelek/kombinacijo in en razlog izločitve: neaktiven/ni mogoče naročiti, vidnost, zaloga/pravilo naročanja brez zaloge, cena/slika, manjkajoč veljaven EAN ali omogočene izločitve vsebine. Vrstica izdelka s kombinacijo 0 lahko predstavlja vse različice zavrnjenega izdelka. Poročilo je zasebno in pripada točno temu posnetku XML; starejša se odstranijo po obstoječem enodnevnem prehodnem obdobju. Neuspešno ustvarjanje ohrani prejšnji par XML/poročilo.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "content_market",
+            "label": "Trg",
+            "type": "select",
+            "default": "sk",
+            "meaning": "content:value",
+            "content_extension": true,
+            "options": [
+              {
+                "value": "sk",
+                "label": "Heureka.sk",
+                "meaning": "content:value",
+                "text": "Izberite trg, izvorne ID-je izdelka/kombinacije, polje in preverjeno vrednost. Kombinacija 0 je za preproste izdelke. Kategorija mora ustrezati izbranemu uradnemu drevesu; EAN mora prestati preverjanje kontrolne vsote EAN-13; znamka ima največ 100 znakov, opis največ 8000. Preveri se izvorna pripadnost; spremembe izvorne identitete razveljavijo shranjeno zamenjavo. Shranjevanje/odstranjevanje vpliva le na XML; katalog se ne ureja.",
+                "text_language": "sl"
+              },
+              {
+                "value": "cz",
+                "label": "Heureka.cz",
+                "meaning": "content:value",
+                "text": "Izberite trg, izvorne ID-je izdelka/kombinacije, polje in preverjeno vrednost. Kombinacija 0 je za preproste izdelke. Kategorija mora ustrezati izbranemu uradnemu drevesu; EAN mora prestati preverjanje kontrolne vsote EAN-13; znamka ima največ 100 znakov, opis največ 8000. Preveri se izvorna pripadnost; spremembe izvorne identitete razveljavijo shranjeno zamenjavo. Shranjevanje/odstranjevanje vpliva le na XML; katalog se ne ureja.",
+                "text_language": "sl"
+              }
+            ],
+            "text": "Izberite trg, izvorne ID-je izdelka/kombinacije, polje in preverjeno vrednost. Kombinacija 0 je za preproste izdelke. Kategorija mora ustrezati izbranemu uradnemu drevesu; EAN mora prestati preverjanje kontrolne vsote EAN-13; znamka ima največ 100 znakov, opis največ 8000. Preveri se izvorna pripadnost; spremembe izvorne identitete razveljavijo shranjeno zamenjavo. Shranjevanje/odstranjevanje vpliva le na XML; katalog se ne ureja.",
+            "text_language": "sl"
+          },
+          {
+            "name": "content_product",
+            "label": "ID izdelka",
+            "type": "text",
+            "default": "",
+            "meaning": "content:value",
+            "content_extension": true,
+            "text": "Izberite trg, izvorne ID-je izdelka/kombinacije, polje in preverjeno vrednost. Kombinacija 0 je za preproste izdelke. Kategorija mora ustrezati izbranemu uradnemu drevesu; EAN mora prestati preverjanje kontrolne vsote EAN-13; znamka ima največ 100 znakov, opis največ 8000. Preveri se izvorna pripadnost; spremembe izvorne identitete razveljavijo shranjeno zamenjavo. Shranjevanje/odstranjevanje vpliva le na XML; katalog se ne ureja.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "content_attribute",
+            "label": "ID kombinacije (nič za preprost izdelek)",
+            "type": "text",
+            "default": "0",
+            "meaning": "content:value",
+            "content_extension": true,
+            "text": "Izberite trg, izvorne ID-je izdelka/kombinacije, polje in preverjeno vrednost. Kombinacija 0 je za preproste izdelke. Kategorija mora ustrezati izbranemu uradnemu drevesu; EAN mora prestati preverjanje kontrolne vsote EAN-13; znamka ima največ 100 znakov, opis največ 8000. Preveri se izvorna pripadnost; spremembe izvorne identitete razveljavijo shranjeno zamenjavo. Shranjevanje/odstranjevanje vpliva le na XML; katalog se ne ureja.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "content_field",
+            "label": "Polje vira",
+            "type": "select",
+            "default": "category",
+            "meaning": "content:value",
+            "content_extension": true,
+            "options": [
+              {
+                "value": "category",
+                "label": "CATEGORYTEXT",
+                "meaning": "content:value",
+                "text": "Izberite trg, izvorne ID-je izdelka/kombinacije, polje in preverjeno vrednost. Kombinacija 0 je za preproste izdelke. Kategorija mora ustrezati izbranemu uradnemu drevesu; EAN mora prestati preverjanje kontrolne vsote EAN-13; znamka ima največ 100 znakov, opis največ 8000. Preveri se izvorna pripadnost; spremembe izvorne identitete razveljavijo shranjeno zamenjavo. Shranjevanje/odstranjevanje vpliva le na XML; katalog se ne ureja.",
+                "text_language": "sl"
+              },
+              {
+                "value": "description",
+                "label": "DESCRIPTION",
+                "meaning": "content:value",
+                "text": "Izberite trg, izvorne ID-je izdelka/kombinacije, polje in preverjeno vrednost. Kombinacija 0 je za preproste izdelke. Kategorija mora ustrezati izbranemu uradnemu drevesu; EAN mora prestati preverjanje kontrolne vsote EAN-13; znamka ima največ 100 znakov, opis največ 8000. Preveri se izvorna pripadnost; spremembe izvorne identitete razveljavijo shranjeno zamenjavo. Shranjevanje/odstranjevanje vpliva le na XML; katalog se ne ureja.",
+                "text_language": "sl"
+              },
+              {
+                "value": "ean",
+                "label": "EAN",
+                "meaning": "content:value",
+                "text": "Izberite trg, izvorne ID-je izdelka/kombinacije, polje in preverjeno vrednost. Kombinacija 0 je za preproste izdelke. Kategorija mora ustrezati izbranemu uradnemu drevesu; EAN mora prestati preverjanje kontrolne vsote EAN-13; znamka ima največ 100 znakov, opis največ 8000. Preveri se izvorna pripadnost; spremembe izvorne identitete razveljavijo shranjeno zamenjavo. Shranjevanje/odstranjevanje vpliva le na XML; katalog se ne ureja.",
+                "text_language": "sl"
+              },
+              {
+                "value": "brand",
+                "label": "MANUFACTURER",
+                "meaning": "content:value",
+                "text": "Izberite trg, izvorne ID-je izdelka/kombinacije, polje in preverjeno vrednost. Kombinacija 0 je za preproste izdelke. Kategorija mora ustrezati izbranemu uradnemu drevesu; EAN mora prestati preverjanje kontrolne vsote EAN-13; znamka ima največ 100 znakov, opis največ 8000. Preveri se izvorna pripadnost; spremembe izvorne identitete razveljavijo shranjeno zamenjavo. Shranjevanje/odstranjevanje vpliva le na XML; katalog se ne ureja.",
+                "text_language": "sl"
+              }
+            ],
+            "text": "Izberite trg, izvorne ID-je izdelka/kombinacije, polje in preverjeno vrednost. Kombinacija 0 je za preproste izdelke. Kategorija mora ustrezati izbranemu uradnemu drevesu; EAN mora prestati preverjanje kontrolne vsote EAN-13; znamka ima največ 100 znakov, opis največ 8000. Preveri se izvorna pripadnost; spremembe izvorne identitete razveljavijo shranjeno zamenjavo. Shranjevanje/odstranjevanje vpliva le na XML; katalog se ne ureja.",
+            "text_language": "sl"
+          },
+          {
+            "name": "content_value",
+            "label": "Preverjena vrednost",
+            "type": "textarea",
+            "default": "",
+            "meaning": "content:value",
+            "content_extension": true,
+            "text": "Izberite trg, izvorne ID-je izdelka/kombinacije, polje in preverjeno vrednost. Kombinacija 0 je za preproste izdelke. Kategorija mora ustrezati izbranemu uradnemu drevesu; EAN mora prestati preverjanje kontrolne vsote EAN-13; znamka ima največ 100 znakov, opis največ 8000. Preveri se izvorna pripadnost; spremembe izvorne identitete razveljavijo shranjeno zamenjavo. Shranjevanje/odstranjevanje vpliva le na XML; katalog se ne ureja.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "content_csv",
+            "label": "Predogled uvoza CSV vsebine",
+            "type": "file",
+            "default": "",
+            "meaning": "content:csv",
+            "content_extension": true,
+            "text": "CSV vsebine uporablja scope,id,id_product_attribute,field,value,id_lang, z izbirnim value_encoding iz izvozov modula. Scope je category ali product; field je category, description, ean ali brand. UTF-8/BOM in ločilo vejica. Predogled preveri vsako vrstico in podvojeni ključ pred izrecnim uvozom. Podpisani predogled poteče v 15 minutah in zavrne spremenjene nastavitve ali identitete izdelkov. Delno shranjevanje paketa ni mogoče.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "qualityAction:content:chosen:product_save",
+            "label": "Shrani preverjeno vrednost",
+            "type": "action",
+            "default": null,
+            "meaning": "content:value",
+            "content_extension": true,
+            "text": "Izberite trg, izvorne ID-je izdelka/kombinacije, polje in preverjeno vrednost. Kombinacija 0 je za preproste izdelke. Kategorija mora ustrezati izbranemu uradnemu drevesu; EAN mora prestati preverjanje kontrolne vsote EAN-13; znamka ima največ 100 znakov, opis največ 8000. Preveri se izvorna pripadnost; spremembe izvorne identitete razveljavijo shranjeno zamenjavo. Shranjevanje/odstranjevanje vpliva le na XML; katalog se ne ureja.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "qualityAction:content:chosen:product_remove",
+            "label": "Odstrani preverjeno vrednost",
+            "type": "action",
+            "default": null,
+            "meaning": "content:value",
+            "content_extension": true,
+            "text": "Izberite trg, izvorne ID-je izdelka/kombinacije, polje in preverjeno vrednost. Kombinacija 0 je za preproste izdelke. Kategorija mora ustrezati izbranemu uradnemu drevesu; EAN mora prestati preverjanje kontrolne vsote EAN-13; znamka ima največ 100 znakov, opis največ 8000. Preveri se izvorna pripadnost; spremembe izvorne identitete razveljavijo shranjeno zamenjavo. Shranjevanje/odstranjevanje vpliva le na XML; katalog se ne ureja.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "qualityAction:content:chosen:list",
+            "label": "Prikaži preverjene vrednosti",
+            "type": "action",
+            "default": null,
+            "meaning": "content:value",
+            "content_extension": true,
+            "text": "Izberite trg, izvorne ID-je izdelka/kombinacije, polje in preverjeno vrednost. Kombinacija 0 je za preproste izdelke. Kategorija mora ustrezati izbranemu uradnemu drevesu; EAN mora prestati preverjanje kontrolne vsote EAN-13; znamka ima največ 100 znakov, opis največ 8000. Preveri se izvorna pripadnost; spremembe izvorne identitete razveljavijo shranjeno zamenjavo. Shranjevanje/odstranjevanje vpliva le na XML; katalog se ne ureja.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "qualityAction:content:chosen:export",
+            "label": "Izvozi CSV preslikav vsebine",
+            "type": "action",
+            "default": null,
+            "meaning": "content:limits",
+            "content_extension": true,
+            "text": "Preslikave vsebine so omejene na 1000 izvornih kategorij in 1000 izdelkov/kombinacij na trg s skupno omejitvijo konfiguracije 1 MiB na trg. Omejitve uvoznih datotek/vrstic so skupne s preslikavami imen. Izvoz podpira value_encoding brez izgub in varno za preglednice. Prevelike spremembe/uvozi se zavrnejo pred zapisom nastavitev.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "qualityAction:content:chosen:import_preview",
+            "label": "Predogled uvoza CSV vsebine",
+            "type": "action",
+            "default": null,
+            "meaning": "content:csv",
+            "content_extension": true,
+            "text": "CSV vsebine uporablja scope,id,id_product_attribute,field,value,id_lang, z izbirnim value_encoding iz izvozov modula. Scope je category ali product; field je category, description, ean ali brand. UTF-8/BOM in ločilo vejica. Predogled preveri vsako vrstico in podvojeni ključ pred izrecnim uvozom. Podpisani predogled poteče v 15 minutah in zavrne spremenjene nastavitve ali identitete izdelkov. Delno shranjevanje paketa ni mogoče.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "qualityAction:content:chosen:import_commit",
+            "label": "Uvozi preverjene vrednosti",
+            "type": "action",
+            "default": null,
+            "meaning": "content:csv",
+            "content_extension": true,
+            "text": "CSV vsebine uporablja scope,id,id_product_attribute,field,value,id_lang, z izbirnim value_encoding iz izvozov modula. Scope je category ali product; field je category, description, ean ali brand. UTF-8/BOM in ločilo vejica. Predogled preveri vsako vrstico in podvojeni ključ pred izrecnim uvozom. Podpisani predogled poteče v 15 minutah in zavrne spremenjene nastavitve ali identitete izdelkov. Delno shranjevanje paketa ni mogoče.",
+            "text_language": "sl",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "cron",
+        "title": "Cron in varnost",
+        "fields": [
+          {
+            "name": "CRON_ENABLED",
+            "label": "Omogoči načrtovano ustvarjanje",
+            "type": "switch",
+            "default": false,
+            "meaning": "field:CRON_ENABLED",
+            "text": "Vključeno dovoli ustvarjanje prek zasebnega cron URL-ja; še vedno morate nastaviti razporejevalnik gostovanja. Izključeno izključi načrtovano ustvarjanje, ne ročnega ustvarjanja ali streženja obstoječega veljavnega vira.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "rotateHeureka",
+            "label": "Obnovi žeton cron",
+            "type": "action",
+            "default": null,
+            "meaning": "field:rotateHeureka",
+            "text": "Razveljavite stari zasebni cron URL in novega kopirajte v razporejevalnik gostovanja. Javni URL-ji SK/CZ so ločeni; zasebnega cron URL-ja ne pošiljajte Heureki.",
+            "text_language": "sl",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "operations",
+        "title": "Operacije",
+        "fields": [
+          {
+            "name": "@save",
+            "label": "Shrani",
+            "type": "action",
+            "default": null,
+            "meaning": "save",
+            "text": "Shrani uveljavi trenutni obrazec za izbrano trgovino; sama sprememba stikala ali izbire ne shrani. V GA4 shranjevanje skupaj zajema Merjenje, Naročila in Napredno; ločeni obrazci pasice se shranjujejo neodvisno.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "@updates",
+            "label": "Preverjanje posodobitev",
+            "type": "action",
+            "default": null,
+            "meaning": "update",
+            "text": "Preverite metapodatke zadnje stabilne izdaje na GitHubu. Kode ne prenese ali namesti. Nameščena različica, zadnja različica in čas preverjanja UTC so različne vrednosti; nedostopno ne pomeni posodobljeno. Namestite samo namestitveni ZIP izdaje z njegovim SHA256.",
+            "text_language": "sl",
+            "options": []
+          }
+        ]
+      }
+    ],
+    "captions": {
+      "intro": "Poiščite isti zavihek in ime nastavitve kot v konfiguracijskem obrazcu. Vsak vnos razloži učinek, kaj vnesti in razpoložljive možnosti. Spremenite nastavitve ene trgovine, nato uporabite gumb Shrani v ustreznem razdelku.",
+      "default": "Privzeta vrednost",
+      "expected": "Kaj vnesti / izbrati",
+      "choices": "Razpoložljive možnosti",
+      "on": "Vklopljeno",
+      "off": "Izklopljeno",
+      "empty": "Prazno",
+      "action": "Dejanje; brez shranjene vrednosti",
+      "dynamic": "Odvisno od trgovine / izbranega jezika"
+    },
+    "missing_translations": [],
+    "source_language": "en"
+  }
+}

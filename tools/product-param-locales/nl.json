@@ -1,0 +1,5 @@
+{
+  "messages": {
+    "hq:product_match": "Uit kiest de bestaande bron voor PRODUCT; aan kiest het geoptimaliseerde PRODUCTNAME als bron. In beide gevallen worden daarna verplicht alleen in PRODUCT duidelijke versieringen, HTML/entiteiten, overtollige witruimte en XML-besturingstekens opgeschoond. Deze opschoning verandert PRODUCTNAME of opgeslagen goedkeuringen niet. Onduidelijke technische symbolen blijven staan voor controle; controleer de diagnostiek wanneer het opgeschoonde PRODUCT niet meer het exacte PRODUCTNAME bevat. PARAM combineert bestaande productkenmerken en variantattributen, waarbij variantwaarden voorrang hebben bij naamconflicten; naamregels veranderen deze parameters niet. Sla op en genereer opnieuw."
+  }
+}

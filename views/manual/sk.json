@@ -1,0 +1,1374 @@
+{
+  "language": "sk",
+  "title": "Manuál",
+  "settings": "Nastavenia",
+  "scope": "",
+  "examples": "",
+  "sections": [
+    {
+      "id": "configuration",
+      "title": "Nastavenia",
+      "text": ""
+    }
+  ],
+  "configuration": {
+    "schema": 2,
+    "groups": [
+      {
+        "id": "general",
+        "title": "Všeobecné nastavenia",
+        "fields": [
+          {
+            "name": "ENABLED",
+            "label": "Zapnúť Heureka XML Feed",
+            "type": "switch",
+            "default": true,
+            "meaning": "field:ENABLED",
+            "text": "Povolí verejné publikovanie feedu. Vypnuté ponechá súbory a nastavenia, ale zastaví publikovanie. Nevypína ostatné moduly obchodu.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "SK_ENABLED",
+            "label": "Zapnúť Heureka.sk",
+            "type": "switch",
+            "default": null,
+            "meaning": "field:SK_ENABLED",
+            "text": "Povolí slovenský trh. Obchod musí mať aktívne EUR. Predvolene zapnuté pri predvolenej mene EUR. Vypnutie skryje nastavenia SK a vypne jeho feed.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "CZ_ENABLED",
+            "label": "Zapnúť Heureka.cz",
+            "type": "switch",
+            "default": null,
+            "meaning": "field:CZ_ENABLED",
+            "text": "Povolí český trh. Obchod musí mať aktívne CZK. Predvolene zapnuté pri predvolenej mene CZK. Vypnutie skryje nastavenia CZ a vypne jeho feed.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "SK_LANG",
+            "label": "Jazyk Heureka.sk",
+            "type": "select",
+            "default": null,
+            "meaning": "field:SK_LANG",
+            "text": "Vyberte aktívny jazyk obchodu pre texty produktov na tomto trhu. Predvolený je predvolený jazyk obchodu; automatický preklad sa nevykonáva.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "CZ_LANG",
+            "label": "Jazyk Heureka.cz",
+            "type": "select",
+            "default": null,
+            "meaning": "field:CZ_LANG",
+            "text": "Vyberte aktívny jazyk obchodu pre texty produktov na tomto trhu. Predvolený je predvolený jazyk obchodu; automatický preklad sa nevykonáva.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "LEGACY_MARKET",
+            "label": "Trh pre pôvodnú URL feedu",
+            "type": "select",
+            "default": null,
+            "meaning": "field:LEGACY_MARKET",
+            "options": [
+              {
+                "value": "sk",
+                "label": "Heureka.sk",
+                "meaning": "option:LEGACY_MARKET:sk",
+                "text": "Pre pôvodnú URL použije uloženú snímku feedu SK.",
+                "text_language": "sk"
+              },
+              {
+                "value": "cz",
+                "label": "Heureka.cz",
+                "meaning": "option:LEGACY_MARKET:cz",
+                "text": "Pre pôvodnú URL použije uloženú snímku feedu CZ.",
+                "text_language": "sk"
+              }
+            ],
+            "text": "Ak sú zapnuté oba trhy, vyberte trh pôvodnej URL bez market=. Pri jednom trhu sa zvolí automaticky. Uprednostnite explicitné URL trhov.",
+            "text_language": "sk"
+          }
+        ]
+      },
+      {
+        "id": "products",
+        "title": "Produkty a dostupnosť",
+        "fields": [
+          {
+            "name": "ONLY_STOCK",
+            "label": "Exportovať iba produkty skladom",
+            "type": "switch",
+            "default": true,
+            "meaning": "field:ONLY_STOCK",
+            "text": "Zapnuté vylúči nedostupné produkty. Vypnuté umožní aj nedostupné produkty podľa nastavení doobjednania. Overte sklad a pravidlá objednávania obchodu.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "BACKORDER",
+            "label": "Zahrnúť produkty dostupné na doobjednávku",
+            "type": "switch",
+            "default": false,
+            "meaning": "field:BACKORDER",
+            "text": "Funguje len pri vypnutom exporte iba skladom, povolenom doobjednaní v obchode a kladnom odhade dodania. Prepínač nepovolí objednávanie v obchode.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "IN_STOCK_DAYS",
+            "label": "Dodacia lehota – Na sklade",
+            "type": "number",
+            "default": "0",
+            "meaning": "field:IN_STOCK_DAYS",
+            "text": "Celé dni 0–365; 0 znamená skladom. Prázdne vynechá DELIVERY_DATE. Existujúce inštalácie môžu zachovať svoju predchádzajúcu hodnotu dodania.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "OUT_STOCK_DAYS",
+            "label": "Dodacia lehota – Doobjednávka",
+            "type": "number",
+            "default": "7",
+            "meaning": "field:OUT_STOCK_DAYS",
+            "text": "Celé dni 0–365. Export doobjednávok vyžaduje aspoň jeden deň. Zadajte realistický odhad splnenia objednávky, nie reklamný sľub.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "SK_QUALITY[policy]",
+            "label": "Heureka.sk — Optimalizácia názvov produktov",
+            "type": "select",
+            "default": "legacy",
+            "meaning": "hq:policy",
+            "quality_extension": true,
+            "options": [
+              {
+                "value": "legacy",
+                "label": "Doterajšie správanie",
+                "meaning": "hq:legacy",
+                "text": "Zachová predponu výrobcu, názov produktu a doterajšie poradie atribútov kombinácie. Toto je predvolené nastavenie kompatibility; voliteľná normalizácia a kontroly EAN zostávajú nezávislé.",
+                "text_language": "sk"
+              },
+              {
+                "value": "product",
+                "label": "Iba názov produktu",
+                "meaning": "hq:product",
+                "text": "Použije lokalizovaný názov produktu podľa existujúceho pravidla predpony výrobcu bez pridávania atribútov. Varianty potom môžu mať rovnaké názvy; zapnite diagnostiku duplicít.",
+                "text_language": "sk"
+              },
+              {
+                "value": "all",
+                "label": "Názov produktu a všetky atribúty",
+                "meaning": "hq:all",
+                "text": "Pridá všetky odlišné skutočné hodnoty atribútov kombinácie v stabilnom poradí podľa ID skupiny atribútov. Hodnoty, ktoré sú už úplne obsiahnuté v základnom názve, neopakuje. Vlastnosti produktu nie sú atribúty kombinácie.",
+                "text_language": "sk"
+              },
+              {
+                "value": "selected",
+                "label": "Názov produktu a vybrané skupiny atribútov",
+                "meaning": "hq:selected",
+                "text": "Pridá iba vybrané ID skupín atribútov v jazyku tohto trhu. Vyberte dostatok skupín na odlíšenie variantov. Chýbajúce zdrojové vlastnosti generátor nedokáže obnoviť.",
+                "text_language": "sk"
+              },
+              {
+                "value": "approved",
+                "label": "Použiť moje schválené názvy vo feede",
+                "meaning": "hq:approved",
+                "text": "Použije samostatne schválené mapovanie pre tento obchod, trh, jazyk, produkt a kombináciu. Chýbajúce, vypnuté, neschválené alebo neaktuálne mapovania použijú záložné pravidlo. Importované názvy sa nikdy neschvaľujú automaticky.",
+                "text_language": "sk"
+              }
+            ],
+            "text": "Vyberte spôsob zostavenia PRODUCTNAME pre tento trh a jeho vybraný jazyk. Doterajšie správanie zachová predchádzajúci výstup. Ostatné pravidlá nikdy nevymýšľajú atribúty. Na uplatnenie zmeny nastavenia uložte a znova vygenerujte feed.",
+            "text_language": "sk"
+          },
+          {
+            "name": "SK_QUALITY[fallback]",
+            "label": "Heureka.sk — Záložné pravidlo názvu",
+            "type": "select",
+            "default": "all",
+            "meaning": "hq:fallback",
+            "quality_extension": true,
+            "options": [
+              {
+                "value": "legacy",
+                "label": "Doterajšie správanie",
+                "meaning": "hq:legacy",
+                "text": "Zachová predponu výrobcu, názov produktu a doterajšie poradie atribútov kombinácie. Toto je predvolené nastavenie kompatibility; voliteľná normalizácia a kontroly EAN zostávajú nezávislé.",
+                "text_language": "sk"
+              },
+              {
+                "value": "product",
+                "label": "Iba názov produktu",
+                "meaning": "hq:product",
+                "text": "Použije lokalizovaný názov produktu podľa existujúceho pravidla predpony výrobcu bez pridávania atribútov. Varianty potom môžu mať rovnaké názvy; zapnite diagnostiku duplicít.",
+                "text_language": "sk"
+              },
+              {
+                "value": "all",
+                "label": "Názov produktu a všetky atribúty",
+                "meaning": "hq:all",
+                "text": "Pridá všetky odlišné skutočné hodnoty atribútov kombinácie v stabilnom poradí podľa ID skupiny atribútov. Hodnoty, ktoré sú už úplne obsiahnuté v základnom názve, neopakuje. Vlastnosti produktu nie sú atribúty kombinácie.",
+                "text_language": "sk"
+              },
+              {
+                "value": "selected",
+                "label": "Názov produktu a vybrané skupiny atribútov",
+                "meaning": "hq:selected",
+                "text": "Pridá iba vybrané ID skupín atribútov v jazyku tohto trhu. Vyberte dostatok skupín na odlíšenie variantov. Chýbajúce zdrojové vlastnosti generátor nedokáže obnoviť.",
+                "text_language": "sk"
+              }
+            ],
+            "text": "Vyberte štandardné pravidlo názvu, ktoré sa použije, keď neexistuje použiteľný schválený názov. Záložné pravidlo nikdy nepoužije mapovanie iného obchodu, jazyka alebo trhu.",
+            "text_language": "sk"
+          },
+          {
+            "name": "SK_QUALITY[groups]",
+            "label": "Heureka.sk — Vybrané skupiny atribútov",
+            "type": "select",
+            "default": [],
+            "meaning": "hq:groups",
+            "quality_extension": true,
+            "text": "Vyberte jednu alebo viac skutočných skupín atribútov PrestaShop podľa ID. Názvy a hodnoty sa riadia vybraným jazykom trhu. Vyžaduje sa pri pravidlách vybraných skupín. Skupiny, ktoré neodlišujú varianty, môžu vytvoriť duplicitné názvy.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "SK_QUALITY[normalize]",
+            "label": "Heureka.sk — Normalizovať názvy produktov v XML",
+            "type": "switch",
+            "default": false,
+            "meaning": "hq:normalize",
+            "quality_extension": true,
+            "text": "Vypnuté zachová doterajšie formátovanie. Zapnuté odstráni znaky neplatné v XML, oreže a zlúči medzery. Odstráni všetky koncové medzery, bodky, čiarky, bodkočiarky a dvojbodky vrátane poslednej bodky v skratke (lit. → lit). Vnútorná interpunkcia, desatinné čísla, kódy modelov a diakritika zostanú zachované. Uložte a znova vygenerujte feed.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "SK_QUALITY[ean_checksum]",
+            "label": "Heureka.sk — Overovať kontrolné číslice EAN-13",
+            "type": "switch",
+            "default": false,
+            "meaning": "hq:ean",
+            "quality_extension": true,
+            "text": "Vypnuté zachová pôvodné pravidlo 13 číselných znakov. Zapnuté navyše overí kontrolnú číslicu EAN-13. Neplatné neprázdne kódy sa vykážu a ich prvok EAN sa vynechá; produkt zostáva. Úvodné nuly sa zachovajú. Kontrolná číslica sa neopravuje a platnosť nedokazuje, že kód patrí produktu.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "SK_QUALITY[duplicates]",
+            "label": "Heureka.sk — Zisťovať duplicitné názvy produktov",
+            "type": "switch",
+            "default": false,
+            "meaning": "hq:duplicates",
+            "quality_extension": true,
+            "text": "Zapnuté porovná finálne odoslané hodnoty PRODUCTNAME pomocou triedenia s využitím disku počas oprávneného generovania. Vykáže varianty toho istého produktu, rôzne produkty a nedostatočné atribúty názvu. Produkty sa neodstraňujú. Vypnuté zakáže analýzu duplicít; ostatné zapnuté kontroly kvality naďalej hlásia problémy.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "SK_QUALITY[product_match]",
+            "label": "Heureka.sk — Použiť optimalizovaný názov v PRODUCT",
+            "type": "switch",
+            "default": false,
+            "meaning": "hq:product_match",
+            "quality_extension": true,
+            "text": "Vypnuté vyberie pôvodný zdroj pre PRODUCT; zapnuté vyberie ako zdroj optimalizovaný PRODUCTNAME. V oboch prípadoch potom prebehne povinné čistenie iba PRODUCT od jednoznačných ozdobných prvkov, HTML a entít, nadbytočných medzier a riadiacich znakov XML. Toto čistenie nemení PRODUCTNAME ani uložené schválenia. Nejednoznačné technické symboly zostávajú na kontrolu; skontrolujte diagnostiku, keď vyčistený PRODUCT už neobsahuje presný PRODUCTNAME. PARAM spája existujúce vlastnosti produktu a atribúty variantu, pričom pri konflikte názvov majú prednosť hodnoty variantu; pravidlá názvov tieto parametre nemenia. Uložte a znova vygenerujte.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "CZ_QUALITY[policy]",
+            "label": "Heureka.cz — Optimalizácia názvov produktov",
+            "type": "select",
+            "default": "legacy",
+            "meaning": "hq:policy",
+            "quality_extension": true,
+            "options": [
+              {
+                "value": "legacy",
+                "label": "Doterajšie správanie",
+                "meaning": "hq:legacy",
+                "text": "Zachová predponu výrobcu, názov produktu a doterajšie poradie atribútov kombinácie. Toto je predvolené nastavenie kompatibility; voliteľná normalizácia a kontroly EAN zostávajú nezávislé.",
+                "text_language": "sk"
+              },
+              {
+                "value": "product",
+                "label": "Iba názov produktu",
+                "meaning": "hq:product",
+                "text": "Použije lokalizovaný názov produktu podľa existujúceho pravidla predpony výrobcu bez pridávania atribútov. Varianty potom môžu mať rovnaké názvy; zapnite diagnostiku duplicít.",
+                "text_language": "sk"
+              },
+              {
+                "value": "all",
+                "label": "Názov produktu a všetky atribúty",
+                "meaning": "hq:all",
+                "text": "Pridá všetky odlišné skutočné hodnoty atribútov kombinácie v stabilnom poradí podľa ID skupiny atribútov. Hodnoty, ktoré sú už úplne obsiahnuté v základnom názve, neopakuje. Vlastnosti produktu nie sú atribúty kombinácie.",
+                "text_language": "sk"
+              },
+              {
+                "value": "selected",
+                "label": "Názov produktu a vybrané skupiny atribútov",
+                "meaning": "hq:selected",
+                "text": "Pridá iba vybrané ID skupín atribútov v jazyku tohto trhu. Vyberte dostatok skupín na odlíšenie variantov. Chýbajúce zdrojové vlastnosti generátor nedokáže obnoviť.",
+                "text_language": "sk"
+              },
+              {
+                "value": "approved",
+                "label": "Použiť moje schválené názvy vo feede",
+                "meaning": "hq:approved",
+                "text": "Použije samostatne schválené mapovanie pre tento obchod, trh, jazyk, produkt a kombináciu. Chýbajúce, vypnuté, neschválené alebo neaktuálne mapovania použijú záložné pravidlo. Importované názvy sa nikdy neschvaľujú automaticky.",
+                "text_language": "sk"
+              }
+            ],
+            "text": "Vyberte spôsob zostavenia PRODUCTNAME pre tento trh a jeho vybraný jazyk. Doterajšie správanie zachová predchádzajúci výstup. Ostatné pravidlá nikdy nevymýšľajú atribúty. Na uplatnenie zmeny nastavenia uložte a znova vygenerujte feed.",
+            "text_language": "sk"
+          },
+          {
+            "name": "CZ_QUALITY[fallback]",
+            "label": "Heureka.cz — Záložné pravidlo názvu",
+            "type": "select",
+            "default": "all",
+            "meaning": "hq:fallback",
+            "quality_extension": true,
+            "options": [
+              {
+                "value": "legacy",
+                "label": "Doterajšie správanie",
+                "meaning": "hq:legacy",
+                "text": "Zachová predponu výrobcu, názov produktu a doterajšie poradie atribútov kombinácie. Toto je predvolené nastavenie kompatibility; voliteľná normalizácia a kontroly EAN zostávajú nezávislé.",
+                "text_language": "sk"
+              },
+              {
+                "value": "product",
+                "label": "Iba názov produktu",
+                "meaning": "hq:product",
+                "text": "Použije lokalizovaný názov produktu podľa existujúceho pravidla predpony výrobcu bez pridávania atribútov. Varianty potom môžu mať rovnaké názvy; zapnite diagnostiku duplicít.",
+                "text_language": "sk"
+              },
+              {
+                "value": "all",
+                "label": "Názov produktu a všetky atribúty",
+                "meaning": "hq:all",
+                "text": "Pridá všetky odlišné skutočné hodnoty atribútov kombinácie v stabilnom poradí podľa ID skupiny atribútov. Hodnoty, ktoré sú už úplne obsiahnuté v základnom názve, neopakuje. Vlastnosti produktu nie sú atribúty kombinácie.",
+                "text_language": "sk"
+              },
+              {
+                "value": "selected",
+                "label": "Názov produktu a vybrané skupiny atribútov",
+                "meaning": "hq:selected",
+                "text": "Pridá iba vybrané ID skupín atribútov v jazyku tohto trhu. Vyberte dostatok skupín na odlíšenie variantov. Chýbajúce zdrojové vlastnosti generátor nedokáže obnoviť.",
+                "text_language": "sk"
+              }
+            ],
+            "text": "Vyberte štandardné pravidlo názvu, ktoré sa použije, keď neexistuje použiteľný schválený názov. Záložné pravidlo nikdy nepoužije mapovanie iného obchodu, jazyka alebo trhu.",
+            "text_language": "sk"
+          },
+          {
+            "name": "CZ_QUALITY[groups]",
+            "label": "Heureka.cz — Vybrané skupiny atribútov",
+            "type": "select",
+            "default": [],
+            "meaning": "hq:groups",
+            "quality_extension": true,
+            "text": "Vyberte jednu alebo viac skutočných skupín atribútov PrestaShop podľa ID. Názvy a hodnoty sa riadia vybraným jazykom trhu. Vyžaduje sa pri pravidlách vybraných skupín. Skupiny, ktoré neodlišujú varianty, môžu vytvoriť duplicitné názvy.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "CZ_QUALITY[normalize]",
+            "label": "Heureka.cz — Normalizovať názvy produktov v XML",
+            "type": "switch",
+            "default": false,
+            "meaning": "hq:normalize",
+            "quality_extension": true,
+            "text": "Vypnuté zachová doterajšie formátovanie. Zapnuté odstráni znaky neplatné v XML, oreže a zlúči medzery. Odstráni všetky koncové medzery, bodky, čiarky, bodkočiarky a dvojbodky vrátane poslednej bodky v skratke (lit. → lit). Vnútorná interpunkcia, desatinné čísla, kódy modelov a diakritika zostanú zachované. Uložte a znova vygenerujte feed.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "CZ_QUALITY[ean_checksum]",
+            "label": "Heureka.cz — Overovať kontrolné číslice EAN-13",
+            "type": "switch",
+            "default": false,
+            "meaning": "hq:ean",
+            "quality_extension": true,
+            "text": "Vypnuté zachová pôvodné pravidlo 13 číselných znakov. Zapnuté navyše overí kontrolnú číslicu EAN-13. Neplatné neprázdne kódy sa vykážu a ich prvok EAN sa vynechá; produkt zostáva. Úvodné nuly sa zachovajú. Kontrolná číslica sa neopravuje a platnosť nedokazuje, že kód patrí produktu.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "CZ_QUALITY[duplicates]",
+            "label": "Heureka.cz — Zisťovať duplicitné názvy produktov",
+            "type": "switch",
+            "default": false,
+            "meaning": "hq:duplicates",
+            "quality_extension": true,
+            "text": "Zapnuté porovná finálne odoslané hodnoty PRODUCTNAME pomocou triedenia s využitím disku počas oprávneného generovania. Vykáže varianty toho istého produktu, rôzne produkty a nedostatočné atribúty názvu. Produkty sa neodstraňujú. Vypnuté zakáže analýzu duplicít; ostatné zapnuté kontroly kvality naďalej hlásia problémy.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "CZ_QUALITY[product_match]",
+            "label": "Heureka.cz — Použiť optimalizovaný názov v PRODUCT",
+            "type": "switch",
+            "default": false,
+            "meaning": "hq:product_match",
+            "quality_extension": true,
+            "text": "Vypnuté vyberie pôvodný zdroj pre PRODUCT; zapnuté vyberie ako zdroj optimalizovaný PRODUCTNAME. V oboch prípadoch potom prebehne povinné čistenie iba PRODUCT od jednoznačných ozdobných prvkov, HTML a entít, nadbytočných medzier a riadiacich znakov XML. Toto čistenie nemení PRODUCTNAME ani uložené schválenia. Nejednoznačné technické symboly zostávajú na kontrolu; skontrolujte diagnostiku, keď vyčistený PRODUCT už neobsahuje presný PRODUCTNAME. PARAM spája existujúce vlastnosti produktu a atribúty variantu, pričom pri konflikte názvov majú prednosť hodnoty variantu; pravidlá názvov tieto parametre nemenia. Uložte a znova vygenerujte.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "SK_CONTENT[fallback_brand]",
+            "label": "Heureka.sk — Značka pri chýbajúcej značke v katalógu",
+            "type": "text",
+            "default": "OEM",
+            "meaning": "content:brand",
+            "content_extension": true,
+            "text": "Značka sa použije iba vtedy, keď sú pôvodný výrobca aj prípadná overená náhrada vo feede prázdne. Predvolené OEM je zástupná hodnota, nie overený výrobca. Nechajte prázdne, ak majú značky zostať chýbajúce. Mení XML a predponu názvu, nikdy značky ani kategórie katalógu. Uložte a znova vygenerujte.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "SK_CONTENT[include_without_ean]",
+            "label": "Heureka.sk — Exportovať produkty bez platného EAN",
+            "type": "switch",
+            "default": true,
+            "meaning": "content:ean",
+            "content_extension": true,
+            "text": "Zapnuté exportuje oprávnené produkty aj pri chýbajúcom alebo neplatnom EAN a vynechá prvok EAN. Vypnuté také položky vylúči po overení a použití overených náhrad vo feede; CSV vylúčení zaznamená dôvod. Predvolene zapnuté. EAN nikdy nevymýšľajte ani nekopírujte z iného variantu.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "SK_CONTENT[description_source]",
+            "label": "Heureka.sk — Zdroj popisu",
+            "type": "select",
+            "default": "smart",
+            "meaning": "content:description",
+            "content_extension": true,
+            "options": [
+              {
+                "value": "short",
+                "label": "Najprv krátky popis",
+                "meaning": "content:description",
+                "text": "Vyberte prednosť krátkeho popisu, úplného popisu alebo inteligentný text. Krátky a úplný režim pri prázdnom texte použijú druhý pôvodný popis. Inteligentný režim použije úplný text, keď je krátky text pod nastaveným prahom alebo sa rovná názvu. Hranice blokov HTML sa zmenia na medzery; skripty, štýly a značky sa odstránia. Ak sú oba popisy prázdne, záložnou hodnotou zostáva názov a táto situácia sa vykáže.",
+                "text_language": "sk"
+              },
+              {
+                "value": "full",
+                "label": "Najprv úplný popis",
+                "meaning": "content:description",
+                "text": "Vyberte prednosť krátkeho popisu, úplného popisu alebo inteligentný text. Krátky a úplný režim pri prázdnom texte použijú druhý pôvodný popis. Inteligentný režim použije úplný text, keď je krátky text pod nastaveným prahom alebo sa rovná názvu. Hranice blokov HTML sa zmenia na medzery; skripty, štýly a značky sa odstránia. Ak sú oba popisy prázdne, záložnou hodnotou zostáva názov a táto situácia sa vykáže.",
+                "text_language": "sk"
+              },
+              {
+                "value": "smart",
+                "label": "Použiť úplný popis, keď je krátky text nedostatočný",
+                "meaning": "content:description",
+                "text": "Vyberte prednosť krátkeho popisu, úplného popisu alebo inteligentný text. Krátky a úplný režim pri prázdnom texte použijú druhý pôvodný popis. Inteligentný režim použije úplný text, keď je krátky text pod nastaveným prahom alebo sa rovná názvu. Hranice blokov HTML sa zmenia na medzery; skripty, štýly a značky sa odstránia. Ak sú oba popisy prázdne, záložnou hodnotou zostáva názov a táto situácia sa vykáže.",
+                "text_language": "sk"
+              }
+            ],
+            "text": "Vyberte prednosť krátkeho popisu, úplného popisu alebo inteligentný text. Krátky a úplný režim pri prázdnom texte použijú druhý pôvodný popis. Inteligentný režim použije úplný text, keď je krátky text pod nastaveným prahom alebo sa rovná názvu. Hranice blokov HTML sa zmenia na medzery; skripty, štýly a značky sa odstránia. Ak sú oba popisy prázdne, záložnou hodnotou zostáva názov a táto situácia sa vykáže.",
+            "text_language": "sk"
+          },
+          {
+            "name": "SK_CONTENT[description_min]",
+            "label": "Heureka.sk — Minimálna dĺžka popisu pre diagnostiku",
+            "type": "number",
+            "default": 40,
+            "meaning": "content:minimum",
+            "content_extension": true,
+            "text": "Prah upozornenia na popis: predvolene 40 znakov, povolené 0–1000. Popis zhodný s názvom alebo prázdny popis je tiež nedostatočný. Ide o nastaviteľnú pomôcku hodnotenia kvality, nie univerzálne pravidlo Heureky. Samostatný prepínač vylúčenia rozhoduje, či sa položka vynechá.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "SK_CONTENT[category_mode]",
+            "label": "Heureka.sk — Zdroj kategórie",
+            "type": "select",
+            "default": "legacy",
+            "meaning": "content:category",
+            "content_extension": true,
+            "options": [
+              {
+                "value": "legacy",
+                "label": "Cesta kategórie obchodu",
+                "meaning": "content:category",
+                "text": "Cesta kategórie obchodu zachová pôvodnú hierarchiu predvolenej kategórie. Mapovanie použije overenú náhradu položky, potom mapovanú predvolenú kategóriu a potom jednu jednoznačnú mapovanú priradenú kategóriu. Nejednoznačné alebo chýbajúce mapovania zachovajú pôvodnú cestu a vytvoria diagnostiku. Názvy kategórií sa nikdy nestávajú výrobcami. Mapovania a jazyky SK/CZ sú oddelené.",
+                "text_language": "sk"
+              },
+              {
+                "value": "mapped",
+                "label": "Mapovanie kategórií Heureky",
+                "meaning": "content:category",
+                "text": "Cesta kategórie obchodu zachová pôvodnú hierarchiu predvolenej kategórie. Mapovanie použije overenú náhradu položky, potom mapovanú predvolenú kategóriu a potom jednu jednoznačnú mapovanú priradenú kategóriu. Nejednoznačné alebo chýbajúce mapovania zachovajú pôvodnú cestu a vytvoria diagnostiku. Názvy kategórií sa nikdy nestávajú výrobcami. Mapovania a jazyky SK/CZ sú oddelené.",
+                "text_language": "sk"
+              }
+            ],
+            "text": "Cesta kategórie obchodu zachová pôvodnú hierarchiu predvolenej kategórie. Mapovanie použije overenú náhradu položky, potom mapovanú predvolenú kategóriu a potom jednu jednoznačnú mapovanú priradenú kategóriu. Nejednoznačné alebo chýbajúce mapovania zachovajú pôvodnú cestu a vytvoria diagnostiku. Názvy kategórií sa nikdy nestávajú výrobcami. Mapovania a jazyky SK/CZ sú oddelené.",
+            "text_language": "sk"
+          },
+          {
+            "name": "SK_CONTENT[exclude_missing_category]",
+            "label": "Heureka.sk — Vylúčiť produkty bez kategórie",
+            "type": "switch",
+            "default": false,
+            "meaning": "content:exclusions",
+            "content_extension": true,
+            "text": "Všetky prepínače vylúčenia sú predvolene vypnuté. Prepínač chýbajúcej kategórie vylúči iba prázdne cesty kategórie, nie každú nenamapovanú alebo jednoúrovňovú kategóriu. Prepínač popisu sa riadi nastaveným diagnostickým prahom. Prepínač chýbajúcej značky sa uplatní po záložnej hodnote OEM alebo vlastnej hodnote. Vylúčenia ovplyvňujú iba tento feed, nikdy aktivitu produktov v obchode. Uložte, znova vygenerujte a stiahnite CSV vylúčených položiek.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "SK_CONTENT[exclude_bad_description]",
+            "label": "Heureka.sk — Vylúčiť produkty s nedostatočným popisom",
+            "type": "switch",
+            "default": false,
+            "meaning": "content:exclusions",
+            "content_extension": true,
+            "text": "Všetky prepínače vylúčenia sú predvolene vypnuté. Prepínač chýbajúcej kategórie vylúči iba prázdne cesty kategórie, nie každú nenamapovanú alebo jednoúrovňovú kategóriu. Prepínač popisu sa riadi nastaveným diagnostickým prahom. Prepínač chýbajúcej značky sa uplatní po záložnej hodnote OEM alebo vlastnej hodnote. Vylúčenia ovplyvňujú iba tento feed, nikdy aktivitu produktov v obchode. Uložte, znova vygenerujte a stiahnite CSV vylúčených položiek.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "SK_CONTENT[exclude_missing_brand]",
+            "label": "Heureka.sk — Vylúčiť produkty bez značky",
+            "type": "switch",
+            "default": false,
+            "meaning": "content:exclusions",
+            "content_extension": true,
+            "text": "Všetky prepínače vylúčenia sú predvolene vypnuté. Prepínač chýbajúcej kategórie vylúči iba prázdne cesty kategórie, nie každú nenamapovanú alebo jednoúrovňovú kategóriu. Prepínač popisu sa riadi nastaveným diagnostickým prahom. Prepínač chýbajúcej značky sa uplatní po záložnej hodnote OEM alebo vlastnej hodnote. Vylúčenia ovplyvňujú iba tento feed, nikdy aktivitu produktov v obchode. Uložte, znova vygenerujte a stiahnite CSV vylúčených položiek.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "CZ_CONTENT[fallback_brand]",
+            "label": "Heureka.cz — Značka pri chýbajúcej značke v katalógu",
+            "type": "text",
+            "default": "OEM",
+            "meaning": "content:brand",
+            "content_extension": true,
+            "text": "Značka sa použije iba vtedy, keď sú pôvodný výrobca aj prípadná overená náhrada vo feede prázdne. Predvolené OEM je zástupná hodnota, nie overený výrobca. Nechajte prázdne, ak majú značky zostať chýbajúce. Mení XML a predponu názvu, nikdy značky ani kategórie katalógu. Uložte a znova vygenerujte.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "CZ_CONTENT[include_without_ean]",
+            "label": "Heureka.cz — Exportovať produkty bez platného EAN",
+            "type": "switch",
+            "default": true,
+            "meaning": "content:ean",
+            "content_extension": true,
+            "text": "Zapnuté exportuje oprávnené produkty aj pri chýbajúcom alebo neplatnom EAN a vynechá prvok EAN. Vypnuté také položky vylúči po overení a použití overených náhrad vo feede; CSV vylúčení zaznamená dôvod. Predvolene zapnuté. EAN nikdy nevymýšľajte ani nekopírujte z iného variantu.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "CZ_CONTENT[description_source]",
+            "label": "Heureka.cz — Zdroj popisu",
+            "type": "select",
+            "default": "smart",
+            "meaning": "content:description",
+            "content_extension": true,
+            "options": [
+              {
+                "value": "short",
+                "label": "Najprv krátky popis",
+                "meaning": "content:description",
+                "text": "Vyberte prednosť krátkeho popisu, úplného popisu alebo inteligentný text. Krátky a úplný režim pri prázdnom texte použijú druhý pôvodný popis. Inteligentný režim použije úplný text, keď je krátky text pod nastaveným prahom alebo sa rovná názvu. Hranice blokov HTML sa zmenia na medzery; skripty, štýly a značky sa odstránia. Ak sú oba popisy prázdne, záložnou hodnotou zostáva názov a táto situácia sa vykáže.",
+                "text_language": "sk"
+              },
+              {
+                "value": "full",
+                "label": "Najprv úplný popis",
+                "meaning": "content:description",
+                "text": "Vyberte prednosť krátkeho popisu, úplného popisu alebo inteligentný text. Krátky a úplný režim pri prázdnom texte použijú druhý pôvodný popis. Inteligentný režim použije úplný text, keď je krátky text pod nastaveným prahom alebo sa rovná názvu. Hranice blokov HTML sa zmenia na medzery; skripty, štýly a značky sa odstránia. Ak sú oba popisy prázdne, záložnou hodnotou zostáva názov a táto situácia sa vykáže.",
+                "text_language": "sk"
+              },
+              {
+                "value": "smart",
+                "label": "Použiť úplný popis, keď je krátky text nedostatočný",
+                "meaning": "content:description",
+                "text": "Vyberte prednosť krátkeho popisu, úplného popisu alebo inteligentný text. Krátky a úplný režim pri prázdnom texte použijú druhý pôvodný popis. Inteligentný režim použije úplný text, keď je krátky text pod nastaveným prahom alebo sa rovná názvu. Hranice blokov HTML sa zmenia na medzery; skripty, štýly a značky sa odstránia. Ak sú oba popisy prázdne, záložnou hodnotou zostáva názov a táto situácia sa vykáže.",
+                "text_language": "sk"
+              }
+            ],
+            "text": "Vyberte prednosť krátkeho popisu, úplného popisu alebo inteligentný text. Krátky a úplný režim pri prázdnom texte použijú druhý pôvodný popis. Inteligentný režim použije úplný text, keď je krátky text pod nastaveným prahom alebo sa rovná názvu. Hranice blokov HTML sa zmenia na medzery; skripty, štýly a značky sa odstránia. Ak sú oba popisy prázdne, záložnou hodnotou zostáva názov a táto situácia sa vykáže.",
+            "text_language": "sk"
+          },
+          {
+            "name": "CZ_CONTENT[description_min]",
+            "label": "Heureka.cz — Minimálna dĺžka popisu pre diagnostiku",
+            "type": "number",
+            "default": 40,
+            "meaning": "content:minimum",
+            "content_extension": true,
+            "text": "Prah upozornenia na popis: predvolene 40 znakov, povolené 0–1000. Popis zhodný s názvom alebo prázdny popis je tiež nedostatočný. Ide o nastaviteľnú pomôcku hodnotenia kvality, nie univerzálne pravidlo Heureky. Samostatný prepínač vylúčenia rozhoduje, či sa položka vynechá.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "CZ_CONTENT[category_mode]",
+            "label": "Heureka.cz — Zdroj kategórie",
+            "type": "select",
+            "default": "legacy",
+            "meaning": "content:category",
+            "content_extension": true,
+            "options": [
+              {
+                "value": "legacy",
+                "label": "Cesta kategórie obchodu",
+                "meaning": "content:category",
+                "text": "Cesta kategórie obchodu zachová pôvodnú hierarchiu predvolenej kategórie. Mapovanie použije overenú náhradu položky, potom mapovanú predvolenú kategóriu a potom jednu jednoznačnú mapovanú priradenú kategóriu. Nejednoznačné alebo chýbajúce mapovania zachovajú pôvodnú cestu a vytvoria diagnostiku. Názvy kategórií sa nikdy nestávajú výrobcami. Mapovania a jazyky SK/CZ sú oddelené.",
+                "text_language": "sk"
+              },
+              {
+                "value": "mapped",
+                "label": "Mapovanie kategórií Heureky",
+                "meaning": "content:category",
+                "text": "Cesta kategórie obchodu zachová pôvodnú hierarchiu predvolenej kategórie. Mapovanie použije overenú náhradu položky, potom mapovanú predvolenú kategóriu a potom jednu jednoznačnú mapovanú priradenú kategóriu. Nejednoznačné alebo chýbajúce mapovania zachovajú pôvodnú cestu a vytvoria diagnostiku. Názvy kategórií sa nikdy nestávajú výrobcami. Mapovania a jazyky SK/CZ sú oddelené.",
+                "text_language": "sk"
+              }
+            ],
+            "text": "Cesta kategórie obchodu zachová pôvodnú hierarchiu predvolenej kategórie. Mapovanie použije overenú náhradu položky, potom mapovanú predvolenú kategóriu a potom jednu jednoznačnú mapovanú priradenú kategóriu. Nejednoznačné alebo chýbajúce mapovania zachovajú pôvodnú cestu a vytvoria diagnostiku. Názvy kategórií sa nikdy nestávajú výrobcami. Mapovania a jazyky SK/CZ sú oddelené.",
+            "text_language": "sk"
+          },
+          {
+            "name": "CZ_CONTENT[exclude_missing_category]",
+            "label": "Heureka.cz — Vylúčiť produkty bez kategórie",
+            "type": "switch",
+            "default": false,
+            "meaning": "content:exclusions",
+            "content_extension": true,
+            "text": "Všetky prepínače vylúčenia sú predvolene vypnuté. Prepínač chýbajúcej kategórie vylúči iba prázdne cesty kategórie, nie každú nenamapovanú alebo jednoúrovňovú kategóriu. Prepínač popisu sa riadi nastaveným diagnostickým prahom. Prepínač chýbajúcej značky sa uplatní po záložnej hodnote OEM alebo vlastnej hodnote. Vylúčenia ovplyvňujú iba tento feed, nikdy aktivitu produktov v obchode. Uložte, znova vygenerujte a stiahnite CSV vylúčených položiek.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "CZ_CONTENT[exclude_bad_description]",
+            "label": "Heureka.cz — Vylúčiť produkty s nedostatočným popisom",
+            "type": "switch",
+            "default": false,
+            "meaning": "content:exclusions",
+            "content_extension": true,
+            "text": "Všetky prepínače vylúčenia sú predvolene vypnuté. Prepínač chýbajúcej kategórie vylúči iba prázdne cesty kategórie, nie každú nenamapovanú alebo jednoúrovňovú kategóriu. Prepínač popisu sa riadi nastaveným diagnostickým prahom. Prepínač chýbajúcej značky sa uplatní po záložnej hodnote OEM alebo vlastnej hodnote. Vylúčenia ovplyvňujú iba tento feed, nikdy aktivitu produktov v obchode. Uložte, znova vygenerujte a stiahnite CSV vylúčených položiek.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "CZ_CONTENT[exclude_missing_brand]",
+            "label": "Heureka.cz — Vylúčiť produkty bez značky",
+            "type": "switch",
+            "default": false,
+            "meaning": "content:exclusions",
+            "content_extension": true,
+            "text": "Všetky prepínače vylúčenia sú predvolene vypnuté. Prepínač chýbajúcej kategórie vylúči iba prázdne cesty kategórie, nie každú nenamapovanú alebo jednoúrovňovú kategóriu. Prepínač popisu sa riadi nastaveným diagnostickým prahom. Prepínač chýbajúcej značky sa uplatní po záložnej hodnote OEM alebo vlastnej hodnote. Vylúčenia ovplyvňujú iba tento feed, nikdy aktivitu produktov v obchode. Uložte, znova vygenerujte a stiahnite CSV vylúčených položiek.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "SK_SHIPPING[enabled]",
+            "label": "Heureka.sk — Exportovať ceny dopravy",
+            "type": "switch",
+            "default": false,
+            "meaning": "shipping:enabled",
+            "shipping_extension": true,
+            "text": "Zapnite export cien DELIVERY pre tento trh po priradení aspoň jedného dopravcu obchodu k oficiálnemu kódu Heureky. Predvolene vypnuté. Ceny sa počítajú podľa pôvodných pravidiel dopravy PrestaShop v EUR pre SK alebo CZK pre CZ. Uložte a znova vygenerujte; DELIVERY nahrádza ceny dopravy nastavené v administrácii Heureky.\n\nPôvodné výpočty uplatňujú hmotnostné a cenové rozsahy dopravcov, prahy dopravy zdarma, manipulačné poplatky, príplatky za dopravu produktu, prepočet meny a daňové pravidlá. Používa sa dočasný anonymný košík bez uloženia košíka alebo objednávky; kupóny zákazníka sa vylučujú. Cieľom je krajina trhu bez štátu alebo PSČ. Externé moduly dopravcov sa dopytujú cez pôvodné API výpočtu dopravy; nedostupné alebo neplatné ceny sa vynechajú a zaznamenajú v súkromnom diagnostickom CSV. Pred zapnutím exportu porovnajte s pokladňou sadzby závislé od PSČ alebo štátu, externé moduly, minimálne množstvá, dane a dopravu zdarma.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "SK_SHIPPING[carriers][reference][code]",
+            "label": "Heureka.sk — Kód dopravcu Heureky",
+            "type": "select",
+            "default": "",
+            "meaning": "shipping:mapping",
+            "shipping_extension": true,
+            "options": [
+              {
+                "value": "",
+                "label": "Neexportovať tohto dopravcu",
+                "meaning": "shipping:mapping",
+                "text": "Pre každého aktívneho dopravcu obchodu vyberte správny oficiálny DELIVERY_ID Heureky; bez mapovania sa vynechá. Referencie zostávajú stabilné, keď PrestaShop vytvorí novú verziu dopravcu. Oprávnenosť určujú vybraná krajina trhu, skupina anonymných zákazníkov, obmedzenia dopravcov produktu, rozmery, hmotnosť variantu a minimálne objednávané množstvo. Ak viac služieb zdieľa kód, najnižšie dostupné celkové ceny pri platbe vopred a na dobierku sa exportujú raz. Mapujte iba služby skutočne dostupné v celej cieľovej krajine; žiadne mapovanie sa neodhaduje.",
+                "text_language": "sk"
+              }
+            ],
+            "text": "Pre každého aktívneho dopravcu obchodu vyberte správny oficiálny DELIVERY_ID Heureky; bez mapovania sa vynechá. Referencie zostávajú stabilné, keď PrestaShop vytvorí novú verziu dopravcu. Oprávnenosť určujú vybraná krajina trhu, skupina anonymných zákazníkov, obmedzenia dopravcov produktu, rozmery, hmotnosť variantu a minimálne objednávané množstvo. Ak viac služieb zdieľa kód, najnižšie dostupné celkové ceny pri platbe vopred a na dobierku sa exportujú raz. Mapujte iba služby skutočne dostupné v celej cieľovej krajine; žiadne mapovanie sa neodhaduje.",
+            "text_language": "sk"
+          },
+          {
+            "name": "SK_SHIPPING[carriers][reference][cod]",
+            "label": "Heureka.sk — Príplatok za dobierku vrátane dane",
+            "type": "text",
+            "default": "",
+            "meaning": "shipping:cod",
+            "shipping_extension": true,
+            "text": "Voliteľný overený príplatok za dobierku vrátane príslušnej dane v mene trhu. Prázdna hodnota znamená nedostupnú dobierku a vynechá DELIVERY_PRICE_COD. Nula zopakuje cenu dopravy platenej vopred. Zadajte iba príplatok, nie celkovú cenu; modul pripočíta pôvodnú cenu dopravy. Nezáporné hodnoty do 999999.99 s najviac dvoma desatinnými miestami; čiarka je povolená. Poplatky platobných modulov nemajú univerzálne API PrestaShop, preto hodnotu overte oproti pokladni a aktualizujte pri zmene platobných pravidiel.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "CZ_SHIPPING[enabled]",
+            "label": "Heureka.cz — Exportovať ceny dopravy",
+            "type": "switch",
+            "default": false,
+            "meaning": "shipping:enabled",
+            "shipping_extension": true,
+            "text": "Zapnite export cien DELIVERY pre tento trh po priradení aspoň jedného dopravcu obchodu k oficiálnemu kódu Heureky. Predvolene vypnuté. Ceny sa počítajú podľa pôvodných pravidiel dopravy PrestaShop v EUR pre SK alebo CZK pre CZ. Uložte a znova vygenerujte; DELIVERY nahrádza ceny dopravy nastavené v administrácii Heureky.\n\nPôvodné výpočty uplatňujú hmotnostné a cenové rozsahy dopravcov, prahy dopravy zdarma, manipulačné poplatky, príplatky za dopravu produktu, prepočet meny a daňové pravidlá. Používa sa dočasný anonymný košík bez uloženia košíka alebo objednávky; kupóny zákazníka sa vylučujú. Cieľom je krajina trhu bez štátu alebo PSČ. Externé moduly dopravcov sa dopytujú cez pôvodné API výpočtu dopravy; nedostupné alebo neplatné ceny sa vynechajú a zaznamenajú v súkromnom diagnostickom CSV. Pred zapnutím exportu porovnajte s pokladňou sadzby závislé od PSČ alebo štátu, externé moduly, minimálne množstvá, dane a dopravu zdarma.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "CZ_SHIPPING[carriers][reference][code]",
+            "label": "Heureka.cz — Kód dopravcu Heureky",
+            "type": "select",
+            "default": "",
+            "meaning": "shipping:mapping",
+            "shipping_extension": true,
+            "options": [
+              {
+                "value": "",
+                "label": "Neexportovať tohto dopravcu",
+                "meaning": "shipping:mapping",
+                "text": "Pre každého aktívneho dopravcu obchodu vyberte správny oficiálny DELIVERY_ID Heureky; bez mapovania sa vynechá. Referencie zostávajú stabilné, keď PrestaShop vytvorí novú verziu dopravcu. Oprávnenosť určujú vybraná krajina trhu, skupina anonymných zákazníkov, obmedzenia dopravcov produktu, rozmery, hmotnosť variantu a minimálne objednávané množstvo. Ak viac služieb zdieľa kód, najnižšie dostupné celkové ceny pri platbe vopred a na dobierku sa exportujú raz. Mapujte iba služby skutočne dostupné v celej cieľovej krajine; žiadne mapovanie sa neodhaduje.",
+                "text_language": "sk"
+              }
+            ],
+            "text": "Pre každého aktívneho dopravcu obchodu vyberte správny oficiálny DELIVERY_ID Heureky; bez mapovania sa vynechá. Referencie zostávajú stabilné, keď PrestaShop vytvorí novú verziu dopravcu. Oprávnenosť určujú vybraná krajina trhu, skupina anonymných zákazníkov, obmedzenia dopravcov produktu, rozmery, hmotnosť variantu a minimálne objednávané množstvo. Ak viac služieb zdieľa kód, najnižšie dostupné celkové ceny pri platbe vopred a na dobierku sa exportujú raz. Mapujte iba služby skutočne dostupné v celej cieľovej krajine; žiadne mapovanie sa neodhaduje.",
+            "text_language": "sk"
+          },
+          {
+            "name": "CZ_SHIPPING[carriers][reference][cod]",
+            "label": "Heureka.cz — Príplatok za dobierku vrátane dane",
+            "type": "text",
+            "default": "",
+            "meaning": "shipping:cod",
+            "shipping_extension": true,
+            "text": "Voliteľný overený príplatok za dobierku vrátane príslušnej dane v mene trhu. Prázdna hodnota znamená nedostupnú dobierku a vynechá DELIVERY_PRICE_COD. Nula zopakuje cenu dopravy platenej vopred. Zadajte iba príplatok, nie celkovú cenu; modul pripočíta pôvodnú cenu dopravy. Nezáporné hodnoty do 999999.99 s najviac dvoma desatinnými miestami; čiarka je povolená. Poplatky platobných modulov nemajú univerzálne API PrestaShop, preto hodnotu overte oproti pokladni a aktualizujte pri zmene platobných pravidiel.",
+            "text_language": "sk",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "export",
+        "title": "Export a úložisko",
+        "fields": [
+          {
+            "name": "EXPORT_DIR",
+            "label": "Adresár exportu XML",
+            "type": "text",
+            "default": "jooimxml/jooim_heureka_xmlfeed",
+            "meaning": "field:EXPORT_DIR",
+            "text": "Relatívny adresár exportu pod koreňom obchodu bez ďalšieho podadresára modulu. Ide o úložisko, nie verejnú URL. Celú verejnú URL SK/CZ skopírujte jej ikonou kopírovania. Verejná URL poskytuje poslednú platnú uloženú snímku feedu a nikdy nespúšťa generovanie.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "generateHeureka",
+            "label": "Vygenerovať feed",
+            "type": "action",
+            "default": null,
+            "meaning": "field:generateHeureka",
+            "text": "Vyberte SK, CZ alebo oba zapnuté trhy. Generujte po uložení nastavení. Pri chybe zostáva posledný platný súbor; pred vložením URL do Heureky overte stav a čas vytvorenia.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "quality_market",
+            "label": "Trh",
+            "type": "select",
+            "default": null,
+            "meaning": "hq:market",
+            "quality_extension": true,
+            "options": [
+              {
+                "value": "sk",
+                "label": "Heureka.sk",
+                "meaning": "hq:market",
+                "text": "Vyberte zapnutý trh. Jazyk mapovania je uložený jazyk daného trhu; obchod vyplýva z vybraného kontextu administrácie. Pred náhľadom, importom alebo generovaním musíte nastavenia uložiť.",
+                "text_language": "sk"
+              },
+              {
+                "value": "cz",
+                "label": "Heureka.cz",
+                "meaning": "hq:market",
+                "text": "Vyberte zapnutý trh. Jazyk mapovania je uložený jazyk daného trhu; obchod vyplýva z vybraného kontextu administrácie. Pred náhľadom, importom alebo generovaním musíte nastavenia uložiť.",
+                "text_language": "sk"
+              }
+            ],
+            "text": "Vyberte zapnutý trh. Jazyk mapovania je uložený jazyk daného trhu; obchod vyplýva z vybraného kontextu administrácie. Pred náhľadom, importom alebo generovaním musíte nastavenia uložiť.",
+            "text_language": "sk"
+          },
+          {
+            "name": "quality_product",
+            "label": "ID produktu",
+            "type": "text",
+            "default": "",
+            "meaning": "hq:identity",
+            "quality_extension": true,
+            "text": "Zadajte pôvodné ID produktu a kombinácie. ID kombinácie nula použite iba pre jednoduchý produkt. Produkt aj kombinácia musia patriť k vybranému obchodu. Záznamy katalógu sa nemenia.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "quality_attribute",
+            "label": "ID kombinácie (nula pre jednoduchý produkt)",
+            "type": "text",
+            "default": "0",
+            "meaning": "hq:identity",
+            "quality_extension": true,
+            "text": "Zadajte pôvodné ID produktu a kombinácie. ID kombinácie nula použite iba pre jednoduchý produkt. Produkt aj kombinácia musia patriť k vybranému obchodu. Záznamy katalógu sa nemenia.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "quality_name",
+            "label": "Názov používaný iba vo feede",
+            "type": "text",
+            "default": "",
+            "meaning": "content:names",
+            "quality_extension": true,
+            "text": "Voliteľné vlastné názvy platia iba pre XML, nikdy pre názov produktu v obchode. Uložte návrh, zobrazte náhľad, schváľte ho a pre trh vyberte Použiť moje schválené názvy vo feede; neschválené alebo neaktuálne názvy používajú nastavené záložné pravidlo. Ak bežné názvy z katalógu postačujú, túto zbalenú časť vynechajte. Na aktualizáciu oboch polí názvu v XML použite existujúci prepínač synchronizácie PRODUCT.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "qualityAction:preview",
+            "label": "Zobraziť náhľad názvov produktov",
+            "type": "action",
+            "default": null,
+            "meaning": "hq:preview",
+            "quality_extension": true,
+            "text": "Zobrazí náhľad uloženého pravidla názvov pre oprávnený produkt alebo kombináciu bez publikovania XML. Zadaný navrhnutý názov sa zobrazí samostatne. Najprv uložte nastavenia. Produkty vylúčené aktuálnymi pravidlami zásob, ceny alebo obrázka sa v tomto náhľade nezobrazia.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "qualityAction:save",
+            "label": "Uložiť návrh názvu",
+            "type": "action",
+            "default": null,
+            "meaning": "hq:save",
+            "quality_extension": true,
+            "text": "Uloží alebo nahradí navrhnutý názov pre zadanú identitu. Existujúce schválenie sa odstráni. Po kontrole mapovania ho výslovne schváľte a znova vygenerujte feed. Názvy produktov v PrestaShop sa neprepisujú.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "qualityAction:list",
+            "label": "Zobraziť uložené názvy vo feede",
+            "type": "action",
+            "default": null,
+            "meaning": "hq:list",
+            "quality_extension": true,
+            "text": "Zobrazí najviac 100 mapovaní pre vybraný trh a jazyk. Na zálohu použite úplný export CSV. Ak chcete názov upraviť, zadajte ID produktu a kombinácie a nový text, potom uložte návrh.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "qualityAction:approve",
+            "label": "Schváliť",
+            "type": "action",
+            "default": null,
+            "meaning": "hq:approve",
+            "quality_extension": true,
+            "text": "Uložený návrh schváľte až po porovnaní názvu so skutočným produktom. Identita katalógu sa znova overí; neaktuálne mapovania musíte znova uložiť ako návrhy. Schválenie mení odtlačok feedu a vyžaduje nové generovanie.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "qualityAction:disable",
+            "label": "Vypnúť",
+            "type": "action",
+            "default": null,
+            "meaning": "hq:disable",
+            "quality_extension": true,
+            "text": "Vypnite uloženú náhradu alebo odstráňte jej mapovanie, aby sa po novom generovaní obnovilo nakonfigurované záložné pravidlo. Odstránenie vymaže iba údaje mapovania patriace modulu; produkt a predchádzajúce súkromné snímky zostanú zachované.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "qualityAction:delete",
+            "label": "Odstrániť mapovanie",
+            "type": "action",
+            "default": null,
+            "meaning": "hq:disable",
+            "quality_extension": true,
+            "text": "Vypnite uloženú náhradu alebo odstráňte jej mapovanie, aby sa po novom generovaní obnovilo nakonfigurované záložné pravidlo. Odstránenie vymaže iba údaje mapovania patriace modulu; produkt a predchádzajúce súkromné snímky zostanú zachované.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "qualityAction:export",
+            "label": "Exportovať mapovania CSV",
+            "type": "action",
+            "default": null,
+            "meaning": "hq:export",
+            "quality_extension": true,
+            "text": "Stiahne mapovania pre vybraný obchod, trh a jazyk ako CSV v UTF-8. Prefixy tabuľkových vzorcov sa zneškodnia; stĺpec name_encoding zachová názvy presne pri opätovnom importe tejto zálohy. Import obnovuje návrhy, nikdy schválenia. Pri obnove zálohy stĺpec name_encoding neodstraňujte ani neupravujte.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "qualityAction:report",
+            "label": "Exportovať diagnostické CSV",
+            "type": "action",
+            "default": null,
+            "meaning": "hq:report",
+            "quality_extension": true,
+            "text": "Stiahne súkromné diagnostické CSV patriace k poslednej úspešne publikovanej snímke, nie k nedokončenému pokusu. Obsahuje identity katalógu, finálne názvy a technické kódy dôvodov. Výkazy sú dostupné iba oprávneným editorom modulu; staré súbory sa pri úspešnom generovaní odstránia po jednodňovej ochrannej lehote.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "quality_delimiter",
+            "label": "Oddeľovač CSV",
+            "type": "select",
+            "default": ",",
+            "meaning": "hq:delimiter",
+            "quality_extension": true,
+            "options": [
+              {
+                "value": ",",
+                "label": ",",
+                "meaning": "hq:delimiter",
+                "text": "Výslovne vyberte čiarku, bodkočiarku alebo tabulátor podľa nahrávaného CSV v UTF-8. UTF-8 BOM je povolený. Povinné stĺpce: id_product,id_product_attribute,id_shop,id_lang,market,override_name. Voliteľné stĺpce zahŕňajú reference, combination_reference, ean, approval_status a name_encoding. Názvy sa vždy importujú ako neschválené návrhy.",
+                "text_language": "sk"
+              },
+              {
+                "value": ";",
+                "label": ";",
+                "meaning": "hq:delimiter",
+                "text": "Výslovne vyberte čiarku, bodkočiarku alebo tabulátor podľa nahrávaného CSV v UTF-8. UTF-8 BOM je povolený. Povinné stĺpce: id_product,id_product_attribute,id_shop,id_lang,market,override_name. Voliteľné stĺpce zahŕňajú reference, combination_reference, ean, approval_status a name_encoding. Názvy sa vždy importujú ako neschválené návrhy.",
+                "text_language": "sk"
+              },
+              {
+                "value": "tab",
+                "label": "TAB",
+                "meaning": "hq:delimiter",
+                "text": "Výslovne vyberte čiarku, bodkočiarku alebo tabulátor podľa nahrávaného CSV v UTF-8. UTF-8 BOM je povolený. Povinné stĺpce: id_product,id_product_attribute,id_shop,id_lang,market,override_name. Voliteľné stĺpce zahŕňajú reference, combination_reference, ean, approval_status a name_encoding. Názvy sa vždy importujú ako neschválené návrhy.",
+                "text_language": "sk"
+              }
+            ],
+            "text": "Výslovne vyberte čiarku, bodkočiarku alebo tabulátor podľa nahrávaného CSV v UTF-8. UTF-8 BOM je povolený. Povinné stĺpce: id_product,id_product_attribute,id_shop,id_lang,market,override_name. Voliteľné stĺpce zahŕňajú reference, combination_reference, ean, approval_status a name_encoding. Názvy sa vždy importujú ako neschválené návrhy.",
+            "text_language": "sk"
+          },
+          {
+            "name": "quality_csv",
+            "label": "Importovať mapovania s náhľadom",
+            "type": "file",
+            "default": "",
+            "meaning": "hq:import_preview",
+            "quality_extension": true,
+            "text": "Nahrajte univerzálne CSV mapovaní. Náhľad vykáže každý riadok, chýbajúce identity, duplicity, neplatné názvy a nezhody obchodu alebo jazyka. Mapovania sa zatiaľ nemenia. Tlačidlo potvrdenia sa zobrazí až po úspešnom overení všetkých riadkov.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "qualityAction:import_preview",
+            "label": "Zobraziť náhľad importu CSV",
+            "type": "action",
+            "default": null,
+            "meaning": "hq:import_preview",
+            "quality_extension": true,
+            "text": "Nahrajte univerzálne CSV mapovaní. Náhľad vykáže každý riadok, chýbajúce identity, duplicity, neplatné názvy a nezhody obchodu alebo jazyka. Mapovania sa zatiaľ nemenia. Tlačidlo potvrdenia sa zobrazí až po úspešnom overení všetkých riadkov.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "qualityAction:import_commit",
+            "label": "Importovať návrhy",
+            "type": "action",
+            "default": null,
+            "meaning": "hq:import_commit",
+            "quality_extension": true,
+            "text": "Importuje zobrazené riadky iba ako návrhy. Podpísaný náhľad vyprší po 15 minútach a odmietne sa po zmene revízií mapovaní alebo identít katalógu. Celá dávka je transakčná; po chybe vytvorte náhľad znova.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "QUALITY_CSV_MAX_ROWS",
+            "label": "Maximálny počet riadkov CSV",
+            "type": "number",
+            "default": 500,
+            "meaning": "hq:rows",
+            "quality_extension": true,
+            "text": "Maximálny počet riadkov importu CSV: predvolene 500; povolené 1–5000. Hlavička sa nepočíta. Väčšie súbory sa odmietnu, neimportujú sa čiastočne. Pred nahratím tento limit uložte.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "QUALITY_CSV_MAX_BYTES",
+            "label": "Maximálna veľkosť CSV v bajtoch",
+            "type": "number",
+            "default": 2097152,
+            "meaning": "hq:bytes",
+            "quality_extension": true,
+            "text": "Maximálna veľkosť nahrávaného CSV v bajtoch: predvolene 2097152 (2 MiB); povolené 1024–10485760. Platia aj serverové limity nahrávania a POST. Pred nahratím tento limit uložte.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "content_category_sk",
+            "label": "Kategória obchodu",
+            "type": "text",
+            "default": "",
+            "meaning": "content:mapping",
+            "content_extension": true,
+            "text": "Vyberte pôvodnú kategóriu obchodu, zadajte alebo vyhľadajte oficiálnu cestu Heureky a výslovne uložte alebo odstráňte jej mapovanie pre vybraný trh. Pribalený oficiálny strom SK/CZ je z dátumu 2026-11-11. Počas behu sa nenačítava ľubovoľná URL. Zapnutie mapovania v časti Produkty je oddelené od uloženia mapovania. Po zmene jazyka trhu znova uložte mapovania v danom jazyku.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "content_path_sk",
+            "label": "Cesta kategórie Heureky",
+            "type": "text",
+            "default": "",
+            "meaning": "content:mapping",
+            "content_extension": true,
+            "text": "Vyberte pôvodnú kategóriu obchodu, zadajte alebo vyhľadajte oficiálnu cestu Heureky a výslovne uložte alebo odstráňte jej mapovanie pre vybraný trh. Pribalený oficiálny strom SK/CZ je z dátumu 2026-11-11. Počas behu sa nenačítava ľubovoľná URL. Zapnutie mapovania v časti Produkty je oddelené od uloženia mapovania. Po zmene jazyka trhu znova uložte mapovania v danom jazyku.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "qualityAction:content:sk:category_save",
+            "label": "Uložiť mapovanie kategórie",
+            "type": "action",
+            "default": null,
+            "meaning": "content:mapping",
+            "content_extension": true,
+            "text": "Vyberte pôvodnú kategóriu obchodu, zadajte alebo vyhľadajte oficiálnu cestu Heureky a výslovne uložte alebo odstráňte jej mapovanie pre vybraný trh. Pribalený oficiálny strom SK/CZ je z dátumu 2026-11-11. Počas behu sa nenačítava ľubovoľná URL. Zapnutie mapovania v časti Produkty je oddelené od uloženia mapovania. Po zmene jazyka trhu znova uložte mapovania v danom jazyku.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "qualityAction:content:sk:category_remove",
+            "label": "Odstrániť mapovanie kategórie",
+            "type": "action",
+            "default": null,
+            "meaning": "content:mapping",
+            "content_extension": true,
+            "text": "Vyberte pôvodnú kategóriu obchodu, zadajte alebo vyhľadajte oficiálnu cestu Heureky a výslovne uložte alebo odstráňte jej mapovanie pre vybraný trh. Pribalený oficiálny strom SK/CZ je z dátumu 2026-11-11. Počas behu sa nenačítava ľubovoľná URL. Zapnutie mapovania v časti Produkty je oddelené od uloženia mapovania. Po zmene jazyka trhu znova uložte mapovania v danom jazyku.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "qualityAction:excluded:sk",
+            "label": "Stiahnuť CSV vylúčených produktov",
+            "type": "action",
+            "default": null,
+            "meaning": "content:download",
+            "content_extension": true,
+            "text": "Po úspešnom generovaní stiahnite vylúčené položky vybraného trhu v časti Export a úložisko. Riadky určujú pôvodný produkt alebo kombináciu a jeden dôvod vylúčenia vrátane neaktivity alebo nemožnosti objednania, viditeľnosti, pravidla zásob alebo objednávania bez zásob, ceny alebo obrázka, chýbajúceho platného EAN alebo zapnutých vylúčení obsahu. Riadok produktu s kombináciou 0 môže zastupovať všetky varianty odmietnutého produktu. Výkaz je súkromný a patrí k presnej snímke XML; staršie výkazy sa odstránia po existujúcej jednodňovej ochrannej lehote. Neúspešné generovanie zachová predchádzajúcu dvojicu XML a výkazu.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "content_category_cz",
+            "label": "Kategória obchodu",
+            "type": "text",
+            "default": "",
+            "meaning": "content:mapping",
+            "content_extension": true,
+            "text": "Vyberte pôvodnú kategóriu obchodu, zadajte alebo vyhľadajte oficiálnu cestu Heureky a výslovne uložte alebo odstráňte jej mapovanie pre vybraný trh. Pribalený oficiálny strom SK/CZ je z dátumu 2026-11-11. Počas behu sa nenačítava ľubovoľná URL. Zapnutie mapovania v časti Produkty je oddelené od uloženia mapovania. Po zmene jazyka trhu znova uložte mapovania v danom jazyku.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "content_path_cz",
+            "label": "Cesta kategórie Heureky",
+            "type": "text",
+            "default": "",
+            "meaning": "content:mapping",
+            "content_extension": true,
+            "text": "Vyberte pôvodnú kategóriu obchodu, zadajte alebo vyhľadajte oficiálnu cestu Heureky a výslovne uložte alebo odstráňte jej mapovanie pre vybraný trh. Pribalený oficiálny strom SK/CZ je z dátumu 2026-11-11. Počas behu sa nenačítava ľubovoľná URL. Zapnutie mapovania v časti Produkty je oddelené od uloženia mapovania. Po zmene jazyka trhu znova uložte mapovania v danom jazyku.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "qualityAction:content:cz:category_save",
+            "label": "Uložiť mapovanie kategórie",
+            "type": "action",
+            "default": null,
+            "meaning": "content:mapping",
+            "content_extension": true,
+            "text": "Vyberte pôvodnú kategóriu obchodu, zadajte alebo vyhľadajte oficiálnu cestu Heureky a výslovne uložte alebo odstráňte jej mapovanie pre vybraný trh. Pribalený oficiálny strom SK/CZ je z dátumu 2026-11-11. Počas behu sa nenačítava ľubovoľná URL. Zapnutie mapovania v časti Produkty je oddelené od uloženia mapovania. Po zmene jazyka trhu znova uložte mapovania v danom jazyku.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "qualityAction:content:cz:category_remove",
+            "label": "Odstrániť mapovanie kategórie",
+            "type": "action",
+            "default": null,
+            "meaning": "content:mapping",
+            "content_extension": true,
+            "text": "Vyberte pôvodnú kategóriu obchodu, zadajte alebo vyhľadajte oficiálnu cestu Heureky a výslovne uložte alebo odstráňte jej mapovanie pre vybraný trh. Pribalený oficiálny strom SK/CZ je z dátumu 2026-11-11. Počas behu sa nenačítava ľubovoľná URL. Zapnutie mapovania v časti Produkty je oddelené od uloženia mapovania. Po zmene jazyka trhu znova uložte mapovania v danom jazyku.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "qualityAction:excluded:cz",
+            "label": "Stiahnuť CSV vylúčených produktov",
+            "type": "action",
+            "default": null,
+            "meaning": "content:download",
+            "content_extension": true,
+            "text": "Po úspešnom generovaní stiahnite vylúčené položky vybraného trhu v časti Export a úložisko. Riadky určujú pôvodný produkt alebo kombináciu a jeden dôvod vylúčenia vrátane neaktivity alebo nemožnosti objednania, viditeľnosti, pravidla zásob alebo objednávania bez zásob, ceny alebo obrázka, chýbajúceho platného EAN alebo zapnutých vylúčení obsahu. Riadok produktu s kombináciou 0 môže zastupovať všetky varianty odmietnutého produktu. Výkaz je súkromný a patrí k presnej snímke XML; staršie výkazy sa odstránia po existujúcej jednodňovej ochrannej lehote. Neúspešné generovanie zachová predchádzajúcu dvojicu XML a výkazu.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "content_market",
+            "label": "Trh",
+            "type": "select",
+            "default": "sk",
+            "meaning": "content:value",
+            "content_extension": true,
+            "options": [
+              {
+                "value": "sk",
+                "label": "Heureka.sk",
+                "meaning": "content:value",
+                "text": "Vyberte trh, pôvodné ID produktu a kombinácie, pole a overenú hodnotu. Kombinácia 0 je určená pre jednoduché produkty. Kategória musí zodpovedať vybranému oficiálnemu stromu; EAN musí prejsť kontrolným súčtom EAN-13; značka má najviac 100 znakov a popis najviac 8000. Príslušnosť v pôvodnom katalógu sa overuje; zmeny zdrojovej identity zneplatnia uloženú náhradu. Uloženie alebo odstránenie ovplyvní iba XML; údaje katalógu sa neupravujú.",
+                "text_language": "sk"
+              },
+              {
+                "value": "cz",
+                "label": "Heureka.cz",
+                "meaning": "content:value",
+                "text": "Vyberte trh, pôvodné ID produktu a kombinácie, pole a overenú hodnotu. Kombinácia 0 je určená pre jednoduché produkty. Kategória musí zodpovedať vybranému oficiálnemu stromu; EAN musí prejsť kontrolným súčtom EAN-13; značka má najviac 100 znakov a popis najviac 8000. Príslušnosť v pôvodnom katalógu sa overuje; zmeny zdrojovej identity zneplatnia uloženú náhradu. Uloženie alebo odstránenie ovplyvní iba XML; údaje katalógu sa neupravujú.",
+                "text_language": "sk"
+              }
+            ],
+            "text": "Vyberte trh, pôvodné ID produktu a kombinácie, pole a overenú hodnotu. Kombinácia 0 je určená pre jednoduché produkty. Kategória musí zodpovedať vybranému oficiálnemu stromu; EAN musí prejsť kontrolným súčtom EAN-13; značka má najviac 100 znakov a popis najviac 8000. Príslušnosť v pôvodnom katalógu sa overuje; zmeny zdrojovej identity zneplatnia uloženú náhradu. Uloženie alebo odstránenie ovplyvní iba XML; údaje katalógu sa neupravujú.",
+            "text_language": "sk"
+          },
+          {
+            "name": "content_product",
+            "label": "ID produktu",
+            "type": "text",
+            "default": "",
+            "meaning": "content:value",
+            "content_extension": true,
+            "text": "Vyberte trh, pôvodné ID produktu a kombinácie, pole a overenú hodnotu. Kombinácia 0 je určená pre jednoduché produkty. Kategória musí zodpovedať vybranému oficiálnemu stromu; EAN musí prejsť kontrolným súčtom EAN-13; značka má najviac 100 znakov a popis najviac 8000. Príslušnosť v pôvodnom katalógu sa overuje; zmeny zdrojovej identity zneplatnia uloženú náhradu. Uloženie alebo odstránenie ovplyvní iba XML; údaje katalógu sa neupravujú.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "content_attribute",
+            "label": "ID kombinácie (nula pre jednoduchý produkt)",
+            "type": "text",
+            "default": "0",
+            "meaning": "content:value",
+            "content_extension": true,
+            "text": "Vyberte trh, pôvodné ID produktu a kombinácie, pole a overenú hodnotu. Kombinácia 0 je určená pre jednoduché produkty. Kategória musí zodpovedať vybranému oficiálnemu stromu; EAN musí prejsť kontrolným súčtom EAN-13; značka má najviac 100 znakov a popis najviac 8000. Príslušnosť v pôvodnom katalógu sa overuje; zmeny zdrojovej identity zneplatnia uloženú náhradu. Uloženie alebo odstránenie ovplyvní iba XML; údaje katalógu sa neupravujú.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "content_field",
+            "label": "Pole feedu",
+            "type": "select",
+            "default": "category",
+            "meaning": "content:value",
+            "content_extension": true,
+            "options": [
+              {
+                "value": "category",
+                "label": "CATEGORYTEXT",
+                "meaning": "content:value",
+                "text": "Vyberte trh, pôvodné ID produktu a kombinácie, pole a overenú hodnotu. Kombinácia 0 je určená pre jednoduché produkty. Kategória musí zodpovedať vybranému oficiálnemu stromu; EAN musí prejsť kontrolným súčtom EAN-13; značka má najviac 100 znakov a popis najviac 8000. Príslušnosť v pôvodnom katalógu sa overuje; zmeny zdrojovej identity zneplatnia uloženú náhradu. Uloženie alebo odstránenie ovplyvní iba XML; údaje katalógu sa neupravujú.",
+                "text_language": "sk"
+              },
+              {
+                "value": "description",
+                "label": "DESCRIPTION",
+                "meaning": "content:value",
+                "text": "Vyberte trh, pôvodné ID produktu a kombinácie, pole a overenú hodnotu. Kombinácia 0 je určená pre jednoduché produkty. Kategória musí zodpovedať vybranému oficiálnemu stromu; EAN musí prejsť kontrolným súčtom EAN-13; značka má najviac 100 znakov a popis najviac 8000. Príslušnosť v pôvodnom katalógu sa overuje; zmeny zdrojovej identity zneplatnia uloženú náhradu. Uloženie alebo odstránenie ovplyvní iba XML; údaje katalógu sa neupravujú.",
+                "text_language": "sk"
+              },
+              {
+                "value": "ean",
+                "label": "EAN",
+                "meaning": "content:value",
+                "text": "Vyberte trh, pôvodné ID produktu a kombinácie, pole a overenú hodnotu. Kombinácia 0 je určená pre jednoduché produkty. Kategória musí zodpovedať vybranému oficiálnemu stromu; EAN musí prejsť kontrolným súčtom EAN-13; značka má najviac 100 znakov a popis najviac 8000. Príslušnosť v pôvodnom katalógu sa overuje; zmeny zdrojovej identity zneplatnia uloženú náhradu. Uloženie alebo odstránenie ovplyvní iba XML; údaje katalógu sa neupravujú.",
+                "text_language": "sk"
+              },
+              {
+                "value": "brand",
+                "label": "MANUFACTURER",
+                "meaning": "content:value",
+                "text": "Vyberte trh, pôvodné ID produktu a kombinácie, pole a overenú hodnotu. Kombinácia 0 je určená pre jednoduché produkty. Kategória musí zodpovedať vybranému oficiálnemu stromu; EAN musí prejsť kontrolným súčtom EAN-13; značka má najviac 100 znakov a popis najviac 8000. Príslušnosť v pôvodnom katalógu sa overuje; zmeny zdrojovej identity zneplatnia uloženú náhradu. Uloženie alebo odstránenie ovplyvní iba XML; údaje katalógu sa neupravujú.",
+                "text_language": "sk"
+              }
+            ],
+            "text": "Vyberte trh, pôvodné ID produktu a kombinácie, pole a overenú hodnotu. Kombinácia 0 je určená pre jednoduché produkty. Kategória musí zodpovedať vybranému oficiálnemu stromu; EAN musí prejsť kontrolným súčtom EAN-13; značka má najviac 100 znakov a popis najviac 8000. Príslušnosť v pôvodnom katalógu sa overuje; zmeny zdrojovej identity zneplatnia uloženú náhradu. Uloženie alebo odstránenie ovplyvní iba XML; údaje katalógu sa neupravujú.",
+            "text_language": "sk"
+          },
+          {
+            "name": "content_value",
+            "label": "Overená hodnota",
+            "type": "textarea",
+            "default": "",
+            "meaning": "content:value",
+            "content_extension": true,
+            "text": "Vyberte trh, pôvodné ID produktu a kombinácie, pole a overenú hodnotu. Kombinácia 0 je určená pre jednoduché produkty. Kategória musí zodpovedať vybranému oficiálnemu stromu; EAN musí prejsť kontrolným súčtom EAN-13; značka má najviac 100 znakov a popis najviac 8000. Príslušnosť v pôvodnom katalógu sa overuje; zmeny zdrojovej identity zneplatnia uloženú náhradu. Uloženie alebo odstránenie ovplyvní iba XML; údaje katalógu sa neupravujú.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "content_csv",
+            "label": "Zobraziť náhľad importu CSV obsahu",
+            "type": "file",
+            "default": "",
+            "meaning": "content:csv",
+            "content_extension": true,
+            "text": "CSV obsahu používa scope,id,id_product_attribute,field,value,id_lang s voliteľným value_encoding z exportov modulu. Scope je category alebo product; field je category, description, ean alebo brand. UTF-8/BOM a oddeľovač čiarka. Náhľad overí každý riadok a duplicitný kľúč pred výslovným importom. Podpísaný náhľad vyprší za 15 minút a odmietne zmenené nastavenia alebo identity produktov. Dávka sa neukladá čiastočne.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "qualityAction:content:chosen:product_save",
+            "label": "Uložiť overenú hodnotu",
+            "type": "action",
+            "default": null,
+            "meaning": "content:value",
+            "content_extension": true,
+            "text": "Vyberte trh, pôvodné ID produktu a kombinácie, pole a overenú hodnotu. Kombinácia 0 je určená pre jednoduché produkty. Kategória musí zodpovedať vybranému oficiálnemu stromu; EAN musí prejsť kontrolným súčtom EAN-13; značka má najviac 100 znakov a popis najviac 8000. Príslušnosť v pôvodnom katalógu sa overuje; zmeny zdrojovej identity zneplatnia uloženú náhradu. Uloženie alebo odstránenie ovplyvní iba XML; údaje katalógu sa neupravujú.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "qualityAction:content:chosen:product_remove",
+            "label": "Odstrániť overenú hodnotu",
+            "type": "action",
+            "default": null,
+            "meaning": "content:value",
+            "content_extension": true,
+            "text": "Vyberte trh, pôvodné ID produktu a kombinácie, pole a overenú hodnotu. Kombinácia 0 je určená pre jednoduché produkty. Kategória musí zodpovedať vybranému oficiálnemu stromu; EAN musí prejsť kontrolným súčtom EAN-13; značka má najviac 100 znakov a popis najviac 8000. Príslušnosť v pôvodnom katalógu sa overuje; zmeny zdrojovej identity zneplatnia uloženú náhradu. Uloženie alebo odstránenie ovplyvní iba XML; údaje katalógu sa neupravujú.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "qualityAction:content:chosen:list",
+            "label": "Zobraziť overené hodnoty",
+            "type": "action",
+            "default": null,
+            "meaning": "content:value",
+            "content_extension": true,
+            "text": "Vyberte trh, pôvodné ID produktu a kombinácie, pole a overenú hodnotu. Kombinácia 0 je určená pre jednoduché produkty. Kategória musí zodpovedať vybranému oficiálnemu stromu; EAN musí prejsť kontrolným súčtom EAN-13; značka má najviac 100 znakov a popis najviac 8000. Príslušnosť v pôvodnom katalógu sa overuje; zmeny zdrojovej identity zneplatnia uloženú náhradu. Uloženie alebo odstránenie ovplyvní iba XML; údaje katalógu sa neupravujú.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "qualityAction:content:chosen:export",
+            "label": "Exportovať mapovania obsahu CSV",
+            "type": "action",
+            "default": null,
+            "meaning": "content:limits",
+            "content_extension": true,
+            "text": "Mapovania obsahu sú obmedzené na 1000 pôvodných kategórií a 1000 položiek produktov alebo kombinácií na trh s celkovým limitom konfigurácie 1 MiB na trh. Limity súboru a riadkov importu sa zdieľajú s mapovaním názvov. Export podporuje bezpečné bezstratové value_encoding pre tabuľkové procesory. Príliš veľké úpravy alebo importy zlyhajú pred zápisom nastavení.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "qualityAction:content:chosen:import_preview",
+            "label": "Zobraziť náhľad importu CSV obsahu",
+            "type": "action",
+            "default": null,
+            "meaning": "content:csv",
+            "content_extension": true,
+            "text": "CSV obsahu používa scope,id,id_product_attribute,field,value,id_lang s voliteľným value_encoding z exportov modulu. Scope je category alebo product; field je category, description, ean alebo brand. UTF-8/BOM a oddeľovač čiarka. Náhľad overí každý riadok a duplicitný kľúč pred výslovným importom. Podpísaný náhľad vyprší za 15 minút a odmietne zmenené nastavenia alebo identity produktov. Dávka sa neukladá čiastočne.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "qualityAction:content:chosen:import_commit",
+            "label": "Importovať overené hodnoty",
+            "type": "action",
+            "default": null,
+            "meaning": "content:csv",
+            "content_extension": true,
+            "text": "CSV obsahu používa scope,id,id_product_attribute,field,value,id_lang s voliteľným value_encoding z exportov modulu. Scope je category alebo product; field je category, description, ean alebo brand. UTF-8/BOM a oddeľovač čiarka. Náhľad overí každý riadok a duplicitný kľúč pred výslovným importom. Podpísaný náhľad vyprší za 15 minút a odmietne zmenené nastavenia alebo identity produktov. Dávka sa neukladá čiastočne.",
+            "text_language": "sk",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "cron",
+        "title": "Cron a zabezpečenie",
+        "fields": [
+          {
+            "name": "CRON_ENABLED",
+            "label": "Zapnúť plánované generovanie",
+            "type": "switch",
+            "default": false,
+            "meaning": "field:CRON_ENABLED",
+            "text": "Zapnuté povolí generovanie súkromnou URL cronu; plánovač na hostingu musíte nastaviť samostatne. Vypnuté zastaví plánované generovanie, nie ručné generovanie ani poskytovanie existujúceho platného feedu.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "rotateHeureka",
+            "label": "Obnoviť bezpečnostný token cronu",
+            "type": "action",
+            "default": null,
+            "meaning": "field:rotateHeureka",
+            "text": "Zneplatní starú súkromnú URL cronu; novú vložte do plánovača hostingu. Verejné URL SK/CZ sú samostatné; súkromnú URL cronu neposielajte Heureke.",
+            "text_language": "sk",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "operations",
+        "title": "Operácie",
+        "fields": [
+          {
+            "name": "@save",
+            "label": "Uložiť",
+            "type": "action",
+            "default": null,
+            "meaning": "save",
+            "text": "Uložiť potvrdí aktuálny formulár pre vybraný obchod; samotné prepnutie alebo výber nič neukladá. V GA4 sa spolu ukladajú Meranie, Objednávky a Pokročilé; samostatné formuláre bannera sa ukladajú oddelene.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "@updates",
+            "label": "Kontrola aktualizácií",
+            "type": "action",
+            "default": null,
+            "meaning": "update",
+            "text": "Skontroluje údaje najnovšieho stabilného vydania na GitHube. Kód nesťahuje ani neinštaluje. Nainštalovaná verzia, najnovšia verzia a čas kontroly UTC sú odlišné údaje; nedostupné neznamená aktuálne. Inštalujte iba inštalačný ZIP vydania s jeho SHA256.",
+            "text_language": "sk",
+            "options": []
+          }
+        ]
+      }
+    ],
+    "captions": {
+      "intro": "Nájdite rovnaký tab a názov voľby ako vo formulári nastavení. Pri každej voľbe je vysvetlený účinok, čo zadať a význam dostupných možností. Vyberte konkrétny obchod a zmeny potvrďte tlačidlom Uložiť v danej časti.",
+      "default": "Predvolené nastavenie",
+      "expected": "Čo zadať alebo zvoliť",
+      "choices": "Dostupné možnosti",
+      "on": "Zapnuté",
+      "off": "Vypnuté",
+      "empty": "Prázdne",
+      "action": "Akcia; neukladá vlastnú hodnotu",
+      "dynamic": "Podľa obchodu / vybraného jazyka"
+    },
+    "missing_translations": [],
+    "source_language": "en"
+  }
+}

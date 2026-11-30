@@ -1,0 +1,5 @@
+{
+  "messages": {
+    "hq:product_match": "Izslēgts izvēlas iepriekšējo PRODUCT avotu; ieslēgts izvēlas optimizēto PRODUCTNAME kā avotu. Abos gadījumos pēc tam notiek obligāta tikai PRODUCT attīrīšana no nepārprotami dekoratīviem elementiem, HTML/entītijām, liekām atstarpēm un XML vadības rakstzīmēm. Attīrīšana nemaina PRODUCTNAME vai saglabātos apstiprinājumus. Neskaidri tehniskie simboli paliek pārskatīšanai; pārbaudiet diagnostiku, ja attīrītais PRODUCT vairs nesatur precīzu PRODUCTNAME. PARAM apvieno esošās preces īpašības un varianta atribūtus, nosaukumu konfliktā priekšroku dodot varianta vērtībām; nosaukumu noteikumi šos parametrus nemaina. Saglabājiet un ģenerējiet atkārtoti."
+  }
+}

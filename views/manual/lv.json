@@ -1,0 +1,1374 @@
+{
+  "language": "lv",
+  "title": "Rokasgrāmata",
+  "settings": "Iestatījumi",
+  "scope": "",
+  "examples": "",
+  "sections": [
+    {
+      "id": "configuration",
+      "title": "Iestatījumi",
+      "text": ""
+    }
+  ],
+  "configuration": {
+    "schema": 2,
+    "groups": [
+      {
+        "id": "general",
+        "title": "Vispārīgie iestatījumi",
+        "fields": [
+          {
+            "name": "ENABLED",
+            "label": "Iespējot Heureka XML Feed",
+            "type": "switch",
+            "default": true,
+            "meaning": "field:ENABLED",
+            "text": "Atļaujiet publisku plūsmas publicēšanu. Izslēgts saglabā failus un iestatījumus, bet atspējo publicēšanu. Tas neatspējo nesaistītus veikala moduļus.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "SK_ENABLED",
+            "label": "Iespējot Heureka.sk",
+            "type": "switch",
+            "default": null,
+            "meaning": "field:SK_ENABLED",
+            "text": "Ieslēdziet Slovākijas tirgu. EUR jābūt aktīvam šajā veikalā. Sākotnēji ieslēgts, ja veikala noklusējuma valūta ir EUR. Izslēgts paslēpj SK specifisko konfigurāciju un atspējo plūsmu.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "CZ_ENABLED",
+            "label": "Iespējot Heureka.cz",
+            "type": "switch",
+            "default": null,
+            "meaning": "field:CZ_ENABLED",
+            "text": "Ieslēdziet Čehijas tirgu. CZK jābūt aktīvam šajā veikalā. Sākotnēji ieslēgts, ja veikala noklusējuma valūta ir CZK. Izslēgts paslēpj CZ specifisko konfigurāciju un atspējo plūsmu.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "SK_LANG",
+            "label": "Heureka.sk valoda",
+            "type": "select",
+            "default": null,
+            "meaning": "field:SK_LANG",
+            "text": "Izvēlieties aktīvu veikala valodu produktu tekstam šajā tirgū. Noklusējums ir veikala noklusējuma valoda; automātiska tulkošana nenotiek.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "CZ_LANG",
+            "label": "Heureka.cz valoda",
+            "type": "select",
+            "default": null,
+            "meaning": "field:CZ_LANG",
+            "text": "Izvēlieties aktīvu veikala valodu produktu tekstam šajā tirgū. Noklusējums ir veikala noklusējuma valoda; automātiska tulkošana nenotiek.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "LEGACY_MARKET",
+            "label": "Sākotnējās plūsmas URL tirgus",
+            "type": "select",
+            "default": null,
+            "meaning": "field:LEGACY_MARKET",
+            "options": [
+              {
+                "value": "sk",
+                "label": "Heureka.sk",
+                "meaning": "option:LEGACY_MARKET:sk",
+                "text": "Izmantojiet SK momentuzņēmumu vecajam URL.",
+                "text_language": "lv"
+              },
+              {
+                "value": "cz",
+                "label": "Heureka.cz",
+                "meaning": "option:LEGACY_MARKET:cz",
+                "text": "Izmantojiet CZ momentuzņēmumu vecajam URL.",
+                "text_language": "lv"
+              }
+            ],
+            "text": "Ja ieslēgti abi tirgi, izvēlieties, kuru izmanto vecais URL bez market=. Ar vienu ieslēgtu tirgu to atlasa automātiski. Ieteicami URL ar skaidri norādītu tirgu.",
+            "text_language": "lv"
+          }
+        ]
+      },
+      {
+        "id": "products",
+        "title": "Preces un pieejamība",
+        "fields": [
+          {
+            "name": "ONLY_STOCK",
+            "label": "Eksportēt tikai noliktavā esošos produktus",
+            "type": "switch",
+            "default": true,
+            "meaning": "field:ONLY_STOCK",
+            "text": "Ieslēgts izslēdz nepieejamus produktus. Izslēgts tos atļauj saskaņā ar atlikto pasūtījumu iestatījumiem. Pārbaudiet faktisko krājumu un veikala pasūtīšanas noteikumus.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "BACKORDER",
+            "label": "Iekļaut preces, kas pieejamas pēc pasūtījuma",
+            "type": "switch",
+            "default": false,
+            "meaning": "field:BACKORDER",
+            "text": "Darbojas tikai ar izslēgtu tikai krājumā esošo eksportu, veikalā atļautiem pasūtījumiem bez krājuma un pozitīvu piegādes prognozi tiem. Šis slēdzis neieslēdz pasūtīšanu veikalā.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "IN_STOCK_DAYS",
+            "label": "Piegādes dienas – Noliktavā",
+            "type": "number",
+            "default": "0",
+            "meaning": "field:IN_STOCK_DAYS",
+            "text": "Veselas dienas 0–365; 0 nozīmē krājumā. Tukšs izlaiž DELIVERY_DATE. Esošas instalācijas var saglabāt iepriekšējo piegādes vērtību.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "OUT_STOCK_DAYS",
+            "label": "Piegādes dienas – Pēc pasūtījuma",
+            "type": "number",
+            "default": "7",
+            "meaning": "field:OUT_STOCK_DAYS",
+            "text": "Veselas dienas 0–365. Eksports pasūtījumiem bez krājuma prasa vismaz vienu dienu. Ievadiet reālistisku izpildes prognozi, nevis reklāmas solījumu.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "SK_QUALITY[policy]",
+            "label": "Heureka.sk — Preču nosaukumu optimizācija",
+            "type": "select",
+            "default": "legacy",
+            "meaning": "hq:policy",
+            "quality_extension": true,
+            "options": [
+              {
+                "value": "legacy",
+                "label": "Pašreizējā darbība",
+                "meaning": "hq:legacy",
+                "text": "Saglabā ražotāja prefiksu, preces nosaukumu un esošo kombinācijas atribūtu secību. Tas ir saderības noklusējums; izvēles normalizēšana un EAN pārbaudes paliek neatkarīgas.",
+                "text_language": "lv"
+              },
+              {
+                "value": "product",
+                "label": "Tikai preces nosaukums",
+                "meaning": "hq:product",
+                "text": "Izmanto lokalizēto preces nosaukumu ar esošo ražotāja prefiksa noteikumu, nepievienojot atribūtus. Variantiem var būt vienādi nosaukumi; ieslēdziet dublikātu diagnostiku.",
+                "text_language": "lv"
+              },
+              {
+                "value": "all",
+                "label": "Preces nosaukums un visi atribūti",
+                "meaning": "hq:all",
+                "text": "Pievieno visas atšķirīgās faktiskās kombinācijas atribūtu vērtības stabilā atribūtu grupu ID secībā. Vērtības, kas jau pilnībā ietvertas pamata nosaukumā, netiek atkārtotas. Preces īpašības nav kombinācijas atribūti.",
+                "text_language": "lv"
+              },
+              {
+                "value": "selected",
+                "label": "Preces nosaukums un atlasītās atribūtu grupas",
+                "meaning": "hq:selected",
+                "text": "Pievieno tikai atlasīto atribūtu grupu ID vērtības šī tirgus valodā. Atlasiet pietiekami grupu variantu atšķiršanai. Ģenerators nevar atjaunot trūkstošās avota īpašības.",
+                "text_language": "lv"
+              },
+              {
+                "value": "approved",
+                "label": "Izmantot manus apstiprinātos plūsmas nosaukumus",
+                "meaning": "hq:approved",
+                "text": "Izmanto atsevišķi apstiprinātu kartējumu šim veikalam, tirgum, valodai, precei un kombinācijai. Trūkstoši, atspējoti, neapstiprināti vai novecojuši kartējumi izmanto rezerves noteikumu. Importētie nosaukumi nekad netiek automātiski apstiprināti.",
+                "text_language": "lv"
+              }
+            ],
+            "text": "Izvēlieties PRODUCTNAME veidošanas veidu šim tirgum un tā atlasītajai valodai. Pašreizējā darbība saglabā iepriekšējo izvadi. Citi noteikumi nekad neizdomā atribūtus. Lai piemērotu, saglabājiet un ģenerējiet atkārtoti.",
+            "text_language": "lv"
+          },
+          {
+            "name": "SK_QUALITY[fallback]",
+            "label": "Heureka.sk — Rezerves nosaukumu veidošanas noteikums",
+            "type": "select",
+            "default": "all",
+            "meaning": "hq:fallback",
+            "quality_extension": true,
+            "options": [
+              {
+                "value": "legacy",
+                "label": "Pašreizējā darbība",
+                "meaning": "hq:legacy",
+                "text": "Saglabā ražotāja prefiksu, preces nosaukumu un esošo kombinācijas atribūtu secību. Tas ir saderības noklusējums; izvēles normalizēšana un EAN pārbaudes paliek neatkarīgas.",
+                "text_language": "lv"
+              },
+              {
+                "value": "product",
+                "label": "Tikai preces nosaukums",
+                "meaning": "hq:product",
+                "text": "Izmanto lokalizēto preces nosaukumu ar esošo ražotāja prefiksa noteikumu, nepievienojot atribūtus. Variantiem var būt vienādi nosaukumi; ieslēdziet dublikātu diagnostiku.",
+                "text_language": "lv"
+              },
+              {
+                "value": "all",
+                "label": "Preces nosaukums un visi atribūti",
+                "meaning": "hq:all",
+                "text": "Pievieno visas atšķirīgās faktiskās kombinācijas atribūtu vērtības stabilā atribūtu grupu ID secībā. Vērtības, kas jau pilnībā ietvertas pamata nosaukumā, netiek atkārtotas. Preces īpašības nav kombinācijas atribūti.",
+                "text_language": "lv"
+              },
+              {
+                "value": "selected",
+                "label": "Preces nosaukums un atlasītās atribūtu grupas",
+                "meaning": "hq:selected",
+                "text": "Pievieno tikai atlasīto atribūtu grupu ID vērtības šī tirgus valodā. Atlasiet pietiekami grupu variantu atšķiršanai. Ģenerators nevar atjaunot trūkstošās avota īpašības.",
+                "text_language": "lv"
+              }
+            ],
+            "text": "Izvēlieties standarta nosaukumu noteikumu, ko izmantot, ja nav piemērojama apstiprināta nosaukuma. Rezerves noteikums nekad neizmanto cita veikala, valodas vai tirgus kartējumu.",
+            "text_language": "lv"
+          },
+          {
+            "name": "SK_QUALITY[groups]",
+            "label": "Heureka.sk — Atlasītās atribūtu grupas",
+            "type": "select",
+            "default": [],
+            "meaning": "hq:groups",
+            "quality_extension": true,
+            "text": "Izvēlieties vienu vai vairākas reālas PrestaShop atribūtu grupas pēc ID. Etiķetes un vērtības atbilst atlasītajai tirgus valodai. Obligāti atlasīto grupu noteikumiem. Grupas, kas neatšķir variantus, var radīt vienādus nosaukumus.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "SK_QUALITY[normalize]",
+            "label": "Heureka.sk — Normalizēt preču nosaukumus XML",
+            "type": "switch",
+            "default": false,
+            "meaning": "hq:normalize",
+            "quality_extension": true,
+            "text": "Izslēgts saglabā esošo formatējumu. Ieslēgts noņem nederīgas XML rakstzīmes un normalizē atstarpes. Noņem visas beigu atstarpes, punktus, komatus, semikolus un kolus, arī saīsinājumu pēdējo punktu (lit. → lit). Iekšējās pieturzīmes, decimālskaitļi, modeļu kodi un diakritiskās zīmes saglabājas. Saglabājiet un ģenerējiet plūsmu vēlreiz.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "SK_QUALITY[ean_checksum]",
+            "label": "Heureka.sk — Pārbaudīt EAN-13 kontrolciparus",
+            "type": "switch",
+            "default": false,
+            "meaning": "hq:ean",
+            "quality_extension": true,
+            "text": "Izslēgts saglabā iepriekšējo 13 ciparu skaitliskā koda noteikumu. Ieslēgts papildus pārbauda EAN-13 kontrolciparu. Nederīgi netukši kodi tiek ziņoti, un to EAN elements tiek izlaists; prece paliek. Sākuma nulles saglabājas. Kontrolcipari netiek laboti, un derīgums nepierāda koda piederību precei.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "SK_QUALITY[duplicates]",
+            "label": "Heureka.sk — Noteikt dublētus preču nosaukumus",
+            "type": "switch",
+            "default": false,
+            "meaning": "hq:duplicates",
+            "quality_extension": true,
+            "text": "Ieslēgts salīdzina galīgās PRODUCTNAME vērtības, izmantojot kārtošanu diskā autorizētas ģenerēšanas laikā. Ziņo par vienas preces variantiem, dažādām precēm un nepietiekamiem nosaukuma atribūtiem. Preces netiek noņemtas. Izslēgts atspējo dublikātu analīzi; citas ieslēgtās kvalitātes pārbaudes turpina ziņot par problēmām.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "SK_QUALITY[product_match]",
+            "label": "Heureka.sk — Izmantot optimizēto nosaukumu PRODUCT laukā",
+            "type": "switch",
+            "default": false,
+            "meaning": "hq:product_match",
+            "quality_extension": true,
+            "text": "Izslēgts izvēlas iepriekšējo PRODUCT avotu; ieslēgts izvēlas optimizēto PRODUCTNAME kā avotu. Abos gadījumos pēc tam notiek obligāta tikai PRODUCT attīrīšana no nepārprotami dekoratīviem elementiem, HTML/entītijām, liekām atstarpēm un XML vadības rakstzīmēm. Attīrīšana nemaina PRODUCTNAME vai saglabātos apstiprinājumus. Neskaidri tehniskie simboli paliek pārskatīšanai; pārbaudiet diagnostiku, ja attīrītais PRODUCT vairs nesatur precīzu PRODUCTNAME. PARAM apvieno esošās preces īpašības un varianta atribūtus, nosaukumu konfliktā priekšroku dodot varianta vērtībām; nosaukumu noteikumi šos parametrus nemaina. Saglabājiet un ģenerējiet atkārtoti.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "CZ_QUALITY[policy]",
+            "label": "Heureka.cz — Preču nosaukumu optimizācija",
+            "type": "select",
+            "default": "legacy",
+            "meaning": "hq:policy",
+            "quality_extension": true,
+            "options": [
+              {
+                "value": "legacy",
+                "label": "Pašreizējā darbība",
+                "meaning": "hq:legacy",
+                "text": "Saglabā ražotāja prefiksu, preces nosaukumu un esošo kombinācijas atribūtu secību. Tas ir saderības noklusējums; izvēles normalizēšana un EAN pārbaudes paliek neatkarīgas.",
+                "text_language": "lv"
+              },
+              {
+                "value": "product",
+                "label": "Tikai preces nosaukums",
+                "meaning": "hq:product",
+                "text": "Izmanto lokalizēto preces nosaukumu ar esošo ražotāja prefiksa noteikumu, nepievienojot atribūtus. Variantiem var būt vienādi nosaukumi; ieslēdziet dublikātu diagnostiku.",
+                "text_language": "lv"
+              },
+              {
+                "value": "all",
+                "label": "Preces nosaukums un visi atribūti",
+                "meaning": "hq:all",
+                "text": "Pievieno visas atšķirīgās faktiskās kombinācijas atribūtu vērtības stabilā atribūtu grupu ID secībā. Vērtības, kas jau pilnībā ietvertas pamata nosaukumā, netiek atkārtotas. Preces īpašības nav kombinācijas atribūti.",
+                "text_language": "lv"
+              },
+              {
+                "value": "selected",
+                "label": "Preces nosaukums un atlasītās atribūtu grupas",
+                "meaning": "hq:selected",
+                "text": "Pievieno tikai atlasīto atribūtu grupu ID vērtības šī tirgus valodā. Atlasiet pietiekami grupu variantu atšķiršanai. Ģenerators nevar atjaunot trūkstošās avota īpašības.",
+                "text_language": "lv"
+              },
+              {
+                "value": "approved",
+                "label": "Izmantot manus apstiprinātos plūsmas nosaukumus",
+                "meaning": "hq:approved",
+                "text": "Izmanto atsevišķi apstiprinātu kartējumu šim veikalam, tirgum, valodai, precei un kombinācijai. Trūkstoši, atspējoti, neapstiprināti vai novecojuši kartējumi izmanto rezerves noteikumu. Importētie nosaukumi nekad netiek automātiski apstiprināti.",
+                "text_language": "lv"
+              }
+            ],
+            "text": "Izvēlieties PRODUCTNAME veidošanas veidu šim tirgum un tā atlasītajai valodai. Pašreizējā darbība saglabā iepriekšējo izvadi. Citi noteikumi nekad neizdomā atribūtus. Lai piemērotu, saglabājiet un ģenerējiet atkārtoti.",
+            "text_language": "lv"
+          },
+          {
+            "name": "CZ_QUALITY[fallback]",
+            "label": "Heureka.cz — Rezerves nosaukumu veidošanas noteikums",
+            "type": "select",
+            "default": "all",
+            "meaning": "hq:fallback",
+            "quality_extension": true,
+            "options": [
+              {
+                "value": "legacy",
+                "label": "Pašreizējā darbība",
+                "meaning": "hq:legacy",
+                "text": "Saglabā ražotāja prefiksu, preces nosaukumu un esošo kombinācijas atribūtu secību. Tas ir saderības noklusējums; izvēles normalizēšana un EAN pārbaudes paliek neatkarīgas.",
+                "text_language": "lv"
+              },
+              {
+                "value": "product",
+                "label": "Tikai preces nosaukums",
+                "meaning": "hq:product",
+                "text": "Izmanto lokalizēto preces nosaukumu ar esošo ražotāja prefiksa noteikumu, nepievienojot atribūtus. Variantiem var būt vienādi nosaukumi; ieslēdziet dublikātu diagnostiku.",
+                "text_language": "lv"
+              },
+              {
+                "value": "all",
+                "label": "Preces nosaukums un visi atribūti",
+                "meaning": "hq:all",
+                "text": "Pievieno visas atšķirīgās faktiskās kombinācijas atribūtu vērtības stabilā atribūtu grupu ID secībā. Vērtības, kas jau pilnībā ietvertas pamata nosaukumā, netiek atkārtotas. Preces īpašības nav kombinācijas atribūti.",
+                "text_language": "lv"
+              },
+              {
+                "value": "selected",
+                "label": "Preces nosaukums un atlasītās atribūtu grupas",
+                "meaning": "hq:selected",
+                "text": "Pievieno tikai atlasīto atribūtu grupu ID vērtības šī tirgus valodā. Atlasiet pietiekami grupu variantu atšķiršanai. Ģenerators nevar atjaunot trūkstošās avota īpašības.",
+                "text_language": "lv"
+              }
+            ],
+            "text": "Izvēlieties standarta nosaukumu noteikumu, ko izmantot, ja nav piemērojama apstiprināta nosaukuma. Rezerves noteikums nekad neizmanto cita veikala, valodas vai tirgus kartējumu.",
+            "text_language": "lv"
+          },
+          {
+            "name": "CZ_QUALITY[groups]",
+            "label": "Heureka.cz — Atlasītās atribūtu grupas",
+            "type": "select",
+            "default": [],
+            "meaning": "hq:groups",
+            "quality_extension": true,
+            "text": "Izvēlieties vienu vai vairākas reālas PrestaShop atribūtu grupas pēc ID. Etiķetes un vērtības atbilst atlasītajai tirgus valodai. Obligāti atlasīto grupu noteikumiem. Grupas, kas neatšķir variantus, var radīt vienādus nosaukumus.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "CZ_QUALITY[normalize]",
+            "label": "Heureka.cz — Normalizēt preču nosaukumus XML",
+            "type": "switch",
+            "default": false,
+            "meaning": "hq:normalize",
+            "quality_extension": true,
+            "text": "Izslēgts saglabā esošo formatējumu. Ieslēgts noņem nederīgas XML rakstzīmes un normalizē atstarpes. Noņem visas beigu atstarpes, punktus, komatus, semikolus un kolus, arī saīsinājumu pēdējo punktu (lit. → lit). Iekšējās pieturzīmes, decimālskaitļi, modeļu kodi un diakritiskās zīmes saglabājas. Saglabājiet un ģenerējiet plūsmu vēlreiz.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "CZ_QUALITY[ean_checksum]",
+            "label": "Heureka.cz — Pārbaudīt EAN-13 kontrolciparus",
+            "type": "switch",
+            "default": false,
+            "meaning": "hq:ean",
+            "quality_extension": true,
+            "text": "Izslēgts saglabā iepriekšējo 13 ciparu skaitliskā koda noteikumu. Ieslēgts papildus pārbauda EAN-13 kontrolciparu. Nederīgi netukši kodi tiek ziņoti, un to EAN elements tiek izlaists; prece paliek. Sākuma nulles saglabājas. Kontrolcipari netiek laboti, un derīgums nepierāda koda piederību precei.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "CZ_QUALITY[duplicates]",
+            "label": "Heureka.cz — Noteikt dublētus preču nosaukumus",
+            "type": "switch",
+            "default": false,
+            "meaning": "hq:duplicates",
+            "quality_extension": true,
+            "text": "Ieslēgts salīdzina galīgās PRODUCTNAME vērtības, izmantojot kārtošanu diskā autorizētas ģenerēšanas laikā. Ziņo par vienas preces variantiem, dažādām precēm un nepietiekamiem nosaukuma atribūtiem. Preces netiek noņemtas. Izslēgts atspējo dublikātu analīzi; citas ieslēgtās kvalitātes pārbaudes turpina ziņot par problēmām.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "CZ_QUALITY[product_match]",
+            "label": "Heureka.cz — Izmantot optimizēto nosaukumu PRODUCT laukā",
+            "type": "switch",
+            "default": false,
+            "meaning": "hq:product_match",
+            "quality_extension": true,
+            "text": "Izslēgts izvēlas iepriekšējo PRODUCT avotu; ieslēgts izvēlas optimizēto PRODUCTNAME kā avotu. Abos gadījumos pēc tam notiek obligāta tikai PRODUCT attīrīšana no nepārprotami dekoratīviem elementiem, HTML/entītijām, liekām atstarpēm un XML vadības rakstzīmēm. Attīrīšana nemaina PRODUCTNAME vai saglabātos apstiprinājumus. Neskaidri tehniskie simboli paliek pārskatīšanai; pārbaudiet diagnostiku, ja attīrītais PRODUCT vairs nesatur precīzu PRODUCTNAME. PARAM apvieno esošās preces īpašības un varianta atribūtus, nosaukumu konfliktā priekšroku dodot varianta vērtībām; nosaukumu noteikumi šos parametrus nemaina. Saglabājiet un ģenerējiet atkārtoti.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "SK_CONTENT[fallback_brand]",
+            "label": "Heureka.sk — Zīmols, ja tā trūkst katalogā",
+            "type": "text",
+            "default": "OEM",
+            "meaning": "content:brand",
+            "content_extension": true,
+            "text": "Zīmols, ko izmanto tikai tad, kad sākotnējais ražotājs un pārbaudītais plūsmas aizstājums ir tukši. Noklusētais OEM ir aizstājējvērtība, nevis pārbaudīts ražotājs. Atstājiet tukšu, lai saglabātu trūkstošus zīmolus. Maina XML un nosaukuma prefiksu, nekad kataloga zīmolus vai kategorijas. Saglabājiet un ģenerējiet atkārtoti.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "SK_CONTENT[include_without_ean]",
+            "label": "Heureka.sk — Eksportēt preces bez derīga EAN",
+            "type": "switch",
+            "default": true,
+            "meaning": "content:ean",
+            "content_extension": true,
+            "text": "Ieslēgts eksportē atbilstošās preces arī ar trūkstošu vai nederīgu EAN un izlaiž EAN elementu. Izslēgts izslēdz šos vienumus pēc validācijas un pārbaudītajiem plūsmas aizstājumiem; izslēgšanas CSV ieraksta iemeslu. Noklusēti ieslēgts. Nekad neizdomājiet EAN un nekopējiet to no cita varianta.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "SK_CONTENT[description_source]",
+            "label": "Heureka.sk — Apraksta avots",
+            "type": "select",
+            "default": "smart",
+            "meaning": "content:description",
+            "content_extension": true,
+            "options": [
+              {
+                "value": "short",
+                "label": "Vispirms īsais apraksts",
+                "meaning": "content:description",
+                "text": "Izvēlieties īsā apraksta prioritāti, pilnā apraksta prioritāti vai viedo tekstu. Īsais/pilnais režīms tukšuma gadījumā izmanto otru sākotnējo aprakstu. Viedais izmanto pilno tekstu, ja īsais ir zem iestatītā sliekšņa vai vienāds ar nosaukumu. HTML bloku robežas kļūst par atstarpēm; skripti, stili un tagi tiek noņemti. Ja abi tukši, nosaukums paliek rezerves vērtība un par to ziņo.",
+                "text_language": "lv"
+              },
+              {
+                "value": "full",
+                "label": "Vispirms pilnais apraksts",
+                "meaning": "content:description",
+                "text": "Izvēlieties īsā apraksta prioritāti, pilnā apraksta prioritāti vai viedo tekstu. Īsais/pilnais režīms tukšuma gadījumā izmanto otru sākotnējo aprakstu. Viedais izmanto pilno tekstu, ja īsais ir zem iestatītā sliekšņa vai vienāds ar nosaukumu. HTML bloku robežas kļūst par atstarpēm; skripti, stili un tagi tiek noņemti. Ja abi tukši, nosaukums paliek rezerves vērtība un par to ziņo.",
+                "text_language": "lv"
+              },
+              {
+                "value": "smart",
+                "label": "Izmantot pilno aprakstu, ja īsais teksts ir nepietiekams",
+                "meaning": "content:description",
+                "text": "Izvēlieties īsā apraksta prioritāti, pilnā apraksta prioritāti vai viedo tekstu. Īsais/pilnais režīms tukšuma gadījumā izmanto otru sākotnējo aprakstu. Viedais izmanto pilno tekstu, ja īsais ir zem iestatītā sliekšņa vai vienāds ar nosaukumu. HTML bloku robežas kļūst par atstarpēm; skripti, stili un tagi tiek noņemti. Ja abi tukši, nosaukums paliek rezerves vērtība un par to ziņo.",
+                "text_language": "lv"
+              }
+            ],
+            "text": "Izvēlieties īsā apraksta prioritāti, pilnā apraksta prioritāti vai viedo tekstu. Īsais/pilnais režīms tukšuma gadījumā izmanto otru sākotnējo aprakstu. Viedais izmanto pilno tekstu, ja īsais ir zem iestatītā sliekšņa vai vienāds ar nosaukumu. HTML bloku robežas kļūst par atstarpēm; skripti, stili un tagi tiek noņemti. Ja abi tukši, nosaukums paliek rezerves vērtība un par to ziņo.",
+            "text_language": "lv"
+          },
+          {
+            "name": "SK_CONTENT[description_min]",
+            "label": "Heureka.sk — Minimālais apraksta garums diagnostikai",
+            "type": "number",
+            "default": 40,
+            "meaning": "content:minimum",
+            "content_extension": true,
+            "text": "Apraksta brīdinājuma slieksnis: noklusēti 40 rakstzīmes, atļauts 0–1000. Arī tukšs vai nosaukumam identisks apraksts ir nepietiekams. Tā ir konfigurējama kvalitātes heiristika, nevis universāls Heureka noteikums. Atsevišķais izslēgšanas slēdzis nosaka, vai vienumu izlaist.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "SK_CONTENT[category_mode]",
+            "label": "Heureka.sk — Kategorijas avots",
+            "type": "select",
+            "default": "legacy",
+            "meaning": "content:category",
+            "content_extension": true,
+            "options": [
+              {
+                "value": "legacy",
+                "label": "Veikala kategorijas ceļš",
+                "meaning": "content:category",
+                "text": "Veikala kategorijas ceļš saglabā sākotnējo noklusētās kategorijas hierarhiju. Kartēšana izmanto pārbaudītu vienuma aizstājumu, tad kartētu noklusēto kategoriju, tad vienu nepārprotami kartētu piešķirto kategoriju. Neskaidri vai trūkstoši kartējumi saglabā sākotnējo ceļu un rada diagnostiku. Kategoriju nosaukumi nekad nekļūst par ražotājiem. SK/CZ kartējumi un valodas ir atsevišķi.",
+                "text_language": "lv"
+              },
+              {
+                "value": "mapped",
+                "label": "Heureka kategoriju kartēšana",
+                "meaning": "content:category",
+                "text": "Veikala kategorijas ceļš saglabā sākotnējo noklusētās kategorijas hierarhiju. Kartēšana izmanto pārbaudītu vienuma aizstājumu, tad kartētu noklusēto kategoriju, tad vienu nepārprotami kartētu piešķirto kategoriju. Neskaidri vai trūkstoši kartējumi saglabā sākotnējo ceļu un rada diagnostiku. Kategoriju nosaukumi nekad nekļūst par ražotājiem. SK/CZ kartējumi un valodas ir atsevišķi.",
+                "text_language": "lv"
+              }
+            ],
+            "text": "Veikala kategorijas ceļš saglabā sākotnējo noklusētās kategorijas hierarhiju. Kartēšana izmanto pārbaudītu vienuma aizstājumu, tad kartētu noklusēto kategoriju, tad vienu nepārprotami kartētu piešķirto kategoriju. Neskaidri vai trūkstoši kartējumi saglabā sākotnējo ceļu un rada diagnostiku. Kategoriju nosaukumi nekad nekļūst par ražotājiem. SK/CZ kartējumi un valodas ir atsevišķi.",
+            "text_language": "lv"
+          },
+          {
+            "name": "SK_CONTENT[exclude_missing_category]",
+            "label": "Heureka.sk — Izslēgt preces bez kategorijas",
+            "type": "switch",
+            "default": false,
+            "meaning": "content:exclusions",
+            "content_extension": true,
+            "text": "Visi izslēgšanas slēdži noklusēti izslēgti. Trūkstošas kategorijas slēdzis izslēdz tikai tukšus kategorijas ceļus, nevis katru nekartētu vai vienlīmeņa kategoriju. Apraksta slēdzis izmanto konfigurēto diagnostikas slieksni. Trūkstoša zīmola slēdzis darbojas pēc OEM/pielāgotās rezerves vērtības. Izslēgšana ietekmē tikai šo plūsmu, nekad veikala preču aktivitāti. Saglabājiet, ģenerējiet atkārtoti un lejupielādējiet izslēgto vienumu CSV.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "SK_CONTENT[exclude_bad_description]",
+            "label": "Heureka.sk — Izslēgt preces ar nepietiekamu aprakstu",
+            "type": "switch",
+            "default": false,
+            "meaning": "content:exclusions",
+            "content_extension": true,
+            "text": "Visi izslēgšanas slēdži noklusēti izslēgti. Trūkstošas kategorijas slēdzis izslēdz tikai tukšus kategorijas ceļus, nevis katru nekartētu vai vienlīmeņa kategoriju. Apraksta slēdzis izmanto konfigurēto diagnostikas slieksni. Trūkstoša zīmola slēdzis darbojas pēc OEM/pielāgotās rezerves vērtības. Izslēgšana ietekmē tikai šo plūsmu, nekad veikala preču aktivitāti. Saglabājiet, ģenerējiet atkārtoti un lejupielādējiet izslēgto vienumu CSV.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "SK_CONTENT[exclude_missing_brand]",
+            "label": "Heureka.sk — Izslēgt preces bez zīmola",
+            "type": "switch",
+            "default": false,
+            "meaning": "content:exclusions",
+            "content_extension": true,
+            "text": "Visi izslēgšanas slēdži noklusēti izslēgti. Trūkstošas kategorijas slēdzis izslēdz tikai tukšus kategorijas ceļus, nevis katru nekartētu vai vienlīmeņa kategoriju. Apraksta slēdzis izmanto konfigurēto diagnostikas slieksni. Trūkstoša zīmola slēdzis darbojas pēc OEM/pielāgotās rezerves vērtības. Izslēgšana ietekmē tikai šo plūsmu, nekad veikala preču aktivitāti. Saglabājiet, ģenerējiet atkārtoti un lejupielādējiet izslēgto vienumu CSV.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "CZ_CONTENT[fallback_brand]",
+            "label": "Heureka.cz — Zīmols, ja tā trūkst katalogā",
+            "type": "text",
+            "default": "OEM",
+            "meaning": "content:brand",
+            "content_extension": true,
+            "text": "Zīmols, ko izmanto tikai tad, kad sākotnējais ražotājs un pārbaudītais plūsmas aizstājums ir tukši. Noklusētais OEM ir aizstājējvērtība, nevis pārbaudīts ražotājs. Atstājiet tukšu, lai saglabātu trūkstošus zīmolus. Maina XML un nosaukuma prefiksu, nekad kataloga zīmolus vai kategorijas. Saglabājiet un ģenerējiet atkārtoti.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "CZ_CONTENT[include_without_ean]",
+            "label": "Heureka.cz — Eksportēt preces bez derīga EAN",
+            "type": "switch",
+            "default": true,
+            "meaning": "content:ean",
+            "content_extension": true,
+            "text": "Ieslēgts eksportē atbilstošās preces arī ar trūkstošu vai nederīgu EAN un izlaiž EAN elementu. Izslēgts izslēdz šos vienumus pēc validācijas un pārbaudītajiem plūsmas aizstājumiem; izslēgšanas CSV ieraksta iemeslu. Noklusēti ieslēgts. Nekad neizdomājiet EAN un nekopējiet to no cita varianta.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "CZ_CONTENT[description_source]",
+            "label": "Heureka.cz — Apraksta avots",
+            "type": "select",
+            "default": "smart",
+            "meaning": "content:description",
+            "content_extension": true,
+            "options": [
+              {
+                "value": "short",
+                "label": "Vispirms īsais apraksts",
+                "meaning": "content:description",
+                "text": "Izvēlieties īsā apraksta prioritāti, pilnā apraksta prioritāti vai viedo tekstu. Īsais/pilnais režīms tukšuma gadījumā izmanto otru sākotnējo aprakstu. Viedais izmanto pilno tekstu, ja īsais ir zem iestatītā sliekšņa vai vienāds ar nosaukumu. HTML bloku robežas kļūst par atstarpēm; skripti, stili un tagi tiek noņemti. Ja abi tukši, nosaukums paliek rezerves vērtība un par to ziņo.",
+                "text_language": "lv"
+              },
+              {
+                "value": "full",
+                "label": "Vispirms pilnais apraksts",
+                "meaning": "content:description",
+                "text": "Izvēlieties īsā apraksta prioritāti, pilnā apraksta prioritāti vai viedo tekstu. Īsais/pilnais režīms tukšuma gadījumā izmanto otru sākotnējo aprakstu. Viedais izmanto pilno tekstu, ja īsais ir zem iestatītā sliekšņa vai vienāds ar nosaukumu. HTML bloku robežas kļūst par atstarpēm; skripti, stili un tagi tiek noņemti. Ja abi tukši, nosaukums paliek rezerves vērtība un par to ziņo.",
+                "text_language": "lv"
+              },
+              {
+                "value": "smart",
+                "label": "Izmantot pilno aprakstu, ja īsais teksts ir nepietiekams",
+                "meaning": "content:description",
+                "text": "Izvēlieties īsā apraksta prioritāti, pilnā apraksta prioritāti vai viedo tekstu. Īsais/pilnais režīms tukšuma gadījumā izmanto otru sākotnējo aprakstu. Viedais izmanto pilno tekstu, ja īsais ir zem iestatītā sliekšņa vai vienāds ar nosaukumu. HTML bloku robežas kļūst par atstarpēm; skripti, stili un tagi tiek noņemti. Ja abi tukši, nosaukums paliek rezerves vērtība un par to ziņo.",
+                "text_language": "lv"
+              }
+            ],
+            "text": "Izvēlieties īsā apraksta prioritāti, pilnā apraksta prioritāti vai viedo tekstu. Īsais/pilnais režīms tukšuma gadījumā izmanto otru sākotnējo aprakstu. Viedais izmanto pilno tekstu, ja īsais ir zem iestatītā sliekšņa vai vienāds ar nosaukumu. HTML bloku robežas kļūst par atstarpēm; skripti, stili un tagi tiek noņemti. Ja abi tukši, nosaukums paliek rezerves vērtība un par to ziņo.",
+            "text_language": "lv"
+          },
+          {
+            "name": "CZ_CONTENT[description_min]",
+            "label": "Heureka.cz — Minimālais apraksta garums diagnostikai",
+            "type": "number",
+            "default": 40,
+            "meaning": "content:minimum",
+            "content_extension": true,
+            "text": "Apraksta brīdinājuma slieksnis: noklusēti 40 rakstzīmes, atļauts 0–1000. Arī tukšs vai nosaukumam identisks apraksts ir nepietiekams. Tā ir konfigurējama kvalitātes heiristika, nevis universāls Heureka noteikums. Atsevišķais izslēgšanas slēdzis nosaka, vai vienumu izlaist.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "CZ_CONTENT[category_mode]",
+            "label": "Heureka.cz — Kategorijas avots",
+            "type": "select",
+            "default": "legacy",
+            "meaning": "content:category",
+            "content_extension": true,
+            "options": [
+              {
+                "value": "legacy",
+                "label": "Veikala kategorijas ceļš",
+                "meaning": "content:category",
+                "text": "Veikala kategorijas ceļš saglabā sākotnējo noklusētās kategorijas hierarhiju. Kartēšana izmanto pārbaudītu vienuma aizstājumu, tad kartētu noklusēto kategoriju, tad vienu nepārprotami kartētu piešķirto kategoriju. Neskaidri vai trūkstoši kartējumi saglabā sākotnējo ceļu un rada diagnostiku. Kategoriju nosaukumi nekad nekļūst par ražotājiem. SK/CZ kartējumi un valodas ir atsevišķi.",
+                "text_language": "lv"
+              },
+              {
+                "value": "mapped",
+                "label": "Heureka kategoriju kartēšana",
+                "meaning": "content:category",
+                "text": "Veikala kategorijas ceļš saglabā sākotnējo noklusētās kategorijas hierarhiju. Kartēšana izmanto pārbaudītu vienuma aizstājumu, tad kartētu noklusēto kategoriju, tad vienu nepārprotami kartētu piešķirto kategoriju. Neskaidri vai trūkstoši kartējumi saglabā sākotnējo ceļu un rada diagnostiku. Kategoriju nosaukumi nekad nekļūst par ražotājiem. SK/CZ kartējumi un valodas ir atsevišķi.",
+                "text_language": "lv"
+              }
+            ],
+            "text": "Veikala kategorijas ceļš saglabā sākotnējo noklusētās kategorijas hierarhiju. Kartēšana izmanto pārbaudītu vienuma aizstājumu, tad kartētu noklusēto kategoriju, tad vienu nepārprotami kartētu piešķirto kategoriju. Neskaidri vai trūkstoši kartējumi saglabā sākotnējo ceļu un rada diagnostiku. Kategoriju nosaukumi nekad nekļūst par ražotājiem. SK/CZ kartējumi un valodas ir atsevišķi.",
+            "text_language": "lv"
+          },
+          {
+            "name": "CZ_CONTENT[exclude_missing_category]",
+            "label": "Heureka.cz — Izslēgt preces bez kategorijas",
+            "type": "switch",
+            "default": false,
+            "meaning": "content:exclusions",
+            "content_extension": true,
+            "text": "Visi izslēgšanas slēdži noklusēti izslēgti. Trūkstošas kategorijas slēdzis izslēdz tikai tukšus kategorijas ceļus, nevis katru nekartētu vai vienlīmeņa kategoriju. Apraksta slēdzis izmanto konfigurēto diagnostikas slieksni. Trūkstoša zīmola slēdzis darbojas pēc OEM/pielāgotās rezerves vērtības. Izslēgšana ietekmē tikai šo plūsmu, nekad veikala preču aktivitāti. Saglabājiet, ģenerējiet atkārtoti un lejupielādējiet izslēgto vienumu CSV.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "CZ_CONTENT[exclude_bad_description]",
+            "label": "Heureka.cz — Izslēgt preces ar nepietiekamu aprakstu",
+            "type": "switch",
+            "default": false,
+            "meaning": "content:exclusions",
+            "content_extension": true,
+            "text": "Visi izslēgšanas slēdži noklusēti izslēgti. Trūkstošas kategorijas slēdzis izslēdz tikai tukšus kategorijas ceļus, nevis katru nekartētu vai vienlīmeņa kategoriju. Apraksta slēdzis izmanto konfigurēto diagnostikas slieksni. Trūkstoša zīmola slēdzis darbojas pēc OEM/pielāgotās rezerves vērtības. Izslēgšana ietekmē tikai šo plūsmu, nekad veikala preču aktivitāti. Saglabājiet, ģenerējiet atkārtoti un lejupielādējiet izslēgto vienumu CSV.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "CZ_CONTENT[exclude_missing_brand]",
+            "label": "Heureka.cz — Izslēgt preces bez zīmola",
+            "type": "switch",
+            "default": false,
+            "meaning": "content:exclusions",
+            "content_extension": true,
+            "text": "Visi izslēgšanas slēdži noklusēti izslēgti. Trūkstošas kategorijas slēdzis izslēdz tikai tukšus kategorijas ceļus, nevis katru nekartētu vai vienlīmeņa kategoriju. Apraksta slēdzis izmanto konfigurēto diagnostikas slieksni. Trūkstoša zīmola slēdzis darbojas pēc OEM/pielāgotās rezerves vērtības. Izslēgšana ietekmē tikai šo plūsmu, nekad veikala preču aktivitāti. Saglabājiet, ģenerējiet atkārtoti un lejupielādējiet izslēgto vienumu CSV.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "SK_SHIPPING[enabled]",
+            "label": "Heureka.sk — Eksportēt piegādes cenas",
+            "type": "switch",
+            "default": false,
+            "meaning": "shipping:enabled",
+            "shipping_extension": true,
+            "text": "Ieslēdziet DELIVERY cenu eksportu šim tirgum pēc vismaz viena veikala pārvadātāja kartēšanas uz oficiālu Heureka kodu. Noklusēti izslēgts. Cenas aprēķina ar sākotnējiem PrestaShop piegādes noteikumiem EUR valūtā SK vai CZK valūtā CZ. Saglabājiet un ģenerējiet atkārtoti; DELIVERY aizstāj Heureka administrācijā konfigurētās piegādes cenas.\n\nSākotnējie aprēķini piemēro pārvadātāja svara/cenas diapazonus, bezmaksas piegādes sliekšņus, apstrādes maksas, preces piegādes piemaksas, valūtu konvertāciju un nodokļu noteikumus. Izmanto pagaidu anonīmu grozu, nesaglabājot grozu vai pasūtījumu; klientu kuponi izslēgti. Galamērķis ir tirgus valsts bez reģiona/pasta indeksa. Ārējos pārvadātāju moduļus vaicā ar sākotnējo cenu aprēķina API; nepieejamus/nederīgus aprēķinus izlaiž un ieraksta privātajā diagnostikas CSV. Pirms eksporta salīdziniet ar pasūtījuma noformēšanu cenas, kas atkarīgas no pasta indeksa/reģiona, ārējos moduļus, minimālos daudzumus, nodokļus un bezmaksas piegādi.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "SK_SHIPPING[carriers][reference][code]",
+            "label": "Heureka.sk — Heureka pārvadātāja kods",
+            "type": "select",
+            "default": "",
+            "meaning": "shipping:mapping",
+            "shipping_extension": true,
+            "options": [
+              {
+                "value": "",
+                "label": "Neeksportēt šo pārvadātāju",
+                "meaning": "shipping:mapping",
+                "text": "Katram aktīvam veikala pārvadātājam izvēlieties pareizo oficiālo Heureka DELIVERY_ID; atstājiet nekartētu, lai izlaistu. Atsauces paliek stabilas, kad PrestaShop izveido jaunu pārvadātāja versiju. Atbilstību nosaka atlasītā tirgus valsts, anonīmā klientu grupa, preces pārvadātāju ierobežojumi, izmēri, varianta svars un minimālais pasūtījuma daudzums. Ja vairākiem pakalpojumiem ir kopīgs kods, vienreiz eksportējiet zemākās pieejamās priekšapmaksas un pēcapmaksas kopējās cenas. Kartējiet tikai pakalpojumus, kas faktiski pieejami visā galamērķa valstī; kartējumi netiek minēti.",
+                "text_language": "lv"
+              }
+            ],
+            "text": "Katram aktīvam veikala pārvadātājam izvēlieties pareizo oficiālo Heureka DELIVERY_ID; atstājiet nekartētu, lai izlaistu. Atsauces paliek stabilas, kad PrestaShop izveido jaunu pārvadātāja versiju. Atbilstību nosaka atlasītā tirgus valsts, anonīmā klientu grupa, preces pārvadātāju ierobežojumi, izmēri, varianta svars un minimālais pasūtījuma daudzums. Ja vairākiem pakalpojumiem ir kopīgs kods, vienreiz eksportējiet zemākās pieejamās priekšapmaksas un pēcapmaksas kopējās cenas. Kartējiet tikai pakalpojumus, kas faktiski pieejami visā galamērķa valstī; kartējumi netiek minēti.",
+            "text_language": "lv"
+          },
+          {
+            "name": "SK_SHIPPING[carriers][reference][cod]",
+            "label": "Heureka.sk — Piemaksa par pēcapmaksu ar nodokli",
+            "type": "text",
+            "default": "",
+            "meaning": "shipping:cod",
+            "shipping_extension": true,
+            "text": "Neobligāta pārbaudīta pēcapmaksas piemaksa ar piemērojamo nodokli tirgus valūtā. Tukšums nozīmē, ka pēcapmaksa nav pieejama, un izlaiž DELIVERY_PRICE_COD. Nulle atkārto priekšapmaksas piegādes cenu. Ievadiet tikai piemaksu, nevis kopējo summu; modulis pievieno sākotnējās piegādes izmaksas. Nenegatīvas vērtības līdz 999999.99, ne vairāk par divām decimālzīmēm; komats tiek pieņemts. Maksājumu moduļu komisijām nav universāla PrestaShop API, tāpēc pārbaudiet vērtību pasūtījuma noformēšanā un atjauniniet, kad mainās maksājumu noteikumi.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "CZ_SHIPPING[enabled]",
+            "label": "Heureka.cz — Eksportēt piegādes cenas",
+            "type": "switch",
+            "default": false,
+            "meaning": "shipping:enabled",
+            "shipping_extension": true,
+            "text": "Ieslēdziet DELIVERY cenu eksportu šim tirgum pēc vismaz viena veikala pārvadātāja kartēšanas uz oficiālu Heureka kodu. Noklusēti izslēgts. Cenas aprēķina ar sākotnējiem PrestaShop piegādes noteikumiem EUR valūtā SK vai CZK valūtā CZ. Saglabājiet un ģenerējiet atkārtoti; DELIVERY aizstāj Heureka administrācijā konfigurētās piegādes cenas.\n\nSākotnējie aprēķini piemēro pārvadātāja svara/cenas diapazonus, bezmaksas piegādes sliekšņus, apstrādes maksas, preces piegādes piemaksas, valūtu konvertāciju un nodokļu noteikumus. Izmanto pagaidu anonīmu grozu, nesaglabājot grozu vai pasūtījumu; klientu kuponi izslēgti. Galamērķis ir tirgus valsts bez reģiona/pasta indeksa. Ārējos pārvadātāju moduļus vaicā ar sākotnējo cenu aprēķina API; nepieejamus/nederīgus aprēķinus izlaiž un ieraksta privātajā diagnostikas CSV. Pirms eksporta salīdziniet ar pasūtījuma noformēšanu cenas, kas atkarīgas no pasta indeksa/reģiona, ārējos moduļus, minimālos daudzumus, nodokļus un bezmaksas piegādi.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "CZ_SHIPPING[carriers][reference][code]",
+            "label": "Heureka.cz — Heureka pārvadātāja kods",
+            "type": "select",
+            "default": "",
+            "meaning": "shipping:mapping",
+            "shipping_extension": true,
+            "options": [
+              {
+                "value": "",
+                "label": "Neeksportēt šo pārvadātāju",
+                "meaning": "shipping:mapping",
+                "text": "Katram aktīvam veikala pārvadātājam izvēlieties pareizo oficiālo Heureka DELIVERY_ID; atstājiet nekartētu, lai izlaistu. Atsauces paliek stabilas, kad PrestaShop izveido jaunu pārvadātāja versiju. Atbilstību nosaka atlasītā tirgus valsts, anonīmā klientu grupa, preces pārvadātāju ierobežojumi, izmēri, varianta svars un minimālais pasūtījuma daudzums. Ja vairākiem pakalpojumiem ir kopīgs kods, vienreiz eksportējiet zemākās pieejamās priekšapmaksas un pēcapmaksas kopējās cenas. Kartējiet tikai pakalpojumus, kas faktiski pieejami visā galamērķa valstī; kartējumi netiek minēti.",
+                "text_language": "lv"
+              }
+            ],
+            "text": "Katram aktīvam veikala pārvadātājam izvēlieties pareizo oficiālo Heureka DELIVERY_ID; atstājiet nekartētu, lai izlaistu. Atsauces paliek stabilas, kad PrestaShop izveido jaunu pārvadātāja versiju. Atbilstību nosaka atlasītā tirgus valsts, anonīmā klientu grupa, preces pārvadātāju ierobežojumi, izmēri, varianta svars un minimālais pasūtījuma daudzums. Ja vairākiem pakalpojumiem ir kopīgs kods, vienreiz eksportējiet zemākās pieejamās priekšapmaksas un pēcapmaksas kopējās cenas. Kartējiet tikai pakalpojumus, kas faktiski pieejami visā galamērķa valstī; kartējumi netiek minēti.",
+            "text_language": "lv"
+          },
+          {
+            "name": "CZ_SHIPPING[carriers][reference][cod]",
+            "label": "Heureka.cz — Piemaksa par pēcapmaksu ar nodokli",
+            "type": "text",
+            "default": "",
+            "meaning": "shipping:cod",
+            "shipping_extension": true,
+            "text": "Neobligāta pārbaudīta pēcapmaksas piemaksa ar piemērojamo nodokli tirgus valūtā. Tukšums nozīmē, ka pēcapmaksa nav pieejama, un izlaiž DELIVERY_PRICE_COD. Nulle atkārto priekšapmaksas piegādes cenu. Ievadiet tikai piemaksu, nevis kopējo summu; modulis pievieno sākotnējās piegādes izmaksas. Nenegatīvas vērtības līdz 999999.99, ne vairāk par divām decimālzīmēm; komats tiek pieņemts. Maksājumu moduļu komisijām nav universāla PrestaShop API, tāpēc pārbaudiet vērtību pasūtījuma noformēšanā un atjauniniet, kad mainās maksājumu noteikumi.",
+            "text_language": "lv",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "export",
+        "title": "Eksports un glabāšana",
+        "fields": [
+          {
+            "name": "EXPORT_DIR",
+            "label": "XML eksporta mape",
+            "type": "text",
+            "default": "jooimxml/jooim_heureka_xmlfeed",
+            "meaning": "field:EXPORT_DIR",
+            "text": "Relatīva eksporta mape zem veikala saknes bez papildu moduļa apakšmapes. Tā ir glabāšana, nevis publisks URL. Kopējiet pilno publisko SK/CZ URL ar kopēšanas ikonu. Publiskais URL izsniedz pēdējo derīgo momentuzņēmumu un nekad nesāk ģenerēšanu.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "generateHeureka",
+            "label": "Ģenerēt plūsmu",
+            "type": "action",
+            "default": null,
+            "meaning": "field:generateHeureka",
+            "text": "Izvēlieties SK, CZ vai abus ieslēgtos tirgus. Ģenerējiet pēc iestatījumu saglabāšanas. Neveiksmīga ģenerēšana saglabā pēdējo derīgo failu; pārbaudiet ģenerēšanas statusu un laiku pirms URL iesniegšanas Heureka.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "quality_market",
+            "label": "Tirgus",
+            "type": "select",
+            "default": null,
+            "meaning": "hq:market",
+            "quality_extension": true,
+            "options": [
+              {
+                "value": "sk",
+                "label": "Heureka.sk",
+                "meaning": "hq:market",
+                "text": "Izvēlieties ieslēgtu tirgu. Kartējuma valoda ir tirgus saglabātā valoda; veikals tiek iegūts no atlasītā administrācijas konteksta. Saglabājiet iestatījumus pirms priekšskatīšanas, importēšanas vai ģenerēšanas.",
+                "text_language": "lv"
+              },
+              {
+                "value": "cz",
+                "label": "Heureka.cz",
+                "meaning": "hq:market",
+                "text": "Izvēlieties ieslēgtu tirgu. Kartējuma valoda ir tirgus saglabātā valoda; veikals tiek iegūts no atlasītā administrācijas konteksta. Saglabājiet iestatījumus pirms priekšskatīšanas, importēšanas vai ģenerēšanas.",
+                "text_language": "lv"
+              }
+            ],
+            "text": "Izvēlieties ieslēgtu tirgu. Kartējuma valoda ir tirgus saglabātā valoda; veikals tiek iegūts no atlasītā administrācijas konteksta. Saglabājiet iestatījumus pirms priekšskatīšanas, importēšanas vai ģenerēšanas.",
+            "text_language": "lv"
+          },
+          {
+            "name": "quality_product",
+            "label": "Preces ID",
+            "type": "text",
+            "default": "",
+            "meaning": "hq:identity",
+            "quality_extension": true,
+            "text": "Ievadiet PrestaShop sākotnējos preces un kombinācijas ID. Kombinācijas ID nulle paredzēts tikai vienkāršai precei. Precei un kombinācijai jāpieder atlasītajam veikalam. Kataloga ieraksti netiek mainīti.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "quality_attribute",
+            "label": "Kombinācijas ID (vienkāršai precei nulle)",
+            "type": "text",
+            "default": "0",
+            "meaning": "hq:identity",
+            "quality_extension": true,
+            "text": "Ievadiet PrestaShop sākotnējos preces un kombinācijas ID. Kombinācijas ID nulle paredzēts tikai vienkāršai precei. Precei un kombinācijai jāpieder atlasītajam veikalam. Kataloga ieraksti netiek mainīti.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "quality_name",
+            "label": "Nosaukums tikai plūsmai",
+            "type": "text",
+            "default": "",
+            "meaning": "content:names",
+            "quality_extension": true,
+            "text": "Neobligātie pielāgotie nosaukumi attiecas tikai uz XML, nekad uz veikala preces nosaukumu. Saglabājiet melnrakstu, priekšskatiet, apstipriniet un izvēlieties tirgum savu apstiprināto plūsmas nosaukumu lietošanu; neapstiprināti vai novecojuši nosaukumi izmanto iestatīto rezerves noteikumu. Izlaidiet šo sakļauto sadaļu, ja parastie kataloga nosaukumi ir pietiekami. Abu XML nosaukuma lauku atjaunināšanai izmantojiet esošo PRODUCT sinhronizācijas slēdzi.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "qualityAction:preview",
+            "label": "Priekšskatīt preču nosaukumus",
+            "type": "action",
+            "default": null,
+            "meaning": "hq:preview",
+            "quality_extension": true,
+            "text": "Priekšskatiet saglabāto nosaukumu noteikumu atbilstošai precei/kombinācijai, nepublicējot XML. Ievadītais ierosinātais nosaukums tiek rādīts atsevišķi. Vispirms saglabājiet iestatījumus. Preces, ko izslēdz pašreizējie krājumu/cenu/attēlu noteikumi, priekšskatījumā neparādās.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "qualityAction:save",
+            "label": "Saglabāt nosaukuma melnrakstu",
+            "type": "action",
+            "default": null,
+            "meaning": "hq:save",
+            "quality_extension": true,
+            "text": "Saglabājiet vai aizstājiet ierosināto nosaukumu ievadītajiem identifikatoriem. Esošais apstiprinājums tiek noņemts. Pēc kartējuma pārbaudes atsevišķi apstipriniet to un atkārtoti ģenerējiet plūsmu. PrestaShop preču nosaukumi netiek pārrakstīti.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "qualityAction:list",
+            "label": "Rādīt saglabātos plūsmas nosaukumus",
+            "type": "action",
+            "default": null,
+            "meaning": "hq:list",
+            "quality_extension": true,
+            "text": "Rāda līdz 100 atlasītā tirgus un valodas kartējumiem. Rezerves kopijai izmantojiet pilnu CSV eksportu. Rediģēšanai ievadiet preces/kombinācijas ID un jauno tekstu, tad saglabājiet priekšlikumu.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "qualityAction:approve",
+            "label": "Apstiprināt",
+            "type": "action",
+            "default": null,
+            "meaning": "hq:approve",
+            "quality_extension": true,
+            "text": "Apstipriniet saglabāto priekšlikumu tikai pēc nosaukuma salīdzināšanas ar faktisko preci. Kataloga identifikatori tiek atkārtoti pārbaudīti; novecojuši kartējumi no jauna jāsaglabā kā priekšlikumi. Apstiprinājums maina plūsmas kontrolnospiedumu un prasa atkārtotu ģenerēšanu.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "qualityAction:disable",
+            "label": "Atspējot",
+            "type": "action",
+            "default": null,
+            "meaning": "hq:disable",
+            "quality_extension": true,
+            "text": "Atspējojiet saglabāto aizstājumu vai noņemiet tā kartējumu, lai pēc atkārtotas ģenerēšanas atjaunotu iestatīto rezerves noteikumu. Tiek dzēsti tikai modulim piederošie kartējuma dati; prece un iepriekšējie privātie momentuzņēmumi saglabājas.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "qualityAction:delete",
+            "label": "Noņemt kartējumu",
+            "type": "action",
+            "default": null,
+            "meaning": "hq:disable",
+            "quality_extension": true,
+            "text": "Atspējojiet saglabāto aizstājumu vai noņemiet tā kartējumu, lai pēc atkārtotas ģenerēšanas atjaunotu iestatīto rezerves noteikumu. Tiek dzēsti tikai modulim piederošie kartējuma dati; prece un iepriekšējie privātie momentuzņēmumi saglabājas.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "qualityAction:export",
+            "label": "Eksportēt kartējumu CSV",
+            "type": "action",
+            "default": null,
+            "meaning": "hq:export",
+            "quality_extension": true,
+            "text": "Lejupielādējiet atlasītā veikala, tirgus un valodas kartējumus kā UTF-8 CSV. Izklājlapu formulu prefiksi tiek neitralizēti; kolonna name_encoding precīzi saglabā nosaukumus šīs rezerves kopijas atkārtotā importā. Imports atjauno priekšlikumus, nekad apstiprinājumus. Atjaunojot rezerves kopiju, neizņemiet un nerediģējiet kolonnu name_encoding.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "qualityAction:report",
+            "label": "Eksportēt diagnostikas CSV",
+            "type": "action",
+            "default": null,
+            "meaning": "hq:report",
+            "quality_extension": true,
+            "text": "Lejupielādējiet pēdējā veiksmīgi publicētā momentuzņēmuma privāto diagnostikas CSV, nevis nepabeigta mēģinājuma failu. Tas satur kataloga identifikatorus, galīgos nosaukumus un tehniskus iemeslu kodus. Pārskati pieejami tikai autorizētiem moduļa redaktoriem; vecie faili tiek izņemti veiksmīgā ģenerēšanā pēc vienas dienas nogaidīšanas perioda.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "quality_delimiter",
+            "label": "CSV atdalītājs",
+            "type": "select",
+            "default": ",",
+            "meaning": "hq:delimiter",
+            "quality_extension": true,
+            "options": [
+              {
+                "value": ",",
+                "label": ",",
+                "meaning": "hq:delimiter",
+                "text": "Nepārprotami izvēlieties komatu, semikolu vai tabulāciju atbilstoši augšupielādētajam UTF-8 CSV. UTF-8 BOM tiek pieņemts. Obligātās kolonnas: id_product,id_product_attribute,id_shop,id_lang,market,override_name. Izvēles kolonnas ietver reference, combination_reference, ean, approval_status un name_encoding. Nosaukumi vienmēr tiek importēti kā neapstiprināti priekšlikumi.",
+                "text_language": "lv"
+              },
+              {
+                "value": ";",
+                "label": ";",
+                "meaning": "hq:delimiter",
+                "text": "Nepārprotami izvēlieties komatu, semikolu vai tabulāciju atbilstoši augšupielādētajam UTF-8 CSV. UTF-8 BOM tiek pieņemts. Obligātās kolonnas: id_product,id_product_attribute,id_shop,id_lang,market,override_name. Izvēles kolonnas ietver reference, combination_reference, ean, approval_status un name_encoding. Nosaukumi vienmēr tiek importēti kā neapstiprināti priekšlikumi.",
+                "text_language": "lv"
+              },
+              {
+                "value": "tab",
+                "label": "TAB",
+                "meaning": "hq:delimiter",
+                "text": "Nepārprotami izvēlieties komatu, semikolu vai tabulāciju atbilstoši augšupielādētajam UTF-8 CSV. UTF-8 BOM tiek pieņemts. Obligātās kolonnas: id_product,id_product_attribute,id_shop,id_lang,market,override_name. Izvēles kolonnas ietver reference, combination_reference, ean, approval_status un name_encoding. Nosaukumi vienmēr tiek importēti kā neapstiprināti priekšlikumi.",
+                "text_language": "lv"
+              }
+            ],
+            "text": "Nepārprotami izvēlieties komatu, semikolu vai tabulāciju atbilstoši augšupielādētajam UTF-8 CSV. UTF-8 BOM tiek pieņemts. Obligātās kolonnas: id_product,id_product_attribute,id_shop,id_lang,market,override_name. Izvēles kolonnas ietver reference, combination_reference, ean, approval_status un name_encoding. Nosaukumi vienmēr tiek importēti kā neapstiprināti priekšlikumi.",
+            "text_language": "lv"
+          },
+          {
+            "name": "quality_csv",
+            "label": "Importēt kartējumus ar priekšskatījumu",
+            "type": "file",
+            "default": "",
+            "meaning": "hq:import_preview",
+            "quality_extension": true,
+            "text": "Augšupielādējiet universālu kartējumu CSV. Priekšskatījums ziņo par katru rindu, trūkstošiem identifikatoriem, dublikātiem, nederīgiem nosaukumiem un veikala/valodas neatbilstībām. Kartējumi vēl netiek mainīti. Pirms importa apstiprināšanas pogas parādīšanās visām rindām jāiztur pārbaude.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "qualityAction:import_preview",
+            "label": "Priekšskatīt CSV importu",
+            "type": "action",
+            "default": null,
+            "meaning": "hq:import_preview",
+            "quality_extension": true,
+            "text": "Augšupielādējiet universālu kartējumu CSV. Priekšskatījums ziņo par katru rindu, trūkstošiem identifikatoriem, dublikātiem, nederīgiem nosaukumiem un veikala/valodas neatbilstībām. Kartējumi vēl netiek mainīti. Pirms importa apstiprināšanas pogas parādīšanās visām rindām jāiztur pārbaude.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "qualityAction:import_commit",
+            "label": "Importēt priekšlikumus",
+            "type": "action",
+            "default": null,
+            "meaning": "hq:import_commit",
+            "quality_extension": true,
+            "text": "Importējiet priekšskatītās rindas tikai kā priekšlikumus. Parakstītais priekšskatījums beidzas pēc 15 minūtēm un tiek noraidīts pēc kartējumu revīziju vai kataloga identifikatoru maiņas. Visa pakete ir viena transakcija; pēc kļūdas atkārtojiet priekšskatījumu.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "QUALITY_CSV_MAX_ROWS",
+            "label": "CSV maksimālais rindu skaits",
+            "type": "number",
+            "default": 500,
+            "meaning": "hq:rows",
+            "quality_extension": true,
+            "text": "CSV importa maksimālais rindu skaits: noklusēti 500; atļauts 1–5000. Galvene netiek skaitīta. Lielāki faili tiek noraidīti, nevis daļēji importēti. Saglabājiet ierobežojumu pirms augšupielādes.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "QUALITY_CSV_MAX_BYTES",
+            "label": "CSV maksimālais izmērs baitos",
+            "type": "number",
+            "default": 2097152,
+            "meaning": "hq:bytes",
+            "quality_extension": true,
+            "text": "CSV augšupielādes maksimālais izmērs baitos: noklusēti 2097152 (2 MiB); atļauts 1024–10485760. Piemēro arī servera augšupielādes un POST ierobežojumus. Saglabājiet ierobežojumu pirms augšupielādes.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "content_category_sk",
+            "label": "Veikala kategorija",
+            "type": "text",
+            "default": "",
+            "meaning": "content:mapping",
+            "content_extension": true,
+            "text": "Atlasiet sākotnējo veikala kategoriju, ierakstiet/atrodiet oficiālu Heureka ceļu un skaidri saglabājiet vai noņemiet izvēlētā tirgus kartējumu. Komplektā esošā oficiālā SK/CZ koka datums ir 2026-11-11. Darbības laikā patvaļīgi URL netiek ielādēti. Kartēšanas ieslēgšana sadaļā Preces ir atsevišķa no kartējuma saglabāšanas. Pēc tirgus valodas maiņas saglabājiet kartējumus vēlreiz šajā valodā.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "content_path_sk",
+            "label": "Heureka kategorijas ceļš",
+            "type": "text",
+            "default": "",
+            "meaning": "content:mapping",
+            "content_extension": true,
+            "text": "Atlasiet sākotnējo veikala kategoriju, ierakstiet/atrodiet oficiālu Heureka ceļu un skaidri saglabājiet vai noņemiet izvēlētā tirgus kartējumu. Komplektā esošā oficiālā SK/CZ koka datums ir 2026-11-11. Darbības laikā patvaļīgi URL netiek ielādēti. Kartēšanas ieslēgšana sadaļā Preces ir atsevišķa no kartējuma saglabāšanas. Pēc tirgus valodas maiņas saglabājiet kartējumus vēlreiz šajā valodā.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "qualityAction:content:sk:category_save",
+            "label": "Saglabāt kategorijas kartējumu",
+            "type": "action",
+            "default": null,
+            "meaning": "content:mapping",
+            "content_extension": true,
+            "text": "Atlasiet sākotnējo veikala kategoriju, ierakstiet/atrodiet oficiālu Heureka ceļu un skaidri saglabājiet vai noņemiet izvēlētā tirgus kartējumu. Komplektā esošā oficiālā SK/CZ koka datums ir 2026-11-11. Darbības laikā patvaļīgi URL netiek ielādēti. Kartēšanas ieslēgšana sadaļā Preces ir atsevišķa no kartējuma saglabāšanas. Pēc tirgus valodas maiņas saglabājiet kartējumus vēlreiz šajā valodā.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "qualityAction:content:sk:category_remove",
+            "label": "Noņemt kategorijas kartējumu",
+            "type": "action",
+            "default": null,
+            "meaning": "content:mapping",
+            "content_extension": true,
+            "text": "Atlasiet sākotnējo veikala kategoriju, ierakstiet/atrodiet oficiālu Heureka ceļu un skaidri saglabājiet vai noņemiet izvēlētā tirgus kartējumu. Komplektā esošā oficiālā SK/CZ koka datums ir 2026-11-11. Darbības laikā patvaļīgi URL netiek ielādēti. Kartēšanas ieslēgšana sadaļā Preces ir atsevišķa no kartējuma saglabāšanas. Pēc tirgus valodas maiņas saglabājiet kartējumus vēlreiz šajā valodā.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "qualityAction:excluded:sk",
+            "label": "Lejupielādēt izslēgto preču CSV",
+            "type": "action",
+            "default": null,
+            "meaning": "content:download",
+            "content_extension": true,
+            "text": "Pēc veiksmīgas ģenerēšanas lejupielādējiet izvēlētā tirgus izslēgtos vienumus sadaļā Eksports un glabāšana. Rindas norāda sākotnējo preci/kombināciju un vienu izslēgšanas iemeslu: neaktīva/nav pasūtāma, redzamība, krājumi/pasūtījumu pieņemšanas noteikums, kad krājumu nav, cena/attēls, trūkstošs derīgs EAN vai ieslēgta satura izslēgšana. Preces līmeņa rinda ar kombināciju 0 var pārstāvēt visus noraidītas preces variantus. Pārskats ir privāts un pieder tieši šim XML momentuzņēmumam; vecākie tiek izņemti pēc esošā vienas dienas nogaidīšanas perioda. Neveiksmīga ģenerēšana saglabā iepriekšējo XML/pārskata pāri.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "content_category_cz",
+            "label": "Veikala kategorija",
+            "type": "text",
+            "default": "",
+            "meaning": "content:mapping",
+            "content_extension": true,
+            "text": "Atlasiet sākotnējo veikala kategoriju, ierakstiet/atrodiet oficiālu Heureka ceļu un skaidri saglabājiet vai noņemiet izvēlētā tirgus kartējumu. Komplektā esošā oficiālā SK/CZ koka datums ir 2026-11-11. Darbības laikā patvaļīgi URL netiek ielādēti. Kartēšanas ieslēgšana sadaļā Preces ir atsevišķa no kartējuma saglabāšanas. Pēc tirgus valodas maiņas saglabājiet kartējumus vēlreiz šajā valodā.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "content_path_cz",
+            "label": "Heureka kategorijas ceļš",
+            "type": "text",
+            "default": "",
+            "meaning": "content:mapping",
+            "content_extension": true,
+            "text": "Atlasiet sākotnējo veikala kategoriju, ierakstiet/atrodiet oficiālu Heureka ceļu un skaidri saglabājiet vai noņemiet izvēlētā tirgus kartējumu. Komplektā esošā oficiālā SK/CZ koka datums ir 2026-11-11. Darbības laikā patvaļīgi URL netiek ielādēti. Kartēšanas ieslēgšana sadaļā Preces ir atsevišķa no kartējuma saglabāšanas. Pēc tirgus valodas maiņas saglabājiet kartējumus vēlreiz šajā valodā.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "qualityAction:content:cz:category_save",
+            "label": "Saglabāt kategorijas kartējumu",
+            "type": "action",
+            "default": null,
+            "meaning": "content:mapping",
+            "content_extension": true,
+            "text": "Atlasiet sākotnējo veikala kategoriju, ierakstiet/atrodiet oficiālu Heureka ceļu un skaidri saglabājiet vai noņemiet izvēlētā tirgus kartējumu. Komplektā esošā oficiālā SK/CZ koka datums ir 2026-11-11. Darbības laikā patvaļīgi URL netiek ielādēti. Kartēšanas ieslēgšana sadaļā Preces ir atsevišķa no kartējuma saglabāšanas. Pēc tirgus valodas maiņas saglabājiet kartējumus vēlreiz šajā valodā.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "qualityAction:content:cz:category_remove",
+            "label": "Noņemt kategorijas kartējumu",
+            "type": "action",
+            "default": null,
+            "meaning": "content:mapping",
+            "content_extension": true,
+            "text": "Atlasiet sākotnējo veikala kategoriju, ierakstiet/atrodiet oficiālu Heureka ceļu un skaidri saglabājiet vai noņemiet izvēlētā tirgus kartējumu. Komplektā esošā oficiālā SK/CZ koka datums ir 2026-11-11. Darbības laikā patvaļīgi URL netiek ielādēti. Kartēšanas ieslēgšana sadaļā Preces ir atsevišķa no kartējuma saglabāšanas. Pēc tirgus valodas maiņas saglabājiet kartējumus vēlreiz šajā valodā.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "qualityAction:excluded:cz",
+            "label": "Lejupielādēt izslēgto preču CSV",
+            "type": "action",
+            "default": null,
+            "meaning": "content:download",
+            "content_extension": true,
+            "text": "Pēc veiksmīgas ģenerēšanas lejupielādējiet izvēlētā tirgus izslēgtos vienumus sadaļā Eksports un glabāšana. Rindas norāda sākotnējo preci/kombināciju un vienu izslēgšanas iemeslu: neaktīva/nav pasūtāma, redzamība, krājumi/pasūtījumu pieņemšanas noteikums, kad krājumu nav, cena/attēls, trūkstošs derīgs EAN vai ieslēgta satura izslēgšana. Preces līmeņa rinda ar kombināciju 0 var pārstāvēt visus noraidītas preces variantus. Pārskats ir privāts un pieder tieši šim XML momentuzņēmumam; vecākie tiek izņemti pēc esošā vienas dienas nogaidīšanas perioda. Neveiksmīga ģenerēšana saglabā iepriekšējo XML/pārskata pāri.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "content_market",
+            "label": "Tirgus",
+            "type": "select",
+            "default": "sk",
+            "meaning": "content:value",
+            "content_extension": true,
+            "options": [
+              {
+                "value": "sk",
+                "label": "Heureka.sk",
+                "meaning": "content:value",
+                "text": "Izvēlieties tirgu, sākotnējos preces/kombinācijas ID, lauku un pārbaudīto vērtību. Kombinācija 0 ir vienkāršām precēm. Kategorijai jāatbilst atlasītajam oficiālajam kokam; EAN jāiztur EAN-13 kontrolsummas pārbaude; zīmols ir līdz 100 rakstzīmēm un apraksts līdz 8000. Sākotnējā piederība tiek pārbaudīta; avota identitātes maiņa padara saglabāto aizstājumu nederīgu. Saglabāšana/noņemšana ietekmē tikai XML; kataloga dati netiek rediģēti.",
+                "text_language": "lv"
+              },
+              {
+                "value": "cz",
+                "label": "Heureka.cz",
+                "meaning": "content:value",
+                "text": "Izvēlieties tirgu, sākotnējos preces/kombinācijas ID, lauku un pārbaudīto vērtību. Kombinācija 0 ir vienkāršām precēm. Kategorijai jāatbilst atlasītajam oficiālajam kokam; EAN jāiztur EAN-13 kontrolsummas pārbaude; zīmols ir līdz 100 rakstzīmēm un apraksts līdz 8000. Sākotnējā piederība tiek pārbaudīta; avota identitātes maiņa padara saglabāto aizstājumu nederīgu. Saglabāšana/noņemšana ietekmē tikai XML; kataloga dati netiek rediģēti.",
+                "text_language": "lv"
+              }
+            ],
+            "text": "Izvēlieties tirgu, sākotnējos preces/kombinācijas ID, lauku un pārbaudīto vērtību. Kombinācija 0 ir vienkāršām precēm. Kategorijai jāatbilst atlasītajam oficiālajam kokam; EAN jāiztur EAN-13 kontrolsummas pārbaude; zīmols ir līdz 100 rakstzīmēm un apraksts līdz 8000. Sākotnējā piederība tiek pārbaudīta; avota identitātes maiņa padara saglabāto aizstājumu nederīgu. Saglabāšana/noņemšana ietekmē tikai XML; kataloga dati netiek rediģēti.",
+            "text_language": "lv"
+          },
+          {
+            "name": "content_product",
+            "label": "Preces ID",
+            "type": "text",
+            "default": "",
+            "meaning": "content:value",
+            "content_extension": true,
+            "text": "Izvēlieties tirgu, sākotnējos preces/kombinācijas ID, lauku un pārbaudīto vērtību. Kombinācija 0 ir vienkāršām precēm. Kategorijai jāatbilst atlasītajam oficiālajam kokam; EAN jāiztur EAN-13 kontrolsummas pārbaude; zīmols ir līdz 100 rakstzīmēm un apraksts līdz 8000. Sākotnējā piederība tiek pārbaudīta; avota identitātes maiņa padara saglabāto aizstājumu nederīgu. Saglabāšana/noņemšana ietekmē tikai XML; kataloga dati netiek rediģēti.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "content_attribute",
+            "label": "Kombinācijas ID (vienkāršai precei nulle)",
+            "type": "text",
+            "default": "0",
+            "meaning": "content:value",
+            "content_extension": true,
+            "text": "Izvēlieties tirgu, sākotnējos preces/kombinācijas ID, lauku un pārbaudīto vērtību. Kombinācija 0 ir vienkāršām precēm. Kategorijai jāatbilst atlasītajam oficiālajam kokam; EAN jāiztur EAN-13 kontrolsummas pārbaude; zīmols ir līdz 100 rakstzīmēm un apraksts līdz 8000. Sākotnējā piederība tiek pārbaudīta; avota identitātes maiņa padara saglabāto aizstājumu nederīgu. Saglabāšana/noņemšana ietekmē tikai XML; kataloga dati netiek rediģēti.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "content_field",
+            "label": "Plūsmas lauks",
+            "type": "select",
+            "default": "category",
+            "meaning": "content:value",
+            "content_extension": true,
+            "options": [
+              {
+                "value": "category",
+                "label": "CATEGORYTEXT",
+                "meaning": "content:value",
+                "text": "Izvēlieties tirgu, sākotnējos preces/kombinācijas ID, lauku un pārbaudīto vērtību. Kombinācija 0 ir vienkāršām precēm. Kategorijai jāatbilst atlasītajam oficiālajam kokam; EAN jāiztur EAN-13 kontrolsummas pārbaude; zīmols ir līdz 100 rakstzīmēm un apraksts līdz 8000. Sākotnējā piederība tiek pārbaudīta; avota identitātes maiņa padara saglabāto aizstājumu nederīgu. Saglabāšana/noņemšana ietekmē tikai XML; kataloga dati netiek rediģēti.",
+                "text_language": "lv"
+              },
+              {
+                "value": "description",
+                "label": "DESCRIPTION",
+                "meaning": "content:value",
+                "text": "Izvēlieties tirgu, sākotnējos preces/kombinācijas ID, lauku un pārbaudīto vērtību. Kombinācija 0 ir vienkāršām precēm. Kategorijai jāatbilst atlasītajam oficiālajam kokam; EAN jāiztur EAN-13 kontrolsummas pārbaude; zīmols ir līdz 100 rakstzīmēm un apraksts līdz 8000. Sākotnējā piederība tiek pārbaudīta; avota identitātes maiņa padara saglabāto aizstājumu nederīgu. Saglabāšana/noņemšana ietekmē tikai XML; kataloga dati netiek rediģēti.",
+                "text_language": "lv"
+              },
+              {
+                "value": "ean",
+                "label": "EAN",
+                "meaning": "content:value",
+                "text": "Izvēlieties tirgu, sākotnējos preces/kombinācijas ID, lauku un pārbaudīto vērtību. Kombinācija 0 ir vienkāršām precēm. Kategorijai jāatbilst atlasītajam oficiālajam kokam; EAN jāiztur EAN-13 kontrolsummas pārbaude; zīmols ir līdz 100 rakstzīmēm un apraksts līdz 8000. Sākotnējā piederība tiek pārbaudīta; avota identitātes maiņa padara saglabāto aizstājumu nederīgu. Saglabāšana/noņemšana ietekmē tikai XML; kataloga dati netiek rediģēti.",
+                "text_language": "lv"
+              },
+              {
+                "value": "brand",
+                "label": "MANUFACTURER",
+                "meaning": "content:value",
+                "text": "Izvēlieties tirgu, sākotnējos preces/kombinācijas ID, lauku un pārbaudīto vērtību. Kombinācija 0 ir vienkāršām precēm. Kategorijai jāatbilst atlasītajam oficiālajam kokam; EAN jāiztur EAN-13 kontrolsummas pārbaude; zīmols ir līdz 100 rakstzīmēm un apraksts līdz 8000. Sākotnējā piederība tiek pārbaudīta; avota identitātes maiņa padara saglabāto aizstājumu nederīgu. Saglabāšana/noņemšana ietekmē tikai XML; kataloga dati netiek rediģēti.",
+                "text_language": "lv"
+              }
+            ],
+            "text": "Izvēlieties tirgu, sākotnējos preces/kombinācijas ID, lauku un pārbaudīto vērtību. Kombinācija 0 ir vienkāršām precēm. Kategorijai jāatbilst atlasītajam oficiālajam kokam; EAN jāiztur EAN-13 kontrolsummas pārbaude; zīmols ir līdz 100 rakstzīmēm un apraksts līdz 8000. Sākotnējā piederība tiek pārbaudīta; avota identitātes maiņa padara saglabāto aizstājumu nederīgu. Saglabāšana/noņemšana ietekmē tikai XML; kataloga dati netiek rediģēti.",
+            "text_language": "lv"
+          },
+          {
+            "name": "content_value",
+            "label": "Pārbaudīta vērtība",
+            "type": "textarea",
+            "default": "",
+            "meaning": "content:value",
+            "content_extension": true,
+            "text": "Izvēlieties tirgu, sākotnējos preces/kombinācijas ID, lauku un pārbaudīto vērtību. Kombinācija 0 ir vienkāršām precēm. Kategorijai jāatbilst atlasītajam oficiālajam kokam; EAN jāiztur EAN-13 kontrolsummas pārbaude; zīmols ir līdz 100 rakstzīmēm un apraksts līdz 8000. Sākotnējā piederība tiek pārbaudīta; avota identitātes maiņa padara saglabāto aizstājumu nederīgu. Saglabāšana/noņemšana ietekmē tikai XML; kataloga dati netiek rediģēti.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "content_csv",
+            "label": "Priekšskatīt satura CSV importu",
+            "type": "file",
+            "default": "",
+            "meaning": "content:csv",
+            "content_extension": true,
+            "text": "Satura CSV izmanto scope,id,id_product_attribute,field,value,id_lang ar neobligātu value_encoding no moduļa eksportiem. Scope ir category vai product; field ir category, description, ean vai brand. UTF-8/BOM un komata atdalītājs. Priekšskatījums pārbauda katru rindu un dublēto atslēgu pirms skaidri apstiprināta importa. Parakstītais priekšskatījums beidzas pēc 15 minūtēm un noraida mainītus iestatījumus vai preču identitātes. Daļēja paketes saglabāšana nav iespējama.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "qualityAction:content:chosen:product_save",
+            "label": "Saglabāt pārbaudīto vērtību",
+            "type": "action",
+            "default": null,
+            "meaning": "content:value",
+            "content_extension": true,
+            "text": "Izvēlieties tirgu, sākotnējos preces/kombinācijas ID, lauku un pārbaudīto vērtību. Kombinācija 0 ir vienkāršām precēm. Kategorijai jāatbilst atlasītajam oficiālajam kokam; EAN jāiztur EAN-13 kontrolsummas pārbaude; zīmols ir līdz 100 rakstzīmēm un apraksts līdz 8000. Sākotnējā piederība tiek pārbaudīta; avota identitātes maiņa padara saglabāto aizstājumu nederīgu. Saglabāšana/noņemšana ietekmē tikai XML; kataloga dati netiek rediģēti.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "qualityAction:content:chosen:product_remove",
+            "label": "Noņemt pārbaudīto vērtību",
+            "type": "action",
+            "default": null,
+            "meaning": "content:value",
+            "content_extension": true,
+            "text": "Izvēlieties tirgu, sākotnējos preces/kombinācijas ID, lauku un pārbaudīto vērtību. Kombinācija 0 ir vienkāršām precēm. Kategorijai jāatbilst atlasītajam oficiālajam kokam; EAN jāiztur EAN-13 kontrolsummas pārbaude; zīmols ir līdz 100 rakstzīmēm un apraksts līdz 8000. Sākotnējā piederība tiek pārbaudīta; avota identitātes maiņa padara saglabāto aizstājumu nederīgu. Saglabāšana/noņemšana ietekmē tikai XML; kataloga dati netiek rediģēti.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "qualityAction:content:chosen:list",
+            "label": "Rādīt pārbaudītās vērtības",
+            "type": "action",
+            "default": null,
+            "meaning": "content:value",
+            "content_extension": true,
+            "text": "Izvēlieties tirgu, sākotnējos preces/kombinācijas ID, lauku un pārbaudīto vērtību. Kombinācija 0 ir vienkāršām precēm. Kategorijai jāatbilst atlasītajam oficiālajam kokam; EAN jāiztur EAN-13 kontrolsummas pārbaude; zīmols ir līdz 100 rakstzīmēm un apraksts līdz 8000. Sākotnējā piederība tiek pārbaudīta; avota identitātes maiņa padara saglabāto aizstājumu nederīgu. Saglabāšana/noņemšana ietekmē tikai XML; kataloga dati netiek rediģēti.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "qualityAction:content:chosen:export",
+            "label": "Eksportēt satura kartējumu CSV",
+            "type": "action",
+            "default": null,
+            "meaning": "content:limits",
+            "content_extension": true,
+            "text": "Satura kartējumi ierobežoti līdz 1000 sākotnējās kategorijas ierakstiem un 1000 preces/kombinācijas ierakstiem katrā tirgū ar kopējo konfigurācijas ierobežojumu 1 MiB katrā tirgū. Importa failu/rindu ierobežojumi ir kopīgi ar nosaukumu kartējumiem. Eksports atbalsta izklājlapām drošu, bezzudumu value_encoding. Pārmērīgas izmaiņas/imports tiek noraidīti pirms iestatījumu ierakstīšanas.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "qualityAction:content:chosen:import_preview",
+            "label": "Priekšskatīt satura CSV importu",
+            "type": "action",
+            "default": null,
+            "meaning": "content:csv",
+            "content_extension": true,
+            "text": "Satura CSV izmanto scope,id,id_product_attribute,field,value,id_lang ar neobligātu value_encoding no moduļa eksportiem. Scope ir category vai product; field ir category, description, ean vai brand. UTF-8/BOM un komata atdalītājs. Priekšskatījums pārbauda katru rindu un dublēto atslēgu pirms skaidri apstiprināta importa. Parakstītais priekšskatījums beidzas pēc 15 minūtēm un noraida mainītus iestatījumus vai preču identitātes. Daļēja paketes saglabāšana nav iespējama.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "qualityAction:content:chosen:import_commit",
+            "label": "Importēt pārbaudītas vērtības",
+            "type": "action",
+            "default": null,
+            "meaning": "content:csv",
+            "content_extension": true,
+            "text": "Satura CSV izmanto scope,id,id_product_attribute,field,value,id_lang ar neobligātu value_encoding no moduļa eksportiem. Scope ir category vai product; field ir category, description, ean vai brand. UTF-8/BOM un komata atdalītājs. Priekšskatījums pārbauda katru rindu un dublēto atslēgu pirms skaidri apstiprināta importa. Parakstītais priekšskatījums beidzas pēc 15 minūtēm un noraida mainītus iestatījumus vai preču identitātes. Daļēja paketes saglabāšana nav iespējama.",
+            "text_language": "lv",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "cron",
+        "title": "Cron un drošība",
+        "fields": [
+          {
+            "name": "CRON_ENABLED",
+            "label": "Iespējot plānotu ģenerēšanu",
+            "type": "switch",
+            "default": false,
+            "meaning": "field:CRON_ENABLED",
+            "text": "Ieslēgts atļauj ģenerēšanu caur privāto cron URL; joprojām jākonfigurē mitināšanas plānotājs. Izslēgts atspējo plānotu ģenerēšanu, nevis manuālu ģenerēšanu vai esošās derīgās plūsmas izsniegšanu.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "rotateHeureka",
+            "label": "Atjaunot cron pilnvaru",
+            "type": "action",
+            "default": null,
+            "meaning": "field:rotateHeureka",
+            "text": "Padariet veco privāto cron URL nederīgu un kopējiet aizstājēju mitināšanas plānotājā. Publiskie SK/CZ plūsmas URL ir atsevišķi; nesūtiet privāto cron URL Heureka.",
+            "text_language": "lv",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "operations",
+        "title": "Darbības",
+        "fields": [
+          {
+            "name": "@save",
+            "label": "Saglabāt",
+            "type": "action",
+            "default": null,
+            "meaning": "save",
+            "text": "Saglabāt piemēro pašreizējo veidlapu atlasītajam veikalam; tikai slēdža vai izvēles maiņa nesaglabā. GA4 saglabāšana kopā aptver Mērījumus, Pasūtījumus un Papildu; reklāmkaroga atsevišķās veidlapas tiek saglabātas neatkarīgi.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "@updates",
+            "label": "Atjauninājumu pārbaude",
+            "type": "action",
+            "default": null,
+            "meaning": "update",
+            "text": "Pārbaudiet jaunākā stabilā GitHub laidiena metadatus. Kods netiek lejupielādēts vai instalēts. Instalētā versija, jaunākā versija un UTC pārbaudes laiks ir atšķirīgas vērtības; nav pieejams nenozīmē atjaunināts. Instalējiet tikai laidiena instalācijas ZIP ar tā SHA256.",
+            "text_language": "lv",
+            "options": []
+          }
+        ]
+      }
+    ],
+    "captions": {
+      "intro": "Atrodiet to pašu cilni un iestatījuma nosaukumu kā konfigurācijas veidlapā. Katrs ieraksts izskaidro ietekmi, ievadāmo vērtību un pieejamās izvēles. Mainiet viena veikala iestatījumus un pēc tam izmantojiet attiecīgās sadaļas pogu Saglabāt.",
+      "default": "Noklusējuma vērtība",
+      "expected": "Ko ievadīt / izvēlēties",
+      "choices": "Pieejamās iespējas",
+      "on": "Ieslēgts",
+      "off": "Izslēgts",
+      "empty": "Tukšs",
+      "action": "Darbība; vērtība netiek saglabāta",
+      "dynamic": "Atkarīgs no veikala / izvēlētās valodas"
+    },
+    "missing_translations": [],
+    "source_language": "en"
+  }
+}

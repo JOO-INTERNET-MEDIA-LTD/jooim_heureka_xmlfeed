@@ -1,0 +1,17 @@
+{
+  "files": [
+    "classes/JooboxHeurekaAdmin.php",
+    "classes/JooboxHeurekaConfig.php",
+    "classes/JooboxHeurekaContent.php",
+    "classes/JooboxHeurekaContentAdmin.php",
+    "classes/JooboxHeurekaParameters.php",
+    "classes/JooboxHeurekaProductName.php",
+    "classes/JooboxHeurekaQuality.php",
+    "classes/JooboxHeurekaQualityAdmin.php",
+    "classes/JooboxHeurekaQuoteCart.php",
+    "classes/JooboxHeurekaShipping.php",
+    "classes/JooboxHeurekaShippingAdmin.php",
+    "jooim_heureka_xmlfeed.php"
+  ],
+  "sha256": "dff716f6dc7d0316fe05bcbd07b9b60cdc9a3bb58774dfe9d57960651be90342"
+}

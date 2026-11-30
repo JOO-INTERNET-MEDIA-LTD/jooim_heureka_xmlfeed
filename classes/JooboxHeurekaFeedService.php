@@ -1,5 +1,6 @@
 <?php
 if (!defined('_PS_VERSION_')) { exit; }
+require_once __DIR__.'/JooboxHeurekaQualityReport.php';
 class JooboxHeurekaFeedService
 {
     private $module;
@@ -25,7 +26,7 @@ class JooboxHeurekaFeedService
         if ($market !== null && !in_array($market, ['sk','cz'], true)) { throw new RuntimeException('Invalid market.'); }
         $lock = $this->storage->lock();
         try {
-            $this->allowed($this->config->values(), $cron, $token);
+            $this->allowed($this->config->refresh(), $cron, $token);
             $v = $this->config->initialize(); $result = [];
             foreach ($market === null ? ['sk','cz'] : [$market] as $name) {
                 if (!$v[strtoupper($name).'_ENABLED']) {
@@ -38,13 +39,26 @@ class JooboxHeurekaFeedService
                     $catalog = new JooboxHeurekaCatalog($this->context);
                     $generator = new JooboxHeurekaGenerator($this->module, $this->context);
                     $signature = $this->config->signature($name, $v);
-                    $metadata = $this->storage->publish($v, $name, $signature, function ($handle) use ($catalog, $generator, $v, $settings) {
-                        return $generator->writeStream($catalog->stream($v, $settings), $handle);
-                    });
+                    $q=JooboxHeurekaQuality::options($v,$name); $report=null;
+                    // Every generation has a private exclusion report, even with all optional checks off.
+                    {
+                        $report=new JooboxHeurekaQualityReport($this->storage->prepare($v),['shop'=>$this->config->shopId(),'market'=>$name,'language'=>$settings['language'],'ean_checked'=>(bool) ($q['ean_checksum'] || !JooboxHeurekaContent::options($v,$name)['include_without_ean']),'overrides_checked'=>$q['policy']==='approved'],$q['duplicates']);
+                    }
+                    $metadata = $this->storage->publish($v, $name, $signature, function ($handle) use ($catalog, $generator, $v, $settings, $report) {
+                        $count=$generator->writeStream($catalog->stream($v, $settings, $report), $handle);
+                        if ($report && JooboxHeurekaQuality::options($v,$settings['market'])['policy']==='approved') {
+                            foreach ((new JooboxHeurekaOverrides($this->config->shopId()))->orphaned($settings['market'],$settings['language']) as $row) {
+                                $identity=['id_product'=>(int) $row['id_product'],'id_product_attribute'=>(int) $row['id_product_attribute']];
+                                $report->observe(['id'=>(string) $identity['id_product'].($identity['id_product_attribute']?'-'.$identity['id_product_attribute']:''),'title'=>''],$identity,[],['orphan_override']);
+                            }
+                        }
+                        return $count;
+                    },$report===null ? null : static function () use ($report) { return $report->finish(); });
+                    unset($report);
                     $status = ['status' => 'Ready', 'error' => '', 'items' => $metadata['count'], 'duration' => round(microtime(true) - $started, 3), 'time' => time()];
                 } catch (Throwable $e) {
                     // Only known, translated operational reasons; never SQL, paths or token values.
-                    $safe = ['Enable the required market currency in this shop.', 'Select an active shop language.', 'Catalog query failed.', 'Storage is not writable.', 'Storage is unavailable.', 'Unsafe storage path.', 'Generated XML is invalid.'];
+                    $safe = ['Enable the required market currency in this shop.', 'Select an active shop language.', 'Activate the shipping destination country.', 'Catalog query failed.', 'Storage is not writable.', 'Storage is unavailable.', 'Unsafe storage path.', 'Generated XML is invalid.'];
                     $status = ['status' => 'Failed', 'error' => in_array($e->getMessage(), $safe, true) ? $e->getMessage() : 'Generation failed.', 'duration' => round(microtime(true) - $started, 3), 'time' => time()];
                 }
                 $this->saveStatus($name, $status);
@@ -72,6 +86,8 @@ class JooboxHeurekaFeedService
         $market = $market === null ? $v['LEGACY_MARKET'] : $market;
         if (!in_array($market, ['sk','cz'], true)) { throw new RuntimeException('Invalid market.'); }
         if (!$v[strtoupper($market).'_ENABLED']) { throw new RuntimeException('Feed is disabled.'); }
-        return $this->storage->snapshot($v, $market, $this->config->signature($market, $v));
+        // The published snapshot remains available until a replacement is published.
+        // Current generation settings (including fingerprint/language/currency) are not a read gate.
+        return $this->storage->snapshot($v, $market);
     }
 }

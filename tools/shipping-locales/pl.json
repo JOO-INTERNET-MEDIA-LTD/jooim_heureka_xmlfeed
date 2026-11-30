@@ -1,0 +1,23 @@
+{
+  "labels": {
+    "Activate the shipping destination country.": "Aktywuj kraj docelowy wysyłki.",
+    "COD surcharge including tax": "Dopłata za pobranie z podatkiem",
+    "Do not export this carrier": "Nie eksportuj tego przewoźnika",
+    "Export shipping prices": "Eksportuj ceny wysyłki",
+    "Heureka carrier code": "Kod przewoźnika Heureki",
+    "Invalid shipping settings.": "Nieprawidłowe ustawienia wysyłki.",
+    "Leave COD surcharge empty when cash on delivery is unavailable. Zero means COD costs the same as prepaid shipping. Enter only the verified surcharge in the market currency; the module adds shipping to it.": "Pozostaw dopłatę pustą, jeśli pobranie jest niedostępne. Zero oznacza taki sam koszt jak przy wysyłce opłaconej z góry. Wprowadź tylko zweryfikowaną dopłatę w walucie rynku; moduł doda do niej wysyłkę.",
+    "Leave a carrier unmapped to exclude it. Repeated Heureka codes are exported once with the lowest available prepaid and COD totals.": "Pozostaw przewoźnika bez mapowania, aby go wykluczyć. Powtórzone kody Heureki są eksportowane raz z najniższymi dostępnymi kwotami łącznymi dla przedpłaty i pobrania.",
+    "Map shop carriers to official Heureka codes. Prices follow native shipping rules for the offer and its minimum order quantity. Save and regenerate. DELIVERY overrides shipping prices in Heureka administration.": "Przypisz przewoźników sklepu do oficjalnych kodów Heureki. Ceny wynikają z natywnych reguł wysyłki dla oferty i jej minimalnej ilości zamówienia. Zapisz i wygeneruj ponownie. DELIVERY zastępuje ceny wysyłki w administracji Heureki.",
+    "Quotes use the market country without a customer address. Address-dependent carrier modules may be unavailable; check diagnostics. Customer coupons and personal discounts are not applied.": "Wyceny używają kraju rynku bez adresu klienta. Moduły przewoźników zależne od adresu mogą być niedostępne; sprawdź diagnostykę. Kupony klienta i rabaty osobiste nie są stosowane.",
+    "Select at least one mapped carrier.": "Wybierz co najmniej jednego zmapowanego przewoźnika.",
+    "Shipping prices for Heureka": "Ceny wysyłki dla Heureki",
+    "Shipping quote unavailable.": "Wycena wysyłki niedostępna."
+  },
+  "messages": {
+    "shipping:enabled": "Włącz eksport cen DELIVERY dla tego rynku po przypisaniu co najmniej jednego przewoźnika sklepu do oficjalnego kodu Heureki. Domyślnie wyłączone. Ceny oblicza się według natywnych reguł wysyłki PrestaShop w EUR dla SK lub CZK dla CZ. Zapisz i wygeneruj ponownie; DELIVERY zastępuje ceny wysyłki skonfigurowane w administracji Heureki.",
+    "shipping:mapping": "Dla każdego aktywnego przewoźnika sklepu wybierz prawidłowy oficjalny DELIVERY_ID Heureki; pozostaw bez mapowania, aby go pominąć. Referencje pozostają stabilne, gdy PrestaShop tworzy nową wersję przewoźnika. Kwalifikację określają wybrany kraj rynku, grupa anonimowych klientów, ograniczenia przewoźników produktu, wymiary, waga wariantu i minimalna ilość zamówienia. Jeśli kilka usług ma wspólny kod, eksportuj raz najniższe dostępne kwoty łączne przedpłaty i pobrania. Mapuj tylko usługi rzeczywiście dostępne w całym kraju docelowym; żadne mapowanie nie jest zgadywane.",
+    "shipping:cod": "Opcjonalna zweryfikowana dopłata za pobranie, z właściwym podatkiem, w walucie rynku. Pusta wartość oznacza niedostępne pobranie i pomija DELIVERY_PRICE_COD. Zero powtarza cenę wysyłki opłaconej z góry. Wprowadź tylko dopłatę, nie sumę; moduł dodaje natywny koszt wysyłki. Wartości nieujemne do 999999.99 z najwyżej dwoma miejscami dziesiętnymi; przecinek jest akceptowany. Opłaty modułów płatniczych nie mają uniwersalnego API PrestaShop, więc porównaj wartość z kasą i aktualizuj ją po zmianie reguł płatności.",
+    "shipping:rules": "Natywne wyceny stosują zakresy wagowe i cenowe przewoźników, progi darmowej wysyłki, opłaty manipulacyjne, dopłaty do wysyłki produktu, przeliczenie walut i reguły podatkowe. Używany jest tymczasowy anonimowy koszyk bez zapisywania koszyka ani zamówienia; kupony klienta są wykluczone. Celem jest kraj rynku bez stanu lub kodu pocztowego. Zewnętrzne moduły przewoźników są odpytywane przez natywne API wyceny; niedostępne lub nieprawidłowe wyceny są pomijane i zapisywane w prywatnym diagnostycznym CSV. Przed włączeniem eksportu porównaj z kasą stawki zależne od kodu pocztowego lub stanu, zewnętrzne moduły, minimalne ilości, podatki i darmową dostawę."
+  }
+}

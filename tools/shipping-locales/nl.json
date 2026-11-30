@@ -1,0 +1,23 @@
+{
+  "labels": {
+    "Activate the shipping destination country.": "Activeer het land van bestemming voor verzending.",
+    "COD surcharge including tax": "Rembourstoeslag inclusief belasting",
+    "Do not export this carrier": "Deze vervoerder niet exporteren",
+    "Export shipping prices": "Verzendprijzen exporteren",
+    "Heureka carrier code": "Heureka-vervoerderscode",
+    "Invalid shipping settings.": "Ongeldige verzendinstellingen.",
+    "Leave COD surcharge empty when cash on delivery is unavailable. Zero means COD costs the same as prepaid shipping. Enter only the verified surcharge in the market currency; the module adds shipping to it.": "Laat de rembourstoeslag leeg wanneer rembours niet beschikbaar is. Nul betekent dezelfde kosten als bij voorafbetaalde verzending. Voer alleen de gecontroleerde toeslag in de marktmunt in; de module telt de verzendkosten erbij op.",
+    "Leave a carrier unmapped to exclude it. Repeated Heureka codes are exported once with the lowest available prepaid and COD totals.": "Laat een vervoerder ongekoppeld om deze uit te sluiten. Herhaalde Heureka-codes worden eenmaal geëxporteerd met de laagste beschikbare totaalprijzen voor vooruitbetaling en rembours.",
+    "Map shop carriers to official Heureka codes. Prices follow native shipping rules for the offer and its minimum order quantity. Save and regenerate. DELIVERY overrides shipping prices in Heureka administration.": "Koppel winkelvervoerders aan officiële Heureka-codes. Prijzen volgen de oorspronkelijke verzendregels voor de aanbieding en de minimale bestelhoeveelheid. Sla op en genereer opnieuw. DELIVERY vervangt verzendprijzen in Heureka-beheer.",
+    "Quotes use the market country without a customer address. Address-dependent carrier modules may be unavailable; check diagnostics. Customer coupons and personal discounts are not applied.": "Berekeningen gebruiken het marktland zonder klantadres. Adresafhankelijke vervoerdersmodules zijn mogelijk niet beschikbaar; controleer de diagnostiek. Klantcoupons en persoonlijke kortingen worden niet toegepast.",
+    "Select at least one mapped carrier.": "Selecteer minstens één gekoppelde vervoerder.",
+    "Shipping prices for Heureka": "Verzendprijzen voor Heureka",
+    "Shipping quote unavailable.": "Verzendprijsberekening niet beschikbaar."
+  },
+  "messages": {
+    "shipping:enabled": "Schakel DELIVERY-prijsexport voor deze markt in nadat minstens één winkelvervoerder aan een officiële Heureka-code is gekoppeld. Standaard uit. Prijzen worden berekend volgens oorspronkelijke PrestaShop-verzendregels in EUR voor SK of CZK voor CZ. Sla op en genereer opnieuw; DELIVERY vervangt de in Heureka-beheer ingestelde verzendprijzen.",
+    "shipping:mapping": "Kies voor elke actieve winkelvervoerder de juiste officiële Heureka-DELIVERY_ID; laat ongekoppeld om deze weg te laten. Referenties blijven stabiel wanneer PrestaShop een nieuwe vervoerdersversie maakt. Het gekozen marktland, de anonieme klantgroep, vervoerdersbeperkingen van het product, afmetingen, variantgewicht en minimale bestelhoeveelheid bepalen de geschiktheid. Als meerdere diensten een code delen, exporteer dan eenmaal de laagste beschikbare totaalprijzen voor vooruitbetaling en rembours. Koppel alleen diensten die werkelijk in het gehele land van bestemming beschikbaar zijn; geen koppeling wordt geraden.",
+    "shipping:cod": "Optionele gecontroleerde rembourstoeslag inclusief toepasselijke belasting in de marktmunt. Leeg betekent rembours niet beschikbaar en laat DELIVERY_PRICE_COD weg. Nul herhaalt de voorafbetaalde verzendprijs. Voer alleen de toeslag in, niet het totaal; de module telt de oorspronkelijke verzendkosten erbij op. Niet-negatieve waarden tot 999999.99 met maximaal twee decimalen; een komma wordt geaccepteerd. Kosten van betaalmodules hebben geen universele PrestaShop-API. Controleer deze waarde daarom bij het afrekenen en werk deze bij wanneer betaalregels veranderen.",
+    "shipping:rules": "Oorspronkelijke berekeningen passen gewichts-/prijsbereiken van vervoerders, drempels voor gratis verzending, administratiekosten, productverzendtoeslagen, valutaomrekening en belastingregels toe. Er wordt een tijdelijke anonieme winkelwagen gebruikt zonder winkelwagen of bestelling op te slaan; klantcoupons zijn uitgesloten. De bestemming is het marktland zonder staat/postcode. Externe vervoerdersmodules worden via de oorspronkelijke berekenings-API bevraagd; onbeschikbare/ongeldige berekeningen worden weggelaten en in de privédiagnose-CSV vastgelegd. Controleer postcode-/staatafhankelijke tarieven, externe modules, minimumhoeveelheden, belastingen en gratis levering bij het afrekenen voordat u export inschakelt."
+  }
+}

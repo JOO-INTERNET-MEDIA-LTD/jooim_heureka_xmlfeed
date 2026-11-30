@@ -38,16 +38,16 @@ class JooboxHeurekaStorage
     public function resolved(array $v)
     {
         $relative = self::relative($v['EXPORT_DIR']);
-        if (!is_string($v['STORAGE_ID']) || !preg_match('/^[a-f0-9]{48}$/D', $v['STORAGE_ID'])) { throw new RuntimeException('Generate a feed to initialize storage.'); }
-        return $this->root.'/'.$relative.'/shop-'.$this->shop.'-joobox-heureka/'.$v['STORAGE_ID'];
+        return $this->root.'/'.$relative;
     }
+    private function prefix($market) { return 'shop-'.$this->shop.'-heureka-'.$market; }
+
     public function prepare(array $v, $create = true)
     {
         $path = $this->resolved($v);
         $dir = $this->directory(substr($path, strlen($this->root) + 1), $create);
         if ($create) {
             if (!is_writable($dir)) { throw new RuntimeException('Storage is not writable.'); }
-            $this->guard(dirname($dir));
             $this->guard($dir);
         }
         return $dir;
@@ -111,7 +111,7 @@ class JooboxHeurekaStorage
         if (is_link($target) || (file_exists($target) && !is_file($target))) { throw new RuntimeException('Unsafe storage path.'); }
         if (!@rename($source, $target)) { throw new RuntimeException('Storage is not writable.'); }
     }
-    public function publish(array $v, $market, $signature, callable $writer)
+    public function publish(array $v, $market, $signature, callable $writer, ?callable $quality = null)
     {
         if (!in_array($market, ['sk','cz'], true)) { throw new RuntimeException('Invalid market.'); }
         $dir = $this->prepare($v);
@@ -124,18 +124,32 @@ class JooboxHeurekaStorage
             $actual = $this->validateXml($tmp);
             if ($actual !== $count) { throw new RuntimeException('Generated XML is invalid.'); }
             $hash = hash_file('sha256', $tmp);
-            $file = 'heureka-'.$market.'-'.$hash.'.xml';
+            $file = $this->prefix($market).'-'.$hash.'.xml';
             $metadata = ['shop' => $this->shop, 'market' => $market, 'file' => $file, 'hash' => $hash, 'signature' => $signature, 'count' => $count, 'bytes' => filesize($tmp), 'generated' => time()];
+            if ($quality !== null) {
+                $report=$quality();
+                $reportFile=$this->prefix($market).'-'.$hash.'-'.$report['hash'].'.csv';
+                $this->replace($report['path'],$dir.'/'.$reportFile);
+                $metadata['quality']=['file'=>$reportFile,'hash'=>$report['hash'],'bytes'=>$report['bytes'],'counts'=>$report['counts'],'checks'=>$report['checks']];
+                if (isset($report['excluded'])) {
+                    $e=$report['excluded'];$name=$this->prefix($market).'-'.$hash.'-excluded-'.$e['hash'].'.csv';
+                    $this->replace($e['path'],$dir.'/'.$name);
+                    $metadata['excluded']=['file'=>$name,'hash'=>$e['hash'],'bytes'=>$e['bytes']];
+                }
+            }
             $this->replace($tmp, $dir.'/'.$file);
             list($manifestTmp, $mh) = $this->temporary($dir);
             try {
                 self::write($mh, json_encode($metadata, JSON_UNESCAPED_SLASHES));
                 if (!fflush($mh) || (function_exists('fsync') && !fsync($mh))) { throw new RuntimeException('Storage is not writable.'); }
             } finally { fclose($mh); }
-            $this->replace($manifestTmp, $dir.'/heureka-'.$market.'.json');
+            $this->replace($manifestTmp, $dir.'/'.$this->prefix($market).'.json');
             // Old snapshots have a one-day grace period for in-flight readers and recovery.
-            foreach (glob($dir.'/heureka-'.$market.'-*.xml') ?: [] as $old) {
+            foreach (glob($dir.'/'.$this->prefix($market).'-*.xml') ?: [] as $old) {
                 if (basename($old) !== $file && !is_link($old) && filemtime($old) < time() - 86400) { @unlink($old); }
+            }
+            foreach (glob($dir.'/'.$this->prefix($market).'-*.csv') ?: [] as $old) {
+                if (basename($old)!==($metadata['quality']['file']??'') && basename($old)!==($metadata['excluded']['file']??'') && !is_link($old) && filemtime($old)<time()-86400) { @unlink($old); }
             }
             return $metadata;
         } finally {
@@ -159,14 +173,25 @@ class JooboxHeurekaStorage
         } finally { $reader->close(); libxml_clear_errors(); libxml_use_internal_errors($old); }
         return $count;
     }
-    public function snapshot(array $v, $market, $signature)
+    /** The optional legacy fingerprint argument no longer controls public availability. */
+    public function snapshot(array $v, $market, $signature = null)
     {
-        $m = $this->info($v, $market);
-        if (($m['signature'] ?? null) !== $signature) { throw new RuntimeException('Generate this feed first.'); }
-        $dir = $this->prepare($v, false);
+        // A reader can load the old manifest immediately before publication prunes
+        // its old XML. Retry the CURRENT manifest once; never search unreferenced files.
+        for ($attempt = 0; $attempt < 2; ++$attempt) {
+            try { return $this->openPublishedSnapshot($v, $market); }
+            catch (RuntimeException $e) { if ($attempt === 1) { throw $e; } }
+        }
+        throw new RuntimeException('Feed temporarily unavailable.');
+    }
+    protected function openSnapshotFile($path) { return @fopen($path, 'rb'); }
+    private function openPublishedSnapshot(array $v, $market)
+    {
+        list($m, $dir) = $this->load($v, $market);
         $file = $dir.'/'.$m['file'];
+        clearstatcache(true, $file);
         if (is_link($file) || !is_file($file)) { throw new RuntimeException('Feed temporarily unavailable.'); }
-        $h = @fopen($file, 'rb');
+        $h = $this->openSnapshotFile($file);
         if (!$h) { throw new RuntimeException('Feed temporarily unavailable.'); }
         try {
             $stat = fstat($h); $hash = hash_init('sha256'); hash_update_stream($hash, $h);
@@ -175,16 +200,39 @@ class JooboxHeurekaStorage
             return ['handle' => $h, 'metadata' => $m];
         } catch (Throwable $e) { fclose($h); throw $e; }
     }
-    public function info(array $v, $market)
+    public function info(array $v, $market) { return $this->load($v, $market)[0]; }
+    /** Admin-only caller; validate report ownership and integrity independently of public XML. */
+    public function report(array $v,$market,$kind='quality')
+    {
+        if (!in_array($kind,['quality','excluded'],true)) { throw new RuntimeException('Invalid request.'); }
+        list($m,$dir)=$this->load($v,$market); $r=$m[$kind]??[];
+        if (!is_string($r['file']??null) || !preg_match('/^'.preg_quote($this->prefix($market),'/').'-'.$m['hash'].'-'.($kind==='excluded'?'excluded-':'').'[a-f0-9]{64}\.csv$/D',$r['file'])
+            || !is_string($r['hash']??null) || !preg_match('/^[a-f0-9]{64}$/D',$r['hash']) || !is_int($r['bytes']??null)) { throw new RuntimeException('Generate this feed first.'); }
+        $path=$dir.'/'.$r['file'];
+        if (is_link($path) || !is_file($path)) { throw new RuntimeException('Storage is unavailable.'); }
+        $h=fopen($path,'rb'); if (!$h) { throw new RuntimeException('Storage is unavailable.'); }
+        try {
+            $hash=hash_init('sha256'); hash_update_stream($hash,$h);
+            if (fstat($h)['size']!==$r['bytes'] || !hash_equals($r['hash'],hash_final($hash))) { throw new RuntimeException('Storage is unavailable.'); }
+            rewind($h); return $h;
+        } catch (Throwable $e) { fclose($h); throw $e; }
+    }
+    private function load(array $v, $market)
     {
         if (!in_array($market, ['sk','cz'], true)) { throw new RuntimeException('Invalid market.'); }
-        $dir = $this->prepare($v, false); $path = $dir.'/heureka-'.$market.'.json';
+        $dir = $this->prepare($v, false); $path = $dir.'/'.$this->prefix($market).'.json';
+        if (!file_exists($path) && isset($v['STORAGE_ID']) && is_string($v['STORAGE_ID']) && preg_match('/^[a-f0-9]{48}$/D', $v['STORAGE_ID'])) {
+            // Read existing 1.01.00 snapshots until an explicit generation publishes the flat layout.
+            $legacy = self::relative($v['EXPORT_DIR']).'/shop-'.$this->shop.'-joobox-heureka/'.$v['STORAGE_ID'];
+            $dir = $this->directory($legacy, false); $path = $dir.'/heureka-'.$market.'.json';
+        }
+        clearstatcache(true, $path);
         if (is_link($path) || !is_file($path) || filesize($path) > 16384) { throw new RuntimeException('Generate this feed first.'); }
         $m = json_decode((string) @file_get_contents($path), true);
         if (!is_array($m) || ($m['shop'] ?? null) !== $this->shop || ($m['market'] ?? null) !== $market
             || !is_string($m['file'] ?? null) || !is_string($m['hash'] ?? null)
             || !is_int($m['bytes'] ?? null) || $m['bytes'] < 1 || !is_int($m['count'] ?? null) || $m['count'] < 0 || !is_int($m['generated'] ?? null)
-            || !preg_match('/^heureka-'.preg_quote($market, '/').'-[a-f0-9]{64}\.xml$/D', $m['file'] ?? '') || !preg_match('/^[a-f0-9]{64}$/D', $m['hash'] ?? '')) { throw new RuntimeException('Generate this feed first.'); }
-        return $m;
+            || !preg_match('/^(?:shop-'.$this->shop.'-)?heureka-'.preg_quote($market, '/').'-[a-f0-9]{64}\.xml$/D', $m['file'] ?? '') || !preg_match('/^[a-f0-9]{64}$/D', $m['hash'] ?? '')) { throw new RuntimeException('Generate this feed first.'); }
+        return [$m, $dir];
     }
 }

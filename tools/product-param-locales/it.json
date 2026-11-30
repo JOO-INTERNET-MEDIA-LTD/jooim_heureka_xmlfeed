@@ -1,0 +1,5 @@
+{
+  "messages": {
+    "hq:product_match": "Disattivato seleziona la fonte precedente per PRODUCT; attivato seleziona PRODUCTNAME ottimizzato come fonte. In entrambi i casi segue una pulizia obbligatoria del solo PRODUCT da decorazioni inequivocabili, HTML/entità, spazi superflui e caratteri di controllo XML. Questa pulizia non modifica PRODUCTNAME né le approvazioni salvate. I simboli tecnici ambigui restano per la verifica; controlla la diagnostica quando PRODUCT ripulito non contiene più esattamente PRODUCTNAME. PARAM combina le caratteristiche esistenti del prodotto e gli attributi di variante, con priorità ai valori della variante in caso di conflitti di nome; le regole dei nomi non modificano questi parametri. Salva e rigenera."
+  }
+}

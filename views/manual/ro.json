@@ -1,0 +1,1374 @@
+{
+  "language": "ro",
+  "title": "Manual",
+  "settings": "Setări",
+  "scope": "",
+  "examples": "",
+  "sections": [
+    {
+      "id": "configuration",
+      "title": "Setări",
+      "text": ""
+    }
+  ],
+  "configuration": {
+    "schema": 2,
+    "groups": [
+      {
+        "id": "general",
+        "title": "Setări generale",
+        "fields": [
+          {
+            "name": "ENABLED",
+            "label": "Activează Heureka XML Feed",
+            "type": "switch",
+            "default": true,
+            "meaning": "field:ENABLED",
+            "text": "Permiteți publicarea publică a fluxului. Dezactivat păstrează fișierele și setările, dar oprește publicarea. Nu dezactivează modulele neasociate din magazin.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "SK_ENABLED",
+            "label": "Activează Heureka.sk",
+            "type": "switch",
+            "default": null,
+            "meaning": "field:SK_ENABLED",
+            "text": "Activați piața slovacă. EUR trebuie să fie activă pentru magazin. Activată inițial când moneda implicită este EUR. Dezactivat ascunde configurația SK și îi dezactivează fluxul.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "CZ_ENABLED",
+            "label": "Activează Heureka.cz",
+            "type": "switch",
+            "default": null,
+            "meaning": "field:CZ_ENABLED",
+            "text": "Activați piața cehă. CZK trebuie să fie activă pentru magazin. Activată inițial când moneda implicită este CZK. Dezactivat ascunde configurația CZ și îi dezactivează fluxul.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "SK_LANG",
+            "label": "Limba Heureka.sk",
+            "type": "select",
+            "default": null,
+            "meaning": "field:SK_LANG",
+            "text": "Alegeți o limbă activă a magazinului pentru textele de produs ale pieței. Implicit se folosește limba implicită a magazinului; nu se efectuează traducere automată.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "CZ_LANG",
+            "label": "Limba Heureka.cz",
+            "type": "select",
+            "default": null,
+            "meaning": "field:CZ_LANG",
+            "text": "Alegeți o limbă activă a magazinului pentru textele de produs ale pieței. Implicit se folosește limba implicită a magazinului; nu se efectuează traducere automată.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "LEGACY_MARKET",
+            "label": "Piața pentru URL-ul original al fluxului",
+            "type": "select",
+            "default": null,
+            "meaning": "field:LEGACY_MARKET",
+            "options": [
+              {
+                "value": "sk",
+                "label": "Heureka.sk",
+                "meaning": "option:LEGACY_MARKET:sk",
+                "text": "Folosiți instantaneul SK pentru URL-ul vechi.",
+                "text_language": "ro"
+              },
+              {
+                "value": "cz",
+                "label": "Heureka.cz",
+                "meaning": "option:LEGACY_MARKET:cz",
+                "text": "Folosiți instantaneul CZ pentru URL-ul vechi.",
+                "text_language": "ro"
+              }
+            ],
+            "text": "Când ambele piețe sunt active, alegeți ce piață folosește URL-ul vechi fără market=. Cu o singură piață activă, se selectează automat. Sunt preferabile URL-urile explicite de piață.",
+            "text_language": "ro"
+          }
+        ]
+      },
+      {
+        "id": "products",
+        "title": "Produse și disponibilitate",
+        "fields": [
+          {
+            "name": "ONLY_STOCK",
+            "label": "Exportă doar produsele în stoc",
+            "type": "switch",
+            "default": true,
+            "meaning": "field:ONLY_STOCK",
+            "text": "Activat exclude produsele indisponibile. Dezactivat le permite conform setărilor pentru comenzi fără stoc. Verificați stocul real și regulile de comandă ale magazinului.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "BACKORDER",
+            "label": "Include produse disponibile la comandă",
+            "type": "switch",
+            "default": false,
+            "meaning": "field:BACKORDER",
+            "text": "Funcționează numai cu exportul doar din stoc dezactivat, comenzi fără stoc permise nativ de magazin și estimare pozitivă de livrare pentru ele. Comutatorul nu activează comandarea în magazin.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "IN_STOCK_DAYS",
+            "label": "Zile de livrare – În stoc",
+            "type": "number",
+            "default": "0",
+            "meaning": "field:IN_STOCK_DAYS",
+            "text": "Zile întregi 0–365; 0 înseamnă în stoc. Gol omite DELIVERY_DATE. Instalările existente pot păstra valoarea anterioară de livrare.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "OUT_STOCK_DAYS",
+            "label": "Zile de livrare – La comandă",
+            "type": "number",
+            "default": "7",
+            "meaning": "field:OUT_STOCK_DAYS",
+            "text": "Zile întregi 0–365. Exportul fără stoc necesită cel puțin o zi. Introduceți o estimare realistă de onorare, nu o promisiune publicitară.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "SK_QUALITY[policy]",
+            "label": "Heureka.sk — Optimizarea denumirilor produselor",
+            "type": "select",
+            "default": "legacy",
+            "meaning": "hq:policy",
+            "quality_extension": true,
+            "options": [
+              {
+                "value": "legacy",
+                "label": "Comportament existent",
+                "meaning": "hq:legacy",
+                "text": "Păstrează prefixul producătorului, denumirea produsului și secvența existentă a atributelor combinației. Aceasta este opțiunea implicită pentru compatibilitate; normalizarea opțională și verificările EAN rămân independente.",
+                "text_language": "ro"
+              },
+              {
+                "value": "product",
+                "label": "Doar denumirea produsului",
+                "meaning": "hq:product",
+                "text": "Utilizează denumirea localizată a produsului cu regula existentă pentru prefixul producătorului, fără a adăuga atribute. Variantele pot avea astfel denumiri identice; activați diagnosticarea duplicatelor.",
+                "text_language": "ro"
+              },
+              {
+                "value": "all",
+                "label": "Denumirea produsului și toate atributele",
+                "meaning": "hq:all",
+                "text": "Adaugă toate valorile reale distincte ale atributelor combinației, în ordinea stabilă a ID-urilor grupurilor de atribute. Valorile deja reprezentate integral în denumirea de bază nu se repetă. Caracteristicile produsului nu sunt atribute ale combinației.",
+                "text_language": "ro"
+              },
+              {
+                "value": "selected",
+                "label": "Denumirea produsului și grupurile de atribute selectate",
+                "meaning": "hq:selected",
+                "text": "Adaugă doar ID-urile grupurilor de atribute selectate, în limba acestei piețe. Selectați suficiente grupuri pentru a diferenția variantele. Generatorul nu poate recupera proprietățile lipsă din sursă.",
+                "text_language": "ro"
+              },
+              {
+                "value": "approved",
+                "label": "Utilizează denumirile mele aprobate pentru flux",
+                "meaning": "hq:approved",
+                "text": "Utilizează o asociere aprobată separat pentru acest magazin, piață, limbă, produs și combinație. Asocierile lipsă, dezactivate, neaprobate sau învechite folosesc regula alternativă. Denumirile importate nu sunt niciodată aprobate automat.",
+                "text_language": "ro"
+              }
+            ],
+            "text": "Alegeți cum se construiește PRODUCTNAME pentru această piață și limba sa selectată. Comportamentul existent păstrează rezultatul anterior. Celelalte reguli nu inventează niciodată atribute. Salvați și regenerați pentru aplicare.",
+            "text_language": "ro"
+          },
+          {
+            "name": "SK_QUALITY[fallback]",
+            "label": "Heureka.sk — Regulă alternativă pentru denumiri",
+            "type": "select",
+            "default": "all",
+            "meaning": "hq:fallback",
+            "quality_extension": true,
+            "options": [
+              {
+                "value": "legacy",
+                "label": "Comportament existent",
+                "meaning": "hq:legacy",
+                "text": "Păstrează prefixul producătorului, denumirea produsului și secvența existentă a atributelor combinației. Aceasta este opțiunea implicită pentru compatibilitate; normalizarea opțională și verificările EAN rămân independente.",
+                "text_language": "ro"
+              },
+              {
+                "value": "product",
+                "label": "Doar denumirea produsului",
+                "meaning": "hq:product",
+                "text": "Utilizează denumirea localizată a produsului cu regula existentă pentru prefixul producătorului, fără a adăuga atribute. Variantele pot avea astfel denumiri identice; activați diagnosticarea duplicatelor.",
+                "text_language": "ro"
+              },
+              {
+                "value": "all",
+                "label": "Denumirea produsului și toate atributele",
+                "meaning": "hq:all",
+                "text": "Adaugă toate valorile reale distincte ale atributelor combinației, în ordinea stabilă a ID-urilor grupurilor de atribute. Valorile deja reprezentate integral în denumirea de bază nu se repetă. Caracteristicile produsului nu sunt atribute ale combinației.",
+                "text_language": "ro"
+              },
+              {
+                "value": "selected",
+                "label": "Denumirea produsului și grupurile de atribute selectate",
+                "meaning": "hq:selected",
+                "text": "Adaugă doar ID-urile grupurilor de atribute selectate, în limba acestei piețe. Selectați suficiente grupuri pentru a diferenția variantele. Generatorul nu poate recupera proprietățile lipsă din sursă.",
+                "text_language": "ro"
+              }
+            ],
+            "text": "Alegeți regula standard utilizată când nu există o denumire aprobată aplicabilă. Regula alternativă nu utilizează niciodată o asociere a altui magazin, altei limbi sau piețe.",
+            "text_language": "ro"
+          },
+          {
+            "name": "SK_QUALITY[groups]",
+            "label": "Heureka.sk — Grupuri de atribute selectate",
+            "type": "select",
+            "default": [],
+            "meaning": "hq:groups",
+            "quality_extension": true,
+            "text": "Alegeți unul sau mai multe grupuri reale de atribute PrestaShop după ID. Etichetele și valorile urmează limba selectată a pieței. Obligatoriu pentru regulile grupurilor selectate. Grupurile care nu diferențiază variantele pot produce denumiri identice.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "SK_QUALITY[normalize]",
+            "label": "Heureka.sk — Normalizează denumirile produselor în XML",
+            "type": "switch",
+            "default": false,
+            "meaning": "hq:normalize",
+            "quality_extension": true,
+            "text": "Dezactivat păstrează formatarea existentă. Activat elimină caracterele XML nevalide și normalizează spațiile. Elimină toate spațiile, punctele, virgulele, punctele și virgulele și două puncte de la sfârșit, inclusiv punctul final al abrevierilor (lit. → lit). Punctuația internă, zecimalele, codurile modelelor și diacriticele rămân neschimbate. Salvați și regenerați fluxul.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "SK_QUALITY[ean_checksum]",
+            "label": "Heureka.sk — Verifică cifrele de control EAN-13",
+            "type": "switch",
+            "default": false,
+            "meaning": "hq:ean",
+            "quality_extension": true,
+            "text": "Dezactivat păstrează regula veche de cod numeric cu 13 cifre. Activat verifică suplimentar cifra de control EAN-13. Codurile nevalide nevide sunt raportate și elementul lor EAN este omis; produsul rămâne. Zerourile inițiale se păstrează. Nu se corectează cifrele de control, iar validitatea nu dovedește apartenența codului la produs.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "SK_QUALITY[duplicates]",
+            "label": "Heureka.sk — Detectează denumirile duplicate ale produselor",
+            "type": "switch",
+            "default": false,
+            "meaning": "hq:duplicates",
+            "quality_extension": true,
+            "text": "Activat compară valorile finale PRODUCTNAME prin sortare pe disc în timpul generării autorizate. Raportează variante ale aceluiași produs, produse diferite și atribute insuficiente în denumiri. Produsele nu sunt eliminate. Dezactivat oprește analiza duplicatelor; celelalte verificări de calitate activate continuă să raporteze probleme.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "SK_QUALITY[product_match]",
+            "label": "Heureka.sk — Utilizează denumirea optimizată în PRODUCT",
+            "type": "switch",
+            "default": false,
+            "meaning": "hq:product_match",
+            "quality_extension": true,
+            "text": "Dezactivat selectează sursa anterioară pentru PRODUCT; activat selectează PRODUCTNAME optimizat ca sursă. În ambele cazuri urmează curățarea obligatorie exclusiv a câmpului PRODUCT de elementele clar decorative, HTML/entități, spații inutile și caractere de control XML. Curățarea nu modifică PRODUCTNAME sau aprobările salvate. Simbolurile tehnice incerte rămân pentru verificare; consultați diagnosticarea când PRODUCT curățat nu mai conține exact PRODUCTNAME. PARAM combină caracteristicile existente ale produsului și atributele variantei, valorile variantei având prioritate la conflictele de nume; regulile de denumire nu modifică acești parametri. Salvați și regenerați.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "CZ_QUALITY[policy]",
+            "label": "Heureka.cz — Optimizarea denumirilor produselor",
+            "type": "select",
+            "default": "legacy",
+            "meaning": "hq:policy",
+            "quality_extension": true,
+            "options": [
+              {
+                "value": "legacy",
+                "label": "Comportament existent",
+                "meaning": "hq:legacy",
+                "text": "Păstrează prefixul producătorului, denumirea produsului și secvența existentă a atributelor combinației. Aceasta este opțiunea implicită pentru compatibilitate; normalizarea opțională și verificările EAN rămân independente.",
+                "text_language": "ro"
+              },
+              {
+                "value": "product",
+                "label": "Doar denumirea produsului",
+                "meaning": "hq:product",
+                "text": "Utilizează denumirea localizată a produsului cu regula existentă pentru prefixul producătorului, fără a adăuga atribute. Variantele pot avea astfel denumiri identice; activați diagnosticarea duplicatelor.",
+                "text_language": "ro"
+              },
+              {
+                "value": "all",
+                "label": "Denumirea produsului și toate atributele",
+                "meaning": "hq:all",
+                "text": "Adaugă toate valorile reale distincte ale atributelor combinației, în ordinea stabilă a ID-urilor grupurilor de atribute. Valorile deja reprezentate integral în denumirea de bază nu se repetă. Caracteristicile produsului nu sunt atribute ale combinației.",
+                "text_language": "ro"
+              },
+              {
+                "value": "selected",
+                "label": "Denumirea produsului și grupurile de atribute selectate",
+                "meaning": "hq:selected",
+                "text": "Adaugă doar ID-urile grupurilor de atribute selectate, în limba acestei piețe. Selectați suficiente grupuri pentru a diferenția variantele. Generatorul nu poate recupera proprietățile lipsă din sursă.",
+                "text_language": "ro"
+              },
+              {
+                "value": "approved",
+                "label": "Utilizează denumirile mele aprobate pentru flux",
+                "meaning": "hq:approved",
+                "text": "Utilizează o asociere aprobată separat pentru acest magazin, piață, limbă, produs și combinație. Asocierile lipsă, dezactivate, neaprobate sau învechite folosesc regula alternativă. Denumirile importate nu sunt niciodată aprobate automat.",
+                "text_language": "ro"
+              }
+            ],
+            "text": "Alegeți cum se construiește PRODUCTNAME pentru această piață și limba sa selectată. Comportamentul existent păstrează rezultatul anterior. Celelalte reguli nu inventează niciodată atribute. Salvați și regenerați pentru aplicare.",
+            "text_language": "ro"
+          },
+          {
+            "name": "CZ_QUALITY[fallback]",
+            "label": "Heureka.cz — Regulă alternativă pentru denumiri",
+            "type": "select",
+            "default": "all",
+            "meaning": "hq:fallback",
+            "quality_extension": true,
+            "options": [
+              {
+                "value": "legacy",
+                "label": "Comportament existent",
+                "meaning": "hq:legacy",
+                "text": "Păstrează prefixul producătorului, denumirea produsului și secvența existentă a atributelor combinației. Aceasta este opțiunea implicită pentru compatibilitate; normalizarea opțională și verificările EAN rămân independente.",
+                "text_language": "ro"
+              },
+              {
+                "value": "product",
+                "label": "Doar denumirea produsului",
+                "meaning": "hq:product",
+                "text": "Utilizează denumirea localizată a produsului cu regula existentă pentru prefixul producătorului, fără a adăuga atribute. Variantele pot avea astfel denumiri identice; activați diagnosticarea duplicatelor.",
+                "text_language": "ro"
+              },
+              {
+                "value": "all",
+                "label": "Denumirea produsului și toate atributele",
+                "meaning": "hq:all",
+                "text": "Adaugă toate valorile reale distincte ale atributelor combinației, în ordinea stabilă a ID-urilor grupurilor de atribute. Valorile deja reprezentate integral în denumirea de bază nu se repetă. Caracteristicile produsului nu sunt atribute ale combinației.",
+                "text_language": "ro"
+              },
+              {
+                "value": "selected",
+                "label": "Denumirea produsului și grupurile de atribute selectate",
+                "meaning": "hq:selected",
+                "text": "Adaugă doar ID-urile grupurilor de atribute selectate, în limba acestei piețe. Selectați suficiente grupuri pentru a diferenția variantele. Generatorul nu poate recupera proprietățile lipsă din sursă.",
+                "text_language": "ro"
+              }
+            ],
+            "text": "Alegeți regula standard utilizată când nu există o denumire aprobată aplicabilă. Regula alternativă nu utilizează niciodată o asociere a altui magazin, altei limbi sau piețe.",
+            "text_language": "ro"
+          },
+          {
+            "name": "CZ_QUALITY[groups]",
+            "label": "Heureka.cz — Grupuri de atribute selectate",
+            "type": "select",
+            "default": [],
+            "meaning": "hq:groups",
+            "quality_extension": true,
+            "text": "Alegeți unul sau mai multe grupuri reale de atribute PrestaShop după ID. Etichetele și valorile urmează limba selectată a pieței. Obligatoriu pentru regulile grupurilor selectate. Grupurile care nu diferențiază variantele pot produce denumiri identice.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "CZ_QUALITY[normalize]",
+            "label": "Heureka.cz — Normalizează denumirile produselor în XML",
+            "type": "switch",
+            "default": false,
+            "meaning": "hq:normalize",
+            "quality_extension": true,
+            "text": "Dezactivat păstrează formatarea existentă. Activat elimină caracterele XML nevalide și normalizează spațiile. Elimină toate spațiile, punctele, virgulele, punctele și virgulele și două puncte de la sfârșit, inclusiv punctul final al abrevierilor (lit. → lit). Punctuația internă, zecimalele, codurile modelelor și diacriticele rămân neschimbate. Salvați și regenerați fluxul.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "CZ_QUALITY[ean_checksum]",
+            "label": "Heureka.cz — Verifică cifrele de control EAN-13",
+            "type": "switch",
+            "default": false,
+            "meaning": "hq:ean",
+            "quality_extension": true,
+            "text": "Dezactivat păstrează regula veche de cod numeric cu 13 cifre. Activat verifică suplimentar cifra de control EAN-13. Codurile nevalide nevide sunt raportate și elementul lor EAN este omis; produsul rămâne. Zerourile inițiale se păstrează. Nu se corectează cifrele de control, iar validitatea nu dovedește apartenența codului la produs.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "CZ_QUALITY[duplicates]",
+            "label": "Heureka.cz — Detectează denumirile duplicate ale produselor",
+            "type": "switch",
+            "default": false,
+            "meaning": "hq:duplicates",
+            "quality_extension": true,
+            "text": "Activat compară valorile finale PRODUCTNAME prin sortare pe disc în timpul generării autorizate. Raportează variante ale aceluiași produs, produse diferite și atribute insuficiente în denumiri. Produsele nu sunt eliminate. Dezactivat oprește analiza duplicatelor; celelalte verificări de calitate activate continuă să raporteze probleme.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "CZ_QUALITY[product_match]",
+            "label": "Heureka.cz — Utilizează denumirea optimizată în PRODUCT",
+            "type": "switch",
+            "default": false,
+            "meaning": "hq:product_match",
+            "quality_extension": true,
+            "text": "Dezactivat selectează sursa anterioară pentru PRODUCT; activat selectează PRODUCTNAME optimizat ca sursă. În ambele cazuri urmează curățarea obligatorie exclusiv a câmpului PRODUCT de elementele clar decorative, HTML/entități, spații inutile și caractere de control XML. Curățarea nu modifică PRODUCTNAME sau aprobările salvate. Simbolurile tehnice incerte rămân pentru verificare; consultați diagnosticarea când PRODUCT curățat nu mai conține exact PRODUCTNAME. PARAM combină caracteristicile existente ale produsului și atributele variantei, valorile variantei având prioritate la conflictele de nume; regulile de denumire nu modifică acești parametri. Salvați și regenerați.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "SK_CONTENT[fallback_brand]",
+            "label": "Heureka.sk — Marcă atunci când lipsește din catalog",
+            "type": "text",
+            "default": "OEM",
+            "meaning": "content:brand",
+            "content_extension": true,
+            "text": "Marcă utilizată doar când producătorul nativ și orice înlocuire verificată a fluxului sunt goale. Valoarea implicită OEM este un substitut, nu un producător verificat. Lăsați gol pentru a păstra mărcile lipsă. Modifică XML-ul și prefixul denumirii, niciodată mărcile sau categoriile catalogului. Salvați și regenerați.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "SK_CONTENT[include_without_ean]",
+            "label": "Heureka.sk — Exportă produsele fără EAN valid",
+            "type": "switch",
+            "default": true,
+            "meaning": "content:ean",
+            "content_extension": true,
+            "text": "Activat exportă produsele eligibile chiar dacă EAN lipsește sau este nevalid și omite elementul EAN. Dezactivat exclude aceste articole după validare și aplicarea înlocuirilor verificate; CSV-ul excluderilor înregistrează motivul. Implicit activat. Nu inventați EAN și nu îl copiați de la altă variantă.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "SK_CONTENT[description_source]",
+            "label": "Heureka.sk — Sursa descrierii",
+            "type": "select",
+            "default": "smart",
+            "meaning": "content:description",
+            "content_extension": true,
+            "options": [
+              {
+                "value": "short",
+                "label": "Mai întâi descrierea scurtă",
+                "meaning": "content:description",
+                "text": "Alegeți prioritatea descrierii scurte, complete sau textul inteligent. Modurile scurt/complet folosesc cealaltă descriere nativă dacă prima este goală. Inteligent folosește textul complet când cel scurt este sub pragul configurat sau egal cu denumirea. Limitele blocurilor HTML devin spații; scripturile, stilurile și etichetele se elimină. Dacă ambele sunt goale, denumirea rămâne alternativa și situația este raportată.",
+                "text_language": "ro"
+              },
+              {
+                "value": "full",
+                "label": "Mai întâi descrierea completă",
+                "meaning": "content:description",
+                "text": "Alegeți prioritatea descrierii scurte, complete sau textul inteligent. Modurile scurt/complet folosesc cealaltă descriere nativă dacă prima este goală. Inteligent folosește textul complet când cel scurt este sub pragul configurat sau egal cu denumirea. Limitele blocurilor HTML devin spații; scripturile, stilurile și etichetele se elimină. Dacă ambele sunt goale, denumirea rămâne alternativa și situația este raportată.",
+                "text_language": "ro"
+              },
+              {
+                "value": "smart",
+                "label": "Utilizează descrierea completă când textul scurt este insuficient",
+                "meaning": "content:description",
+                "text": "Alegeți prioritatea descrierii scurte, complete sau textul inteligent. Modurile scurt/complet folosesc cealaltă descriere nativă dacă prima este goală. Inteligent folosește textul complet când cel scurt este sub pragul configurat sau egal cu denumirea. Limitele blocurilor HTML devin spații; scripturile, stilurile și etichetele se elimină. Dacă ambele sunt goale, denumirea rămâne alternativa și situația este raportată.",
+                "text_language": "ro"
+              }
+            ],
+            "text": "Alegeți prioritatea descrierii scurte, complete sau textul inteligent. Modurile scurt/complet folosesc cealaltă descriere nativă dacă prima este goală. Inteligent folosește textul complet când cel scurt este sub pragul configurat sau egal cu denumirea. Limitele blocurilor HTML devin spații; scripturile, stilurile și etichetele se elimină. Dacă ambele sunt goale, denumirea rămâne alternativa și situația este raportată.",
+            "text_language": "ro"
+          },
+          {
+            "name": "SK_CONTENT[description_min]",
+            "label": "Heureka.sk — Lungimea minimă a descrierii pentru diagnosticare",
+            "type": "number",
+            "default": 40,
+            "meaning": "content:minimum",
+            "content_extension": true,
+            "text": "Pragul de avertizare pentru descriere: implicit 40 de caractere, permis 0–1000. O descriere identică denumirii sau goală este, de asemenea, insuficientă. Este o euristică de calitate configurabilă, nu o regulă universală Heureka. Comutatorul separat de excludere decide dacă articolul este omis.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "SK_CONTENT[category_mode]",
+            "label": "Heureka.sk — Sursa categoriei",
+            "type": "select",
+            "default": "legacy",
+            "meaning": "content:category",
+            "content_extension": true,
+            "options": [
+              {
+                "value": "legacy",
+                "label": "Calea categoriei magazinului",
+                "meaning": "content:category",
+                "text": "Calea categoriei magazinului păstrează ierarhia nativă a categoriei implicite. Asocierea utilizează o înlocuire verificată a articolului, apoi categoria implicită asociată, apoi o singură categorie atribuită și asociată fără ambiguitate. Asocierile ambigue sau lipsă păstrează calea nativă și produc diagnosticări. Etichetele categoriilor nu devin niciodată producători. Asocierile și limbile SK/CZ sunt separate.",
+                "text_language": "ro"
+              },
+              {
+                "value": "mapped",
+                "label": "Asocierea categoriilor Heureka",
+                "meaning": "content:category",
+                "text": "Calea categoriei magazinului păstrează ierarhia nativă a categoriei implicite. Asocierea utilizează o înlocuire verificată a articolului, apoi categoria implicită asociată, apoi o singură categorie atribuită și asociată fără ambiguitate. Asocierile ambigue sau lipsă păstrează calea nativă și produc diagnosticări. Etichetele categoriilor nu devin niciodată producători. Asocierile și limbile SK/CZ sunt separate.",
+                "text_language": "ro"
+              }
+            ],
+            "text": "Calea categoriei magazinului păstrează ierarhia nativă a categoriei implicite. Asocierea utilizează o înlocuire verificată a articolului, apoi categoria implicită asociată, apoi o singură categorie atribuită și asociată fără ambiguitate. Asocierile ambigue sau lipsă păstrează calea nativă și produc diagnosticări. Etichetele categoriilor nu devin niciodată producători. Asocierile și limbile SK/CZ sunt separate.",
+            "text_language": "ro"
+          },
+          {
+            "name": "SK_CONTENT[exclude_missing_category]",
+            "label": "Heureka.sk — Exclude produsele fără categorie",
+            "type": "switch",
+            "default": false,
+            "meaning": "content:exclusions",
+            "content_extension": true,
+            "text": "Toate comutatoarele de excludere sunt implicit dezactivate. Lipsa categoriei exclude doar căile goale, nu orice categorie neasociată sau cu un singur nivel. Comutatorul descrierii urmează pragul de diagnosticare configurat. Lipsa mărcii se aplică după alternativa OEM/personalizată. Excluderile afectează doar acest flux, niciodată activitatea produselor magazinului. Salvați, regenerați și descărcați CSV-ul articolelor excluse.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "SK_CONTENT[exclude_bad_description]",
+            "label": "Heureka.sk — Exclude produsele cu descriere insuficientă",
+            "type": "switch",
+            "default": false,
+            "meaning": "content:exclusions",
+            "content_extension": true,
+            "text": "Toate comutatoarele de excludere sunt implicit dezactivate. Lipsa categoriei exclude doar căile goale, nu orice categorie neasociată sau cu un singur nivel. Comutatorul descrierii urmează pragul de diagnosticare configurat. Lipsa mărcii se aplică după alternativa OEM/personalizată. Excluderile afectează doar acest flux, niciodată activitatea produselor magazinului. Salvați, regenerați și descărcați CSV-ul articolelor excluse.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "SK_CONTENT[exclude_missing_brand]",
+            "label": "Heureka.sk — Exclude produsele fără marcă",
+            "type": "switch",
+            "default": false,
+            "meaning": "content:exclusions",
+            "content_extension": true,
+            "text": "Toate comutatoarele de excludere sunt implicit dezactivate. Lipsa categoriei exclude doar căile goale, nu orice categorie neasociată sau cu un singur nivel. Comutatorul descrierii urmează pragul de diagnosticare configurat. Lipsa mărcii se aplică după alternativa OEM/personalizată. Excluderile afectează doar acest flux, niciodată activitatea produselor magazinului. Salvați, regenerați și descărcați CSV-ul articolelor excluse.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "CZ_CONTENT[fallback_brand]",
+            "label": "Heureka.cz — Marcă atunci când lipsește din catalog",
+            "type": "text",
+            "default": "OEM",
+            "meaning": "content:brand",
+            "content_extension": true,
+            "text": "Marcă utilizată doar când producătorul nativ și orice înlocuire verificată a fluxului sunt goale. Valoarea implicită OEM este un substitut, nu un producător verificat. Lăsați gol pentru a păstra mărcile lipsă. Modifică XML-ul și prefixul denumirii, niciodată mărcile sau categoriile catalogului. Salvați și regenerați.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "CZ_CONTENT[include_without_ean]",
+            "label": "Heureka.cz — Exportă produsele fără EAN valid",
+            "type": "switch",
+            "default": true,
+            "meaning": "content:ean",
+            "content_extension": true,
+            "text": "Activat exportă produsele eligibile chiar dacă EAN lipsește sau este nevalid și omite elementul EAN. Dezactivat exclude aceste articole după validare și aplicarea înlocuirilor verificate; CSV-ul excluderilor înregistrează motivul. Implicit activat. Nu inventați EAN și nu îl copiați de la altă variantă.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "CZ_CONTENT[description_source]",
+            "label": "Heureka.cz — Sursa descrierii",
+            "type": "select",
+            "default": "smart",
+            "meaning": "content:description",
+            "content_extension": true,
+            "options": [
+              {
+                "value": "short",
+                "label": "Mai întâi descrierea scurtă",
+                "meaning": "content:description",
+                "text": "Alegeți prioritatea descrierii scurte, complete sau textul inteligent. Modurile scurt/complet folosesc cealaltă descriere nativă dacă prima este goală. Inteligent folosește textul complet când cel scurt este sub pragul configurat sau egal cu denumirea. Limitele blocurilor HTML devin spații; scripturile, stilurile și etichetele se elimină. Dacă ambele sunt goale, denumirea rămâne alternativa și situația este raportată.",
+                "text_language": "ro"
+              },
+              {
+                "value": "full",
+                "label": "Mai întâi descrierea completă",
+                "meaning": "content:description",
+                "text": "Alegeți prioritatea descrierii scurte, complete sau textul inteligent. Modurile scurt/complet folosesc cealaltă descriere nativă dacă prima este goală. Inteligent folosește textul complet când cel scurt este sub pragul configurat sau egal cu denumirea. Limitele blocurilor HTML devin spații; scripturile, stilurile și etichetele se elimină. Dacă ambele sunt goale, denumirea rămâne alternativa și situația este raportată.",
+                "text_language": "ro"
+              },
+              {
+                "value": "smart",
+                "label": "Utilizează descrierea completă când textul scurt este insuficient",
+                "meaning": "content:description",
+                "text": "Alegeți prioritatea descrierii scurte, complete sau textul inteligent. Modurile scurt/complet folosesc cealaltă descriere nativă dacă prima este goală. Inteligent folosește textul complet când cel scurt este sub pragul configurat sau egal cu denumirea. Limitele blocurilor HTML devin spații; scripturile, stilurile și etichetele se elimină. Dacă ambele sunt goale, denumirea rămâne alternativa și situația este raportată.",
+                "text_language": "ro"
+              }
+            ],
+            "text": "Alegeți prioritatea descrierii scurte, complete sau textul inteligent. Modurile scurt/complet folosesc cealaltă descriere nativă dacă prima este goală. Inteligent folosește textul complet când cel scurt este sub pragul configurat sau egal cu denumirea. Limitele blocurilor HTML devin spații; scripturile, stilurile și etichetele se elimină. Dacă ambele sunt goale, denumirea rămâne alternativa și situația este raportată.",
+            "text_language": "ro"
+          },
+          {
+            "name": "CZ_CONTENT[description_min]",
+            "label": "Heureka.cz — Lungimea minimă a descrierii pentru diagnosticare",
+            "type": "number",
+            "default": 40,
+            "meaning": "content:minimum",
+            "content_extension": true,
+            "text": "Pragul de avertizare pentru descriere: implicit 40 de caractere, permis 0–1000. O descriere identică denumirii sau goală este, de asemenea, insuficientă. Este o euristică de calitate configurabilă, nu o regulă universală Heureka. Comutatorul separat de excludere decide dacă articolul este omis.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "CZ_CONTENT[category_mode]",
+            "label": "Heureka.cz — Sursa categoriei",
+            "type": "select",
+            "default": "legacy",
+            "meaning": "content:category",
+            "content_extension": true,
+            "options": [
+              {
+                "value": "legacy",
+                "label": "Calea categoriei magazinului",
+                "meaning": "content:category",
+                "text": "Calea categoriei magazinului păstrează ierarhia nativă a categoriei implicite. Asocierea utilizează o înlocuire verificată a articolului, apoi categoria implicită asociată, apoi o singură categorie atribuită și asociată fără ambiguitate. Asocierile ambigue sau lipsă păstrează calea nativă și produc diagnosticări. Etichetele categoriilor nu devin niciodată producători. Asocierile și limbile SK/CZ sunt separate.",
+                "text_language": "ro"
+              },
+              {
+                "value": "mapped",
+                "label": "Asocierea categoriilor Heureka",
+                "meaning": "content:category",
+                "text": "Calea categoriei magazinului păstrează ierarhia nativă a categoriei implicite. Asocierea utilizează o înlocuire verificată a articolului, apoi categoria implicită asociată, apoi o singură categorie atribuită și asociată fără ambiguitate. Asocierile ambigue sau lipsă păstrează calea nativă și produc diagnosticări. Etichetele categoriilor nu devin niciodată producători. Asocierile și limbile SK/CZ sunt separate.",
+                "text_language": "ro"
+              }
+            ],
+            "text": "Calea categoriei magazinului păstrează ierarhia nativă a categoriei implicite. Asocierea utilizează o înlocuire verificată a articolului, apoi categoria implicită asociată, apoi o singură categorie atribuită și asociată fără ambiguitate. Asocierile ambigue sau lipsă păstrează calea nativă și produc diagnosticări. Etichetele categoriilor nu devin niciodată producători. Asocierile și limbile SK/CZ sunt separate.",
+            "text_language": "ro"
+          },
+          {
+            "name": "CZ_CONTENT[exclude_missing_category]",
+            "label": "Heureka.cz — Exclude produsele fără categorie",
+            "type": "switch",
+            "default": false,
+            "meaning": "content:exclusions",
+            "content_extension": true,
+            "text": "Toate comutatoarele de excludere sunt implicit dezactivate. Lipsa categoriei exclude doar căile goale, nu orice categorie neasociată sau cu un singur nivel. Comutatorul descrierii urmează pragul de diagnosticare configurat. Lipsa mărcii se aplică după alternativa OEM/personalizată. Excluderile afectează doar acest flux, niciodată activitatea produselor magazinului. Salvați, regenerați și descărcați CSV-ul articolelor excluse.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "CZ_CONTENT[exclude_bad_description]",
+            "label": "Heureka.cz — Exclude produsele cu descriere insuficientă",
+            "type": "switch",
+            "default": false,
+            "meaning": "content:exclusions",
+            "content_extension": true,
+            "text": "Toate comutatoarele de excludere sunt implicit dezactivate. Lipsa categoriei exclude doar căile goale, nu orice categorie neasociată sau cu un singur nivel. Comutatorul descrierii urmează pragul de diagnosticare configurat. Lipsa mărcii se aplică după alternativa OEM/personalizată. Excluderile afectează doar acest flux, niciodată activitatea produselor magazinului. Salvați, regenerați și descărcați CSV-ul articolelor excluse.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "CZ_CONTENT[exclude_missing_brand]",
+            "label": "Heureka.cz — Exclude produsele fără marcă",
+            "type": "switch",
+            "default": false,
+            "meaning": "content:exclusions",
+            "content_extension": true,
+            "text": "Toate comutatoarele de excludere sunt implicit dezactivate. Lipsa categoriei exclude doar căile goale, nu orice categorie neasociată sau cu un singur nivel. Comutatorul descrierii urmează pragul de diagnosticare configurat. Lipsa mărcii se aplică după alternativa OEM/personalizată. Excluderile afectează doar acest flux, niciodată activitatea produselor magazinului. Salvați, regenerați și descărcați CSV-ul articolelor excluse.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "SK_SHIPPING[enabled]",
+            "label": "Heureka.sk — Exportă prețurile de livrare",
+            "type": "switch",
+            "default": false,
+            "meaning": "shipping:enabled",
+            "shipping_extension": true,
+            "text": "Activați exportul prețurilor DELIVERY pentru această piață după asocierea a cel puțin unui transportator al magazinului cu un cod oficial Heureka. Implicit dezactivat. Prețurile se calculează prin regulile native PrestaShop în EUR pentru SK sau CZK pentru CZ. Salvați și regenerați; DELIVERY înlocuiește prețurile de livrare configurate în administrarea Heureka.\n\nCalculele native aplică intervalele de greutate/preț ale transportatorului, pragurile de livrare gratuită, taxele de manipulare, suprataxele de livrare ale produsului, conversia valutară și regulile fiscale. Se utilizează un coș anonim temporar fără salvarea unui coș sau a unei comenzi; cupoanele clienților sunt excluse. Destinația este țara pieței fără regiune/cod poștal. Modulele externe de transport sunt interogate prin API-ul nativ de calcul; ofertele indisponibile/nevalide sunt omise și înregistrate în CSV-ul privat de diagnosticare. Verificați tarifele dependente de cod poștal/regiune, modulele externe, cantitățile minime, taxele și livrarea gratuită față de finalizarea comenzii înainte de export.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "SK_SHIPPING[carriers][reference][code]",
+            "label": "Heureka.sk — Cod de transportator Heureka",
+            "type": "select",
+            "default": "",
+            "meaning": "shipping:mapping",
+            "shipping_extension": true,
+            "options": [
+              {
+                "value": "",
+                "label": "Nu exporta acest transportator",
+                "meaning": "shipping:mapping",
+                "text": "Pentru fiecare transportator activ, alegeți codul oficial Heureka DELIVERY_ID corect; lăsați-l neasociat pentru omitere. Referințele rămân stabile când PrestaShop creează o versiune nouă a transportatorului. Țara pieței selectate, grupul anonim de clienți, restricțiile de transport ale produsului, dimensiunile, greutatea variantei și cantitatea minimă de comandă determină eligibilitatea. Dacă mai multe servicii au același cod, exportați o singură dată cele mai mici totaluri disponibile pentru plata anticipată și ramburs. Asociați numai servicii efectiv disponibile în întreaga țară de destinație; nicio asociere nu este presupusă.",
+                "text_language": "ro"
+              }
+            ],
+            "text": "Pentru fiecare transportator activ, alegeți codul oficial Heureka DELIVERY_ID corect; lăsați-l neasociat pentru omitere. Referințele rămân stabile când PrestaShop creează o versiune nouă a transportatorului. Țara pieței selectate, grupul anonim de clienți, restricțiile de transport ale produsului, dimensiunile, greutatea variantei și cantitatea minimă de comandă determină eligibilitatea. Dacă mai multe servicii au același cod, exportați o singură dată cele mai mici totaluri disponibile pentru plata anticipată și ramburs. Asociați numai servicii efectiv disponibile în întreaga țară de destinație; nicio asociere nu este presupusă.",
+            "text_language": "ro"
+          },
+          {
+            "name": "SK_SHIPPING[carriers][reference][cod]",
+            "label": "Heureka.sk — Suprataxă pentru ramburs cu taxe incluse",
+            "type": "text",
+            "default": "",
+            "meaning": "shipping:cod",
+            "shipping_extension": true,
+            "text": "Suprataxă opțională verificată pentru ramburs, cu taxele aplicabile incluse, în moneda pieței. Gol înseamnă ramburs indisponibil și omite DELIVERY_PRICE_COD. Zero repetă prețul livrării plătite anticipat. Introduceți doar suprataxa, nu totalul; modulul adaugă costul nativ de livrare. Valori nenegative până la 999999.99 cu maximum două zecimale; virgula este acceptată. Comisioanele modulelor de plată nu au un API PrestaShop universal, deci verificați valoarea la finalizarea comenzii și actualizați-o când regulile de plată se schimbă.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "CZ_SHIPPING[enabled]",
+            "label": "Heureka.cz — Exportă prețurile de livrare",
+            "type": "switch",
+            "default": false,
+            "meaning": "shipping:enabled",
+            "shipping_extension": true,
+            "text": "Activați exportul prețurilor DELIVERY pentru această piață după asocierea a cel puțin unui transportator al magazinului cu un cod oficial Heureka. Implicit dezactivat. Prețurile se calculează prin regulile native PrestaShop în EUR pentru SK sau CZK pentru CZ. Salvați și regenerați; DELIVERY înlocuiește prețurile de livrare configurate în administrarea Heureka.\n\nCalculele native aplică intervalele de greutate/preț ale transportatorului, pragurile de livrare gratuită, taxele de manipulare, suprataxele de livrare ale produsului, conversia valutară și regulile fiscale. Se utilizează un coș anonim temporar fără salvarea unui coș sau a unei comenzi; cupoanele clienților sunt excluse. Destinația este țara pieței fără regiune/cod poștal. Modulele externe de transport sunt interogate prin API-ul nativ de calcul; ofertele indisponibile/nevalide sunt omise și înregistrate în CSV-ul privat de diagnosticare. Verificați tarifele dependente de cod poștal/regiune, modulele externe, cantitățile minime, taxele și livrarea gratuită față de finalizarea comenzii înainte de export.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "CZ_SHIPPING[carriers][reference][code]",
+            "label": "Heureka.cz — Cod de transportator Heureka",
+            "type": "select",
+            "default": "",
+            "meaning": "shipping:mapping",
+            "shipping_extension": true,
+            "options": [
+              {
+                "value": "",
+                "label": "Nu exporta acest transportator",
+                "meaning": "shipping:mapping",
+                "text": "Pentru fiecare transportator activ, alegeți codul oficial Heureka DELIVERY_ID corect; lăsați-l neasociat pentru omitere. Referințele rămân stabile când PrestaShop creează o versiune nouă a transportatorului. Țara pieței selectate, grupul anonim de clienți, restricțiile de transport ale produsului, dimensiunile, greutatea variantei și cantitatea minimă de comandă determină eligibilitatea. Dacă mai multe servicii au același cod, exportați o singură dată cele mai mici totaluri disponibile pentru plata anticipată și ramburs. Asociați numai servicii efectiv disponibile în întreaga țară de destinație; nicio asociere nu este presupusă.",
+                "text_language": "ro"
+              }
+            ],
+            "text": "Pentru fiecare transportator activ, alegeți codul oficial Heureka DELIVERY_ID corect; lăsați-l neasociat pentru omitere. Referințele rămân stabile când PrestaShop creează o versiune nouă a transportatorului. Țara pieței selectate, grupul anonim de clienți, restricțiile de transport ale produsului, dimensiunile, greutatea variantei și cantitatea minimă de comandă determină eligibilitatea. Dacă mai multe servicii au același cod, exportați o singură dată cele mai mici totaluri disponibile pentru plata anticipată și ramburs. Asociați numai servicii efectiv disponibile în întreaga țară de destinație; nicio asociere nu este presupusă.",
+            "text_language": "ro"
+          },
+          {
+            "name": "CZ_SHIPPING[carriers][reference][cod]",
+            "label": "Heureka.cz — Suprataxă pentru ramburs cu taxe incluse",
+            "type": "text",
+            "default": "",
+            "meaning": "shipping:cod",
+            "shipping_extension": true,
+            "text": "Suprataxă opțională verificată pentru ramburs, cu taxele aplicabile incluse, în moneda pieței. Gol înseamnă ramburs indisponibil și omite DELIVERY_PRICE_COD. Zero repetă prețul livrării plătite anticipat. Introduceți doar suprataxa, nu totalul; modulul adaugă costul nativ de livrare. Valori nenegative până la 999999.99 cu maximum două zecimale; virgula este acceptată. Comisioanele modulelor de plată nu au un API PrestaShop universal, deci verificați valoarea la finalizarea comenzii și actualizați-o când regulile de plată se schimbă.",
+            "text_language": "ro",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "export",
+        "title": "Export și stocare",
+        "fields": [
+          {
+            "name": "EXPORT_DIR",
+            "label": "Director de export XML",
+            "type": "text",
+            "default": "jooimxml/jooim_heureka_xmlfeed",
+            "meaning": "field:EXPORT_DIR",
+            "text": "Director relativ de export sub rădăcina magazinului, fără subdirector al altui modul. Este stocare, nu URL public. Copiați URL-ul public SK/CZ complet cu pictograma sa. URL-ul public servește ultimul instantaneu valid și nu inițiază niciodată generarea.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "generateHeureka",
+            "label": "Generare flux",
+            "type": "action",
+            "default": null,
+            "meaning": "field:generateHeureka",
+            "text": "Alegeți SK, CZ sau ambele piețe active. Generați după salvarea setărilor. Generarea eșuată păstrează ultimul fișier valid; verificați starea și ora generării înainte de trimiterea URL-ului la Heureka.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "quality_market",
+            "label": "Piață",
+            "type": "select",
+            "default": null,
+            "meaning": "hq:market",
+            "quality_extension": true,
+            "options": [
+              {
+                "value": "sk",
+                "label": "Heureka.sk",
+                "meaning": "hq:market",
+                "text": "Alegeți o piață activată. Limba asocierii este limba salvată a acelei piețe; magazinul provine din contextul selectat al panoului de administrare. Salvați setările înainte de previzualizare, import sau generare.",
+                "text_language": "ro"
+              },
+              {
+                "value": "cz",
+                "label": "Heureka.cz",
+                "meaning": "hq:market",
+                "text": "Alegeți o piață activată. Limba asocierii este limba salvată a acelei piețe; magazinul provine din contextul selectat al panoului de administrare. Salvați setările înainte de previzualizare, import sau generare.",
+                "text_language": "ro"
+              }
+            ],
+            "text": "Alegeți o piață activată. Limba asocierii este limba salvată a acelei piețe; magazinul provine din contextul selectat al panoului de administrare. Salvați setările înainte de previzualizare, import sau generare.",
+            "text_language": "ro"
+          },
+          {
+            "name": "quality_product",
+            "label": "ID produs",
+            "type": "text",
+            "default": "",
+            "meaning": "hq:identity",
+            "quality_extension": true,
+            "text": "Introduceți ID-urile native de produs și combinație din PrestaShop. Folosiți ID-ul combinației zero doar pentru un produs simplu. Produsul și combinația trebuie să aparțină magazinului selectat. Înregistrările catalogului nu se modifică.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "quality_attribute",
+            "label": "ID combinație (zero pentru un produs simplu)",
+            "type": "text",
+            "default": "0",
+            "meaning": "hq:identity",
+            "quality_extension": true,
+            "text": "Introduceți ID-urile native de produs și combinație din PrestaShop. Folosiți ID-ul combinației zero doar pentru un produs simplu. Produsul și combinația trebuie să aparțină magazinului selectat. Înregistrările catalogului nu se modifică.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "quality_name",
+            "label": "Denumire utilizată doar în flux",
+            "type": "text",
+            "default": "",
+            "meaning": "content:names",
+            "quality_extension": true,
+            "text": "Denumirile personalizate opționale se aplică doar XML-ului, niciodată denumirii produsului din magazin. Salvați o ciornă, previzualizați, aprobați și selectați utilizarea denumirilor aprobate pentru flux pe piață; denumirile neaprobate sau învechite folosesc alternativa configurată. Omiteți această secțiune restrânsă când denumirile obișnuite din catalog sunt suficiente. Folosiți comutatorul existent de sincronizare PRODUCT pentru actualizarea ambelor câmpuri XML de denumire.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "qualityAction:preview",
+            "label": "Previzualizează denumirile produselor",
+            "type": "action",
+            "default": null,
+            "meaning": "hq:preview",
+            "quality_extension": true,
+            "text": "Previzualizați regula de denumire salvată pentru un produs/o combinație eligibilă fără publicare XML. Denumirea propusă introdusă se afișează separat. Salvați mai întâi setările. Produsele excluse de regulile curente de stoc/preț/imagine nu apar în această previzualizare.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "qualityAction:save",
+            "label": "Salvează ciorna denumirii",
+            "type": "action",
+            "default": null,
+            "meaning": "hq:save",
+            "quality_extension": true,
+            "text": "Salvați sau înlocuiți denumirea propusă pentru identificatorii introduși. Aprobarea existentă se elimină. După verificarea asocierii, aprobați-o explicit și regenerați fluxul. Denumirile produselor din PrestaShop nu se suprascriu.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "qualityAction:list",
+            "label": "Afișează denumirile salvate pentru flux",
+            "type": "action",
+            "default": null,
+            "meaning": "hq:list",
+            "quality_extension": true,
+            "text": "Afișează până la 100 de asocieri pentru piața și limba selectate. Folosiți exportul CSV complet pentru copii de siguranță. Pentru editare, introduceți ID-urile produsului/combinației și noul text, apoi salvați o propunere.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "qualityAction:approve",
+            "label": "Aprobă",
+            "type": "action",
+            "default": null,
+            "meaning": "hq:approve",
+            "quality_extension": true,
+            "text": "Aprobați propunerea salvată numai după verificarea denumirii față de produsul real. Identificatorii catalogului sunt revalidați; asocierile învechite trebuie salvate din nou ca propuneri. Aprobarea modifică amprenta fluxului și necesită regenerare.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "qualityAction:disable",
+            "label": "Dezactivează",
+            "type": "action",
+            "default": null,
+            "meaning": "hq:disable",
+            "quality_extension": true,
+            "text": "Dezactivați înlocuirea salvată sau eliminați asocierea ei pentru a restabili regula alternativă configurată după regenerare. Eliminarea șterge doar datele de asociere ale modulului; produsul și instantaneele private anterioare se păstrează.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "qualityAction:delete",
+            "label": "Elimină asocierea",
+            "type": "action",
+            "default": null,
+            "meaning": "hq:disable",
+            "quality_extension": true,
+            "text": "Dezactivați înlocuirea salvată sau eliminați asocierea ei pentru a restabili regula alternativă configurată după regenerare. Eliminarea șterge doar datele de asociere ale modulului; produsul și instantaneele private anterioare se păstrează.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "qualityAction:export",
+            "label": "Exportă asocierile în CSV",
+            "type": "action",
+            "default": null,
+            "meaning": "hq:export",
+            "quality_extension": true,
+            "text": "Descărcați asocierile magazinului, pieței și limbii selectate ca CSV UTF-8. Prefixele de formule pentru foi de calcul sunt neutralizate; coloana name_encoding păstrează exact denumirile la reimportarea copiei de siguranță. Importurile restabilesc propuneri, niciodată aprobări. Nu eliminați și nu editați coloana name_encoding la restaurarea unei copii de siguranță.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "qualityAction:report",
+            "label": "Exportă CSV de diagnosticare",
+            "type": "action",
+            "default": null,
+            "meaning": "hq:report",
+            "quality_extension": true,
+            "text": "Descărcați CSV-ul privat de diagnosticare al ultimului instantaneu publicat cu succes, nu al unei încercări neterminate. Conține identificatori de catalog, denumiri finale și coduri tehnice ale motivelor. Rapoartele sunt accesibile doar editorilor autorizați ai modulului; fișierele vechi sunt eliminate la o generare reușită după o perioadă de grație de o zi.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "quality_delimiter",
+            "label": "Delimitator CSV",
+            "type": "select",
+            "default": ",",
+            "meaning": "hq:delimiter",
+            "quality_extension": true,
+            "options": [
+              {
+                "value": ",",
+                "label": ",",
+                "meaning": "hq:delimiter",
+                "text": "Selectați explicit virgulă, punct și virgulă sau tabulator conform CSV-ului UTF-8 încărcat. UTF-8 BOM este acceptat. Coloane obligatorii: id_product,id_product_attribute,id_shop,id_lang,market,override_name. Coloanele opționale includ reference, combination_reference, ean, approval_status și name_encoding. Denumirile sunt întotdeauna importate ca propuneri neaprobate.",
+                "text_language": "ro"
+              },
+              {
+                "value": ";",
+                "label": ";",
+                "meaning": "hq:delimiter",
+                "text": "Selectați explicit virgulă, punct și virgulă sau tabulator conform CSV-ului UTF-8 încărcat. UTF-8 BOM este acceptat. Coloane obligatorii: id_product,id_product_attribute,id_shop,id_lang,market,override_name. Coloanele opționale includ reference, combination_reference, ean, approval_status și name_encoding. Denumirile sunt întotdeauna importate ca propuneri neaprobate.",
+                "text_language": "ro"
+              },
+              {
+                "value": "tab",
+                "label": "TAB",
+                "meaning": "hq:delimiter",
+                "text": "Selectați explicit virgulă, punct și virgulă sau tabulator conform CSV-ului UTF-8 încărcat. UTF-8 BOM este acceptat. Coloane obligatorii: id_product,id_product_attribute,id_shop,id_lang,market,override_name. Coloanele opționale includ reference, combination_reference, ean, approval_status și name_encoding. Denumirile sunt întotdeauna importate ca propuneri neaprobate.",
+                "text_language": "ro"
+              }
+            ],
+            "text": "Selectați explicit virgulă, punct și virgulă sau tabulator conform CSV-ului UTF-8 încărcat. UTF-8 BOM este acceptat. Coloane obligatorii: id_product,id_product_attribute,id_shop,id_lang,market,override_name. Coloanele opționale includ reference, combination_reference, ean, approval_status și name_encoding. Denumirile sunt întotdeauna importate ca propuneri neaprobate.",
+            "text_language": "ro"
+          },
+          {
+            "name": "quality_csv",
+            "label": "Importă asocieri cu previzualizare",
+            "type": "file",
+            "default": "",
+            "meaning": "hq:import_preview",
+            "quality_extension": true,
+            "text": "Încărcați un CSV universal de asocieri. Previzualizarea raportează fiecare rând, identificatori lipsă, duplicate, denumiri nevalide și nepotriviri de magazin/limbă. Asocierile nu sunt încă modificate. Toate rândurile trebuie să treacă verificarea înainte să apară butonul de confirmare a importului.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "qualityAction:import_preview",
+            "label": "Previzualizează importul CSV",
+            "type": "action",
+            "default": null,
+            "meaning": "hq:import_preview",
+            "quality_extension": true,
+            "text": "Încărcați un CSV universal de asocieri. Previzualizarea raportează fiecare rând, identificatori lipsă, duplicate, denumiri nevalide și nepotriviri de magazin/limbă. Asocierile nu sunt încă modificate. Toate rândurile trebuie să treacă verificarea înainte să apară butonul de confirmare a importului.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "qualityAction:import_commit",
+            "label": "Importă propuneri",
+            "type": "action",
+            "default": null,
+            "meaning": "hq:import_commit",
+            "quality_extension": true,
+            "text": "Importați rândurile previzualizate numai ca propuneri. Previzualizarea semnată expiră după 15 minute și este respinsă după schimbarea reviziilor asocierilor sau a identificatorilor catalogului. Întregul lot este tranzacțional; reluați previzualizarea după o eroare.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "QUALITY_CSV_MAX_ROWS",
+            "label": "Numărul maxim de rânduri CSV",
+            "type": "number",
+            "default": 500,
+            "meaning": "hq:rows",
+            "quality_extension": true,
+            "text": "Numărul maxim de rânduri la import CSV: implicit 500; permis 1–5000. Antetul nu se numără. Fișierele mai mari sunt respinse, nu importate parțial. Salvați limita înainte de încărcare.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "QUALITY_CSV_MAX_BYTES",
+            "label": "Dimensiunea maximă CSV în octeți",
+            "type": "number",
+            "default": 2097152,
+            "meaning": "hq:bytes",
+            "quality_extension": true,
+            "text": "Numărul maxim de octeți la încărcare CSV: implicit 2097152 (2 MiB); permis 1024–10485760. Se aplică și limitele serverului pentru încărcare și POST. Salvați limita înainte de încărcare.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "content_category_sk",
+            "label": "Categoria magazinului",
+            "type": "text",
+            "default": "",
+            "meaning": "content:mapping",
+            "content_extension": true,
+            "text": "Selectați o categorie nativă a magazinului, tastați/căutați o cale oficială Heureka și salvați sau eliminați explicit asocierea pentru piața aleasă. Arborele oficial SK/CZ inclus este datat 2026-11-11. Nu se descarcă URL-uri arbitrare în timpul execuției. Activarea asocierii în Produse este separată de salvarea unei asocieri. După schimbarea limbii pieței, salvați din nou asocierile în acea limbă.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "content_path_sk",
+            "label": "Calea categoriei Heureka",
+            "type": "text",
+            "default": "",
+            "meaning": "content:mapping",
+            "content_extension": true,
+            "text": "Selectați o categorie nativă a magazinului, tastați/căutați o cale oficială Heureka și salvați sau eliminați explicit asocierea pentru piața aleasă. Arborele oficial SK/CZ inclus este datat 2026-11-11. Nu se descarcă URL-uri arbitrare în timpul execuției. Activarea asocierii în Produse este separată de salvarea unei asocieri. După schimbarea limbii pieței, salvați din nou asocierile în acea limbă.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "qualityAction:content:sk:category_save",
+            "label": "Salvează asocierea categoriei",
+            "type": "action",
+            "default": null,
+            "meaning": "content:mapping",
+            "content_extension": true,
+            "text": "Selectați o categorie nativă a magazinului, tastați/căutați o cale oficială Heureka și salvați sau eliminați explicit asocierea pentru piața aleasă. Arborele oficial SK/CZ inclus este datat 2026-11-11. Nu se descarcă URL-uri arbitrare în timpul execuției. Activarea asocierii în Produse este separată de salvarea unei asocieri. După schimbarea limbii pieței, salvați din nou asocierile în acea limbă.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "qualityAction:content:sk:category_remove",
+            "label": "Elimină asocierea categoriei",
+            "type": "action",
+            "default": null,
+            "meaning": "content:mapping",
+            "content_extension": true,
+            "text": "Selectați o categorie nativă a magazinului, tastați/căutați o cale oficială Heureka și salvați sau eliminați explicit asocierea pentru piața aleasă. Arborele oficial SK/CZ inclus este datat 2026-11-11. Nu se descarcă URL-uri arbitrare în timpul execuției. Activarea asocierii în Produse este separată de salvarea unei asocieri. După schimbarea limbii pieței, salvați din nou asocierile în acea limbă.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "qualityAction:excluded:sk",
+            "label": "Descarcă CSV cu produse excluse",
+            "type": "action",
+            "default": null,
+            "meaning": "content:download",
+            "content_extension": true,
+            "text": "După generarea reușită, descărcați articolele excluse pentru piața aleasă din Export și stocare. Rândurile identifică produsul/combinația nativă și un motiv de excludere: inactiv/nu poate fi comandat, vizibilitate, stoc/regula comenzilor fără stoc, preț/imagine, lipsa unui EAN valid sau excluderi de conținut activate. Un rând de produs cu combinația 0 poate reprezenta toate variantele unui produs respins. Raportul este privat și aparține exact acelui instantaneu XML; rapoartele vechi se elimină după perioada de grație existentă de o zi. Generarea eșuată păstrează perechea anterioară XML/raport.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "content_category_cz",
+            "label": "Categoria magazinului",
+            "type": "text",
+            "default": "",
+            "meaning": "content:mapping",
+            "content_extension": true,
+            "text": "Selectați o categorie nativă a magazinului, tastați/căutați o cale oficială Heureka și salvați sau eliminați explicit asocierea pentru piața aleasă. Arborele oficial SK/CZ inclus este datat 2026-11-11. Nu se descarcă URL-uri arbitrare în timpul execuției. Activarea asocierii în Produse este separată de salvarea unei asocieri. După schimbarea limbii pieței, salvați din nou asocierile în acea limbă.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "content_path_cz",
+            "label": "Calea categoriei Heureka",
+            "type": "text",
+            "default": "",
+            "meaning": "content:mapping",
+            "content_extension": true,
+            "text": "Selectați o categorie nativă a magazinului, tastați/căutați o cale oficială Heureka și salvați sau eliminați explicit asocierea pentru piața aleasă. Arborele oficial SK/CZ inclus este datat 2026-11-11. Nu se descarcă URL-uri arbitrare în timpul execuției. Activarea asocierii în Produse este separată de salvarea unei asocieri. După schimbarea limbii pieței, salvați din nou asocierile în acea limbă.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "qualityAction:content:cz:category_save",
+            "label": "Salvează asocierea categoriei",
+            "type": "action",
+            "default": null,
+            "meaning": "content:mapping",
+            "content_extension": true,
+            "text": "Selectați o categorie nativă a magazinului, tastați/căutați o cale oficială Heureka și salvați sau eliminați explicit asocierea pentru piața aleasă. Arborele oficial SK/CZ inclus este datat 2026-11-11. Nu se descarcă URL-uri arbitrare în timpul execuției. Activarea asocierii în Produse este separată de salvarea unei asocieri. După schimbarea limbii pieței, salvați din nou asocierile în acea limbă.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "qualityAction:content:cz:category_remove",
+            "label": "Elimină asocierea categoriei",
+            "type": "action",
+            "default": null,
+            "meaning": "content:mapping",
+            "content_extension": true,
+            "text": "Selectați o categorie nativă a magazinului, tastați/căutați o cale oficială Heureka și salvați sau eliminați explicit asocierea pentru piața aleasă. Arborele oficial SK/CZ inclus este datat 2026-11-11. Nu se descarcă URL-uri arbitrare în timpul execuției. Activarea asocierii în Produse este separată de salvarea unei asocieri. După schimbarea limbii pieței, salvați din nou asocierile în acea limbă.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "qualityAction:excluded:cz",
+            "label": "Descarcă CSV cu produse excluse",
+            "type": "action",
+            "default": null,
+            "meaning": "content:download",
+            "content_extension": true,
+            "text": "După generarea reușită, descărcați articolele excluse pentru piața aleasă din Export și stocare. Rândurile identifică produsul/combinația nativă și un motiv de excludere: inactiv/nu poate fi comandat, vizibilitate, stoc/regula comenzilor fără stoc, preț/imagine, lipsa unui EAN valid sau excluderi de conținut activate. Un rând de produs cu combinația 0 poate reprezenta toate variantele unui produs respins. Raportul este privat și aparține exact acelui instantaneu XML; rapoartele vechi se elimină după perioada de grație existentă de o zi. Generarea eșuată păstrează perechea anterioară XML/raport.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "content_market",
+            "label": "Piață",
+            "type": "select",
+            "default": "sk",
+            "meaning": "content:value",
+            "content_extension": true,
+            "options": [
+              {
+                "value": "sk",
+                "label": "Heureka.sk",
+                "meaning": "content:value",
+                "text": "Alegeți piața, ID-urile native de produs/combinație, câmpul și valoarea verificată. Combinația 0 este pentru produse simple. Categoria trebuie să corespundă arborelui oficial selectat; EAN trebuie să treacă verificarea sumei de control EAN-13; marca are maximum 100 de caractere, descrierea maximum 8000. Apartenența nativă este verificată; schimbările identității sursă invalidează înlocuirea salvată. Salvarea/eliminarea afectează doar XML-ul; catalogul nu se editează.",
+                "text_language": "ro"
+              },
+              {
+                "value": "cz",
+                "label": "Heureka.cz",
+                "meaning": "content:value",
+                "text": "Alegeți piața, ID-urile native de produs/combinație, câmpul și valoarea verificată. Combinația 0 este pentru produse simple. Categoria trebuie să corespundă arborelui oficial selectat; EAN trebuie să treacă verificarea sumei de control EAN-13; marca are maximum 100 de caractere, descrierea maximum 8000. Apartenența nativă este verificată; schimbările identității sursă invalidează înlocuirea salvată. Salvarea/eliminarea afectează doar XML-ul; catalogul nu se editează.",
+                "text_language": "ro"
+              }
+            ],
+            "text": "Alegeți piața, ID-urile native de produs/combinație, câmpul și valoarea verificată. Combinația 0 este pentru produse simple. Categoria trebuie să corespundă arborelui oficial selectat; EAN trebuie să treacă verificarea sumei de control EAN-13; marca are maximum 100 de caractere, descrierea maximum 8000. Apartenența nativă este verificată; schimbările identității sursă invalidează înlocuirea salvată. Salvarea/eliminarea afectează doar XML-ul; catalogul nu se editează.",
+            "text_language": "ro"
+          },
+          {
+            "name": "content_product",
+            "label": "ID produs",
+            "type": "text",
+            "default": "",
+            "meaning": "content:value",
+            "content_extension": true,
+            "text": "Alegeți piața, ID-urile native de produs/combinație, câmpul și valoarea verificată. Combinația 0 este pentru produse simple. Categoria trebuie să corespundă arborelui oficial selectat; EAN trebuie să treacă verificarea sumei de control EAN-13; marca are maximum 100 de caractere, descrierea maximum 8000. Apartenența nativă este verificată; schimbările identității sursă invalidează înlocuirea salvată. Salvarea/eliminarea afectează doar XML-ul; catalogul nu se editează.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "content_attribute",
+            "label": "ID combinație (zero pentru un produs simplu)",
+            "type": "text",
+            "default": "0",
+            "meaning": "content:value",
+            "content_extension": true,
+            "text": "Alegeți piața, ID-urile native de produs/combinație, câmpul și valoarea verificată. Combinația 0 este pentru produse simple. Categoria trebuie să corespundă arborelui oficial selectat; EAN trebuie să treacă verificarea sumei de control EAN-13; marca are maximum 100 de caractere, descrierea maximum 8000. Apartenența nativă este verificată; schimbările identității sursă invalidează înlocuirea salvată. Salvarea/eliminarea afectează doar XML-ul; catalogul nu se editează.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "content_field",
+            "label": "Câmp din flux",
+            "type": "select",
+            "default": "category",
+            "meaning": "content:value",
+            "content_extension": true,
+            "options": [
+              {
+                "value": "category",
+                "label": "CATEGORYTEXT",
+                "meaning": "content:value",
+                "text": "Alegeți piața, ID-urile native de produs/combinație, câmpul și valoarea verificată. Combinația 0 este pentru produse simple. Categoria trebuie să corespundă arborelui oficial selectat; EAN trebuie să treacă verificarea sumei de control EAN-13; marca are maximum 100 de caractere, descrierea maximum 8000. Apartenența nativă este verificată; schimbările identității sursă invalidează înlocuirea salvată. Salvarea/eliminarea afectează doar XML-ul; catalogul nu se editează.",
+                "text_language": "ro"
+              },
+              {
+                "value": "description",
+                "label": "DESCRIPTION",
+                "meaning": "content:value",
+                "text": "Alegeți piața, ID-urile native de produs/combinație, câmpul și valoarea verificată. Combinația 0 este pentru produse simple. Categoria trebuie să corespundă arborelui oficial selectat; EAN trebuie să treacă verificarea sumei de control EAN-13; marca are maximum 100 de caractere, descrierea maximum 8000. Apartenența nativă este verificată; schimbările identității sursă invalidează înlocuirea salvată. Salvarea/eliminarea afectează doar XML-ul; catalogul nu se editează.",
+                "text_language": "ro"
+              },
+              {
+                "value": "ean",
+                "label": "EAN",
+                "meaning": "content:value",
+                "text": "Alegeți piața, ID-urile native de produs/combinație, câmpul și valoarea verificată. Combinația 0 este pentru produse simple. Categoria trebuie să corespundă arborelui oficial selectat; EAN trebuie să treacă verificarea sumei de control EAN-13; marca are maximum 100 de caractere, descrierea maximum 8000. Apartenența nativă este verificată; schimbările identității sursă invalidează înlocuirea salvată. Salvarea/eliminarea afectează doar XML-ul; catalogul nu se editează.",
+                "text_language": "ro"
+              },
+              {
+                "value": "brand",
+                "label": "MANUFACTURER",
+                "meaning": "content:value",
+                "text": "Alegeți piața, ID-urile native de produs/combinație, câmpul și valoarea verificată. Combinația 0 este pentru produse simple. Categoria trebuie să corespundă arborelui oficial selectat; EAN trebuie să treacă verificarea sumei de control EAN-13; marca are maximum 100 de caractere, descrierea maximum 8000. Apartenența nativă este verificată; schimbările identității sursă invalidează înlocuirea salvată. Salvarea/eliminarea afectează doar XML-ul; catalogul nu se editează.",
+                "text_language": "ro"
+              }
+            ],
+            "text": "Alegeți piața, ID-urile native de produs/combinație, câmpul și valoarea verificată. Combinația 0 este pentru produse simple. Categoria trebuie să corespundă arborelui oficial selectat; EAN trebuie să treacă verificarea sumei de control EAN-13; marca are maximum 100 de caractere, descrierea maximum 8000. Apartenența nativă este verificată; schimbările identității sursă invalidează înlocuirea salvată. Salvarea/eliminarea afectează doar XML-ul; catalogul nu se editează.",
+            "text_language": "ro"
+          },
+          {
+            "name": "content_value",
+            "label": "Valoare verificată",
+            "type": "textarea",
+            "default": "",
+            "meaning": "content:value",
+            "content_extension": true,
+            "text": "Alegeți piața, ID-urile native de produs/combinație, câmpul și valoarea verificată. Combinația 0 este pentru produse simple. Categoria trebuie să corespundă arborelui oficial selectat; EAN trebuie să treacă verificarea sumei de control EAN-13; marca are maximum 100 de caractere, descrierea maximum 8000. Apartenența nativă este verificată; schimbările identității sursă invalidează înlocuirea salvată. Salvarea/eliminarea afectează doar XML-ul; catalogul nu se editează.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "content_csv",
+            "label": "Previzualizează importul CSV de conținut",
+            "type": "file",
+            "default": "",
+            "meaning": "content:csv",
+            "content_extension": true,
+            "text": "CSV-ul de conținut folosește scope,id,id_product_attribute,field,value,id_lang, cu value_encoding opțional din exporturile modulului. Scope este category sau product; field este category, description, ean sau brand. UTF-8/BOM și delimitator virgulă. Previzualizarea validează fiecare rând și cheile duplicate înainte de importul explicit. Previzualizarea semnată expiră în 15 minute și respinge setările sau identitățile produselor modificate. Nu există salvare parțială a lotului.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "qualityAction:content:chosen:product_save",
+            "label": "Salvează valoarea verificată",
+            "type": "action",
+            "default": null,
+            "meaning": "content:value",
+            "content_extension": true,
+            "text": "Alegeți piața, ID-urile native de produs/combinație, câmpul și valoarea verificată. Combinația 0 este pentru produse simple. Categoria trebuie să corespundă arborelui oficial selectat; EAN trebuie să treacă verificarea sumei de control EAN-13; marca are maximum 100 de caractere, descrierea maximum 8000. Apartenența nativă este verificată; schimbările identității sursă invalidează înlocuirea salvată. Salvarea/eliminarea afectează doar XML-ul; catalogul nu se editează.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "qualityAction:content:chosen:product_remove",
+            "label": "Elimină valoarea verificată",
+            "type": "action",
+            "default": null,
+            "meaning": "content:value",
+            "content_extension": true,
+            "text": "Alegeți piața, ID-urile native de produs/combinație, câmpul și valoarea verificată. Combinația 0 este pentru produse simple. Categoria trebuie să corespundă arborelui oficial selectat; EAN trebuie să treacă verificarea sumei de control EAN-13; marca are maximum 100 de caractere, descrierea maximum 8000. Apartenența nativă este verificată; schimbările identității sursă invalidează înlocuirea salvată. Salvarea/eliminarea afectează doar XML-ul; catalogul nu se editează.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "qualityAction:content:chosen:list",
+            "label": "Afișează valorile verificate",
+            "type": "action",
+            "default": null,
+            "meaning": "content:value",
+            "content_extension": true,
+            "text": "Alegeți piața, ID-urile native de produs/combinație, câmpul și valoarea verificată. Combinația 0 este pentru produse simple. Categoria trebuie să corespundă arborelui oficial selectat; EAN trebuie să treacă verificarea sumei de control EAN-13; marca are maximum 100 de caractere, descrierea maximum 8000. Apartenența nativă este verificată; schimbările identității sursă invalidează înlocuirea salvată. Salvarea/eliminarea afectează doar XML-ul; catalogul nu se editează.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "qualityAction:content:chosen:export",
+            "label": "Exportă CSV cu asocieri de conținut",
+            "type": "action",
+            "default": null,
+            "meaning": "content:limits",
+            "content_extension": true,
+            "text": "Asocierile de conținut sunt limitate la 1000 de categorii native și 1000 de produse/combinații pe piață, cu o limită totală a configurației de 1 MiB pe piață. Limitele fișierelor/rândurilor importate sunt comune cu asocierile denumirilor. Exportul permite value_encoding fără pierderi, sigur pentru foi de calcul. Editările/importurile supradimensionate eșuează înainte de scrierea setărilor.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "qualityAction:content:chosen:import_preview",
+            "label": "Previzualizează importul CSV de conținut",
+            "type": "action",
+            "default": null,
+            "meaning": "content:csv",
+            "content_extension": true,
+            "text": "CSV-ul de conținut folosește scope,id,id_product_attribute,field,value,id_lang, cu value_encoding opțional din exporturile modulului. Scope este category sau product; field este category, description, ean sau brand. UTF-8/BOM și delimitator virgulă. Previzualizarea validează fiecare rând și cheile duplicate înainte de importul explicit. Previzualizarea semnată expiră în 15 minute și respinge setările sau identitățile produselor modificate. Nu există salvare parțială a lotului.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "qualityAction:content:chosen:import_commit",
+            "label": "Importă valori verificate",
+            "type": "action",
+            "default": null,
+            "meaning": "content:csv",
+            "content_extension": true,
+            "text": "CSV-ul de conținut folosește scope,id,id_product_attribute,field,value,id_lang, cu value_encoding opțional din exporturile modulului. Scope este category sau product; field este category, description, ean sau brand. UTF-8/BOM și delimitator virgulă. Previzualizarea validează fiecare rând și cheile duplicate înainte de importul explicit. Previzualizarea semnată expiră în 15 minute și respinge setările sau identitățile produselor modificate. Nu există salvare parțială a lotului.",
+            "text_language": "ro",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "cron",
+        "title": "Cron și securitate",
+        "fields": [
+          {
+            "name": "CRON_ENABLED",
+            "label": "Activează generarea programată",
+            "type": "switch",
+            "default": false,
+            "meaning": "field:CRON_ENABLED",
+            "text": "Activat permite generarea prin URL-ul cron privat; trebuie totuși să configurați un planificator la găzduire. Dezactivat oprește generarea programată, nu cea manuală sau servirea fluxului valid existent.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "rotateHeureka",
+            "label": "Regenerează tokenul cron",
+            "type": "action",
+            "default": null,
+            "meaning": "field:rotateHeureka",
+            "text": "Invalidați vechiul URL cron privat și copiați înlocuitorul în planificatorul găzduirii. URL-urile publice SK/CZ sunt separate; nu trimiteți URL-ul cron privat la Heureka.",
+            "text_language": "ro",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "operations",
+        "title": "Operații",
+        "fields": [
+          {
+            "name": "@save",
+            "label": "Salvează",
+            "type": "action",
+            "default": null,
+            "meaning": "save",
+            "text": "Salvare aplică formularul curent magazinului selectat; simpla schimbare a unui comutator sau selector nu salvează. În GA4, salvarea acoperă împreună Măsurare, Comenzi și Avansat; formularele separate ale bannerului se salvează independent.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "@updates",
+            "label": "Verificare actualizări",
+            "type": "action",
+            "default": null,
+            "meaning": "update",
+            "text": "Verificați metadatele ultimei versiuni stabile de pe GitHub. Nu descarcă și nu instalează cod. Versiunea instalată, ultima versiune și ora verificării UTC sunt valori diferite; indisponibil nu înseamnă actualizat. Instalați numai arhiva ZIP de instalare a versiunii, cu SHA256 aferent.",
+            "text_language": "ro",
+            "options": []
+          }
+        ]
+      }
+    ],
+    "captions": {
+      "intro": "Găsiți aceeași filă și denumire a setării ca în formularul de configurare. Fiecare intrare explică efectul, ce trebuie introdus și opțiunile disponibile. Modificați setările unui magazin, apoi folosiți butonul Salvare din secțiunea respectivă.",
+      "default": "Valoare implicită",
+      "expected": "Ce să introduceți / alegeți",
+      "choices": "Opțiuni disponibile",
+      "on": "Activat",
+      "off": "Dezactivat",
+      "empty": "Gol",
+      "action": "Acțiune; fără valoare salvată",
+      "dynamic": "Depinde de magazin / limba selectată"
+    },
+    "missing_translations": [],
+    "source_language": "en"
+  }
+}

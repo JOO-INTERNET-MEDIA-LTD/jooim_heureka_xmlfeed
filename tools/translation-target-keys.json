@@ -16,7 +16,7 @@
   "Enable Heureka.cz",
   "Enable Heureka.sk",
   "Enable scheduled generation",
-  "Enable scheduled generation in the general settings form, save, then configure the URL in your hosting scheduler. Keep this URL private.",
+  "Enable scheduled generation, save, then configure the URL in your hosting scheduler. Keep this URL private.",
   "Enable the required market currency in this shop.",
   "Enter whole delivery days from 0 to 365.",
   "Export and storage",
@@ -68,7 +68,7 @@
   "The operation could not be completed.",
   "Unauthorized cron request.",
   "Unsafe storage path.",
-  "Use a relative directory such as heureka-feed. Direct web access to storage must be denied on Apache, Nginx or IIS.",
+  "Use a relative directory such as jooimxml/jooim_heureka_xmlfeed. Direct web access to storage must be denied on Apache, Nginx or IIS.",
   "XML export directory",
   "Zero means in stock. An empty in-stock value omits DELIVERY_DATE. Unknown or non-orderable backorders are excluded."
 ]

@@ -25,7 +25,7 @@ class JooboxHeurekaGenerator extends JooboxHeurekaXmlWriter
             $xml = $this->openTagLn('SHOPITEM', 1);
             $xml .= $this->xmlNodeLn('ITEM_ID', $item['id'], 2);
             $xml .= $this->xmlCdataNodeLn('PRODUCTNAME', $item['title'], 2);
-            $xml .= $this->xmlCdataNodeLn('PRODUCT', $item['title'], 2);
+            $xml .= $this->xmlCdataNodeLn('PRODUCT', $item['product_title'] ?? $item['title'], 2);
             $xml .= $this->xmlCdataNodeLn('DESCRIPTION', $item['description'], 2);
             $xml .= $this->xmlNodeLn('URL', $item['url'], 2);
             $xml .= $this->xmlNodeLn('IMGURL', $item['image'], 2);
@@ -43,7 +43,9 @@ class JooboxHeurekaGenerator extends JooboxHeurekaXmlWriter
                 $xml .= $this->openTagLn('DELIVERY', 2);
                 $xml .= $this->xmlNodeLn('DELIVERY_ID', $shipping['id'], 3);
                 $xml .= $this->xmlNodeLn('DELIVERY_PRICE', number_format((float) $shipping['price'], 2, '.', ''), 3);
-                $xml .= $this->xmlNodeLn('DELIVERY_PRICE_COD', number_format((float) $shipping['price_cod'], 2, '.', ''), 3);
+                if (isset($shipping['price_cod']) && $shipping['price_cod'] !== '') {
+                    $xml .= $this->xmlNodeLn('DELIVERY_PRICE_COD', number_format((float) $shipping['price_cod'], 2, '.', ''), 3);
+                }
                 $xml .= $this->closeTagLn('DELIVERY', 2);
             }
 

@@ -1,0 +1,1374 @@
+{
+  "language": "fi",
+  "title": "Käyttöohje",
+  "settings": "Asetukset",
+  "scope": "",
+  "examples": "",
+  "sections": [
+    {
+      "id": "configuration",
+      "title": "Asetukset",
+      "text": ""
+    }
+  ],
+  "configuration": {
+    "schema": 2,
+    "groups": [
+      {
+        "id": "general",
+        "title": "Yleisasetukset",
+        "fields": [
+          {
+            "name": "ENABLED",
+            "label": "Ota Heureka XML Feed käyttöön",
+            "type": "switch",
+            "default": true,
+            "meaning": "field:ENABLED",
+            "text": "Salli julkinen syötejulkaisu. Pois säilyttää tiedostot ja asetukset mutta estää julkaisun. Muita asiaan liittymättömiä kauppamoduuleja ei poisteta käytöstä.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "SK_ENABLED",
+            "label": "Ota Heureka.sk käyttöön",
+            "type": "switch",
+            "default": null,
+            "meaning": "field:SK_ENABLED",
+            "text": "Ota Slovakian markkina käyttöön. EUR:n on oltava kaupalle aktiivinen. Aluksi käytössä, kun oletusvaluutta on EUR. Pois piilottaa SK-kohtaiset määritykset ja poistaa sen syötteen käytöstä.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "CZ_ENABLED",
+            "label": "Ota Heureka.cz käyttöön",
+            "type": "switch",
+            "default": null,
+            "meaning": "field:CZ_ENABLED",
+            "text": "Ota Tšekin markkina käyttöön. CZK:n on oltava kaupalle aktiivinen. Aluksi käytössä, kun oletusvaluutta on CZK. Pois piilottaa CZ-kohtaiset määritykset ja poistaa sen syötteen käytöstä.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "SK_LANG",
+            "label": "Heureka.sk-kieli",
+            "type": "select",
+            "default": null,
+            "meaning": "field:SK_LANG",
+            "text": "Valitse aktiivinen kaupan kieli tämän markkinan tuoteteksteille. Oletuksena kaupan oletuskieli; automaattista käännöstä ei tehdä.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "CZ_LANG",
+            "label": "Heureka.cz-kieli",
+            "type": "select",
+            "default": null,
+            "meaning": "field:CZ_LANG",
+            "text": "Valitse aktiivinen kaupan kieli tämän markkinan tuoteteksteille. Oletuksena kaupan oletuskieli; automaattista käännöstä ei tehdä.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "LEGACY_MARKET",
+            "label": "Alkuperäisen syöte-URL:n markkina-alue",
+            "type": "select",
+            "default": null,
+            "meaning": "field:LEGACY_MARKET",
+            "options": [
+              {
+                "value": "sk",
+                "label": "Heureka.sk",
+                "meaning": "option:LEGACY_MARKET:sk",
+                "text": "Käytä SK-vedosta vanhalle URL:lle.",
+                "text_language": "fi"
+              },
+              {
+                "value": "cz",
+                "label": "Heureka.cz",
+                "meaning": "option:LEGACY_MARKET:cz",
+                "text": "Käytä CZ-vedosta vanhalle URL:lle.",
+                "text_language": "fi"
+              }
+            ],
+            "text": "Kun molemmat markkinat ovat käytössä, valitse vanhan, ilman market=-parametria olevan URL:n markkina. Yksi käytössä oleva markkina valitaan automaattisesti. Suosi nimenomaisia markkinaosoitteita.",
+            "text_language": "fi"
+          }
+        ]
+      },
+      {
+        "id": "products",
+        "title": "Tuotteet ja saatavuus",
+        "fields": [
+          {
+            "name": "ONLY_STOCK",
+            "label": "Vie vain varastossa olevat tuotteet",
+            "type": "switch",
+            "default": true,
+            "meaning": "field:ONLY_STOCK",
+            "text": "Päällä sulkee pois saatavuudettomat tuotteet. Pois sallii ne jälkitoimitusasetusten mukaisesti. Tarkista todellinen varasto ja kaupan tilaussäännöt.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "BACKORDER",
+            "label": "Sisällytä jälkitoimituksena tilattavat tuotteet",
+            "type": "switch",
+            "default": false,
+            "meaning": "field:BACKORDER",
+            "text": "Toimii vain, kun vain varastotuotteiden vienti on pois, kaupan omat jälkitoimitukset sallittu ja jälkitoimituksen toimitusarvio positiivinen. Kytkin ei ota tilaamista käyttöön kaupassa.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "IN_STOCK_DAYS",
+            "label": "Toimituspäivät – Varastossa",
+            "type": "number",
+            "default": "0",
+            "meaning": "field:IN_STOCK_DAYS",
+            "text": "Kokonaisia päiviä 0–365; 0 tarkoittaa varastossa. Tyhjä jättää DELIVERY_DATE:n pois. Nykyiset asennukset voivat säilyttää aiemman toimitusarvon.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "OUT_STOCK_DAYS",
+            "label": "Toimituspäivät – Jälkitoimitus",
+            "type": "number",
+            "default": "7",
+            "meaning": "field:OUT_STOCK_DAYS",
+            "text": "Kokonaisia päiviä 0–365. Jälkitoimitusvienti vaatii vähintään yhden päivän. Syötä realistinen toimitusarvio, älä mainoslupausta.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "SK_QUALITY[policy]",
+            "label": "Heureka.sk — Tuotenimien optimointi",
+            "type": "select",
+            "default": "legacy",
+            "meaning": "hq:policy",
+            "quality_extension": true,
+            "options": [
+              {
+                "value": "legacy",
+                "label": "Nykyinen toiminta",
+                "meaning": "hq:legacy",
+                "text": "Säilytä valmistajan etuliite, tuotenimi ja yhdistelmän ominaisuuksien nykyinen järjestys. Tämä on yhteensopivuuden oletus; valinnainen normalisointi ja EAN-tarkistukset pysyvät erillisinä.",
+                "text_language": "fi"
+              },
+              {
+                "value": "product",
+                "label": "Vain tuotenimi",
+                "meaning": "hq:product",
+                "text": "Käytä lokalisoitua tuotenimeä nykyisellä valmistajan etuliitekäytännöllä lisäämättä ominaisuuksia. Muunnelmien nimet voivat silloin olla samat; ota päällekkäisyyksien diagnostiikka käyttöön.",
+                "text_language": "fi"
+              },
+              {
+                "value": "all",
+                "label": "Tuotenimi ja kaikki ominaisuudet",
+                "meaning": "hq:all",
+                "text": "Lisää kaikki erilliset todelliset yhdistelmän ominaisuusarvot vakaassa ominaisuusryhmän ID-järjestyksessä. Perusnimessä jo kokonaan olevia arvoja ei toisteta. Tuotteen lisätiedot eivät ole yhdistelmän ominaisuuksia.",
+                "text_language": "fi"
+              },
+              {
+                "value": "selected",
+                "label": "Tuotenimi ja valitut ominaisuusryhmät",
+                "meaning": "hq:selected",
+                "text": "Lisää vain valittujen ominaisuusryhmien ID:t tämän markkinan kielellä. Valitse riittävästi ryhmiä muunnelmien erottamiseen. Generaattori ei voi palauttaa puuttuvia lähdeominaisuuksia.",
+                "text_language": "fi"
+              },
+              {
+                "value": "approved",
+                "label": "Käytä hyväksymiäni syötenimiä",
+                "meaning": "hq:approved",
+                "text": "Käytä erikseen hyväksyttyä kohdistusta tälle kaupalle, markkinalle, kielelle, tuotteelle ja yhdistelmälle. Puuttuvat, käytöstä poistetut, hyväksymättömät tai vanhentuneet kohdistukset käyttävät varakäytäntöä. Tuotuja nimiä ei koskaan hyväksytä automaattisesti.",
+                "text_language": "fi"
+              }
+            ],
+            "text": "Valitse, miten PRODUCTNAME muodostetaan tälle markkinalle ja sen valitulle kielelle. Nykyinen toiminta säilyttää aiemman tulosteen. Muut käytännöt eivät koskaan keksi ominaisuuksia. Ota käyttöön tallentamalla ja luomalla uudelleen.",
+            "text_language": "fi"
+          },
+          {
+            "name": "SK_QUALITY[fallback]",
+            "label": "Heureka.sk — Nimien varakäytäntö",
+            "type": "select",
+            "default": "all",
+            "meaning": "hq:fallback",
+            "quality_extension": true,
+            "options": [
+              {
+                "value": "legacy",
+                "label": "Nykyinen toiminta",
+                "meaning": "hq:legacy",
+                "text": "Säilytä valmistajan etuliite, tuotenimi ja yhdistelmän ominaisuuksien nykyinen järjestys. Tämä on yhteensopivuuden oletus; valinnainen normalisointi ja EAN-tarkistukset pysyvät erillisinä.",
+                "text_language": "fi"
+              },
+              {
+                "value": "product",
+                "label": "Vain tuotenimi",
+                "meaning": "hq:product",
+                "text": "Käytä lokalisoitua tuotenimeä nykyisellä valmistajan etuliitekäytännöllä lisäämättä ominaisuuksia. Muunnelmien nimet voivat silloin olla samat; ota päällekkäisyyksien diagnostiikka käyttöön.",
+                "text_language": "fi"
+              },
+              {
+                "value": "all",
+                "label": "Tuotenimi ja kaikki ominaisuudet",
+                "meaning": "hq:all",
+                "text": "Lisää kaikki erilliset todelliset yhdistelmän ominaisuusarvot vakaassa ominaisuusryhmän ID-järjestyksessä. Perusnimessä jo kokonaan olevia arvoja ei toisteta. Tuotteen lisätiedot eivät ole yhdistelmän ominaisuuksia.",
+                "text_language": "fi"
+              },
+              {
+                "value": "selected",
+                "label": "Tuotenimi ja valitut ominaisuusryhmät",
+                "meaning": "hq:selected",
+                "text": "Lisää vain valittujen ominaisuusryhmien ID:t tämän markkinan kielellä. Valitse riittävästi ryhmiä muunnelmien erottamiseen. Generaattori ei voi palauttaa puuttuvia lähdeominaisuuksia.",
+                "text_language": "fi"
+              }
+            ],
+            "text": "Valitse tavallinen nimikäytäntö tilanteisiin, joissa soveltuvaa hyväksyttyä nimeä ei ole. Varakäytäntö ei koskaan käytä toisen kaupan, kielen tai markkinan kohdistusta.",
+            "text_language": "fi"
+          },
+          {
+            "name": "SK_QUALITY[groups]",
+            "label": "Heureka.sk — Valitut ominaisuusryhmät",
+            "type": "select",
+            "default": [],
+            "meaning": "hq:groups",
+            "quality_extension": true,
+            "text": "Valitse yksi tai useampi todellinen PrestaShop-ominaisuusryhmä ID:n perusteella. Nimikkeet ja arvot noudattavat markkinan valittua kieltä. Pakollinen valittujen ryhmien käytännöissä. Ryhmät, jotka eivät erota muunnelmia, voivat tuottaa päällekkäisiä nimiä.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "SK_QUALITY[normalize]",
+            "label": "Heureka.sk — Normalisoi tuotenimet XML:ssä",
+            "type": "switch",
+            "default": false,
+            "meaning": "hq:normalize",
+            "quality_extension": true,
+            "text": "Pois säilyttää nykyisen muotoilun. Käytössä poistaa virheelliset XML-merkit ja normalisoi välilyönnit. Kaikki lopussa olevat välilyönnit, pisteet, pilkut, puolipisteet ja kaksoispisteet poistetaan, myös lyhenteen viimeinen piste (lit. → lit). Sisäiset välimerkit, desimaaliluvut, mallikoodit ja tarkkeet säilyvät. Tallenna ja luo syöte uudelleen.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "SK_QUALITY[ean_checksum]",
+            "label": "Heureka.sk — Tarkista EAN-13-tarkistusnumerot",
+            "type": "switch",
+            "default": false,
+            "meaning": "hq:ean",
+            "quality_extension": true,
+            "text": "Pois säilyttää aiemman 13 numeron säännön. Päällä tarkistaa lisäksi EAN-13-tarkistusnumeron. Virheelliset ei-tyhjät koodit raportoidaan ja niiden EAN-elementti jätetään pois; tuote säilyy. Alkunollat säilyvät. Tarkistusnumeroita ei korjata eikä kelvollisuus todista tuotteen omistajuutta.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "SK_QUALITY[duplicates]",
+            "label": "Heureka.sk — Tunnista päällekkäiset tuotenimet",
+            "type": "switch",
+            "default": false,
+            "meaning": "hq:duplicates",
+            "quality_extension": true,
+            "text": "Päällä vertaa lopullisia tulostettuja PRODUCTNAME-arvoja levypohjaisella lajittelulla valtuutetun luonnin aikana. Raportoi saman tuotteen muunnelmat, eri tuotteet ja riittämättömät nimiominaisuudet. Tuotteita ei poisteta. Pois poistaa päällekkäisyysanalyysin käytöstä; muut käytössä olevat laatutarkistukset raportoivat ongelmat edelleen.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "SK_QUALITY[product_match]",
+            "label": "Heureka.sk — Käytä optimoitua nimeä PRODUCT-kentässä",
+            "type": "switch",
+            "default": false,
+            "meaning": "hq:product_match",
+            "quality_extension": true,
+            "text": "Pois valitsee PRODUCT-kentän aiemman lähteen; päällä valitsee lähteeksi optimoidun PRODUCTNAME-arvon. Molemmille tehdään sitten pakollinen, vain PRODUCT-kenttään kohdistuva siivous, joka poistaa selkeät koristeet, käsittelee HTML:n ja entiteetit sekä siivoaa tyhjät merkit ja XML-ohjausmerkit. Siivous ei muuta PRODUCTNAME-kenttää tai tallennettuja hyväksyntöjä. Epäselvät tekniset symbolit säilytetään tarkistettaviksi; tarkista diagnostiikka, kun siivottu PRODUCT ei enää sisällä täsmällistä PRODUCTNAME-arvoa. PARAM yhdistää olemassa olevat tuotteen lisätiedot ja muunnelman ominaisuudet, ja muunnelman arvot ovat etusijalla nimiristiriidoissa; nimikäytännöt eivät muuta näitä parametreja. Tallenna ja luo uudelleen.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "CZ_QUALITY[policy]",
+            "label": "Heureka.cz — Tuotenimien optimointi",
+            "type": "select",
+            "default": "legacy",
+            "meaning": "hq:policy",
+            "quality_extension": true,
+            "options": [
+              {
+                "value": "legacy",
+                "label": "Nykyinen toiminta",
+                "meaning": "hq:legacy",
+                "text": "Säilytä valmistajan etuliite, tuotenimi ja yhdistelmän ominaisuuksien nykyinen järjestys. Tämä on yhteensopivuuden oletus; valinnainen normalisointi ja EAN-tarkistukset pysyvät erillisinä.",
+                "text_language": "fi"
+              },
+              {
+                "value": "product",
+                "label": "Vain tuotenimi",
+                "meaning": "hq:product",
+                "text": "Käytä lokalisoitua tuotenimeä nykyisellä valmistajan etuliitekäytännöllä lisäämättä ominaisuuksia. Muunnelmien nimet voivat silloin olla samat; ota päällekkäisyyksien diagnostiikka käyttöön.",
+                "text_language": "fi"
+              },
+              {
+                "value": "all",
+                "label": "Tuotenimi ja kaikki ominaisuudet",
+                "meaning": "hq:all",
+                "text": "Lisää kaikki erilliset todelliset yhdistelmän ominaisuusarvot vakaassa ominaisuusryhmän ID-järjestyksessä. Perusnimessä jo kokonaan olevia arvoja ei toisteta. Tuotteen lisätiedot eivät ole yhdistelmän ominaisuuksia.",
+                "text_language": "fi"
+              },
+              {
+                "value": "selected",
+                "label": "Tuotenimi ja valitut ominaisuusryhmät",
+                "meaning": "hq:selected",
+                "text": "Lisää vain valittujen ominaisuusryhmien ID:t tämän markkinan kielellä. Valitse riittävästi ryhmiä muunnelmien erottamiseen. Generaattori ei voi palauttaa puuttuvia lähdeominaisuuksia.",
+                "text_language": "fi"
+              },
+              {
+                "value": "approved",
+                "label": "Käytä hyväksymiäni syötenimiä",
+                "meaning": "hq:approved",
+                "text": "Käytä erikseen hyväksyttyä kohdistusta tälle kaupalle, markkinalle, kielelle, tuotteelle ja yhdistelmälle. Puuttuvat, käytöstä poistetut, hyväksymättömät tai vanhentuneet kohdistukset käyttävät varakäytäntöä. Tuotuja nimiä ei koskaan hyväksytä automaattisesti.",
+                "text_language": "fi"
+              }
+            ],
+            "text": "Valitse, miten PRODUCTNAME muodostetaan tälle markkinalle ja sen valitulle kielelle. Nykyinen toiminta säilyttää aiemman tulosteen. Muut käytännöt eivät koskaan keksi ominaisuuksia. Ota käyttöön tallentamalla ja luomalla uudelleen.",
+            "text_language": "fi"
+          },
+          {
+            "name": "CZ_QUALITY[fallback]",
+            "label": "Heureka.cz — Nimien varakäytäntö",
+            "type": "select",
+            "default": "all",
+            "meaning": "hq:fallback",
+            "quality_extension": true,
+            "options": [
+              {
+                "value": "legacy",
+                "label": "Nykyinen toiminta",
+                "meaning": "hq:legacy",
+                "text": "Säilytä valmistajan etuliite, tuotenimi ja yhdistelmän ominaisuuksien nykyinen järjestys. Tämä on yhteensopivuuden oletus; valinnainen normalisointi ja EAN-tarkistukset pysyvät erillisinä.",
+                "text_language": "fi"
+              },
+              {
+                "value": "product",
+                "label": "Vain tuotenimi",
+                "meaning": "hq:product",
+                "text": "Käytä lokalisoitua tuotenimeä nykyisellä valmistajan etuliitekäytännöllä lisäämättä ominaisuuksia. Muunnelmien nimet voivat silloin olla samat; ota päällekkäisyyksien diagnostiikka käyttöön.",
+                "text_language": "fi"
+              },
+              {
+                "value": "all",
+                "label": "Tuotenimi ja kaikki ominaisuudet",
+                "meaning": "hq:all",
+                "text": "Lisää kaikki erilliset todelliset yhdistelmän ominaisuusarvot vakaassa ominaisuusryhmän ID-järjestyksessä. Perusnimessä jo kokonaan olevia arvoja ei toisteta. Tuotteen lisätiedot eivät ole yhdistelmän ominaisuuksia.",
+                "text_language": "fi"
+              },
+              {
+                "value": "selected",
+                "label": "Tuotenimi ja valitut ominaisuusryhmät",
+                "meaning": "hq:selected",
+                "text": "Lisää vain valittujen ominaisuusryhmien ID:t tämän markkinan kielellä. Valitse riittävästi ryhmiä muunnelmien erottamiseen. Generaattori ei voi palauttaa puuttuvia lähdeominaisuuksia.",
+                "text_language": "fi"
+              }
+            ],
+            "text": "Valitse tavallinen nimikäytäntö tilanteisiin, joissa soveltuvaa hyväksyttyä nimeä ei ole. Varakäytäntö ei koskaan käytä toisen kaupan, kielen tai markkinan kohdistusta.",
+            "text_language": "fi"
+          },
+          {
+            "name": "CZ_QUALITY[groups]",
+            "label": "Heureka.cz — Valitut ominaisuusryhmät",
+            "type": "select",
+            "default": [],
+            "meaning": "hq:groups",
+            "quality_extension": true,
+            "text": "Valitse yksi tai useampi todellinen PrestaShop-ominaisuusryhmä ID:n perusteella. Nimikkeet ja arvot noudattavat markkinan valittua kieltä. Pakollinen valittujen ryhmien käytännöissä. Ryhmät, jotka eivät erota muunnelmia, voivat tuottaa päällekkäisiä nimiä.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "CZ_QUALITY[normalize]",
+            "label": "Heureka.cz — Normalisoi tuotenimet XML:ssä",
+            "type": "switch",
+            "default": false,
+            "meaning": "hq:normalize",
+            "quality_extension": true,
+            "text": "Pois säilyttää nykyisen muotoilun. Käytössä poistaa virheelliset XML-merkit ja normalisoi välilyönnit. Kaikki lopussa olevat välilyönnit, pisteet, pilkut, puolipisteet ja kaksoispisteet poistetaan, myös lyhenteen viimeinen piste (lit. → lit). Sisäiset välimerkit, desimaaliluvut, mallikoodit ja tarkkeet säilyvät. Tallenna ja luo syöte uudelleen.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "CZ_QUALITY[ean_checksum]",
+            "label": "Heureka.cz — Tarkista EAN-13-tarkistusnumerot",
+            "type": "switch",
+            "default": false,
+            "meaning": "hq:ean",
+            "quality_extension": true,
+            "text": "Pois säilyttää aiemman 13 numeron säännön. Päällä tarkistaa lisäksi EAN-13-tarkistusnumeron. Virheelliset ei-tyhjät koodit raportoidaan ja niiden EAN-elementti jätetään pois; tuote säilyy. Alkunollat säilyvät. Tarkistusnumeroita ei korjata eikä kelvollisuus todista tuotteen omistajuutta.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "CZ_QUALITY[duplicates]",
+            "label": "Heureka.cz — Tunnista päällekkäiset tuotenimet",
+            "type": "switch",
+            "default": false,
+            "meaning": "hq:duplicates",
+            "quality_extension": true,
+            "text": "Päällä vertaa lopullisia tulostettuja PRODUCTNAME-arvoja levypohjaisella lajittelulla valtuutetun luonnin aikana. Raportoi saman tuotteen muunnelmat, eri tuotteet ja riittämättömät nimiominaisuudet. Tuotteita ei poisteta. Pois poistaa päällekkäisyysanalyysin käytöstä; muut käytössä olevat laatutarkistukset raportoivat ongelmat edelleen.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "CZ_QUALITY[product_match]",
+            "label": "Heureka.cz — Käytä optimoitua nimeä PRODUCT-kentässä",
+            "type": "switch",
+            "default": false,
+            "meaning": "hq:product_match",
+            "quality_extension": true,
+            "text": "Pois valitsee PRODUCT-kentän aiemman lähteen; päällä valitsee lähteeksi optimoidun PRODUCTNAME-arvon. Molemmille tehdään sitten pakollinen, vain PRODUCT-kenttään kohdistuva siivous, joka poistaa selkeät koristeet, käsittelee HTML:n ja entiteetit sekä siivoaa tyhjät merkit ja XML-ohjausmerkit. Siivous ei muuta PRODUCTNAME-kenttää tai tallennettuja hyväksyntöjä. Epäselvät tekniset symbolit säilytetään tarkistettaviksi; tarkista diagnostiikka, kun siivottu PRODUCT ei enää sisällä täsmällistä PRODUCTNAME-arvoa. PARAM yhdistää olemassa olevat tuotteen lisätiedot ja muunnelman ominaisuudet, ja muunnelman arvot ovat etusijalla nimiristiriidoissa; nimikäytännöt eivät muuta näitä parametreja. Tallenna ja luo uudelleen.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "SK_CONTENT[fallback_brand]",
+            "label": "Heureka.sk — Tuotemerkki, kun se puuttuu tuoteluettelosta",
+            "type": "text",
+            "default": "OEM",
+            "meaning": "content:brand",
+            "content_extension": true,
+            "text": "Tuotemerkkiä käytetään vain, kun alkuperäinen valmistaja ja mahdollinen vahvistettu syötekorvaus ovat tyhjiä. Oletusarvo OEM on paikkamerkki, ei vahvistettu valmistaja. Jätä tyhjäksi säilyttääksesi puuttuvat tuotemerkit. Tämä muuttaa XML:ää ja nimen etuliitettä, ei koskaan tuoteluettelon tuotemerkkejä tai kategorioita. Tallenna ja luo uudelleen.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "SK_CONTENT[include_without_ean]",
+            "label": "Heureka.sk — Vie tuotteet ilman kelvollista EAN-koodia",
+            "type": "switch",
+            "default": true,
+            "meaning": "content:ean",
+            "content_extension": true,
+            "text": "Päällä vie kelpoiset tuotteet myös EAN-koodin puuttuessa tai ollessa virheellinen ja jättää EAN-elementin pois. Pois sulkee tällaiset tuotteet tarkistuksen ja vahvistettujen syötekorvausten jälkeen; poissulkemis-CSV kirjaa syyn. Oletuksena päällä. Älä koskaan keksi EAN-koodia tai kopioi sitä toisesta muunnelmasta.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "SK_CONTENT[description_source]",
+            "label": "Heureka.sk — Kuvauksen lähde",
+            "type": "select",
+            "default": "smart",
+            "meaning": "content:description",
+            "content_extension": true,
+            "options": [
+              {
+                "value": "short",
+                "label": "Lyhyt kuvaus ensin",
+                "meaning": "content:description",
+                "text": "Valitse lyhyt ensin, täysi ensin tai älykäs teksti. Lyhyt/täysi käyttää toista alkuperäistä kuvausta, jos ensimmäinen on tyhjä. Älykäs käyttää täyttä tekstiä, kun lyhyt teksti alittaa määritetyn rajan tai on sama kuin nimi. HTML-lohkorajat muuttuvat välilyönneiksi; komentosarjat, tyylit ja tunnisteet poistetaan. Jos molemmat ovat tyhjiä, nimi jää vara-arvoksi ja siitä raportoidaan.",
+                "text_language": "fi"
+              },
+              {
+                "value": "full",
+                "label": "Täysi kuvaus ensin",
+                "meaning": "content:description",
+                "text": "Valitse lyhyt ensin, täysi ensin tai älykäs teksti. Lyhyt/täysi käyttää toista alkuperäistä kuvausta, jos ensimmäinen on tyhjä. Älykäs käyttää täyttä tekstiä, kun lyhyt teksti alittaa määritetyn rajan tai on sama kuin nimi. HTML-lohkorajat muuttuvat välilyönneiksi; komentosarjat, tyylit ja tunnisteet poistetaan. Jos molemmat ovat tyhjiä, nimi jää vara-arvoksi ja siitä raportoidaan.",
+                "text_language": "fi"
+              },
+              {
+                "value": "smart",
+                "label": "Käytä täyttä kuvausta, kun lyhyt teksti on riittämätön",
+                "meaning": "content:description",
+                "text": "Valitse lyhyt ensin, täysi ensin tai älykäs teksti. Lyhyt/täysi käyttää toista alkuperäistä kuvausta, jos ensimmäinen on tyhjä. Älykäs käyttää täyttä tekstiä, kun lyhyt teksti alittaa määritetyn rajan tai on sama kuin nimi. HTML-lohkorajat muuttuvat välilyönneiksi; komentosarjat, tyylit ja tunnisteet poistetaan. Jos molemmat ovat tyhjiä, nimi jää vara-arvoksi ja siitä raportoidaan.",
+                "text_language": "fi"
+              }
+            ],
+            "text": "Valitse lyhyt ensin, täysi ensin tai älykäs teksti. Lyhyt/täysi käyttää toista alkuperäistä kuvausta, jos ensimmäinen on tyhjä. Älykäs käyttää täyttä tekstiä, kun lyhyt teksti alittaa määritetyn rajan tai on sama kuin nimi. HTML-lohkorajat muuttuvat välilyönneiksi; komentosarjat, tyylit ja tunnisteet poistetaan. Jos molemmat ovat tyhjiä, nimi jää vara-arvoksi ja siitä raportoidaan.",
+            "text_language": "fi"
+          },
+          {
+            "name": "SK_CONTENT[description_min]",
+            "label": "Heureka.sk — Kuvauksen vähimmäispituus diagnostiikassa",
+            "type": "number",
+            "default": 40,
+            "meaning": "content:minimum",
+            "content_extension": true,
+            "text": "Kuvauksen varoitusraja: oletus 40 merkkiä, sallittu 0–1000. Myös nimen kanssa sama tai tyhjä kuvaus on riittämätön. Tämä on määritettävä laadun arviointisääntö, ei yleispätevä Heureka-sääntö. Erillinen poissulkukytkin päättää, jätetäänkö tuote pois.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "SK_CONTENT[category_mode]",
+            "label": "Heureka.sk — Kategorian lähde",
+            "type": "select",
+            "default": "legacy",
+            "meaning": "content:category",
+            "content_extension": true,
+            "options": [
+              {
+                "value": "legacy",
+                "label": "Kaupan kategoriapolku",
+                "meaning": "content:category",
+                "text": "Kaupan kategoriapolku säilyttää alkuperäisen oletuskategorian hierarkian. Kohdistus käyttää vahvistettua tuotekohtaista korvausta, sitten kohdistettua oletuskategoriaa ja lopuksi yhtä yksiselitteistä kohdistettua tuotteelle määritettyä kategoriaa. Epäselvät tai puuttuvat kohdistukset säilyttävät alkuperäisen polun ja tuottavat diagnostiikkaa. Kategorianimistä ei koskaan tule valmistajia. SK/CZ-kohdistukset ja kielet ovat erillisiä.",
+                "text_language": "fi"
+              },
+              {
+                "value": "mapped",
+                "label": "Heureka-kategoriakohdistus",
+                "meaning": "content:category",
+                "text": "Kaupan kategoriapolku säilyttää alkuperäisen oletuskategorian hierarkian. Kohdistus käyttää vahvistettua tuotekohtaista korvausta, sitten kohdistettua oletuskategoriaa ja lopuksi yhtä yksiselitteistä kohdistettua tuotteelle määritettyä kategoriaa. Epäselvät tai puuttuvat kohdistukset säilyttävät alkuperäisen polun ja tuottavat diagnostiikkaa. Kategorianimistä ei koskaan tule valmistajia. SK/CZ-kohdistukset ja kielet ovat erillisiä.",
+                "text_language": "fi"
+              }
+            ],
+            "text": "Kaupan kategoriapolku säilyttää alkuperäisen oletuskategorian hierarkian. Kohdistus käyttää vahvistettua tuotekohtaista korvausta, sitten kohdistettua oletuskategoriaa ja lopuksi yhtä yksiselitteistä kohdistettua tuotteelle määritettyä kategoriaa. Epäselvät tai puuttuvat kohdistukset säilyttävät alkuperäisen polun ja tuottavat diagnostiikkaa. Kategorianimistä ei koskaan tule valmistajia. SK/CZ-kohdistukset ja kielet ovat erillisiä.",
+            "text_language": "fi"
+          },
+          {
+            "name": "SK_CONTENT[exclude_missing_category]",
+            "label": "Heureka.sk — Sulje pois tuotteet, joilla ei ole kategoriaa",
+            "type": "switch",
+            "default": false,
+            "meaning": "content:exclusions",
+            "content_extension": true,
+            "text": "Kaikki poissulkukytkimet ovat oletuksena pois. Puuttuva kategoria sulkee pois vain tyhjät kategoriapolut, ei kaikkia kohdistamattomia tai yksitasoisia kategorioita. Kuvauskytkin noudattaa määritettyä diagnostiikkarajaa. Puuttuvan tuotemerkin ehto sovelletaan OEM/mukautetun vara-arvon jälkeen. Poissulkeminen vaikuttaa vain tähän syötteeseen, ei koskaan kaupan tuotteen aktiivisuuteen. Tallenna, luo uudelleen ja lataa pois suljettujen tuotteiden CSV.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "SK_CONTENT[exclude_bad_description]",
+            "label": "Heureka.sk — Sulje pois tuotteet, joiden kuvaus on riittämätön",
+            "type": "switch",
+            "default": false,
+            "meaning": "content:exclusions",
+            "content_extension": true,
+            "text": "Kaikki poissulkukytkimet ovat oletuksena pois. Puuttuva kategoria sulkee pois vain tyhjät kategoriapolut, ei kaikkia kohdistamattomia tai yksitasoisia kategorioita. Kuvauskytkin noudattaa määritettyä diagnostiikkarajaa. Puuttuvan tuotemerkin ehto sovelletaan OEM/mukautetun vara-arvon jälkeen. Poissulkeminen vaikuttaa vain tähän syötteeseen, ei koskaan kaupan tuotteen aktiivisuuteen. Tallenna, luo uudelleen ja lataa pois suljettujen tuotteiden CSV.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "SK_CONTENT[exclude_missing_brand]",
+            "label": "Heureka.sk — Sulje pois tuotteet, joilla ei ole tuotemerkkiä",
+            "type": "switch",
+            "default": false,
+            "meaning": "content:exclusions",
+            "content_extension": true,
+            "text": "Kaikki poissulkukytkimet ovat oletuksena pois. Puuttuva kategoria sulkee pois vain tyhjät kategoriapolut, ei kaikkia kohdistamattomia tai yksitasoisia kategorioita. Kuvauskytkin noudattaa määritettyä diagnostiikkarajaa. Puuttuvan tuotemerkin ehto sovelletaan OEM/mukautetun vara-arvon jälkeen. Poissulkeminen vaikuttaa vain tähän syötteeseen, ei koskaan kaupan tuotteen aktiivisuuteen. Tallenna, luo uudelleen ja lataa pois suljettujen tuotteiden CSV.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "CZ_CONTENT[fallback_brand]",
+            "label": "Heureka.cz — Tuotemerkki, kun se puuttuu tuoteluettelosta",
+            "type": "text",
+            "default": "OEM",
+            "meaning": "content:brand",
+            "content_extension": true,
+            "text": "Tuotemerkkiä käytetään vain, kun alkuperäinen valmistaja ja mahdollinen vahvistettu syötekorvaus ovat tyhjiä. Oletusarvo OEM on paikkamerkki, ei vahvistettu valmistaja. Jätä tyhjäksi säilyttääksesi puuttuvat tuotemerkit. Tämä muuttaa XML:ää ja nimen etuliitettä, ei koskaan tuoteluettelon tuotemerkkejä tai kategorioita. Tallenna ja luo uudelleen.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "CZ_CONTENT[include_without_ean]",
+            "label": "Heureka.cz — Vie tuotteet ilman kelvollista EAN-koodia",
+            "type": "switch",
+            "default": true,
+            "meaning": "content:ean",
+            "content_extension": true,
+            "text": "Päällä vie kelpoiset tuotteet myös EAN-koodin puuttuessa tai ollessa virheellinen ja jättää EAN-elementin pois. Pois sulkee tällaiset tuotteet tarkistuksen ja vahvistettujen syötekorvausten jälkeen; poissulkemis-CSV kirjaa syyn. Oletuksena päällä. Älä koskaan keksi EAN-koodia tai kopioi sitä toisesta muunnelmasta.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "CZ_CONTENT[description_source]",
+            "label": "Heureka.cz — Kuvauksen lähde",
+            "type": "select",
+            "default": "smart",
+            "meaning": "content:description",
+            "content_extension": true,
+            "options": [
+              {
+                "value": "short",
+                "label": "Lyhyt kuvaus ensin",
+                "meaning": "content:description",
+                "text": "Valitse lyhyt ensin, täysi ensin tai älykäs teksti. Lyhyt/täysi käyttää toista alkuperäistä kuvausta, jos ensimmäinen on tyhjä. Älykäs käyttää täyttä tekstiä, kun lyhyt teksti alittaa määritetyn rajan tai on sama kuin nimi. HTML-lohkorajat muuttuvat välilyönneiksi; komentosarjat, tyylit ja tunnisteet poistetaan. Jos molemmat ovat tyhjiä, nimi jää vara-arvoksi ja siitä raportoidaan.",
+                "text_language": "fi"
+              },
+              {
+                "value": "full",
+                "label": "Täysi kuvaus ensin",
+                "meaning": "content:description",
+                "text": "Valitse lyhyt ensin, täysi ensin tai älykäs teksti. Lyhyt/täysi käyttää toista alkuperäistä kuvausta, jos ensimmäinen on tyhjä. Älykäs käyttää täyttä tekstiä, kun lyhyt teksti alittaa määritetyn rajan tai on sama kuin nimi. HTML-lohkorajat muuttuvat välilyönneiksi; komentosarjat, tyylit ja tunnisteet poistetaan. Jos molemmat ovat tyhjiä, nimi jää vara-arvoksi ja siitä raportoidaan.",
+                "text_language": "fi"
+              },
+              {
+                "value": "smart",
+                "label": "Käytä täyttä kuvausta, kun lyhyt teksti on riittämätön",
+                "meaning": "content:description",
+                "text": "Valitse lyhyt ensin, täysi ensin tai älykäs teksti. Lyhyt/täysi käyttää toista alkuperäistä kuvausta, jos ensimmäinen on tyhjä. Älykäs käyttää täyttä tekstiä, kun lyhyt teksti alittaa määritetyn rajan tai on sama kuin nimi. HTML-lohkorajat muuttuvat välilyönneiksi; komentosarjat, tyylit ja tunnisteet poistetaan. Jos molemmat ovat tyhjiä, nimi jää vara-arvoksi ja siitä raportoidaan.",
+                "text_language": "fi"
+              }
+            ],
+            "text": "Valitse lyhyt ensin, täysi ensin tai älykäs teksti. Lyhyt/täysi käyttää toista alkuperäistä kuvausta, jos ensimmäinen on tyhjä. Älykäs käyttää täyttä tekstiä, kun lyhyt teksti alittaa määritetyn rajan tai on sama kuin nimi. HTML-lohkorajat muuttuvat välilyönneiksi; komentosarjat, tyylit ja tunnisteet poistetaan. Jos molemmat ovat tyhjiä, nimi jää vara-arvoksi ja siitä raportoidaan.",
+            "text_language": "fi"
+          },
+          {
+            "name": "CZ_CONTENT[description_min]",
+            "label": "Heureka.cz — Kuvauksen vähimmäispituus diagnostiikassa",
+            "type": "number",
+            "default": 40,
+            "meaning": "content:minimum",
+            "content_extension": true,
+            "text": "Kuvauksen varoitusraja: oletus 40 merkkiä, sallittu 0–1000. Myös nimen kanssa sama tai tyhjä kuvaus on riittämätön. Tämä on määritettävä laadun arviointisääntö, ei yleispätevä Heureka-sääntö. Erillinen poissulkukytkin päättää, jätetäänkö tuote pois.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "CZ_CONTENT[category_mode]",
+            "label": "Heureka.cz — Kategorian lähde",
+            "type": "select",
+            "default": "legacy",
+            "meaning": "content:category",
+            "content_extension": true,
+            "options": [
+              {
+                "value": "legacy",
+                "label": "Kaupan kategoriapolku",
+                "meaning": "content:category",
+                "text": "Kaupan kategoriapolku säilyttää alkuperäisen oletuskategorian hierarkian. Kohdistus käyttää vahvistettua tuotekohtaista korvausta, sitten kohdistettua oletuskategoriaa ja lopuksi yhtä yksiselitteistä kohdistettua tuotteelle määritettyä kategoriaa. Epäselvät tai puuttuvat kohdistukset säilyttävät alkuperäisen polun ja tuottavat diagnostiikkaa. Kategorianimistä ei koskaan tule valmistajia. SK/CZ-kohdistukset ja kielet ovat erillisiä.",
+                "text_language": "fi"
+              },
+              {
+                "value": "mapped",
+                "label": "Heureka-kategoriakohdistus",
+                "meaning": "content:category",
+                "text": "Kaupan kategoriapolku säilyttää alkuperäisen oletuskategorian hierarkian. Kohdistus käyttää vahvistettua tuotekohtaista korvausta, sitten kohdistettua oletuskategoriaa ja lopuksi yhtä yksiselitteistä kohdistettua tuotteelle määritettyä kategoriaa. Epäselvät tai puuttuvat kohdistukset säilyttävät alkuperäisen polun ja tuottavat diagnostiikkaa. Kategorianimistä ei koskaan tule valmistajia. SK/CZ-kohdistukset ja kielet ovat erillisiä.",
+                "text_language": "fi"
+              }
+            ],
+            "text": "Kaupan kategoriapolku säilyttää alkuperäisen oletuskategorian hierarkian. Kohdistus käyttää vahvistettua tuotekohtaista korvausta, sitten kohdistettua oletuskategoriaa ja lopuksi yhtä yksiselitteistä kohdistettua tuotteelle määritettyä kategoriaa. Epäselvät tai puuttuvat kohdistukset säilyttävät alkuperäisen polun ja tuottavat diagnostiikkaa. Kategorianimistä ei koskaan tule valmistajia. SK/CZ-kohdistukset ja kielet ovat erillisiä.",
+            "text_language": "fi"
+          },
+          {
+            "name": "CZ_CONTENT[exclude_missing_category]",
+            "label": "Heureka.cz — Sulje pois tuotteet, joilla ei ole kategoriaa",
+            "type": "switch",
+            "default": false,
+            "meaning": "content:exclusions",
+            "content_extension": true,
+            "text": "Kaikki poissulkukytkimet ovat oletuksena pois. Puuttuva kategoria sulkee pois vain tyhjät kategoriapolut, ei kaikkia kohdistamattomia tai yksitasoisia kategorioita. Kuvauskytkin noudattaa määritettyä diagnostiikkarajaa. Puuttuvan tuotemerkin ehto sovelletaan OEM/mukautetun vara-arvon jälkeen. Poissulkeminen vaikuttaa vain tähän syötteeseen, ei koskaan kaupan tuotteen aktiivisuuteen. Tallenna, luo uudelleen ja lataa pois suljettujen tuotteiden CSV.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "CZ_CONTENT[exclude_bad_description]",
+            "label": "Heureka.cz — Sulje pois tuotteet, joiden kuvaus on riittämätön",
+            "type": "switch",
+            "default": false,
+            "meaning": "content:exclusions",
+            "content_extension": true,
+            "text": "Kaikki poissulkukytkimet ovat oletuksena pois. Puuttuva kategoria sulkee pois vain tyhjät kategoriapolut, ei kaikkia kohdistamattomia tai yksitasoisia kategorioita. Kuvauskytkin noudattaa määritettyä diagnostiikkarajaa. Puuttuvan tuotemerkin ehto sovelletaan OEM/mukautetun vara-arvon jälkeen. Poissulkeminen vaikuttaa vain tähän syötteeseen, ei koskaan kaupan tuotteen aktiivisuuteen. Tallenna, luo uudelleen ja lataa pois suljettujen tuotteiden CSV.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "CZ_CONTENT[exclude_missing_brand]",
+            "label": "Heureka.cz — Sulje pois tuotteet, joilla ei ole tuotemerkkiä",
+            "type": "switch",
+            "default": false,
+            "meaning": "content:exclusions",
+            "content_extension": true,
+            "text": "Kaikki poissulkukytkimet ovat oletuksena pois. Puuttuva kategoria sulkee pois vain tyhjät kategoriapolut, ei kaikkia kohdistamattomia tai yksitasoisia kategorioita. Kuvauskytkin noudattaa määritettyä diagnostiikkarajaa. Puuttuvan tuotemerkin ehto sovelletaan OEM/mukautetun vara-arvon jälkeen. Poissulkeminen vaikuttaa vain tähän syötteeseen, ei koskaan kaupan tuotteen aktiivisuuteen. Tallenna, luo uudelleen ja lataa pois suljettujen tuotteiden CSV.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "SK_SHIPPING[enabled]",
+            "label": "Heureka.sk — Vie toimitushinnat",
+            "type": "switch",
+            "default": false,
+            "meaning": "shipping:enabled",
+            "shipping_extension": true,
+            "text": "Ota DELIVERY-hintavienti käyttöön markkinalle kohdistettuasi vähintään yhden kaupan kuljetusliikkeen viralliseen Heureka-koodiin. Oletuksena pois. Hinnat lasketaan PrestaShopin alkuperäisillä toimitussäännöillä EUR-valuutassa SK:lle tai CZK-valuutassa CZ:lle. Tallenna ja luo uudelleen; DELIVERY korvaa Heurekan hallinnassa määritetyt toimitushinnat.\n\nAlkuperäinen hintalaskenta soveltaa kuljetusliikkeen paino-/hintavälejä, ilmaistoimitusrajoja, käsittelymaksuja, tuotteen toimituslisiä, valuuttamuunnoksia ja verosääntöjä. Käytetään väliaikaista anonyymia ostoskoria tallentamatta ostoskoria tai tilausta; asiakaskupongit suljetaan pois. Kohde on markkinan maa ilman osavaltiota/postinumeroa. Ulkoisia kuljetusmoduuleja kysellään alkuperäisen hintalaskenta-API:n kautta; puuttuvat/virheelliset hinnat jätetään pois ja kirjataan yksityiseen diagnostiikka-CSV:hen. Tarkista postinumerosta/osavaltiosta riippuvat hinnat, ulkoiset moduulit, vähimmäismäärät, verot ja ilmaistoimitus kassalta ennen viennin käyttöönottoa.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "SK_SHIPPING[carriers][reference][code]",
+            "label": "Heureka.sk — Heureka-kuljetusliikekoodi",
+            "type": "select",
+            "default": "",
+            "meaning": "shipping:mapping",
+            "shipping_extension": true,
+            "options": [
+              {
+                "value": "",
+                "label": "Älä vie tätä kuljetusliikettä",
+                "meaning": "shipping:mapping",
+                "text": "Valitse jokaiselle aktiiviselle kaupan kuljetusliikkeelle oikea virallinen Heureka DELIVERY_ID; jätä kohdistamatta jättääksesi sen pois. Viitteet pysyvät vakaina PrestaShopin luodessa uuden kuljetusliikeversion. Valittu markkinan maa, anonyymi asiakasryhmä, tuotteen kuljetusliikerajoitukset, mitat, muunnelman paino ja vähimmäistilausmäärä määrittävät kelpoisuuden. Jos useat palvelut jakavat koodin, vie pienimmät saatavilla olevat ennakkomaksun ja postiennakon kokonaishinnat kerran. Kohdista vain palvelut, jotka ovat todella saatavilla koko kohdemaassa; kohdistuksia ei arvata.",
+                "text_language": "fi"
+              }
+            ],
+            "text": "Valitse jokaiselle aktiiviselle kaupan kuljetusliikkeelle oikea virallinen Heureka DELIVERY_ID; jätä kohdistamatta jättääksesi sen pois. Viitteet pysyvät vakaina PrestaShopin luodessa uuden kuljetusliikeversion. Valittu markkinan maa, anonyymi asiakasryhmä, tuotteen kuljetusliikerajoitukset, mitat, muunnelman paino ja vähimmäistilausmäärä määrittävät kelpoisuuden. Jos useat palvelut jakavat koodin, vie pienimmät saatavilla olevat ennakkomaksun ja postiennakon kokonaishinnat kerran. Kohdista vain palvelut, jotka ovat todella saatavilla koko kohdemaassa; kohdistuksia ei arvata.",
+            "text_language": "fi"
+          },
+          {
+            "name": "SK_SHIPPING[carriers][reference][cod]",
+            "label": "Heureka.sk — Postiennakkolisä veroineen",
+            "type": "text",
+            "default": "",
+            "meaning": "shipping:cod",
+            "shipping_extension": true,
+            "text": "Valinnainen vahvistettu postiennakkolisä soveltuvine veroineen markkinan valuutassa. Tyhjä tarkoittaa, ettei postiennakko ole käytettävissä, ja jättää DELIVERY_PRICE_COD-kentän pois. Nolla toistaa ennakkoon maksetun toimitushinnan. Anna vain lisä, älä kokonaissummaa; moduuli lisää alkuperäiset toimituskulut. Ei-negatiiviset arvot enintään 999999.99 ja korkeintaan kaksi desimaalia; pilkku hyväksytään. Maksumoduulien maksuille ei ole yleistä PrestaShop-API:a, joten tarkista arvo kassalta ja päivitä se maksusääntöjen muuttuessa.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "CZ_SHIPPING[enabled]",
+            "label": "Heureka.cz — Vie toimitushinnat",
+            "type": "switch",
+            "default": false,
+            "meaning": "shipping:enabled",
+            "shipping_extension": true,
+            "text": "Ota DELIVERY-hintavienti käyttöön markkinalle kohdistettuasi vähintään yhden kaupan kuljetusliikkeen viralliseen Heureka-koodiin. Oletuksena pois. Hinnat lasketaan PrestaShopin alkuperäisillä toimitussäännöillä EUR-valuutassa SK:lle tai CZK-valuutassa CZ:lle. Tallenna ja luo uudelleen; DELIVERY korvaa Heurekan hallinnassa määritetyt toimitushinnat.\n\nAlkuperäinen hintalaskenta soveltaa kuljetusliikkeen paino-/hintavälejä, ilmaistoimitusrajoja, käsittelymaksuja, tuotteen toimituslisiä, valuuttamuunnoksia ja verosääntöjä. Käytetään väliaikaista anonyymia ostoskoria tallentamatta ostoskoria tai tilausta; asiakaskupongit suljetaan pois. Kohde on markkinan maa ilman osavaltiota/postinumeroa. Ulkoisia kuljetusmoduuleja kysellään alkuperäisen hintalaskenta-API:n kautta; puuttuvat/virheelliset hinnat jätetään pois ja kirjataan yksityiseen diagnostiikka-CSV:hen. Tarkista postinumerosta/osavaltiosta riippuvat hinnat, ulkoiset moduulit, vähimmäismäärät, verot ja ilmaistoimitus kassalta ennen viennin käyttöönottoa.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "CZ_SHIPPING[carriers][reference][code]",
+            "label": "Heureka.cz — Heureka-kuljetusliikekoodi",
+            "type": "select",
+            "default": "",
+            "meaning": "shipping:mapping",
+            "shipping_extension": true,
+            "options": [
+              {
+                "value": "",
+                "label": "Älä vie tätä kuljetusliikettä",
+                "meaning": "shipping:mapping",
+                "text": "Valitse jokaiselle aktiiviselle kaupan kuljetusliikkeelle oikea virallinen Heureka DELIVERY_ID; jätä kohdistamatta jättääksesi sen pois. Viitteet pysyvät vakaina PrestaShopin luodessa uuden kuljetusliikeversion. Valittu markkinan maa, anonyymi asiakasryhmä, tuotteen kuljetusliikerajoitukset, mitat, muunnelman paino ja vähimmäistilausmäärä määrittävät kelpoisuuden. Jos useat palvelut jakavat koodin, vie pienimmät saatavilla olevat ennakkomaksun ja postiennakon kokonaishinnat kerran. Kohdista vain palvelut, jotka ovat todella saatavilla koko kohdemaassa; kohdistuksia ei arvata.",
+                "text_language": "fi"
+              }
+            ],
+            "text": "Valitse jokaiselle aktiiviselle kaupan kuljetusliikkeelle oikea virallinen Heureka DELIVERY_ID; jätä kohdistamatta jättääksesi sen pois. Viitteet pysyvät vakaina PrestaShopin luodessa uuden kuljetusliikeversion. Valittu markkinan maa, anonyymi asiakasryhmä, tuotteen kuljetusliikerajoitukset, mitat, muunnelman paino ja vähimmäistilausmäärä määrittävät kelpoisuuden. Jos useat palvelut jakavat koodin, vie pienimmät saatavilla olevat ennakkomaksun ja postiennakon kokonaishinnat kerran. Kohdista vain palvelut, jotka ovat todella saatavilla koko kohdemaassa; kohdistuksia ei arvata.",
+            "text_language": "fi"
+          },
+          {
+            "name": "CZ_SHIPPING[carriers][reference][cod]",
+            "label": "Heureka.cz — Postiennakkolisä veroineen",
+            "type": "text",
+            "default": "",
+            "meaning": "shipping:cod",
+            "shipping_extension": true,
+            "text": "Valinnainen vahvistettu postiennakkolisä soveltuvine veroineen markkinan valuutassa. Tyhjä tarkoittaa, ettei postiennakko ole käytettävissä, ja jättää DELIVERY_PRICE_COD-kentän pois. Nolla toistaa ennakkoon maksetun toimitushinnan. Anna vain lisä, älä kokonaissummaa; moduuli lisää alkuperäiset toimituskulut. Ei-negatiiviset arvot enintään 999999.99 ja korkeintaan kaksi desimaalia; pilkku hyväksytään. Maksumoduulien maksuille ei ole yleistä PrestaShop-API:a, joten tarkista arvo kassalta ja päivitä se maksusääntöjen muuttuessa.",
+            "text_language": "fi",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "export",
+        "title": "Vienti ja tallennus",
+        "fields": [
+          {
+            "name": "EXPORT_DIR",
+            "label": "XML-vientihakemisto",
+            "type": "text",
+            "default": "jooimxml/jooim_heureka_xmlfeed",
+            "meaning": "field:EXPORT_DIR",
+            "text": "Suhteellinen vientihakemisto kaupan juuren alla ilman ylimääräistä moduulin alikansiota. Tämä on tallennuspaikka, ei julkinen URL. Kopioi koko julkinen SK/CZ-URL kopiointikuvakkeella. Julkinen URL tarjoaa viimeisen kelvollisen vedoksen eikä koskaan käynnistä luontia.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "generateHeureka",
+            "label": "Luo syöte",
+            "type": "action",
+            "default": null,
+            "meaning": "field:generateHeureka",
+            "text": "Valitse SK, CZ tai molemmat käytössä olevat markkinat. Luo asetusten tallennuksen jälkeen. Epäonnistunut luonti säilyttää viimeisen kelvollisen tiedoston; tarkista luonnin tila ja aika ennen URL:n toimittamista Heurekalle.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "quality_market",
+            "label": "Markkina",
+            "type": "select",
+            "default": null,
+            "meaning": "hq:market",
+            "quality_extension": true,
+            "options": [
+              {
+                "value": "sk",
+                "label": "Heureka.sk",
+                "meaning": "hq:market",
+                "text": "Valitse käytössä oleva markkina. Kohdistuksen kieli on markkinan tallennettu kieli; kauppa tulee valitusta hallintakontekstista. Asetukset on tallennettava ennen esikatselua, tuontia tai luontia.",
+                "text_language": "fi"
+              },
+              {
+                "value": "cz",
+                "label": "Heureka.cz",
+                "meaning": "hq:market",
+                "text": "Valitse käytössä oleva markkina. Kohdistuksen kieli on markkinan tallennettu kieli; kauppa tulee valitusta hallintakontekstista. Asetukset on tallennettava ennen esikatselua, tuontia tai luontia.",
+                "text_language": "fi"
+              }
+            ],
+            "text": "Valitse käytössä oleva markkina. Kohdistuksen kieli on markkinan tallennettu kieli; kauppa tulee valitusta hallintakontekstista. Asetukset on tallennettava ennen esikatselua, tuontia tai luontia.",
+            "text_language": "fi"
+          },
+          {
+            "name": "quality_product",
+            "label": "Tuotteen ID",
+            "type": "text",
+            "default": "",
+            "meaning": "hq:identity",
+            "quality_extension": true,
+            "text": "Anna tuotteen ja yhdistelmän alkuperäiset ID:t. Käytä yhdistelmän ID:tä nolla vain yksinkertaiselle tuotteelle. Tuotteen ja yhdistelmän on kuuluttava valittuun kauppaan. Tuoteluettelon tietueita ei muuteta.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "quality_attribute",
+            "label": "Yhdistelmän ID (nolla yksinkertaiselle tuotteelle)",
+            "type": "text",
+            "default": "0",
+            "meaning": "hq:identity",
+            "quality_extension": true,
+            "text": "Anna tuotteen ja yhdistelmän alkuperäiset ID:t. Käytä yhdistelmän ID:tä nolla vain yksinkertaiselle tuotteelle. Tuotteen ja yhdistelmän on kuuluttava valittuun kauppaan. Tuoteluettelon tietueita ei muuteta.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "quality_name",
+            "label": "Vain syötteessä käytettävä nimi",
+            "type": "text",
+            "default": "",
+            "meaning": "content:names",
+            "quality_extension": true,
+            "text": "Valinnaiset mukautetut nimet koskevat vain XML:ää, eivät koskaan kaupan tuotenimeä. Tallenna luonnos, esikatsele, hyväksy ja valitse markkinalle Käytä hyväksymiäni syötenimiä; hyväksymättömät tai vanhentuneet nimet käyttävät määritettyä vara-arvoa. Ohita tämä supistettu osio, jos tavalliset tuoteluettelon nimet riittävät. Päivitä molemmat XML-nimikentät nykyisellä PRODUCT-synkronointikytkimellä.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "qualityAction:preview",
+            "label": "Esikatsele tuotenimiä",
+            "type": "action",
+            "default": null,
+            "meaning": "hq:preview",
+            "quality_extension": true,
+            "text": "Esikatsele tallennettua nimikäytäntöä kelpoiselle tuotteelle/yhdistelmälle julkaisematta XML:ää. Annettu nimiehdotus näytetään erikseen. Tallenna ensin asetukset. Nykyisten varasto-, hinta- tai kuvasääntöjen poissulkemat tuotteet eivät näy esikatselussa.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "qualityAction:save",
+            "label": "Tallenna nimiluonnos",
+            "type": "action",
+            "default": null,
+            "meaning": "hq:save",
+            "quality_extension": true,
+            "text": "Tallenna tai korvaa annetun tunnisteen nimiehdotus. Nykyinen hyväksyntä poistuu. Tarkista kohdistus, hyväksy se erikseen ja luo syöte uudelleen. PrestaShopin tuotenimiä ei korvata.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "qualityAction:list",
+            "label": "Näytä tallennetut syötenimet",
+            "type": "action",
+            "default": null,
+            "meaning": "hq:list",
+            "quality_extension": true,
+            "text": "Näytä enintään 100 kohdistusta valitulle markkinalle ja kielelle. Käytä täydellistä CSV-vientiä varmuuskopiointiin. Muokkaa nimeä antamalla tuotteen/yhdistelmän ID:t ja uusi teksti, ja tallenna ehdotus.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "qualityAction:approve",
+            "label": "Hyväksy",
+            "type": "action",
+            "default": null,
+            "meaning": "hq:approve",
+            "quality_extension": true,
+            "text": "Hyväksy tallennettu ehdotus vasta verrattuasi nimeä todelliseen tuotteeseen. Tuoteluettelon tunniste tarkistetaan uudelleen; vanhentuneet kohdistukset on tallennettava uudelleen ehdotuksina. Hyväksyntä muuttaa syötteen sormenjälkeä ja edellyttää uudelleenluontia.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "qualityAction:disable",
+            "label": "Poista käytöstä",
+            "type": "action",
+            "default": null,
+            "meaning": "hq:disable",
+            "quality_extension": true,
+            "text": "Poista tallennettu korvaus käytöstä tai poista sen kohdistus palauttaaksesi määritetyn varakäytännön uudelleenluonnin jälkeen. Poisto poistaa vain moduulin omistamat kohdistustiedot; tuote ja aiemmat yksityiset tilannekuvat säilyvät.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "qualityAction:delete",
+            "label": "Poista kohdistus",
+            "type": "action",
+            "default": null,
+            "meaning": "hq:disable",
+            "quality_extension": true,
+            "text": "Poista tallennettu korvaus käytöstä tai poista sen kohdistus palauttaaksesi määritetyn varakäytännön uudelleenluonnin jälkeen. Poisto poistaa vain moduulin omistamat kohdistustiedot; tuote ja aiemmat yksityiset tilannekuvat säilyvät.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "qualityAction:export",
+            "label": "Vie kohdistukset CSV-muodossa",
+            "type": "action",
+            "default": null,
+            "meaning": "hq:export",
+            "quality_extension": true,
+            "text": "Lataa valitun kaupan, markkinan ja kielen kohdistukset UTF-8 CSV:nä. Taulukkokaavojen etuliitteet neutraloidaan; name_encoding-sarake säilyttää nimet täsmälleen tämän varmuuskopion uudelleentuonnissa. Tuonti palauttaa ehdotukset, ei hyväksyntöjä. Älä poista tai muokkaa name_encoding-saraketta varmuuskopiota palauttaessa.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "qualityAction:report",
+            "label": "Vie diagnostiikka-CSV",
+            "type": "action",
+            "default": null,
+            "meaning": "hq:report",
+            "quality_extension": true,
+            "text": "Lataa viimeisimpään onnistuneesti julkaistuun tilannekuvaan kuuluva yksityinen diagnostiikka-CSV, ei keskeneräisen yrityksen tiedostoa. Se sisältää tuoteluettelon tunnisteet, lopulliset nimet ja tekniset syykoodit. Raportit ovat vain valtuutettujen moduulimuokkaajien saatavilla; vanhat tiedostot poistetaan yhden päivän siirtymäajan jälkeen onnistuneen luonnin yhteydessä.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "quality_delimiter",
+            "label": "CSV-erotin",
+            "type": "select",
+            "default": ",",
+            "meaning": "hq:delimiter",
+            "quality_extension": true,
+            "options": [
+              {
+                "value": ",",
+                "label": ",",
+                "meaning": "hq:delimiter",
+                "text": "Valitse pilkku, puolipiste tai sarkain vastaamaan ladattua UTF-8 CSV:tä. UTF-8 BOM hyväksytään. Pakolliset sarakkeet: id_product,id_product_attribute,id_shop,id_lang,market,override_name. Valinnaisiin sarakkeisiin kuuluvat reference, combination_reference, ean, approval_status ja name_encoding. Nimet tuodaan aina hyväksymättöminä ehdotuksina.",
+                "text_language": "fi"
+              },
+              {
+                "value": ";",
+                "label": ";",
+                "meaning": "hq:delimiter",
+                "text": "Valitse pilkku, puolipiste tai sarkain vastaamaan ladattua UTF-8 CSV:tä. UTF-8 BOM hyväksytään. Pakolliset sarakkeet: id_product,id_product_attribute,id_shop,id_lang,market,override_name. Valinnaisiin sarakkeisiin kuuluvat reference, combination_reference, ean, approval_status ja name_encoding. Nimet tuodaan aina hyväksymättöminä ehdotuksina.",
+                "text_language": "fi"
+              },
+              {
+                "value": "tab",
+                "label": "TAB",
+                "meaning": "hq:delimiter",
+                "text": "Valitse pilkku, puolipiste tai sarkain vastaamaan ladattua UTF-8 CSV:tä. UTF-8 BOM hyväksytään. Pakolliset sarakkeet: id_product,id_product_attribute,id_shop,id_lang,market,override_name. Valinnaisiin sarakkeisiin kuuluvat reference, combination_reference, ean, approval_status ja name_encoding. Nimet tuodaan aina hyväksymättöminä ehdotuksina.",
+                "text_language": "fi"
+              }
+            ],
+            "text": "Valitse pilkku, puolipiste tai sarkain vastaamaan ladattua UTF-8 CSV:tä. UTF-8 BOM hyväksytään. Pakolliset sarakkeet: id_product,id_product_attribute,id_shop,id_lang,market,override_name. Valinnaisiin sarakkeisiin kuuluvat reference, combination_reference, ean, approval_status ja name_encoding. Nimet tuodaan aina hyväksymättöminä ehdotuksina.",
+            "text_language": "fi"
+          },
+          {
+            "name": "quality_csv",
+            "label": "Tuo kohdistukset esikatselulla",
+            "type": "file",
+            "default": "",
+            "meaning": "hq:import_preview",
+            "quality_extension": true,
+            "text": "Lataa yleiskäyttöinen kohdistus-CSV. Esikatselu raportoi jokaisen rivin, puuttuvat tunnisteet, päällekkäisyydet, virheelliset nimet ja kauppa-/kieliristiriidat. Kohdistuksia ei vielä muuteta. Kaikkien rivien on läpäistävä tarkistus ennen tuontipainikkeen ilmestymistä.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "qualityAction:import_preview",
+            "label": "Esikatsele CSV-tuontia",
+            "type": "action",
+            "default": null,
+            "meaning": "hq:import_preview",
+            "quality_extension": true,
+            "text": "Lataa yleiskäyttöinen kohdistus-CSV. Esikatselu raportoi jokaisen rivin, puuttuvat tunnisteet, päällekkäisyydet, virheelliset nimet ja kauppa-/kieliristiriidat. Kohdistuksia ei vielä muuteta. Kaikkien rivien on läpäistävä tarkistus ennen tuontipainikkeen ilmestymistä.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "qualityAction:import_commit",
+            "label": "Tuo ehdotukset",
+            "type": "action",
+            "default": null,
+            "meaning": "hq:import_commit",
+            "quality_extension": true,
+            "text": "Tuo esikatsellut rivit vain ehdotuksina. Allekirjoitettu esikatselu vanhenee 15 minuutissa ja hylätään kohdistusversioiden tai tuoteluettelon tunnisteiden muuttuessa. Koko erä on transaktionaalinen; tee virheen jälkeen uusi esikatselu.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "QUALITY_CSV_MAX_ROWS",
+            "label": "CSV-rivien enimmäismäärä",
+            "type": "number",
+            "default": 500,
+            "meaning": "hq:rows",
+            "quality_extension": true,
+            "text": "CSV-tuonnin rivien enimmäismäärä: oletus 500; sallittu 1–5000. Otsikkoa ei lasketa. Suuremmat tiedostot hylätään, niitä ei tuoda osittain. Tallenna raja ennen latausta.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "QUALITY_CSV_MAX_BYTES",
+            "label": "CSV-tavujen enimmäismäärä",
+            "type": "number",
+            "default": 2097152,
+            "meaning": "hq:bytes",
+            "quality_extension": true,
+            "text": "CSV-latauksen tavujen enimmäismäärä: oletus 2097152 (2 MiB); sallittu 1024–10485760. Myös palvelimen lataus- ja POST-rajat ovat voimassa. Tallenna raja ennen latausta.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "content_category_sk",
+            "label": "Kaupan kategoria",
+            "type": "text",
+            "default": "",
+            "meaning": "content:mapping",
+            "content_extension": true,
+            "text": "Valitse alkuperäinen kaupan kategoria, kirjoita/hae virallinen Heureka-polku ja tallenna tai poista kohdistus erikseen valitulle markkinalle. Mukana tuleva virallinen SK/CZ-puu on päivätty 2026-11-11. Suorituksen aikana ei haeta mielivaltaista URL:ää. Kohdistuksen käyttöönotto Tuotteet-osiossa on erillinen kohdistuksen tallennuksesta. Kun markkinan kieli vaihtuu, tallenna kohdistukset uudelleen kyseisellä kielellä.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "content_path_sk",
+            "label": "Heureka-kategoriapolku",
+            "type": "text",
+            "default": "",
+            "meaning": "content:mapping",
+            "content_extension": true,
+            "text": "Valitse alkuperäinen kaupan kategoria, kirjoita/hae virallinen Heureka-polku ja tallenna tai poista kohdistus erikseen valitulle markkinalle. Mukana tuleva virallinen SK/CZ-puu on päivätty 2026-11-11. Suorituksen aikana ei haeta mielivaltaista URL:ää. Kohdistuksen käyttöönotto Tuotteet-osiossa on erillinen kohdistuksen tallennuksesta. Kun markkinan kieli vaihtuu, tallenna kohdistukset uudelleen kyseisellä kielellä.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "qualityAction:content:sk:category_save",
+            "label": "Tallenna kategoriakohdistus",
+            "type": "action",
+            "default": null,
+            "meaning": "content:mapping",
+            "content_extension": true,
+            "text": "Valitse alkuperäinen kaupan kategoria, kirjoita/hae virallinen Heureka-polku ja tallenna tai poista kohdistus erikseen valitulle markkinalle. Mukana tuleva virallinen SK/CZ-puu on päivätty 2026-11-11. Suorituksen aikana ei haeta mielivaltaista URL:ää. Kohdistuksen käyttöönotto Tuotteet-osiossa on erillinen kohdistuksen tallennuksesta. Kun markkinan kieli vaihtuu, tallenna kohdistukset uudelleen kyseisellä kielellä.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "qualityAction:content:sk:category_remove",
+            "label": "Poista kategoriakohdistus",
+            "type": "action",
+            "default": null,
+            "meaning": "content:mapping",
+            "content_extension": true,
+            "text": "Valitse alkuperäinen kaupan kategoria, kirjoita/hae virallinen Heureka-polku ja tallenna tai poista kohdistus erikseen valitulle markkinalle. Mukana tuleva virallinen SK/CZ-puu on päivätty 2026-11-11. Suorituksen aikana ei haeta mielivaltaista URL:ää. Kohdistuksen käyttöönotto Tuotteet-osiossa on erillinen kohdistuksen tallennuksesta. Kun markkinan kieli vaihtuu, tallenna kohdistukset uudelleen kyseisellä kielellä.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "qualityAction:excluded:sk",
+            "label": "Lataa pois suljetut tuotteet CSV:nä",
+            "type": "action",
+            "default": null,
+            "meaning": "content:download",
+            "content_extension": true,
+            "text": "Onnistuneen luonnin jälkeen lataa valitun markkinan pois suljetut tuotteet kohdasta Vienti ja tallennus. Rivit yksilöivät alkuperäisen tuotteen/yhdistelmän ja yhden poissulkusyyn, kuten ei-aktiivinen/ei tilattavissa, näkyvyys, varasto/jälkitoimituskäytäntö, hinta/kuva, puuttuva kelvollinen EAN tai käyttöön otetut sisältöpoissulkemiset. Tuotetason rivi yhdistelmällä 0 voi edustaa hylätyn tuotteen kaikkia muunnelmia. Raportti on yksityinen ja kuuluu juuri kyseiseen XML-tilannekuvaan; vanhat raportit poistetaan nykyisen yhden päivän siirtymäajan jälkeen. Epäonnistunut luonti säilyttää edellisen XML/raportti-parin.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "content_category_cz",
+            "label": "Kaupan kategoria",
+            "type": "text",
+            "default": "",
+            "meaning": "content:mapping",
+            "content_extension": true,
+            "text": "Valitse alkuperäinen kaupan kategoria, kirjoita/hae virallinen Heureka-polku ja tallenna tai poista kohdistus erikseen valitulle markkinalle. Mukana tuleva virallinen SK/CZ-puu on päivätty 2026-11-11. Suorituksen aikana ei haeta mielivaltaista URL:ää. Kohdistuksen käyttöönotto Tuotteet-osiossa on erillinen kohdistuksen tallennuksesta. Kun markkinan kieli vaihtuu, tallenna kohdistukset uudelleen kyseisellä kielellä.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "content_path_cz",
+            "label": "Heureka-kategoriapolku",
+            "type": "text",
+            "default": "",
+            "meaning": "content:mapping",
+            "content_extension": true,
+            "text": "Valitse alkuperäinen kaupan kategoria, kirjoita/hae virallinen Heureka-polku ja tallenna tai poista kohdistus erikseen valitulle markkinalle. Mukana tuleva virallinen SK/CZ-puu on päivätty 2026-11-11. Suorituksen aikana ei haeta mielivaltaista URL:ää. Kohdistuksen käyttöönotto Tuotteet-osiossa on erillinen kohdistuksen tallennuksesta. Kun markkinan kieli vaihtuu, tallenna kohdistukset uudelleen kyseisellä kielellä.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "qualityAction:content:cz:category_save",
+            "label": "Tallenna kategoriakohdistus",
+            "type": "action",
+            "default": null,
+            "meaning": "content:mapping",
+            "content_extension": true,
+            "text": "Valitse alkuperäinen kaupan kategoria, kirjoita/hae virallinen Heureka-polku ja tallenna tai poista kohdistus erikseen valitulle markkinalle. Mukana tuleva virallinen SK/CZ-puu on päivätty 2026-11-11. Suorituksen aikana ei haeta mielivaltaista URL:ää. Kohdistuksen käyttöönotto Tuotteet-osiossa on erillinen kohdistuksen tallennuksesta. Kun markkinan kieli vaihtuu, tallenna kohdistukset uudelleen kyseisellä kielellä.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "qualityAction:content:cz:category_remove",
+            "label": "Poista kategoriakohdistus",
+            "type": "action",
+            "default": null,
+            "meaning": "content:mapping",
+            "content_extension": true,
+            "text": "Valitse alkuperäinen kaupan kategoria, kirjoita/hae virallinen Heureka-polku ja tallenna tai poista kohdistus erikseen valitulle markkinalle. Mukana tuleva virallinen SK/CZ-puu on päivätty 2026-11-11. Suorituksen aikana ei haeta mielivaltaista URL:ää. Kohdistuksen käyttöönotto Tuotteet-osiossa on erillinen kohdistuksen tallennuksesta. Kun markkinan kieli vaihtuu, tallenna kohdistukset uudelleen kyseisellä kielellä.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "qualityAction:excluded:cz",
+            "label": "Lataa pois suljetut tuotteet CSV:nä",
+            "type": "action",
+            "default": null,
+            "meaning": "content:download",
+            "content_extension": true,
+            "text": "Onnistuneen luonnin jälkeen lataa valitun markkinan pois suljetut tuotteet kohdasta Vienti ja tallennus. Rivit yksilöivät alkuperäisen tuotteen/yhdistelmän ja yhden poissulkusyyn, kuten ei-aktiivinen/ei tilattavissa, näkyvyys, varasto/jälkitoimituskäytäntö, hinta/kuva, puuttuva kelvollinen EAN tai käyttöön otetut sisältöpoissulkemiset. Tuotetason rivi yhdistelmällä 0 voi edustaa hylätyn tuotteen kaikkia muunnelmia. Raportti on yksityinen ja kuuluu juuri kyseiseen XML-tilannekuvaan; vanhat raportit poistetaan nykyisen yhden päivän siirtymäajan jälkeen. Epäonnistunut luonti säilyttää edellisen XML/raportti-parin.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "content_market",
+            "label": "Markkina",
+            "type": "select",
+            "default": "sk",
+            "meaning": "content:value",
+            "content_extension": true,
+            "options": [
+              {
+                "value": "sk",
+                "label": "Heureka.sk",
+                "meaning": "content:value",
+                "text": "Valitse markkina, alkuperäiset tuote-/yhdistelmä-ID:t, kenttä ja vahvistettu arvo. Yhdistelmä 0 on yksinkertaisille tuotteille. Kategorian on vastattava valittua virallista puuta; EAN-koodin on läpäistävä EAN-13-tarkistussumma; tuotemerkki enintään 100 merkkiä ja kuvaus enintään 8000. Alkuperäinen kuuluminen tarkistetaan; lähdetunnisteen muutos mitätöi tallennetun korvauksen. Tallennus/poisto vaikuttaa vain XML:ään; tuoteluettelotietoja ei muokata.",
+                "text_language": "fi"
+              },
+              {
+                "value": "cz",
+                "label": "Heureka.cz",
+                "meaning": "content:value",
+                "text": "Valitse markkina, alkuperäiset tuote-/yhdistelmä-ID:t, kenttä ja vahvistettu arvo. Yhdistelmä 0 on yksinkertaisille tuotteille. Kategorian on vastattava valittua virallista puuta; EAN-koodin on läpäistävä EAN-13-tarkistussumma; tuotemerkki enintään 100 merkkiä ja kuvaus enintään 8000. Alkuperäinen kuuluminen tarkistetaan; lähdetunnisteen muutos mitätöi tallennetun korvauksen. Tallennus/poisto vaikuttaa vain XML:ään; tuoteluettelotietoja ei muokata.",
+                "text_language": "fi"
+              }
+            ],
+            "text": "Valitse markkina, alkuperäiset tuote-/yhdistelmä-ID:t, kenttä ja vahvistettu arvo. Yhdistelmä 0 on yksinkertaisille tuotteille. Kategorian on vastattava valittua virallista puuta; EAN-koodin on läpäistävä EAN-13-tarkistussumma; tuotemerkki enintään 100 merkkiä ja kuvaus enintään 8000. Alkuperäinen kuuluminen tarkistetaan; lähdetunnisteen muutos mitätöi tallennetun korvauksen. Tallennus/poisto vaikuttaa vain XML:ään; tuoteluettelotietoja ei muokata.",
+            "text_language": "fi"
+          },
+          {
+            "name": "content_product",
+            "label": "Tuotteen ID",
+            "type": "text",
+            "default": "",
+            "meaning": "content:value",
+            "content_extension": true,
+            "text": "Valitse markkina, alkuperäiset tuote-/yhdistelmä-ID:t, kenttä ja vahvistettu arvo. Yhdistelmä 0 on yksinkertaisille tuotteille. Kategorian on vastattava valittua virallista puuta; EAN-koodin on läpäistävä EAN-13-tarkistussumma; tuotemerkki enintään 100 merkkiä ja kuvaus enintään 8000. Alkuperäinen kuuluminen tarkistetaan; lähdetunnisteen muutos mitätöi tallennetun korvauksen. Tallennus/poisto vaikuttaa vain XML:ään; tuoteluettelotietoja ei muokata.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "content_attribute",
+            "label": "Yhdistelmän ID (nolla yksinkertaiselle tuotteelle)",
+            "type": "text",
+            "default": "0",
+            "meaning": "content:value",
+            "content_extension": true,
+            "text": "Valitse markkina, alkuperäiset tuote-/yhdistelmä-ID:t, kenttä ja vahvistettu arvo. Yhdistelmä 0 on yksinkertaisille tuotteille. Kategorian on vastattava valittua virallista puuta; EAN-koodin on läpäistävä EAN-13-tarkistussumma; tuotemerkki enintään 100 merkkiä ja kuvaus enintään 8000. Alkuperäinen kuuluminen tarkistetaan; lähdetunnisteen muutos mitätöi tallennetun korvauksen. Tallennus/poisto vaikuttaa vain XML:ään; tuoteluettelotietoja ei muokata.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "content_field",
+            "label": "Syötekenttä",
+            "type": "select",
+            "default": "category",
+            "meaning": "content:value",
+            "content_extension": true,
+            "options": [
+              {
+                "value": "category",
+                "label": "CATEGORYTEXT",
+                "meaning": "content:value",
+                "text": "Valitse markkina, alkuperäiset tuote-/yhdistelmä-ID:t, kenttä ja vahvistettu arvo. Yhdistelmä 0 on yksinkertaisille tuotteille. Kategorian on vastattava valittua virallista puuta; EAN-koodin on läpäistävä EAN-13-tarkistussumma; tuotemerkki enintään 100 merkkiä ja kuvaus enintään 8000. Alkuperäinen kuuluminen tarkistetaan; lähdetunnisteen muutos mitätöi tallennetun korvauksen. Tallennus/poisto vaikuttaa vain XML:ään; tuoteluettelotietoja ei muokata.",
+                "text_language": "fi"
+              },
+              {
+                "value": "description",
+                "label": "DESCRIPTION",
+                "meaning": "content:value",
+                "text": "Valitse markkina, alkuperäiset tuote-/yhdistelmä-ID:t, kenttä ja vahvistettu arvo. Yhdistelmä 0 on yksinkertaisille tuotteille. Kategorian on vastattava valittua virallista puuta; EAN-koodin on läpäistävä EAN-13-tarkistussumma; tuotemerkki enintään 100 merkkiä ja kuvaus enintään 8000. Alkuperäinen kuuluminen tarkistetaan; lähdetunnisteen muutos mitätöi tallennetun korvauksen. Tallennus/poisto vaikuttaa vain XML:ään; tuoteluettelotietoja ei muokata.",
+                "text_language": "fi"
+              },
+              {
+                "value": "ean",
+                "label": "EAN",
+                "meaning": "content:value",
+                "text": "Valitse markkina, alkuperäiset tuote-/yhdistelmä-ID:t, kenttä ja vahvistettu arvo. Yhdistelmä 0 on yksinkertaisille tuotteille. Kategorian on vastattava valittua virallista puuta; EAN-koodin on läpäistävä EAN-13-tarkistussumma; tuotemerkki enintään 100 merkkiä ja kuvaus enintään 8000. Alkuperäinen kuuluminen tarkistetaan; lähdetunnisteen muutos mitätöi tallennetun korvauksen. Tallennus/poisto vaikuttaa vain XML:ään; tuoteluettelotietoja ei muokata.",
+                "text_language": "fi"
+              },
+              {
+                "value": "brand",
+                "label": "MANUFACTURER",
+                "meaning": "content:value",
+                "text": "Valitse markkina, alkuperäiset tuote-/yhdistelmä-ID:t, kenttä ja vahvistettu arvo. Yhdistelmä 0 on yksinkertaisille tuotteille. Kategorian on vastattava valittua virallista puuta; EAN-koodin on läpäistävä EAN-13-tarkistussumma; tuotemerkki enintään 100 merkkiä ja kuvaus enintään 8000. Alkuperäinen kuuluminen tarkistetaan; lähdetunnisteen muutos mitätöi tallennetun korvauksen. Tallennus/poisto vaikuttaa vain XML:ään; tuoteluettelotietoja ei muokata.",
+                "text_language": "fi"
+              }
+            ],
+            "text": "Valitse markkina, alkuperäiset tuote-/yhdistelmä-ID:t, kenttä ja vahvistettu arvo. Yhdistelmä 0 on yksinkertaisille tuotteille. Kategorian on vastattava valittua virallista puuta; EAN-koodin on läpäistävä EAN-13-tarkistussumma; tuotemerkki enintään 100 merkkiä ja kuvaus enintään 8000. Alkuperäinen kuuluminen tarkistetaan; lähdetunnisteen muutos mitätöi tallennetun korvauksen. Tallennus/poisto vaikuttaa vain XML:ään; tuoteluettelotietoja ei muokata.",
+            "text_language": "fi"
+          },
+          {
+            "name": "content_value",
+            "label": "Vahvistettu arvo",
+            "type": "textarea",
+            "default": "",
+            "meaning": "content:value",
+            "content_extension": true,
+            "text": "Valitse markkina, alkuperäiset tuote-/yhdistelmä-ID:t, kenttä ja vahvistettu arvo. Yhdistelmä 0 on yksinkertaisille tuotteille. Kategorian on vastattava valittua virallista puuta; EAN-koodin on läpäistävä EAN-13-tarkistussumma; tuotemerkki enintään 100 merkkiä ja kuvaus enintään 8000. Alkuperäinen kuuluminen tarkistetaan; lähdetunnisteen muutos mitätöi tallennetun korvauksen. Tallennus/poisto vaikuttaa vain XML:ään; tuoteluettelotietoja ei muokata.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "content_csv",
+            "label": "Esikatsele sisällön CSV-tuontia",
+            "type": "file",
+            "default": "",
+            "meaning": "content:csv",
+            "content_extension": true,
+            "text": "Sisältö-CSV käyttää scope,id,id_product_attribute,field,value,id_lang-sarakkeita sekä valinnaista value_encoding-saraketta moduulin vienneistä. Scope on category tai product; field on category, description, ean tai brand. UTF-8/BOM ja pilkkuerotin. Esikatselu tarkistaa kaikki rivit ja päällekkäiset avaimet ennen erillistä tuontia. Allekirjoitettu esikatselu vanhenee 15 minuutissa ja hylkää muuttuneet asetukset tai tuotetunnisteet. Erää ei tallenneta osittain.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "qualityAction:content:chosen:product_save",
+            "label": "Tallenna vahvistettu arvo",
+            "type": "action",
+            "default": null,
+            "meaning": "content:value",
+            "content_extension": true,
+            "text": "Valitse markkina, alkuperäiset tuote-/yhdistelmä-ID:t, kenttä ja vahvistettu arvo. Yhdistelmä 0 on yksinkertaisille tuotteille. Kategorian on vastattava valittua virallista puuta; EAN-koodin on läpäistävä EAN-13-tarkistussumma; tuotemerkki enintään 100 merkkiä ja kuvaus enintään 8000. Alkuperäinen kuuluminen tarkistetaan; lähdetunnisteen muutos mitätöi tallennetun korvauksen. Tallennus/poisto vaikuttaa vain XML:ään; tuoteluettelotietoja ei muokata.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "qualityAction:content:chosen:product_remove",
+            "label": "Poista vahvistettu arvo",
+            "type": "action",
+            "default": null,
+            "meaning": "content:value",
+            "content_extension": true,
+            "text": "Valitse markkina, alkuperäiset tuote-/yhdistelmä-ID:t, kenttä ja vahvistettu arvo. Yhdistelmä 0 on yksinkertaisille tuotteille. Kategorian on vastattava valittua virallista puuta; EAN-koodin on läpäistävä EAN-13-tarkistussumma; tuotemerkki enintään 100 merkkiä ja kuvaus enintään 8000. Alkuperäinen kuuluminen tarkistetaan; lähdetunnisteen muutos mitätöi tallennetun korvauksen. Tallennus/poisto vaikuttaa vain XML:ään; tuoteluettelotietoja ei muokata.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "qualityAction:content:chosen:list",
+            "label": "Näytä vahvistetut arvot",
+            "type": "action",
+            "default": null,
+            "meaning": "content:value",
+            "content_extension": true,
+            "text": "Valitse markkina, alkuperäiset tuote-/yhdistelmä-ID:t, kenttä ja vahvistettu arvo. Yhdistelmä 0 on yksinkertaisille tuotteille. Kategorian on vastattava valittua virallista puuta; EAN-koodin on läpäistävä EAN-13-tarkistussumma; tuotemerkki enintään 100 merkkiä ja kuvaus enintään 8000. Alkuperäinen kuuluminen tarkistetaan; lähdetunnisteen muutos mitätöi tallennetun korvauksen. Tallennus/poisto vaikuttaa vain XML:ään; tuoteluettelotietoja ei muokata.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "qualityAction:content:chosen:export",
+            "label": "Vie sisältökohdistukset CSV:nä",
+            "type": "action",
+            "default": null,
+            "meaning": "content:limits",
+            "content_extension": true,
+            "text": "Sisältökohdistuksia saa olla enintään 1000 alkuperäistä kategoriatietuetta ja 1000 tuote-/yhdistelmätietuetta markkinaa kohti, ja asetusten kokonaisraja on 1 MiB markkinaa kohti. Tuontitiedosto-/rivirajat ovat yhteiset nimikohdistusten kanssa. Vienti tukee taulukkolaskentaturvallista, häviötöntä value_encoding-koodausta. Liian suuret muokkaukset/tuonnit hylätään ennen asetusten kirjoittamista.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "qualityAction:content:chosen:import_preview",
+            "label": "Esikatsele sisällön CSV-tuontia",
+            "type": "action",
+            "default": null,
+            "meaning": "content:csv",
+            "content_extension": true,
+            "text": "Sisältö-CSV käyttää scope,id,id_product_attribute,field,value,id_lang-sarakkeita sekä valinnaista value_encoding-saraketta moduulin vienneistä. Scope on category tai product; field on category, description, ean tai brand. UTF-8/BOM ja pilkkuerotin. Esikatselu tarkistaa kaikki rivit ja päällekkäiset avaimet ennen erillistä tuontia. Allekirjoitettu esikatselu vanhenee 15 minuutissa ja hylkää muuttuneet asetukset tai tuotetunnisteet. Erää ei tallenneta osittain.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "qualityAction:content:chosen:import_commit",
+            "label": "Tuo vahvistetut arvot",
+            "type": "action",
+            "default": null,
+            "meaning": "content:csv",
+            "content_extension": true,
+            "text": "Sisältö-CSV käyttää scope,id,id_product_attribute,field,value,id_lang-sarakkeita sekä valinnaista value_encoding-saraketta moduulin vienneistä. Scope on category tai product; field on category, description, ean tai brand. UTF-8/BOM ja pilkkuerotin. Esikatselu tarkistaa kaikki rivit ja päällekkäiset avaimet ennen erillistä tuontia. Allekirjoitettu esikatselu vanhenee 15 minuutissa ja hylkää muuttuneet asetukset tai tuotetunnisteet. Erää ei tallenneta osittain.",
+            "text_language": "fi",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "cron",
+        "title": "Cron ja tietoturva",
+        "fields": [
+          {
+            "name": "CRON_ENABLED",
+            "label": "Ota ajastettu luonti käyttöön",
+            "type": "switch",
+            "default": false,
+            "meaning": "field:CRON_ENABLED",
+            "text": "Päällä sallii luonnin yksityisen cron-URL:n kautta; hosting-ajastin on silti määritettävä. Pois estää ajastetun luonnin, ei manuaalista luontia tai nykyisen kelvollisen syötteen tarjoamista.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "rotateHeureka",
+            "label": "Luo cron-tunnus uudelleen",
+            "type": "action",
+            "default": null,
+            "meaning": "field:rotateHeureka",
+            "text": "Mitätöi vanha yksityinen cron-URL ja kopioi uusi hosting-ajastimeen. Julkiset SK/CZ-syöteosoitteet ovat erillisiä; älä lähetä yksityistä cron-URL:ia Heurekalle.",
+            "text_language": "fi",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "operations",
+        "title": "Toiminnot",
+        "fields": [
+          {
+            "name": "@save",
+            "label": "Tallenna",
+            "type": "action",
+            "default": null,
+            "meaning": "save",
+            "text": "Tallenna ottaa nykyisen lomakkeen käyttöön valitussa kaupassa; pelkkä kytkimen tai valinnan muuttaminen ei tallenna. GA4:ssä tallennus kattaa Mittauksen, Tilaukset ja Lisäasetukset yhdessä; bannerin erilliset lomakkeet tallennetaan erikseen.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "@updates",
+            "label": "Tarkista päivitykset",
+            "type": "action",
+            "default": null,
+            "meaning": "update",
+            "text": "Tarkista uusimman vakaan GitHub-julkaisun metatiedot. Tämä ei lataa eikä asenna koodia. Asennettu versio, uusin versio ja UTC-tarkistusaika ovat eri arvoja; tietojen puuttuminen ei tarkoita ajantasaisuutta. Asenna vain julkaisun asennus-ZIP ja sen SHA256.",
+            "text_language": "fi",
+            "options": []
+          }
+        ]
+      }
+    ],
+    "captions": {
+      "intro": "Etsi sama välilehti ja asetuksen nimi kuin määrityslomakkeessa. Kukin kohta selittää vaikutuksen, syötettävän arvon ja vaihtoehdot. Muuta yhden kaupan asetuksia ja paina sitten kyseisen osion Tallenna-painiketta.",
+      "default": "Oletusarvo",
+      "expected": "Mitä syöttää / valita",
+      "choices": "Käytettävissä olevat vaihtoehdot",
+      "on": "Käytössä",
+      "off": "Pois käytöstä",
+      "empty": "Tyhjä",
+      "action": "Toiminto; arvoa ei tallenneta",
+      "dynamic": "Riippuu kaupasta / valitusta kielestä"
+    },
+    "missing_translations": [],
+    "source_language": "en"
+  }
+}

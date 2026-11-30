@@ -1,0 +1,23 @@
+{
+  "labels": {
+    "Activate the shipping destination country.": "Aktiver leveringslandet.",
+    "COD surcharge including tax": "Oppkravstillegg inkludert avgifter",
+    "Do not export this carrier": "Ikke eksporter denne transportøren",
+    "Export shipping prices": "Eksporter fraktpriser",
+    "Heureka carrier code": "Heureka-transportørkode",
+    "Invalid shipping settings.": "Ugyldige fraktinnstillinger.",
+    "Leave COD surcharge empty when cash on delivery is unavailable. Zero means COD costs the same as prepaid shipping. Enter only the verified surcharge in the market currency; the module adds shipping to it.": "La oppkravstillegget stå tomt når oppkrav ikke tilbys. Null betyr at oppkrav koster det samme som forhåndsbetalt frakt. Angi bare det verifiserte tillegget i markedets valuta; modulen legger til frakten.",
+    "Leave a carrier unmapped to exclude it. Repeated Heureka codes are exported once with the lowest available prepaid and COD totals.": "La en transportør være utilordnet for å utelate den. Gjentatte Heureka-koder eksporteres én gang med laveste tilgjengelige totalsummer for forhåndsbetaling og oppkrav.",
+    "Map shop carriers to official Heureka codes. Prices follow native shipping rules for the offer and its minimum order quantity. Save and regenerate. DELIVERY overrides shipping prices in Heureka administration.": "Tilordne butikkens transportører til offisielle Heureka-koder. Priser følger opprinnelige fraktregler for tilbudet og minste bestillingsantall. Lagre og generer på nytt. DELIVERY erstatter fraktpriser i Heureka-administrasjonen.",
+    "Quotes use the market country without a customer address. Address-dependent carrier modules may be unavailable; check diagnostics. Customer coupons and personal discounts are not applied.": "Prisberegninger bruker markedets land uten kundeadresse. Adresseavhengige transportørmoduler kan være utilgjengelige; kontroller diagnostikk. Kundekuponger og personlige rabatter brukes ikke.",
+    "Select at least one mapped carrier.": "Velg minst én tilordnet transportør.",
+    "Shipping prices for Heureka": "Fraktpriser for Heureka",
+    "Shipping quote unavailable.": "Fraktpris utilgjengelig."
+  },
+  "messages": {
+    "shipping:enabled": "Aktiver eksport av DELIVERY-priser for markedet etter at minst én butikktransportør er tilordnet en offisiell Heureka-kode. Standard av. Priser beregnes med PrestaShops opprinnelige fraktregler i EUR for SK eller CZK for CZ. Lagre og generer på nytt; DELIVERY erstatter fraktpriser konfigurert i Heureka-administrasjonen.",
+    "shipping:mapping": "Velg korrekt offisiell Heureka DELIVERY_ID for hver aktive butikktransportør; la utilordnet for å utelate den. Referanser forblir stabile når PrestaShop oppretter en ny transportørversjon. Valgt markedsland, anonym kundegruppe, produktets transportørbegrensninger, dimensjoner, variantvekt og minste bestillingsantall avgjør tilgjengelighet. Dersom flere tjenester deler kode, eksporteres laveste tilgjengelige totalsummer for forhåndsbetaling og oppkrav én gang. Tilordne bare tjenester som faktisk tilbys i hele leveringslandet; ingen tilordning gjettes.",
+    "shipping:cod": "Valgfritt verifisert oppkravstillegg inkludert gjeldende avgifter, i markedets valuta. Tomt betyr oppkrav utilgjengelig og utelater DELIVERY_PRICE_COD. Null gjentar prisen for forhåndsbetalt frakt. Angi bare tillegget, ikke totalen; modulen legger til opprinnelig fraktkostnad. Ikke-negative verdier opptil 999999.99 med høyst to desimaler; komma godtas. Betalingsmodulgebyrer har ingen universell PrestaShop-API, så kontroller verdien mot kassen og oppdater når betalingsregler endres.",
+    "shipping:rules": "Opprinnelige fraktberegninger bruker transportørens vekt-/prisintervaller, grenser for gratis frakt, håndteringsgebyrer, produktfrakttillegg, valutaomregning og avgiftsregler. En midlertidig anonym handlekurv brukes uten å lagre handlekurv eller ordre; kundekuponger utelates. Destinasjonen er markedets land uten delstat/postnummer. Eksterne transportørmoduler forespørres via opprinnelig API for fraktberegning; utilgjengelige/ugyldige priser utelates og registreres i privat diagnostikk-CSV. Kontroller postnummer-/delstatsavhengige priser, eksterne moduler, minsteantall, avgifter og gratis levering mot kassen før eksport aktiveres."
+  }
+}

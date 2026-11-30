@@ -1,0 +1,5 @@
+{
+  "messages": {
+    "hq:product_match": "Av velger den tidligere kilden for PRODUCT; på velger optimalisert PRODUCTNAME som kilde. Begge gjennomgår deretter obligatorisk opprydding bare i PRODUCT av tydelig dekorasjon, HTML/entiteter, blanktegn og XML-kontrolltegn. Oppryddingen endrer ikke PRODUCTNAME eller lagrede godkjenninger. Usikre tekniske symboler beholdes for gjennomgang; kontroller diagnostikk når renset PRODUCT ikke lenger inneholder nøyaktig PRODUCTNAME. PARAM kombinerer eksisterende produktegenskaper og variantattributter, der variantverdier har forrang ved navnekonflikter; navnepolicyer endrer ikke disse parameterne. Lagre og generer på nytt."
+  }
+}

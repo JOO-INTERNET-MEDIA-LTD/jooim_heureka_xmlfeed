@@ -1,0 +1,1374 @@
+{
+  "language": "sv",
+  "title": "Handbok",
+  "settings": "Inställningar",
+  "scope": "",
+  "examples": "",
+  "sections": [
+    {
+      "id": "configuration",
+      "title": "Inställningar",
+      "text": ""
+    }
+  ],
+  "configuration": {
+    "schema": 2,
+    "groups": [
+      {
+        "id": "general",
+        "title": "Allmänna inställningar",
+        "fields": [
+          {
+            "name": "ENABLED",
+            "label": "Aktivera Heureka XML Feed",
+            "type": "switch",
+            "default": true,
+            "meaning": "field:ENABLED",
+            "text": "Tillåt offentlig feedpublicering. Av behåller filer och inställningar men inaktiverar publicering. Andra butiksmoduler inaktiveras inte.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "SK_ENABLED",
+            "label": "Aktivera Heureka.sk",
+            "type": "switch",
+            "default": null,
+            "meaning": "field:SK_ENABLED",
+            "text": "Aktivera slovakiska marknaden. EUR måste vara aktiv i butiken. Ursprungligen aktiverad om butikens standardvaluta är EUR. Av döljer SK-specifik konfiguration och inaktiverar feeden.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "CZ_ENABLED",
+            "label": "Aktivera Heureka.cz",
+            "type": "switch",
+            "default": null,
+            "meaning": "field:CZ_ENABLED",
+            "text": "Aktivera tjeckiska marknaden. CZK måste vara aktiv i butiken. Ursprungligen aktiverad om butikens standardvaluta är CZK. Av döljer CZ-specifik konfiguration och inaktiverar feeden.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "SK_LANG",
+            "label": "Språk för Heureka.sk",
+            "type": "select",
+            "default": null,
+            "meaning": "field:SK_LANG",
+            "text": "Välj ett aktivt butiksspråk för produkttext på marknaden. Standard är butikens standardspråk; ingen automatisk översättning sker.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "CZ_LANG",
+            "label": "Språk för Heureka.cz",
+            "type": "select",
+            "default": null,
+            "meaning": "field:CZ_LANG",
+            "text": "Välj ett aktivt butiksspråk för produkttext på marknaden. Standard är butikens standardspråk; ingen automatisk översättning sker.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "LEGACY_MARKET",
+            "label": "Marknad för den ursprungliga feed-URL:en",
+            "type": "select",
+            "default": null,
+            "meaning": "field:LEGACY_MARKET",
+            "options": [
+              {
+                "value": "sk",
+                "label": "Heureka.sk",
+                "meaning": "option:LEGACY_MARKET:sk",
+                "text": "Använd SK-ögonblicksbilden för gamla adressen.",
+                "text_language": "sv"
+              },
+              {
+                "value": "cz",
+                "label": "Heureka.cz",
+                "meaning": "option:LEGACY_MARKET:cz",
+                "text": "Använd CZ-ögonblicksbilden för gamla adressen.",
+                "text_language": "sv"
+              }
+            ],
+            "text": "När båda marknaderna är aktiva väljer du vilken som används för gamla adressen utan market=. Med en aktiv marknad väljs den automatiskt. Uttryckliga marknadsadresser är att föredra.",
+            "text_language": "sv"
+          }
+        ]
+      },
+      {
+        "id": "products",
+        "title": "Produkter och tillgänglighet",
+        "fields": [
+          {
+            "name": "ONLY_STOCK",
+            "label": "Exportera endast produkter i lager",
+            "type": "switch",
+            "default": true,
+            "meaning": "field:ONLY_STOCK",
+            "text": "På utesluter otillgängliga produkter. Av tillåter dem med förbehåll för restorderinställningarna. Kontrollera verkligt lager och butikens beställningsregler.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "BACKORDER",
+            "label": "Inkludera produkter som kan restbeställas",
+            "type": "switch",
+            "default": false,
+            "meaning": "field:BACKORDER",
+            "text": "Fungerar endast med export av enbart lagervaror avstängd, restorder tillåtna i butikens egna inställningar och en positiv leveranstidsuppskattning för restorder. Omkopplaren aktiverar inte beställning i butiken.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "IN_STOCK_DAYS",
+            "label": "Leveransdagar – I lager",
+            "type": "number",
+            "default": "0",
+            "meaning": "field:IN_STOCK_DAYS",
+            "text": "Hela dagar 0–365; 0 betyder i lager. Tomt utelämnar DELIVERY_DATE. Befintliga installationer kan behålla sitt tidigare leveransvärde.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "OUT_STOCK_DAYS",
+            "label": "Leveransdagar – Restorder",
+            "type": "number",
+            "default": "7",
+            "meaning": "field:OUT_STOCK_DAYS",
+            "text": "Hela dagar 0–365. Restorderexport kräver minst en dag. Ange en realistisk leveransuppskattning, inget reklamlöfte.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "SK_QUALITY[policy]",
+            "label": "Heureka.sk — Optimering av produktnamn",
+            "type": "select",
+            "default": "legacy",
+            "meaning": "hq:policy",
+            "quality_extension": true,
+            "options": [
+              {
+                "value": "legacy",
+                "label": "Befintligt beteende",
+                "meaning": "hq:legacy",
+                "text": "Behåll tillverkarprefix, produktnamn och befintlig ordning för kombinationsattribut. Detta är standard för kompatibilitet; valfri normalisering och EAN-kontroll förblir oberoende.",
+                "text_language": "sv"
+              },
+              {
+                "value": "product",
+                "label": "Endast produktnamn",
+                "meaning": "hq:product",
+                "text": "Använd det översatta produktnamnet med befintlig princip för tillverkarprefix, utan att lägga till attribut. Varianter kan då få identiska namn; aktivera dubblettdiagnostik.",
+                "text_language": "sv"
+              },
+              {
+                "value": "all",
+                "label": "Produktnamn och alla attribut",
+                "meaning": "hq:all",
+                "text": "Lägg till alla olika faktiska kombinationsattributvärden i stabil ordning efter attributgruppens ID. Värden som redan representeras fullständigt i grundnamnet upprepas inte. Produktegenskaper är inte kombinationsattribut.",
+                "text_language": "sv"
+              },
+              {
+                "value": "selected",
+                "label": "Produktnamn och valda attributgrupper",
+                "meaning": "hq:selected",
+                "text": "Lägg bara till valda attributgrupps-ID:n på marknadens språk. Välj tillräckligt många grupper för att skilja varianterna åt. Generatorn kan inte återskapa saknade källegenskaper.",
+                "text_language": "sv"
+              },
+              {
+                "value": "approved",
+                "label": "Använd mina godkända flödesnamn",
+                "meaning": "hq:approved",
+                "text": "Använd en separat godkänd koppling för denna butik, marknad, språk, produkt och kombination. Saknade, inaktiverade, ej godkända eller inaktuella kopplingar använder reservprincipen. Importerade namn godkänns aldrig automatiskt.",
+                "text_language": "sv"
+              }
+            ],
+            "text": "Välj hur PRODUCTNAME byggs upp för denna marknad och dess valda språk. Befintligt beteende bevarar tidigare utdata. Övriga principer hittar aldrig på attribut. Spara och generera på nytt för att tillämpa.",
+            "text_language": "sv"
+          },
+          {
+            "name": "SK_QUALITY[fallback]",
+            "label": "Heureka.sk — Reservprincip för namn",
+            "type": "select",
+            "default": "all",
+            "meaning": "hq:fallback",
+            "quality_extension": true,
+            "options": [
+              {
+                "value": "legacy",
+                "label": "Befintligt beteende",
+                "meaning": "hq:legacy",
+                "text": "Behåll tillverkarprefix, produktnamn och befintlig ordning för kombinationsattribut. Detta är standard för kompatibilitet; valfri normalisering och EAN-kontroll förblir oberoende.",
+                "text_language": "sv"
+              },
+              {
+                "value": "product",
+                "label": "Endast produktnamn",
+                "meaning": "hq:product",
+                "text": "Använd det översatta produktnamnet med befintlig princip för tillverkarprefix, utan att lägga till attribut. Varianter kan då få identiska namn; aktivera dubblettdiagnostik.",
+                "text_language": "sv"
+              },
+              {
+                "value": "all",
+                "label": "Produktnamn och alla attribut",
+                "meaning": "hq:all",
+                "text": "Lägg till alla olika faktiska kombinationsattributvärden i stabil ordning efter attributgruppens ID. Värden som redan representeras fullständigt i grundnamnet upprepas inte. Produktegenskaper är inte kombinationsattribut.",
+                "text_language": "sv"
+              },
+              {
+                "value": "selected",
+                "label": "Produktnamn och valda attributgrupper",
+                "meaning": "hq:selected",
+                "text": "Lägg bara till valda attributgrupps-ID:n på marknadens språk. Välj tillräckligt många grupper för att skilja varianterna åt. Generatorn kan inte återskapa saknade källegenskaper.",
+                "text_language": "sv"
+              }
+            ],
+            "text": "Välj den vanliga namnprincip som används när inget tillämpligt godkänt namn finns. Reservprincipen använder aldrig en koppling från annan butik, annat språk eller annan marknad.",
+            "text_language": "sv"
+          },
+          {
+            "name": "SK_QUALITY[groups]",
+            "label": "Heureka.sk — Valda attributgrupper",
+            "type": "select",
+            "default": [],
+            "meaning": "hq:groups",
+            "quality_extension": true,
+            "text": "Välj en eller flera verkliga PrestaShop-attributgrupper via ID. Etiketter och värden följer marknadens valda språk. Krävs för principer med valda grupper. Grupper som inte skiljer varianter åt kan ge dubblerade namn.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "SK_QUALITY[normalize]",
+            "label": "Heureka.sk — Normalisera produktnamn i XML",
+            "type": "switch",
+            "default": false,
+            "meaning": "hq:normalize",
+            "quality_extension": true,
+            "text": "Av behåller befintlig formatering. På tar bort ogiltiga XML-tecken och normaliserar blanksteg. Alla avslutande blanksteg, punkter, kommatecken, semikolon och kolon tas bort, även den sista punkten i förkortningar (lit. → lit). Inre skiljetecken, decimaltal, modellkoder och diakritiska tecken bevaras. Spara och generera flödet igen.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "SK_QUALITY[ean_checksum]",
+            "label": "Heureka.sk — Kontrollera EAN-13-kontrollsiffror",
+            "type": "switch",
+            "default": false,
+            "meaning": "hq:ean",
+            "quality_extension": true,
+            "text": "Av behåller den äldre regeln om 13 numeriska siffror. På kontrollerar dessutom EAN-13-kontrollsiffran. Ogiltiga icke-tomma koder rapporteras och deras EAN-element utelämnas; produkten behålls. Inledande nollor bevaras. Ingen kontrollsiffra repareras och giltighet bevisar inte produktägande.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "SK_QUALITY[duplicates]",
+            "label": "Heureka.sk — Identifiera dubblerade produktnamn",
+            "type": "switch",
+            "default": false,
+            "meaning": "hq:duplicates",
+            "quality_extension": true,
+            "text": "På jämför slutliga utskrivna PRODUCTNAME-värden med diskbaserad sortering vid auktoriserad generering. Rapporterar varianter av samma produkt, olika produkter och otillräckliga namnattribut. Produkter tas inte bort. Av stänger av dubblettanalys; andra aktiverade kvalitetskontroller rapporterar fortfarande problem.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "SK_QUALITY[product_match]",
+            "label": "Heureka.sk — Använd optimerat namn i PRODUCT",
+            "type": "switch",
+            "default": false,
+            "meaning": "hq:product_match",
+            "quality_extension": true,
+            "text": "Av väljer den äldre källan för PRODUCT; på väljer optimerat PRODUCTNAME som källa. Båda genomgår sedan obligatorisk rensning endast av PRODUCT för tydlig dekoration, HTML/entiteter, blanktecken och XML-kontrolltecken. Rensningen ändrar inte PRODUCTNAME eller sparade godkännanden. Osäkra tekniska symboler behålls för granskning; kontrollera diagnostik när rensat PRODUCT inte längre innehåller exakt PRODUCTNAME. PARAM kombinerar befintliga produktegenskaper och variantattribut, där variantvärden har företräde vid namnkonflikter; namnprinciper ändrar inte dessa parametrar. Spara och generera igen.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "CZ_QUALITY[policy]",
+            "label": "Heureka.cz — Optimering av produktnamn",
+            "type": "select",
+            "default": "legacy",
+            "meaning": "hq:policy",
+            "quality_extension": true,
+            "options": [
+              {
+                "value": "legacy",
+                "label": "Befintligt beteende",
+                "meaning": "hq:legacy",
+                "text": "Behåll tillverkarprefix, produktnamn och befintlig ordning för kombinationsattribut. Detta är standard för kompatibilitet; valfri normalisering och EAN-kontroll förblir oberoende.",
+                "text_language": "sv"
+              },
+              {
+                "value": "product",
+                "label": "Endast produktnamn",
+                "meaning": "hq:product",
+                "text": "Använd det översatta produktnamnet med befintlig princip för tillverkarprefix, utan att lägga till attribut. Varianter kan då få identiska namn; aktivera dubblettdiagnostik.",
+                "text_language": "sv"
+              },
+              {
+                "value": "all",
+                "label": "Produktnamn och alla attribut",
+                "meaning": "hq:all",
+                "text": "Lägg till alla olika faktiska kombinationsattributvärden i stabil ordning efter attributgruppens ID. Värden som redan representeras fullständigt i grundnamnet upprepas inte. Produktegenskaper är inte kombinationsattribut.",
+                "text_language": "sv"
+              },
+              {
+                "value": "selected",
+                "label": "Produktnamn och valda attributgrupper",
+                "meaning": "hq:selected",
+                "text": "Lägg bara till valda attributgrupps-ID:n på marknadens språk. Välj tillräckligt många grupper för att skilja varianterna åt. Generatorn kan inte återskapa saknade källegenskaper.",
+                "text_language": "sv"
+              },
+              {
+                "value": "approved",
+                "label": "Använd mina godkända flödesnamn",
+                "meaning": "hq:approved",
+                "text": "Använd en separat godkänd koppling för denna butik, marknad, språk, produkt och kombination. Saknade, inaktiverade, ej godkända eller inaktuella kopplingar använder reservprincipen. Importerade namn godkänns aldrig automatiskt.",
+                "text_language": "sv"
+              }
+            ],
+            "text": "Välj hur PRODUCTNAME byggs upp för denna marknad och dess valda språk. Befintligt beteende bevarar tidigare utdata. Övriga principer hittar aldrig på attribut. Spara och generera på nytt för att tillämpa.",
+            "text_language": "sv"
+          },
+          {
+            "name": "CZ_QUALITY[fallback]",
+            "label": "Heureka.cz — Reservprincip för namn",
+            "type": "select",
+            "default": "all",
+            "meaning": "hq:fallback",
+            "quality_extension": true,
+            "options": [
+              {
+                "value": "legacy",
+                "label": "Befintligt beteende",
+                "meaning": "hq:legacy",
+                "text": "Behåll tillverkarprefix, produktnamn och befintlig ordning för kombinationsattribut. Detta är standard för kompatibilitet; valfri normalisering och EAN-kontroll förblir oberoende.",
+                "text_language": "sv"
+              },
+              {
+                "value": "product",
+                "label": "Endast produktnamn",
+                "meaning": "hq:product",
+                "text": "Använd det översatta produktnamnet med befintlig princip för tillverkarprefix, utan att lägga till attribut. Varianter kan då få identiska namn; aktivera dubblettdiagnostik.",
+                "text_language": "sv"
+              },
+              {
+                "value": "all",
+                "label": "Produktnamn och alla attribut",
+                "meaning": "hq:all",
+                "text": "Lägg till alla olika faktiska kombinationsattributvärden i stabil ordning efter attributgruppens ID. Värden som redan representeras fullständigt i grundnamnet upprepas inte. Produktegenskaper är inte kombinationsattribut.",
+                "text_language": "sv"
+              },
+              {
+                "value": "selected",
+                "label": "Produktnamn och valda attributgrupper",
+                "meaning": "hq:selected",
+                "text": "Lägg bara till valda attributgrupps-ID:n på marknadens språk. Välj tillräckligt många grupper för att skilja varianterna åt. Generatorn kan inte återskapa saknade källegenskaper.",
+                "text_language": "sv"
+              }
+            ],
+            "text": "Välj den vanliga namnprincip som används när inget tillämpligt godkänt namn finns. Reservprincipen använder aldrig en koppling från annan butik, annat språk eller annan marknad.",
+            "text_language": "sv"
+          },
+          {
+            "name": "CZ_QUALITY[groups]",
+            "label": "Heureka.cz — Valda attributgrupper",
+            "type": "select",
+            "default": [],
+            "meaning": "hq:groups",
+            "quality_extension": true,
+            "text": "Välj en eller flera verkliga PrestaShop-attributgrupper via ID. Etiketter och värden följer marknadens valda språk. Krävs för principer med valda grupper. Grupper som inte skiljer varianter åt kan ge dubblerade namn.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "CZ_QUALITY[normalize]",
+            "label": "Heureka.cz — Normalisera produktnamn i XML",
+            "type": "switch",
+            "default": false,
+            "meaning": "hq:normalize",
+            "quality_extension": true,
+            "text": "Av behåller befintlig formatering. På tar bort ogiltiga XML-tecken och normaliserar blanksteg. Alla avslutande blanksteg, punkter, kommatecken, semikolon och kolon tas bort, även den sista punkten i förkortningar (lit. → lit). Inre skiljetecken, decimaltal, modellkoder och diakritiska tecken bevaras. Spara och generera flödet igen.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "CZ_QUALITY[ean_checksum]",
+            "label": "Heureka.cz — Kontrollera EAN-13-kontrollsiffror",
+            "type": "switch",
+            "default": false,
+            "meaning": "hq:ean",
+            "quality_extension": true,
+            "text": "Av behåller den äldre regeln om 13 numeriska siffror. På kontrollerar dessutom EAN-13-kontrollsiffran. Ogiltiga icke-tomma koder rapporteras och deras EAN-element utelämnas; produkten behålls. Inledande nollor bevaras. Ingen kontrollsiffra repareras och giltighet bevisar inte produktägande.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "CZ_QUALITY[duplicates]",
+            "label": "Heureka.cz — Identifiera dubblerade produktnamn",
+            "type": "switch",
+            "default": false,
+            "meaning": "hq:duplicates",
+            "quality_extension": true,
+            "text": "På jämför slutliga utskrivna PRODUCTNAME-värden med diskbaserad sortering vid auktoriserad generering. Rapporterar varianter av samma produkt, olika produkter och otillräckliga namnattribut. Produkter tas inte bort. Av stänger av dubblettanalys; andra aktiverade kvalitetskontroller rapporterar fortfarande problem.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "CZ_QUALITY[product_match]",
+            "label": "Heureka.cz — Använd optimerat namn i PRODUCT",
+            "type": "switch",
+            "default": false,
+            "meaning": "hq:product_match",
+            "quality_extension": true,
+            "text": "Av väljer den äldre källan för PRODUCT; på väljer optimerat PRODUCTNAME som källa. Båda genomgår sedan obligatorisk rensning endast av PRODUCT för tydlig dekoration, HTML/entiteter, blanktecken och XML-kontrolltecken. Rensningen ändrar inte PRODUCTNAME eller sparade godkännanden. Osäkra tekniska symboler behålls för granskning; kontrollera diagnostik när rensat PRODUCT inte längre innehåller exakt PRODUCTNAME. PARAM kombinerar befintliga produktegenskaper och variantattribut, där variantvärden har företräde vid namnkonflikter; namnprinciper ändrar inte dessa parametrar. Spara och generera igen.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "SK_CONTENT[fallback_brand]",
+            "label": "Heureka.sk — Varumärke när det saknas i katalogen",
+            "type": "text",
+            "default": "OEM",
+            "meaning": "content:brand",
+            "content_extension": true,
+            "text": "Varumärke används endast när den ursprungliga tillverkaren och varje verifierad flödesåsidosättning är tomma. Standardvärdet OEM är en platshållare, inte en verifierad tillverkare. Lämna tomt för att bevara saknade varumärken. Detta ändrar XML och namnprefix, aldrig katalogvarumärken eller kategorier. Spara och generera igen.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "SK_CONTENT[include_without_ean]",
+            "label": "Heureka.sk — Exportera produkter utan giltig EAN",
+            "type": "switch",
+            "default": true,
+            "meaning": "content:ean",
+            "content_extension": true,
+            "text": "På exporterar kvalificerade produkter även när EAN saknas eller är ogiltig och utelämnar EAN-elementet. Av utesluter sådana artiklar efter validering och verifierade flödesåsidosättningar; uteslutnings-CSV registrerar orsaken. Standard på. Hitta aldrig på EAN eller kopiera den från en annan variant.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "SK_CONTENT[description_source]",
+            "label": "Heureka.sk — Beskrivningskälla",
+            "type": "select",
+            "default": "smart",
+            "meaning": "content:description",
+            "content_extension": true,
+            "options": [
+              {
+                "value": "short",
+                "label": "Kort beskrivning först",
+                "meaning": "content:description",
+                "text": "Välj kort först, fullständig först eller intelligent text. Kort/fullständig använder den andra ursprungliga beskrivningen om den första är tom. Intelligent använder fullständig text när kort text understiger inställd tröskel eller är lika med namnet. HTML-blockgränser blir blanksteg; skript, stilar och taggar tas bort. Om båda är tomma används namnet som reserv och det rapporteras.",
+                "text_language": "sv"
+              },
+              {
+                "value": "full",
+                "label": "Fullständig beskrivning först",
+                "meaning": "content:description",
+                "text": "Välj kort först, fullständig först eller intelligent text. Kort/fullständig använder den andra ursprungliga beskrivningen om den första är tom. Intelligent använder fullständig text när kort text understiger inställd tröskel eller är lika med namnet. HTML-blockgränser blir blanksteg; skript, stilar och taggar tas bort. Om båda är tomma används namnet som reserv och det rapporteras.",
+                "text_language": "sv"
+              },
+              {
+                "value": "smart",
+                "label": "Använd fullständig beskrivning när kort text är otillräcklig",
+                "meaning": "content:description",
+                "text": "Välj kort först, fullständig först eller intelligent text. Kort/fullständig använder den andra ursprungliga beskrivningen om den första är tom. Intelligent använder fullständig text när kort text understiger inställd tröskel eller är lika med namnet. HTML-blockgränser blir blanksteg; skript, stilar och taggar tas bort. Om båda är tomma används namnet som reserv och det rapporteras.",
+                "text_language": "sv"
+              }
+            ],
+            "text": "Välj kort först, fullständig först eller intelligent text. Kort/fullständig använder den andra ursprungliga beskrivningen om den första är tom. Intelligent använder fullständig text när kort text understiger inställd tröskel eller är lika med namnet. HTML-blockgränser blir blanksteg; skript, stilar och taggar tas bort. Om båda är tomma används namnet som reserv och det rapporteras.",
+            "text_language": "sv"
+          },
+          {
+            "name": "SK_CONTENT[description_min]",
+            "label": "Heureka.sk — Minsta beskrivningslängd för diagnostik",
+            "type": "number",
+            "default": 40,
+            "meaning": "content:minimum",
+            "content_extension": true,
+            "text": "Varningströskel för beskrivning: standard 40 tecken, tillåtet 0–1000. En beskrivning som är identisk med namnet eller tom är också otillräcklig. Detta är en konfigurerbar kvalitetsindikator, inte en allmän Heureka-regel. Den separata uteslutningsinställningen avgör om artikeln utelämnas.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "SK_CONTENT[category_mode]",
+            "label": "Heureka.sk — Kategorikälla",
+            "type": "select",
+            "default": "legacy",
+            "meaning": "content:category",
+            "content_extension": true,
+            "options": [
+              {
+                "value": "legacy",
+                "label": "Butikskategorisökväg",
+                "meaning": "content:category",
+                "text": "Butikskategorisökväg bevarar det ursprungliga standardkategorihierarkiet. Koppling använder först en verifierad artikelåsidosättning, sedan en kopplad standardkategori och därefter en entydig kopplad tilldelad kategori. Tvetydiga eller saknade kopplingar behåller den ursprungliga sökvägen och ger diagnostik. Kategorietiketter blir aldrig tillverkare. SK/CZ-kopplingar och språk är separata.",
+                "text_language": "sv"
+              },
+              {
+                "value": "mapped",
+                "label": "Heureka-kategorikoppling",
+                "meaning": "content:category",
+                "text": "Butikskategorisökväg bevarar det ursprungliga standardkategorihierarkiet. Koppling använder först en verifierad artikelåsidosättning, sedan en kopplad standardkategori och därefter en entydig kopplad tilldelad kategori. Tvetydiga eller saknade kopplingar behåller den ursprungliga sökvägen och ger diagnostik. Kategorietiketter blir aldrig tillverkare. SK/CZ-kopplingar och språk är separata.",
+                "text_language": "sv"
+              }
+            ],
+            "text": "Butikskategorisökväg bevarar det ursprungliga standardkategorihierarkiet. Koppling använder först en verifierad artikelåsidosättning, sedan en kopplad standardkategori och därefter en entydig kopplad tilldelad kategori. Tvetydiga eller saknade kopplingar behåller den ursprungliga sökvägen och ger diagnostik. Kategorietiketter blir aldrig tillverkare. SK/CZ-kopplingar och språk är separata.",
+            "text_language": "sv"
+          },
+          {
+            "name": "SK_CONTENT[exclude_missing_category]",
+            "label": "Heureka.sk — Uteslut produkter utan kategori",
+            "type": "switch",
+            "default": false,
+            "meaning": "content:exclusions",
+            "content_extension": true,
+            "text": "Alla uteslutningsinställningar är av som standard. Saknad kategori utesluter bara tomma kategorisökvägar, inte alla okopplade kategorier eller kategorier med en nivå. Beskrivningsinställningen följer konfigurerad diagnostiktröskel. Saknat varumärke tillämpas efter OEM/anpassad reserv. Uteslutningar påverkar bara detta flöde, aldrig produktaktivitet i butiken. Spara, generera igen och hämta CSV med uteslutna artiklar.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "SK_CONTENT[exclude_bad_description]",
+            "label": "Heureka.sk — Uteslut produkter med otillräcklig beskrivning",
+            "type": "switch",
+            "default": false,
+            "meaning": "content:exclusions",
+            "content_extension": true,
+            "text": "Alla uteslutningsinställningar är av som standard. Saknad kategori utesluter bara tomma kategorisökvägar, inte alla okopplade kategorier eller kategorier med en nivå. Beskrivningsinställningen följer konfigurerad diagnostiktröskel. Saknat varumärke tillämpas efter OEM/anpassad reserv. Uteslutningar påverkar bara detta flöde, aldrig produktaktivitet i butiken. Spara, generera igen och hämta CSV med uteslutna artiklar.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "SK_CONTENT[exclude_missing_brand]",
+            "label": "Heureka.sk — Uteslut produkter utan varumärke",
+            "type": "switch",
+            "default": false,
+            "meaning": "content:exclusions",
+            "content_extension": true,
+            "text": "Alla uteslutningsinställningar är av som standard. Saknad kategori utesluter bara tomma kategorisökvägar, inte alla okopplade kategorier eller kategorier med en nivå. Beskrivningsinställningen följer konfigurerad diagnostiktröskel. Saknat varumärke tillämpas efter OEM/anpassad reserv. Uteslutningar påverkar bara detta flöde, aldrig produktaktivitet i butiken. Spara, generera igen och hämta CSV med uteslutna artiklar.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "CZ_CONTENT[fallback_brand]",
+            "label": "Heureka.cz — Varumärke när det saknas i katalogen",
+            "type": "text",
+            "default": "OEM",
+            "meaning": "content:brand",
+            "content_extension": true,
+            "text": "Varumärke används endast när den ursprungliga tillverkaren och varje verifierad flödesåsidosättning är tomma. Standardvärdet OEM är en platshållare, inte en verifierad tillverkare. Lämna tomt för att bevara saknade varumärken. Detta ändrar XML och namnprefix, aldrig katalogvarumärken eller kategorier. Spara och generera igen.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "CZ_CONTENT[include_without_ean]",
+            "label": "Heureka.cz — Exportera produkter utan giltig EAN",
+            "type": "switch",
+            "default": true,
+            "meaning": "content:ean",
+            "content_extension": true,
+            "text": "På exporterar kvalificerade produkter även när EAN saknas eller är ogiltig och utelämnar EAN-elementet. Av utesluter sådana artiklar efter validering och verifierade flödesåsidosättningar; uteslutnings-CSV registrerar orsaken. Standard på. Hitta aldrig på EAN eller kopiera den från en annan variant.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "CZ_CONTENT[description_source]",
+            "label": "Heureka.cz — Beskrivningskälla",
+            "type": "select",
+            "default": "smart",
+            "meaning": "content:description",
+            "content_extension": true,
+            "options": [
+              {
+                "value": "short",
+                "label": "Kort beskrivning först",
+                "meaning": "content:description",
+                "text": "Välj kort först, fullständig först eller intelligent text. Kort/fullständig använder den andra ursprungliga beskrivningen om den första är tom. Intelligent använder fullständig text när kort text understiger inställd tröskel eller är lika med namnet. HTML-blockgränser blir blanksteg; skript, stilar och taggar tas bort. Om båda är tomma används namnet som reserv och det rapporteras.",
+                "text_language": "sv"
+              },
+              {
+                "value": "full",
+                "label": "Fullständig beskrivning först",
+                "meaning": "content:description",
+                "text": "Välj kort först, fullständig först eller intelligent text. Kort/fullständig använder den andra ursprungliga beskrivningen om den första är tom. Intelligent använder fullständig text när kort text understiger inställd tröskel eller är lika med namnet. HTML-blockgränser blir blanksteg; skript, stilar och taggar tas bort. Om båda är tomma används namnet som reserv och det rapporteras.",
+                "text_language": "sv"
+              },
+              {
+                "value": "smart",
+                "label": "Använd fullständig beskrivning när kort text är otillräcklig",
+                "meaning": "content:description",
+                "text": "Välj kort först, fullständig först eller intelligent text. Kort/fullständig använder den andra ursprungliga beskrivningen om den första är tom. Intelligent använder fullständig text när kort text understiger inställd tröskel eller är lika med namnet. HTML-blockgränser blir blanksteg; skript, stilar och taggar tas bort. Om båda är tomma används namnet som reserv och det rapporteras.",
+                "text_language": "sv"
+              }
+            ],
+            "text": "Välj kort först, fullständig först eller intelligent text. Kort/fullständig använder den andra ursprungliga beskrivningen om den första är tom. Intelligent använder fullständig text när kort text understiger inställd tröskel eller är lika med namnet. HTML-blockgränser blir blanksteg; skript, stilar och taggar tas bort. Om båda är tomma används namnet som reserv och det rapporteras.",
+            "text_language": "sv"
+          },
+          {
+            "name": "CZ_CONTENT[description_min]",
+            "label": "Heureka.cz — Minsta beskrivningslängd för diagnostik",
+            "type": "number",
+            "default": 40,
+            "meaning": "content:minimum",
+            "content_extension": true,
+            "text": "Varningströskel för beskrivning: standard 40 tecken, tillåtet 0–1000. En beskrivning som är identisk med namnet eller tom är också otillräcklig. Detta är en konfigurerbar kvalitetsindikator, inte en allmän Heureka-regel. Den separata uteslutningsinställningen avgör om artikeln utelämnas.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "CZ_CONTENT[category_mode]",
+            "label": "Heureka.cz — Kategorikälla",
+            "type": "select",
+            "default": "legacy",
+            "meaning": "content:category",
+            "content_extension": true,
+            "options": [
+              {
+                "value": "legacy",
+                "label": "Butikskategorisökväg",
+                "meaning": "content:category",
+                "text": "Butikskategorisökväg bevarar det ursprungliga standardkategorihierarkiet. Koppling använder först en verifierad artikelåsidosättning, sedan en kopplad standardkategori och därefter en entydig kopplad tilldelad kategori. Tvetydiga eller saknade kopplingar behåller den ursprungliga sökvägen och ger diagnostik. Kategorietiketter blir aldrig tillverkare. SK/CZ-kopplingar och språk är separata.",
+                "text_language": "sv"
+              },
+              {
+                "value": "mapped",
+                "label": "Heureka-kategorikoppling",
+                "meaning": "content:category",
+                "text": "Butikskategorisökväg bevarar det ursprungliga standardkategorihierarkiet. Koppling använder först en verifierad artikelåsidosättning, sedan en kopplad standardkategori och därefter en entydig kopplad tilldelad kategori. Tvetydiga eller saknade kopplingar behåller den ursprungliga sökvägen och ger diagnostik. Kategorietiketter blir aldrig tillverkare. SK/CZ-kopplingar och språk är separata.",
+                "text_language": "sv"
+              }
+            ],
+            "text": "Butikskategorisökväg bevarar det ursprungliga standardkategorihierarkiet. Koppling använder först en verifierad artikelåsidosättning, sedan en kopplad standardkategori och därefter en entydig kopplad tilldelad kategori. Tvetydiga eller saknade kopplingar behåller den ursprungliga sökvägen och ger diagnostik. Kategorietiketter blir aldrig tillverkare. SK/CZ-kopplingar och språk är separata.",
+            "text_language": "sv"
+          },
+          {
+            "name": "CZ_CONTENT[exclude_missing_category]",
+            "label": "Heureka.cz — Uteslut produkter utan kategori",
+            "type": "switch",
+            "default": false,
+            "meaning": "content:exclusions",
+            "content_extension": true,
+            "text": "Alla uteslutningsinställningar är av som standard. Saknad kategori utesluter bara tomma kategorisökvägar, inte alla okopplade kategorier eller kategorier med en nivå. Beskrivningsinställningen följer konfigurerad diagnostiktröskel. Saknat varumärke tillämpas efter OEM/anpassad reserv. Uteslutningar påverkar bara detta flöde, aldrig produktaktivitet i butiken. Spara, generera igen och hämta CSV med uteslutna artiklar.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "CZ_CONTENT[exclude_bad_description]",
+            "label": "Heureka.cz — Uteslut produkter med otillräcklig beskrivning",
+            "type": "switch",
+            "default": false,
+            "meaning": "content:exclusions",
+            "content_extension": true,
+            "text": "Alla uteslutningsinställningar är av som standard. Saknad kategori utesluter bara tomma kategorisökvägar, inte alla okopplade kategorier eller kategorier med en nivå. Beskrivningsinställningen följer konfigurerad diagnostiktröskel. Saknat varumärke tillämpas efter OEM/anpassad reserv. Uteslutningar påverkar bara detta flöde, aldrig produktaktivitet i butiken. Spara, generera igen och hämta CSV med uteslutna artiklar.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "CZ_CONTENT[exclude_missing_brand]",
+            "label": "Heureka.cz — Uteslut produkter utan varumärke",
+            "type": "switch",
+            "default": false,
+            "meaning": "content:exclusions",
+            "content_extension": true,
+            "text": "Alla uteslutningsinställningar är av som standard. Saknad kategori utesluter bara tomma kategorisökvägar, inte alla okopplade kategorier eller kategorier med en nivå. Beskrivningsinställningen följer konfigurerad diagnostiktröskel. Saknat varumärke tillämpas efter OEM/anpassad reserv. Uteslutningar påverkar bara detta flöde, aldrig produktaktivitet i butiken. Spara, generera igen och hämta CSV med uteslutna artiklar.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "SK_SHIPPING[enabled]",
+            "label": "Heureka.sk — Exportera fraktpriser",
+            "type": "switch",
+            "default": false,
+            "meaning": "shipping:enabled",
+            "shipping_extension": true,
+            "text": "Aktivera export av DELIVERY-priser för marknaden efter att minst en butikstransportör kopplats till en officiell Heureka-kod. Standard av. Priser beräknas med PrestaShops ursprungliga fraktregler i EUR för SK eller CZK för CZ. Spara och generera igen; DELIVERY ersätter fraktpriser inställda i Heureka-administrationen.\n\nUrsprungliga fraktberäkningar tillämpar transportörens vikt-/prisintervall, fri frakt-gränser, hanteringsavgifter, produktfrakttillägg, valutaomvandling och skatteregler. En tillfällig anonym varukorg används utan att spara varukorg eller order; kundkuponger utesluts. Destinationen är marknadens land utan delstat/postnummer. Externa transportörsmoduler frågas via det ursprungliga API:et för fraktberäkning; otillgängliga/ogiltiga priser utelämnas och registreras i privat diagnostik-CSV. Kontrollera postnummer-/delstatsberoende priser, externa moduler, minimiantal, skatter och fri leverans mot kassan innan export aktiveras.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "SK_SHIPPING[carriers][reference][code]",
+            "label": "Heureka.sk — Heureka-transportörskod",
+            "type": "select",
+            "default": "",
+            "meaning": "shipping:mapping",
+            "shipping_extension": true,
+            "options": [
+              {
+                "value": "",
+                "label": "Exportera inte denna transportör",
+                "meaning": "shipping:mapping",
+                "text": "Välj korrekt officiell Heureka DELIVERY_ID för varje aktiv butikstransportör; lämna okopplad för att utelämna den. Referenser förblir stabila när PrestaShop skapar en ny transportörsversion. Valt marknadsland, anonym kundgrupp, produktens transportörsbegränsningar, dimensioner, variantvikt och minsta beställningsantal avgör tillgänglighet. Om flera tjänster delar kod exporteras lägsta tillgängliga totalsummor för förbetalning och postförskott en gång. Koppla bara tjänster som faktiskt finns i hela destinationslandet; inga kopplingar gissas.",
+                "text_language": "sv"
+              }
+            ],
+            "text": "Välj korrekt officiell Heureka DELIVERY_ID för varje aktiv butikstransportör; lämna okopplad för att utelämna den. Referenser förblir stabila när PrestaShop skapar en ny transportörsversion. Valt marknadsland, anonym kundgrupp, produktens transportörsbegränsningar, dimensioner, variantvikt och minsta beställningsantal avgör tillgänglighet. Om flera tjänster delar kod exporteras lägsta tillgängliga totalsummor för förbetalning och postförskott en gång. Koppla bara tjänster som faktiskt finns i hela destinationslandet; inga kopplingar gissas.",
+            "text_language": "sv"
+          },
+          {
+            "name": "SK_SHIPPING[carriers][reference][cod]",
+            "label": "Heureka.sk — Postförskottstillägg inklusive skatt",
+            "type": "text",
+            "default": "",
+            "meaning": "shipping:cod",
+            "shipping_extension": true,
+            "text": "Valfritt verifierat postförskottstillägg inklusive tillämplig skatt, i marknadens valuta. Tomt innebär postförskott otillgängligt och utelämnar DELIVERY_PRICE_COD. Noll upprepar det förbetalda fraktpriset. Ange bara tillägget, inte totalen; modulen lägger till den ursprungliga fraktkostnaden. Icke-negativa värden upp till 999999.99 med högst två decimaler; komma accepteras. Betalningsmodulers avgifter saknar universellt PrestaShop-API, så verifiera värdet mot kassan och uppdatera när betalningsregler ändras.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "CZ_SHIPPING[enabled]",
+            "label": "Heureka.cz — Exportera fraktpriser",
+            "type": "switch",
+            "default": false,
+            "meaning": "shipping:enabled",
+            "shipping_extension": true,
+            "text": "Aktivera export av DELIVERY-priser för marknaden efter att minst en butikstransportör kopplats till en officiell Heureka-kod. Standard av. Priser beräknas med PrestaShops ursprungliga fraktregler i EUR för SK eller CZK för CZ. Spara och generera igen; DELIVERY ersätter fraktpriser inställda i Heureka-administrationen.\n\nUrsprungliga fraktberäkningar tillämpar transportörens vikt-/prisintervall, fri frakt-gränser, hanteringsavgifter, produktfrakttillägg, valutaomvandling och skatteregler. En tillfällig anonym varukorg används utan att spara varukorg eller order; kundkuponger utesluts. Destinationen är marknadens land utan delstat/postnummer. Externa transportörsmoduler frågas via det ursprungliga API:et för fraktberäkning; otillgängliga/ogiltiga priser utelämnas och registreras i privat diagnostik-CSV. Kontrollera postnummer-/delstatsberoende priser, externa moduler, minimiantal, skatter och fri leverans mot kassan innan export aktiveras.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "CZ_SHIPPING[carriers][reference][code]",
+            "label": "Heureka.cz — Heureka-transportörskod",
+            "type": "select",
+            "default": "",
+            "meaning": "shipping:mapping",
+            "shipping_extension": true,
+            "options": [
+              {
+                "value": "",
+                "label": "Exportera inte denna transportör",
+                "meaning": "shipping:mapping",
+                "text": "Välj korrekt officiell Heureka DELIVERY_ID för varje aktiv butikstransportör; lämna okopplad för att utelämna den. Referenser förblir stabila när PrestaShop skapar en ny transportörsversion. Valt marknadsland, anonym kundgrupp, produktens transportörsbegränsningar, dimensioner, variantvikt och minsta beställningsantal avgör tillgänglighet. Om flera tjänster delar kod exporteras lägsta tillgängliga totalsummor för förbetalning och postförskott en gång. Koppla bara tjänster som faktiskt finns i hela destinationslandet; inga kopplingar gissas.",
+                "text_language": "sv"
+              }
+            ],
+            "text": "Välj korrekt officiell Heureka DELIVERY_ID för varje aktiv butikstransportör; lämna okopplad för att utelämna den. Referenser förblir stabila när PrestaShop skapar en ny transportörsversion. Valt marknadsland, anonym kundgrupp, produktens transportörsbegränsningar, dimensioner, variantvikt och minsta beställningsantal avgör tillgänglighet. Om flera tjänster delar kod exporteras lägsta tillgängliga totalsummor för förbetalning och postförskott en gång. Koppla bara tjänster som faktiskt finns i hela destinationslandet; inga kopplingar gissas.",
+            "text_language": "sv"
+          },
+          {
+            "name": "CZ_SHIPPING[carriers][reference][cod]",
+            "label": "Heureka.cz — Postförskottstillägg inklusive skatt",
+            "type": "text",
+            "default": "",
+            "meaning": "shipping:cod",
+            "shipping_extension": true,
+            "text": "Valfritt verifierat postförskottstillägg inklusive tillämplig skatt, i marknadens valuta. Tomt innebär postförskott otillgängligt och utelämnar DELIVERY_PRICE_COD. Noll upprepar det förbetalda fraktpriset. Ange bara tillägget, inte totalen; modulen lägger till den ursprungliga fraktkostnaden. Icke-negativa värden upp till 999999.99 med högst två decimaler; komma accepteras. Betalningsmodulers avgifter saknar universellt PrestaShop-API, så verifiera värdet mot kassan och uppdatera när betalningsregler ändras.",
+            "text_language": "sv",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "export",
+        "title": "Export och lagring",
+        "fields": [
+          {
+            "name": "EXPORT_DIR",
+            "label": "XML-exportkatalog",
+            "type": "text",
+            "default": "jooimxml/jooim_heureka_xmlfeed",
+            "meaning": "field:EXPORT_DIR",
+            "text": "Relativ exportkatalog under butikens rot, utan ytterligare modulundermapp. Detta är lagring, inte offentlig URL. Kopiera hela offentliga SK-/CZ-adressen med kopieringsikonen. Den offentliga adressen levererar senaste giltiga ögonblicksbild och startar aldrig generering.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "generateHeureka",
+            "label": "Generera feed",
+            "type": "action",
+            "default": null,
+            "meaning": "field:generateHeureka",
+            "text": "Välj SK, CZ eller båda aktiverade marknaderna. Generera efter att inställningar sparats. Misslyckad generering behåller senaste giltiga fil; kontrollera genereringsstatus och tid innan adressen skickas till Heureka.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "quality_market",
+            "label": "Marknad",
+            "type": "select",
+            "default": null,
+            "meaning": "hq:market",
+            "quality_extension": true,
+            "options": [
+              {
+                "value": "sk",
+                "label": "Heureka.sk",
+                "meaning": "hq:market",
+                "text": "Välj en aktiverad marknad. Kopplingens språk är marknadens sparade språk; butiken hämtas från vald administrationskontext. Inställningarna måste sparas före förhandsgranskning, import eller generering.",
+                "text_language": "sv"
+              },
+              {
+                "value": "cz",
+                "label": "Heureka.cz",
+                "meaning": "hq:market",
+                "text": "Välj en aktiverad marknad. Kopplingens språk är marknadens sparade språk; butiken hämtas från vald administrationskontext. Inställningarna måste sparas före förhandsgranskning, import eller generering.",
+                "text_language": "sv"
+              }
+            ],
+            "text": "Välj en aktiverad marknad. Kopplingens språk är marknadens sparade språk; butiken hämtas från vald administrationskontext. Inställningarna måste sparas före förhandsgranskning, import eller generering.",
+            "text_language": "sv"
+          },
+          {
+            "name": "quality_product",
+            "label": "Produkt-ID",
+            "type": "text",
+            "default": "",
+            "meaning": "hq:identity",
+            "quality_extension": true,
+            "text": "Ange ursprungliga produkt- och kombinations-ID:n. Använd kombinations-ID noll endast för en enkel produkt. Produkten och kombinationen måste tillhöra vald butik. Inga katalogposter ändras.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "quality_attribute",
+            "label": "Kombinations-ID (noll för en enkel produkt)",
+            "type": "text",
+            "default": "0",
+            "meaning": "hq:identity",
+            "quality_extension": true,
+            "text": "Ange ursprungliga produkt- och kombinations-ID:n. Använd kombinations-ID noll endast för en enkel produkt. Produkten och kombinationen måste tillhöra vald butik. Inga katalogposter ändras.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "quality_name",
+            "label": "Namn som endast används i flödet",
+            "type": "text",
+            "default": "",
+            "meaning": "content:names",
+            "quality_extension": true,
+            "text": "Valfria anpassade namn gäller bara XML, aldrig butikens produktnamn. Spara ett utkast, förhandsgranska, godkänn och välj Använd mina godkända flödesnamn för marknaden; ej godkända eller inaktuella namn använder konfigurerad reserv. Hoppa över detta hopfällda avsnitt om vanliga katalognamn räcker. Använd befintlig PRODUCT-synkroniseringsinställning för att uppdatera båda XML-namnfälten.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "qualityAction:preview",
+            "label": "Förhandsgranska produktnamn",
+            "type": "action",
+            "default": null,
+            "meaning": "hq:preview",
+            "quality_extension": true,
+            "text": "Förhandsgranska den sparade namnprincipen för en kvalificerad produkt/kombination utan att publicera XML. Ett angivet föreslaget namn visas separat. Spara först inställningarna. Produkter som utesluts av aktuella lager-, pris- eller bildregler visas inte här.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "qualityAction:save",
+            "label": "Spara namnutkast",
+            "type": "action",
+            "default": null,
+            "meaning": "hq:save",
+            "quality_extension": true,
+            "text": "Spara eller ersätt ett föreslaget namn för angiven identitet. Befintligt godkännande tas bort. Kontrollera kopplingen, godkänn den uttryckligen och generera flödet igen. Inga produktnamn i PrestaShop skrivs över.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "qualityAction:list",
+            "label": "Visa sparade flödesnamn",
+            "type": "action",
+            "default": null,
+            "meaning": "hq:list",
+            "quality_extension": true,
+            "text": "Visa upp till 100 kopplingar för vald marknad och språk. Använd fullständig CSV-export för säkerhetskopiering. Redigera ett namn genom att ange produkt-/kombinations-ID:n och ny text och sedan spara ett förslag.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "qualityAction:approve",
+            "label": "Godkänn",
+            "type": "action",
+            "default": null,
+            "meaning": "hq:approve",
+            "quality_extension": true,
+            "text": "Godkänn det sparade förslaget först efter att ha kontrollerat namnet mot den faktiska produkten. Katalogidentiteten valideras igen; inaktuella kopplingar måste sparas på nytt som förslag. Godkännande ändrar flödets fingeravtryck och kräver ny generering.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "qualityAction:disable",
+            "label": "Inaktivera",
+            "type": "action",
+            "default": null,
+            "meaning": "hq:disable",
+            "quality_extension": true,
+            "text": "Inaktivera den sparade åsidosättningen eller ta bort kopplingen för att återställa konfigurerad reservprincip efter ny generering. Borttagning raderar endast modulens kopplingsdata; produkten och tidigare privata ögonblicksbilder behålls.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "qualityAction:delete",
+            "label": "Ta bort koppling",
+            "type": "action",
+            "default": null,
+            "meaning": "hq:disable",
+            "quality_extension": true,
+            "text": "Inaktivera den sparade åsidosättningen eller ta bort kopplingen för att återställa konfigurerad reservprincip efter ny generering. Borttagning raderar endast modulens kopplingsdata; produkten och tidigare privata ögonblicksbilder behålls.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "qualityAction:export",
+            "label": "Exportera kopplingar som CSV",
+            "type": "action",
+            "default": null,
+            "meaning": "hq:export",
+            "quality_extension": true,
+            "text": "Hämta kopplingar för vald butik, marknad och språk som UTF-8 CSV. Kalkylbladsformelprefix neutraliseras; kolumnen name_encoding bevarar namnen exakt när denna säkerhetskopia importeras igen. Import återställer förslag, aldrig godkännanden. Ta inte bort eller redigera kolumnen name_encoding när en säkerhetskopia återställs.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "qualityAction:report",
+            "label": "Exportera diagnostisk CSV",
+            "type": "action",
+            "default": null,
+            "meaning": "hq:report",
+            "quality_extension": true,
+            "text": "Hämta den privata diagnostiska CSV-filen för den senast framgångsrikt publicerade ögonblicksbilden, inte ett oavslutat försök. Den innehåller katalogidentiteter, slutliga namn och tekniska orsakskoder. Rapporter är endast tillgängliga för behöriga modulredaktörer; gamla filer rensas efter en dags frist vid framgångsrik generering.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "quality_delimiter",
+            "label": "CSV-avgränsare",
+            "type": "select",
+            "default": ",",
+            "meaning": "hq:delimiter",
+            "quality_extension": true,
+            "options": [
+              {
+                "value": ",",
+                "label": ",",
+                "meaning": "hq:delimiter",
+                "text": "Välj uttryckligen komma, semikolon eller tabulator så att det motsvarar uppladdad UTF-8 CSV. UTF-8 BOM godtas. Obligatoriska kolumner: id_product,id_product_attribute,id_shop,id_lang,market,override_name. Valfria kolumner omfattar reference, combination_reference, ean, approval_status och name_encoding. Namn importeras alltid som ej godkända förslag.",
+                "text_language": "sv"
+              },
+              {
+                "value": ";",
+                "label": ";",
+                "meaning": "hq:delimiter",
+                "text": "Välj uttryckligen komma, semikolon eller tabulator så att det motsvarar uppladdad UTF-8 CSV. UTF-8 BOM godtas. Obligatoriska kolumner: id_product,id_product_attribute,id_shop,id_lang,market,override_name. Valfria kolumner omfattar reference, combination_reference, ean, approval_status och name_encoding. Namn importeras alltid som ej godkända förslag.",
+                "text_language": "sv"
+              },
+              {
+                "value": "tab",
+                "label": "TAB",
+                "meaning": "hq:delimiter",
+                "text": "Välj uttryckligen komma, semikolon eller tabulator så att det motsvarar uppladdad UTF-8 CSV. UTF-8 BOM godtas. Obligatoriska kolumner: id_product,id_product_attribute,id_shop,id_lang,market,override_name. Valfria kolumner omfattar reference, combination_reference, ean, approval_status och name_encoding. Namn importeras alltid som ej godkända förslag.",
+                "text_language": "sv"
+              }
+            ],
+            "text": "Välj uttryckligen komma, semikolon eller tabulator så att det motsvarar uppladdad UTF-8 CSV. UTF-8 BOM godtas. Obligatoriska kolumner: id_product,id_product_attribute,id_shop,id_lang,market,override_name. Valfria kolumner omfattar reference, combination_reference, ean, approval_status och name_encoding. Namn importeras alltid som ej godkända förslag.",
+            "text_language": "sv"
+          },
+          {
+            "name": "quality_csv",
+            "label": "Importera kopplingar med förhandsgranskning",
+            "type": "file",
+            "default": "",
+            "meaning": "hq:import_preview",
+            "quality_extension": true,
+            "text": "Ladda upp en universell kopplings-CSV. Förhandsgranskningen rapporterar varje rad, saknade identiteter, dubbletter, ogiltiga namn och avvikelser i butik/språk. Inga kopplingar ändras ännu. Alla rader måste godkännas innan importknappen visas.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "qualityAction:import_preview",
+            "label": "Förhandsgranska CSV-import",
+            "type": "action",
+            "default": null,
+            "meaning": "hq:import_preview",
+            "quality_extension": true,
+            "text": "Ladda upp en universell kopplings-CSV. Förhandsgranskningen rapporterar varje rad, saknade identiteter, dubbletter, ogiltiga namn och avvikelser i butik/språk. Inga kopplingar ändras ännu. Alla rader måste godkännas innan importknappen visas.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "qualityAction:import_commit",
+            "label": "Importera förslag",
+            "type": "action",
+            "default": null,
+            "meaning": "hq:import_commit",
+            "quality_extension": true,
+            "text": "Importera de förhandsgranskade raderna enbart som förslag. Den signerade förhandsgranskningen löper ut efter 15 minuter och avvisas om kopplingsrevisioner eller katalogidentiteter ändras. Hela satsen är transaktionell; förhandsgranska igen efter fel.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "QUALITY_CSV_MAX_ROWS",
+            "label": "Maximalt antal CSV-rader",
+            "type": "number",
+            "default": 500,
+            "meaning": "hq:rows",
+            "quality_extension": true,
+            "text": "Maximalt antal CSV-importrader: standard 500; tillåtet 1–5000. Rubriken räknas inte. Större filer avvisas och importeras inte delvis. Spara gränsen före uppladdning.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "QUALITY_CSV_MAX_BYTES",
+            "label": "Maximalt antal byte för CSV",
+            "type": "number",
+            "default": 2097152,
+            "meaning": "hq:bytes",
+            "quality_extension": true,
+            "text": "Maximalt antal byte för CSV-uppladdning: standard 2097152 (2 MiB); tillåtet 1024–10485760. Serverns uppladdnings- och POST-gränser gäller också. Spara gränsen före uppladdning.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "content_category_sk",
+            "label": "Butikskategori",
+            "type": "text",
+            "default": "",
+            "meaning": "content:mapping",
+            "content_extension": true,
+            "text": "Välj en ursprunglig butikskategori, skriv/sök en officiell Heureka-sökväg och spara eller ta bort kopplingen uttryckligen för vald marknad. Det medföljande officiella SK/CZ-trädet är daterat 2026-11-11. Ingen godtycklig URL hämtas vid körning. Aktivering av koppling under Produkter är separat från att spara en koppling. Efter byte av marknadsspråk, spara kopplingarna igen på det språket.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "content_path_sk",
+            "label": "Heureka-kategorisökväg",
+            "type": "text",
+            "default": "",
+            "meaning": "content:mapping",
+            "content_extension": true,
+            "text": "Välj en ursprunglig butikskategori, skriv/sök en officiell Heureka-sökväg och spara eller ta bort kopplingen uttryckligen för vald marknad. Det medföljande officiella SK/CZ-trädet är daterat 2026-11-11. Ingen godtycklig URL hämtas vid körning. Aktivering av koppling under Produkter är separat från att spara en koppling. Efter byte av marknadsspråk, spara kopplingarna igen på det språket.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "qualityAction:content:sk:category_save",
+            "label": "Spara kategorikoppling",
+            "type": "action",
+            "default": null,
+            "meaning": "content:mapping",
+            "content_extension": true,
+            "text": "Välj en ursprunglig butikskategori, skriv/sök en officiell Heureka-sökväg och spara eller ta bort kopplingen uttryckligen för vald marknad. Det medföljande officiella SK/CZ-trädet är daterat 2026-11-11. Ingen godtycklig URL hämtas vid körning. Aktivering av koppling under Produkter är separat från att spara en koppling. Efter byte av marknadsspråk, spara kopplingarna igen på det språket.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "qualityAction:content:sk:category_remove",
+            "label": "Ta bort kategorikoppling",
+            "type": "action",
+            "default": null,
+            "meaning": "content:mapping",
+            "content_extension": true,
+            "text": "Välj en ursprunglig butikskategori, skriv/sök en officiell Heureka-sökväg och spara eller ta bort kopplingen uttryckligen för vald marknad. Det medföljande officiella SK/CZ-trädet är daterat 2026-11-11. Ingen godtycklig URL hämtas vid körning. Aktivering av koppling under Produkter är separat från att spara en koppling. Efter byte av marknadsspråk, spara kopplingarna igen på det språket.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "qualityAction:excluded:sk",
+            "label": "Hämta CSV med uteslutna produkter",
+            "type": "action",
+            "default": null,
+            "meaning": "content:download",
+            "content_extension": true,
+            "text": "Efter lyckad generering hämtas uteslutna artiklar för vald marknad under Export och lagring. Rader identifierar ursprunglig produkt/kombination och en uteslutningsorsak, inklusive inaktiv/inte beställningsbar, synlighet, lager/restorderprincip, pris/bild, saknad giltig EAN eller aktiverade innehållsuteslutningar. En produktrad med kombination 0 kan representera alla varianter av en avvisad produkt. Rapporten är privat och hör till exakt den XML-ögonblicksbilden; äldre rapporter rensas efter befintlig frist på en dag. Misslyckad generering bevarar föregående XML/rapport-par.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "content_category_cz",
+            "label": "Butikskategori",
+            "type": "text",
+            "default": "",
+            "meaning": "content:mapping",
+            "content_extension": true,
+            "text": "Välj en ursprunglig butikskategori, skriv/sök en officiell Heureka-sökväg och spara eller ta bort kopplingen uttryckligen för vald marknad. Det medföljande officiella SK/CZ-trädet är daterat 2026-11-11. Ingen godtycklig URL hämtas vid körning. Aktivering av koppling under Produkter är separat från att spara en koppling. Efter byte av marknadsspråk, spara kopplingarna igen på det språket.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "content_path_cz",
+            "label": "Heureka-kategorisökväg",
+            "type": "text",
+            "default": "",
+            "meaning": "content:mapping",
+            "content_extension": true,
+            "text": "Välj en ursprunglig butikskategori, skriv/sök en officiell Heureka-sökväg och spara eller ta bort kopplingen uttryckligen för vald marknad. Det medföljande officiella SK/CZ-trädet är daterat 2026-11-11. Ingen godtycklig URL hämtas vid körning. Aktivering av koppling under Produkter är separat från att spara en koppling. Efter byte av marknadsspråk, spara kopplingarna igen på det språket.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "qualityAction:content:cz:category_save",
+            "label": "Spara kategorikoppling",
+            "type": "action",
+            "default": null,
+            "meaning": "content:mapping",
+            "content_extension": true,
+            "text": "Välj en ursprunglig butikskategori, skriv/sök en officiell Heureka-sökväg och spara eller ta bort kopplingen uttryckligen för vald marknad. Det medföljande officiella SK/CZ-trädet är daterat 2026-11-11. Ingen godtycklig URL hämtas vid körning. Aktivering av koppling under Produkter är separat från att spara en koppling. Efter byte av marknadsspråk, spara kopplingarna igen på det språket.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "qualityAction:content:cz:category_remove",
+            "label": "Ta bort kategorikoppling",
+            "type": "action",
+            "default": null,
+            "meaning": "content:mapping",
+            "content_extension": true,
+            "text": "Välj en ursprunglig butikskategori, skriv/sök en officiell Heureka-sökväg och spara eller ta bort kopplingen uttryckligen för vald marknad. Det medföljande officiella SK/CZ-trädet är daterat 2026-11-11. Ingen godtycklig URL hämtas vid körning. Aktivering av koppling under Produkter är separat från att spara en koppling. Efter byte av marknadsspråk, spara kopplingarna igen på det språket.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "qualityAction:excluded:cz",
+            "label": "Hämta CSV med uteslutna produkter",
+            "type": "action",
+            "default": null,
+            "meaning": "content:download",
+            "content_extension": true,
+            "text": "Efter lyckad generering hämtas uteslutna artiklar för vald marknad under Export och lagring. Rader identifierar ursprunglig produkt/kombination och en uteslutningsorsak, inklusive inaktiv/inte beställningsbar, synlighet, lager/restorderprincip, pris/bild, saknad giltig EAN eller aktiverade innehållsuteslutningar. En produktrad med kombination 0 kan representera alla varianter av en avvisad produkt. Rapporten är privat och hör till exakt den XML-ögonblicksbilden; äldre rapporter rensas efter befintlig frist på en dag. Misslyckad generering bevarar föregående XML/rapport-par.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "content_market",
+            "label": "Marknad",
+            "type": "select",
+            "default": "sk",
+            "meaning": "content:value",
+            "content_extension": true,
+            "options": [
+              {
+                "value": "sk",
+                "label": "Heureka.sk",
+                "meaning": "content:value",
+                "text": "Välj marknad, ursprungliga produkt-/kombinations-ID:n, fält och verifierat värde. Kombination 0 gäller enkla produkter. Kategorin måste motsvara valt officiellt träd; EAN måste klara EAN-13-kontrollsumman; varumärke får ha högst 100 tecken och beskrivning högst 8000. Ursprunglig tillhörighet kontrolleras; ändrad källidentitet ogiltigförklarar sparad åsidosättning. Spara/ta bort påverkar bara XML; inga katalogdata redigeras.",
+                "text_language": "sv"
+              },
+              {
+                "value": "cz",
+                "label": "Heureka.cz",
+                "meaning": "content:value",
+                "text": "Välj marknad, ursprungliga produkt-/kombinations-ID:n, fält och verifierat värde. Kombination 0 gäller enkla produkter. Kategorin måste motsvara valt officiellt träd; EAN måste klara EAN-13-kontrollsumman; varumärke får ha högst 100 tecken och beskrivning högst 8000. Ursprunglig tillhörighet kontrolleras; ändrad källidentitet ogiltigförklarar sparad åsidosättning. Spara/ta bort påverkar bara XML; inga katalogdata redigeras.",
+                "text_language": "sv"
+              }
+            ],
+            "text": "Välj marknad, ursprungliga produkt-/kombinations-ID:n, fält och verifierat värde. Kombination 0 gäller enkla produkter. Kategorin måste motsvara valt officiellt träd; EAN måste klara EAN-13-kontrollsumman; varumärke får ha högst 100 tecken och beskrivning högst 8000. Ursprunglig tillhörighet kontrolleras; ändrad källidentitet ogiltigförklarar sparad åsidosättning. Spara/ta bort påverkar bara XML; inga katalogdata redigeras.",
+            "text_language": "sv"
+          },
+          {
+            "name": "content_product",
+            "label": "Produkt-ID",
+            "type": "text",
+            "default": "",
+            "meaning": "content:value",
+            "content_extension": true,
+            "text": "Välj marknad, ursprungliga produkt-/kombinations-ID:n, fält och verifierat värde. Kombination 0 gäller enkla produkter. Kategorin måste motsvara valt officiellt träd; EAN måste klara EAN-13-kontrollsumman; varumärke får ha högst 100 tecken och beskrivning högst 8000. Ursprunglig tillhörighet kontrolleras; ändrad källidentitet ogiltigförklarar sparad åsidosättning. Spara/ta bort påverkar bara XML; inga katalogdata redigeras.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "content_attribute",
+            "label": "Kombinations-ID (noll för en enkel produkt)",
+            "type": "text",
+            "default": "0",
+            "meaning": "content:value",
+            "content_extension": true,
+            "text": "Välj marknad, ursprungliga produkt-/kombinations-ID:n, fält och verifierat värde. Kombination 0 gäller enkla produkter. Kategorin måste motsvara valt officiellt träd; EAN måste klara EAN-13-kontrollsumman; varumärke får ha högst 100 tecken och beskrivning högst 8000. Ursprunglig tillhörighet kontrolleras; ändrad källidentitet ogiltigförklarar sparad åsidosättning. Spara/ta bort påverkar bara XML; inga katalogdata redigeras.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "content_field",
+            "label": "Flödesfält",
+            "type": "select",
+            "default": "category",
+            "meaning": "content:value",
+            "content_extension": true,
+            "options": [
+              {
+                "value": "category",
+                "label": "CATEGORYTEXT",
+                "meaning": "content:value",
+                "text": "Välj marknad, ursprungliga produkt-/kombinations-ID:n, fält och verifierat värde. Kombination 0 gäller enkla produkter. Kategorin måste motsvara valt officiellt träd; EAN måste klara EAN-13-kontrollsumman; varumärke får ha högst 100 tecken och beskrivning högst 8000. Ursprunglig tillhörighet kontrolleras; ändrad källidentitet ogiltigförklarar sparad åsidosättning. Spara/ta bort påverkar bara XML; inga katalogdata redigeras.",
+                "text_language": "sv"
+              },
+              {
+                "value": "description",
+                "label": "DESCRIPTION",
+                "meaning": "content:value",
+                "text": "Välj marknad, ursprungliga produkt-/kombinations-ID:n, fält och verifierat värde. Kombination 0 gäller enkla produkter. Kategorin måste motsvara valt officiellt träd; EAN måste klara EAN-13-kontrollsumman; varumärke får ha högst 100 tecken och beskrivning högst 8000. Ursprunglig tillhörighet kontrolleras; ändrad källidentitet ogiltigförklarar sparad åsidosättning. Spara/ta bort påverkar bara XML; inga katalogdata redigeras.",
+                "text_language": "sv"
+              },
+              {
+                "value": "ean",
+                "label": "EAN",
+                "meaning": "content:value",
+                "text": "Välj marknad, ursprungliga produkt-/kombinations-ID:n, fält och verifierat värde. Kombination 0 gäller enkla produkter. Kategorin måste motsvara valt officiellt träd; EAN måste klara EAN-13-kontrollsumman; varumärke får ha högst 100 tecken och beskrivning högst 8000. Ursprunglig tillhörighet kontrolleras; ändrad källidentitet ogiltigförklarar sparad åsidosättning. Spara/ta bort påverkar bara XML; inga katalogdata redigeras.",
+                "text_language": "sv"
+              },
+              {
+                "value": "brand",
+                "label": "MANUFACTURER",
+                "meaning": "content:value",
+                "text": "Välj marknad, ursprungliga produkt-/kombinations-ID:n, fält och verifierat värde. Kombination 0 gäller enkla produkter. Kategorin måste motsvara valt officiellt träd; EAN måste klara EAN-13-kontrollsumman; varumärke får ha högst 100 tecken och beskrivning högst 8000. Ursprunglig tillhörighet kontrolleras; ändrad källidentitet ogiltigförklarar sparad åsidosättning. Spara/ta bort påverkar bara XML; inga katalogdata redigeras.",
+                "text_language": "sv"
+              }
+            ],
+            "text": "Välj marknad, ursprungliga produkt-/kombinations-ID:n, fält och verifierat värde. Kombination 0 gäller enkla produkter. Kategorin måste motsvara valt officiellt träd; EAN måste klara EAN-13-kontrollsumman; varumärke får ha högst 100 tecken och beskrivning högst 8000. Ursprunglig tillhörighet kontrolleras; ändrad källidentitet ogiltigförklarar sparad åsidosättning. Spara/ta bort påverkar bara XML; inga katalogdata redigeras.",
+            "text_language": "sv"
+          },
+          {
+            "name": "content_value",
+            "label": "Verifierat värde",
+            "type": "textarea",
+            "default": "",
+            "meaning": "content:value",
+            "content_extension": true,
+            "text": "Välj marknad, ursprungliga produkt-/kombinations-ID:n, fält och verifierat värde. Kombination 0 gäller enkla produkter. Kategorin måste motsvara valt officiellt träd; EAN måste klara EAN-13-kontrollsumman; varumärke får ha högst 100 tecken och beskrivning högst 8000. Ursprunglig tillhörighet kontrolleras; ändrad källidentitet ogiltigförklarar sparad åsidosättning. Spara/ta bort påverkar bara XML; inga katalogdata redigeras.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "content_csv",
+            "label": "Förhandsgranska CSV-import av innehåll",
+            "type": "file",
+            "default": "",
+            "meaning": "content:csv",
+            "content_extension": true,
+            "text": "Innehålls-CSV använder scope,id,id_product_attribute,field,value,id_lang, med valfri value_encoding från modulexporter. Scope är category eller product; field är category, description, ean eller brand. UTF-8/BOM och kommaavgränsare. Förhandsgranskning validerar varje rad och dubblettnyckel före uttrycklig import. Signerad förhandsgranskning löper ut efter 15 minuter och avvisar ändrade inställningar eller produktidentiteter. Ingen partiell sats sparas.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "qualityAction:content:chosen:product_save",
+            "label": "Spara verifierat värde",
+            "type": "action",
+            "default": null,
+            "meaning": "content:value",
+            "content_extension": true,
+            "text": "Välj marknad, ursprungliga produkt-/kombinations-ID:n, fält och verifierat värde. Kombination 0 gäller enkla produkter. Kategorin måste motsvara valt officiellt träd; EAN måste klara EAN-13-kontrollsumman; varumärke får ha högst 100 tecken och beskrivning högst 8000. Ursprunglig tillhörighet kontrolleras; ändrad källidentitet ogiltigförklarar sparad åsidosättning. Spara/ta bort påverkar bara XML; inga katalogdata redigeras.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "qualityAction:content:chosen:product_remove",
+            "label": "Ta bort verifierat värde",
+            "type": "action",
+            "default": null,
+            "meaning": "content:value",
+            "content_extension": true,
+            "text": "Välj marknad, ursprungliga produkt-/kombinations-ID:n, fält och verifierat värde. Kombination 0 gäller enkla produkter. Kategorin måste motsvara valt officiellt träd; EAN måste klara EAN-13-kontrollsumman; varumärke får ha högst 100 tecken och beskrivning högst 8000. Ursprunglig tillhörighet kontrolleras; ändrad källidentitet ogiltigförklarar sparad åsidosättning. Spara/ta bort påverkar bara XML; inga katalogdata redigeras.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "qualityAction:content:chosen:list",
+            "label": "Visa verifierade värden",
+            "type": "action",
+            "default": null,
+            "meaning": "content:value",
+            "content_extension": true,
+            "text": "Välj marknad, ursprungliga produkt-/kombinations-ID:n, fält och verifierat värde. Kombination 0 gäller enkla produkter. Kategorin måste motsvara valt officiellt träd; EAN måste klara EAN-13-kontrollsumman; varumärke får ha högst 100 tecken och beskrivning högst 8000. Ursprunglig tillhörighet kontrolleras; ändrad källidentitet ogiltigförklarar sparad åsidosättning. Spara/ta bort påverkar bara XML; inga katalogdata redigeras.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "qualityAction:content:chosen:export",
+            "label": "Exportera innehållskopplingar som CSV",
+            "type": "action",
+            "default": null,
+            "meaning": "content:limits",
+            "content_extension": true,
+            "text": "Innehållskopplingar begränsas till 1000 ursprungliga kategoriposter och 1000 produkt-/kombinationsposter per marknad, med total konfigurationsgräns på 1 MiB per marknad. Importens fil-/radgränser delas med namnkopplingar. Export stöder kalkylbladssäker, förlustfri value_encoding. För stora redigeringar/importer avvisas innan inställningarna skrivs.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "qualityAction:content:chosen:import_preview",
+            "label": "Förhandsgranska CSV-import av innehåll",
+            "type": "action",
+            "default": null,
+            "meaning": "content:csv",
+            "content_extension": true,
+            "text": "Innehålls-CSV använder scope,id,id_product_attribute,field,value,id_lang, med valfri value_encoding från modulexporter. Scope är category eller product; field är category, description, ean eller brand. UTF-8/BOM och kommaavgränsare. Förhandsgranskning validerar varje rad och dubblettnyckel före uttrycklig import. Signerad förhandsgranskning löper ut efter 15 minuter och avvisar ändrade inställningar eller produktidentiteter. Ingen partiell sats sparas.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "qualityAction:content:chosen:import_commit",
+            "label": "Importera verifierade värden",
+            "type": "action",
+            "default": null,
+            "meaning": "content:csv",
+            "content_extension": true,
+            "text": "Innehålls-CSV använder scope,id,id_product_attribute,field,value,id_lang, med valfri value_encoding från modulexporter. Scope är category eller product; field är category, description, ean eller brand. UTF-8/BOM och kommaavgränsare. Förhandsgranskning validerar varje rad och dubblettnyckel före uttrycklig import. Signerad förhandsgranskning löper ut efter 15 minuter och avvisar ändrade inställningar eller produktidentiteter. Ingen partiell sats sparas.",
+            "text_language": "sv",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "cron",
+        "title": "Cron och säkerhet",
+        "fields": [
+          {
+            "name": "CRON_ENABLED",
+            "label": "Aktivera schemalagd generering",
+            "type": "switch",
+            "default": false,
+            "meaning": "field:CRON_ENABLED",
+            "text": "På tillåter generering via privat cron-URL; en schemaläggare hos webbhotellet måste fortfarande konfigureras. Av inaktiverar schemalagd generering, inte manuell generering eller leverans av befintlig giltig feed.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "rotateHeureka",
+            "label": "Generera ny cron-token",
+            "type": "action",
+            "default": null,
+            "meaning": "field:rotateHeureka",
+            "text": "Ogiltigförklara gamla privata cron-adressen och kopiera ersättaren till webbhotellets schemaläggare. Offentliga SK-/CZ-feedadresser är separata; skicka inte privata cron-adressen till Heureka.",
+            "text_language": "sv",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "operations",
+        "title": "Åtgärder",
+        "fields": [
+          {
+            "name": "@save",
+            "label": "Spara",
+            "type": "action",
+            "default": null,
+            "meaning": "save",
+            "text": "Spara tillämpar det aktuella formuläret på vald butik; enbart ändring av en omkopplare eller ett val sparar ingenting. I GA4 sparas Mätning, Beställningar och Avancerat tillsammans; bannerns separata formulär sparas oberoende.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "@updates",
+            "label": "Sök efter uppdateringar",
+            "type": "action",
+            "default": null,
+            "meaning": "update",
+            "text": "Kontrollera metadata för den senaste stabila GitHub-versionen. Ingen kod hämtas eller installeras. Installerad version, senaste version och kontrolltid i UTC är olika värden; otillgänglig betyder inte aktuell. Installera endast versionens installations-ZIP med dess SHA256.",
+            "text_language": "sv",
+            "options": []
+          }
+        ]
+      }
+    ],
+    "captions": {
+      "intro": "Hitta samma flik och inställningsnamn som i konfigurationsformuläret. Varje post förklarar effekten, vad som ska anges och tillgängliga val. Ändra inställningarna för en butik och använd sedan avsnittets Spara-knapp.",
+      "default": "Standardvärde",
+      "expected": "Vad du ska ange / välja",
+      "choices": "Tillgängliga alternativ",
+      "on": "På",
+      "off": "Av",
+      "empty": "Tomt",
+      "action": "Åtgärd; inget sparat värde",
+      "dynamic": "Beror på butiken / det valda språket"
+    },
+    "missing_translations": [],
+    "source_language": "en"
+  }
+}

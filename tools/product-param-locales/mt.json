@@ -1,0 +1,5 @@
+{
+  "messages": {
+    "hq:product_match": "Mitfi jagħżel is-sors preċedenti għal PRODUCT; mixgħul jagħżel PRODUCTNAME ottimizzat bħala s-sors tiegħu. It-tnejn imbagħad jgħaddu minn tindif obbligatorju ta' PRODUCT biss għal dekorazzjoni ċara, HTML/entitajiet, spazji bojod u karattri ta' kontroll XML. Dan it-tindif ma jbiddilx PRODUCTNAME jew approvazzjonijiet maħżuna. Simboli tekniċi inċerti jinżammu għar-reviżjoni; iċċekkja d-dijanjostika meta PRODUCT imnaddaf ma jibqax fih eżattament PRODUCTNAME. PARAM jgħaqqad il-karatteristiċi eżistenti tal-prodott u l-attributi tal-varjanti, bil-valuri tal-varjanti jieħdu preċedenza f'kunflitti tal-ismijiet; il-politiki tal-ismijiet ma jbiddlux dawn il-parametri. Issejvja u erġa' ġġenera."
+  }
+}

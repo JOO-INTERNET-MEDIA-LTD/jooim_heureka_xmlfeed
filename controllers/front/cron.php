@@ -9,7 +9,9 @@ class Jooim_Heureka_XmlfeedCronModuleFrontController extends ModuleFrontControll
     public $ssl = true;
     public function initContent()
     {
-        parent::initContent();
+        // Machine response: parent::initContent() renders storefront variables and
+        // executes displayHeader hooks, which must not run before XML/JSON output.
+        // Native controller init/access checks still run through the dispatcher.
         header('Content-Type: application/json; charset=UTF-8');
         header('Cache-Control: no-store');
         header('X-Content-Type-Options: nosniff');

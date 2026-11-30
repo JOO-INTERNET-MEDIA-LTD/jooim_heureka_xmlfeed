@@ -1,0 +1,23 @@
+{
+  "labels": {
+    "Activate the shipping destination country.": "Aktivujte cílovou zemi doručení.",
+    "COD surcharge including tax": "Příplatek za dobírku včetně daně",
+    "Do not export this carrier": "Neexportovat tohoto dopravce",
+    "Export shipping prices": "Exportovat ceny dopravy",
+    "Heureka carrier code": "Kód dopravce Heureky",
+    "Invalid shipping settings.": "Neplatná nastavení dopravy.",
+    "Leave COD surcharge empty when cash on delivery is unavailable. Zero means COD costs the same as prepaid shipping. Enter only the verified surcharge in the market currency; the module adds shipping to it.": "Pokud dobírka není dostupná, příplatek za dobírku nechte prázdný. Nula znamená stejnou cenu jako při dopravě placené předem. Zadejte pouze ověřený příplatek v měně trhu; modul k němu připočte dopravu.",
+    "Leave a carrier unmapped to exclude it. Repeated Heureka codes are exported once with the lowest available prepaid and COD totals.": "Chcete-li dopravce vyloučit, nechte jej bez mapování. Opakované kódy Heureky se exportují jednou s nejnižšími dostupnými celkovými cenami při platbě předem a na dobírku.",
+    "Map shop carriers to official Heureka codes. Prices follow native shipping rules for the offer and its minimum order quantity. Save and regenerate. DELIVERY overrides shipping prices in Heureka administration.": "Přiřaďte dopravce obchodu k oficiálním kódům Heureky. Ceny se řídí původními pravidly dopravy pro nabídku a její minimální objednávané množství. Uložte a znovu vygenerujte. DELIVERY nahrazuje ceny dopravy v administraci Heureky.",
+    "Quotes use the market country without a customer address. Address-dependent carrier modules may be unavailable; check diagnostics. Customer coupons and personal discounts are not applied.": "Výpočet používá zemi trhu bez adresy zákazníka. Moduly dopravců závislé na adrese nemusí být dostupné; zkontrolujte diagnostiku. Kupóny zákazníka ani osobní slevy se neuplatňují.",
+    "Select at least one mapped carrier.": "Vyberte alespoň jednoho namapovaného dopravce.",
+    "Shipping prices for Heureka": "Ceny dopravy pro Heureku",
+    "Shipping quote unavailable.": "Výpočet ceny dopravy není dostupný."
+  },
+  "messages": {
+    "shipping:enabled": "Zapněte export cen DELIVERY pro tento trh po přiřazení alespoň jednoho dopravce obchodu k oficiálnímu kódu Heureky. Ve výchozím stavu vypnuto. Ceny se počítají podle původních pravidel dopravy PrestaShop v EUR pro SK nebo CZK pro CZ. Uložte a znovu vygenerujte; DELIVERY nahrazuje ceny dopravy nastavené v administraci Heureky.",
+    "shipping:mapping": "Pro každého aktivního dopravce obchodu vyberte správný oficiální DELIVERY_ID Heureky; bez mapování se vynechá. Reference zůstávají stabilní, když PrestaShop vytvoří novou verzi dopravce. Způsobilost určují vybraná země trhu, skupina anonymních zákazníků, omezení dopravců produktu, rozměry, hmotnost varianty a minimální objednávané množství. Pokud více služeb sdílí kód, nejnižší dostupné celkové ceny při platbě předem a na dobírku se exportují jednou. Mapujte pouze služby skutečně dostupné v celé cílové zemi; žádné mapování se neodhaduje.",
+    "shipping:cod": "Volitelný ověřený příplatek za dobírku včetně příslušné daně v měně trhu. Prázdná hodnota znamená nedostupnou dobírku a vynechá DELIVERY_PRICE_COD. Nula zopakuje cenu dopravy placené předem. Zadejte pouze příplatek, nikoli celkovou cenu; modul připočte původní cenu dopravy. Nezáporné hodnoty do 999999.99 s nejvýše dvěma desetinnými místy; čárka je povolena. Poplatky platebních modulů nemají univerzální API PrestaShop, proto hodnotu ověřte proti pokladně a aktualizujte při změně platebních pravidel.",
+    "shipping:rules": "Původní výpočty uplatňují hmotnostní a cenové rozsahy dopravců, prahy dopravy zdarma, manipulační poplatky, příplatky za dopravu produktu, převod měny a daňová pravidla. Používá se dočasný anonymní košík bez uložení košíku či objednávky; kupóny zákazníka jsou vyloučeny. Cílem je země trhu bez státu či PSČ. Externí moduly dopravců se dotazují přes původní API výpočtu dopravy; nedostupné či neplatné ceny se vynechají a zaznamenají v soukromém diagnostickém CSV. Před zapnutím exportu porovnejte s pokladnou sazby závislé na PSČ či státu, externí moduly, minimální množství, daně a dopravu zdarma."
+  }
+}
