@@ -12,13 +12,13 @@ class Jooim_Heureka_Xmlfeed extends Module
     {
         $this->name = 'jooim_heureka_xmlfeed';
         $this->tab = 'advertising_marketing';
-        $this->version = '1.01.00';
+        $this->version = '1.01.01';
         $this->author = 'JOO INTERNET MEDIA LTD';
         $this->bootstrap = true;
         $this->ps_versions_compliancy = ['min' => '8.0.0', 'max' => '9.99.99'];
         parent::__construct();
-        $this->displayName = $this->l('Heureka Product XML Feed');
-        $this->description = $this->l('Heureka product feed with shop-specific settings and delivery information.');
+        $this->displayName = $this->l('Comparison Shopping Product Feed');
+        $this->description = $this->l('Generate separate product XML feeds for Heureka.sk and Heureka.cz with category mapping and scheduled updates.');
     }
     public function install()
     {
@@ -201,8 +201,8 @@ class Jooim_Heureka_Xmlfeed extends Module
             case 'Generation status could not be saved.': return $this->l('Generation status could not be saved.', 'jooim_heureka_xmlfeed');
             case 'Get Joobox support': return $this->l('Get Joobox support', 'jooim_heureka_xmlfeed');
             case 'GitHub could not provide a published release. Previous successful result is retained.': return $this->l('GitHub could not provide a published release. Previous successful result is retained.', 'jooim_heureka_xmlfeed');
-            case 'Heureka Product XML Feed': return $this->l('Heureka Product XML Feed', 'jooim_heureka_xmlfeed');
-            case 'Heureka product feed with shop-specific settings and delivery information.': return $this->l('Heureka product feed with shop-specific settings and delivery information.', 'jooim_heureka_xmlfeed');
+            case 'Comparison Shopping Product Feed': return $this->l('Comparison Shopping Product Feed', 'jooim_heureka_xmlfeed');
+            case 'Generate separate product XML feeds for Heureka.sk and Heureka.cz with category mapping and scheduled updates.': return $this->l('Generate separate product XML feeds for Heureka.sk and Heureka.cz with category mapping and scheduled updates.', 'jooim_heureka_xmlfeed');
             case 'Heureka requires EUR or CZK shop currency.': return $this->l('Heureka requires EUR or CZK shop currency.', 'jooim_heureka_xmlfeed');
             case 'Heureka.cz language': return $this->l('Heureka.cz language', 'jooim_heureka_xmlfeed');
             case 'Heureka.sk language': return $this->l('Heureka.sk language', 'jooim_heureka_xmlfeed');

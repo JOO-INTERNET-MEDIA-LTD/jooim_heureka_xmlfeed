@@ -1,4 +1,6 @@
-# Heureka Product XML Feed
+# Comparison Shopping Product Feed
+
+Generate separate product XML feeds for Heureka.sk and Heureka.cz with category mapping and scheduled updates.
 
 Persistent product XML feeds for **Heureka.sk and Heureka.cz**, with independent market languages, stock and backorder controls, delivery estimates and secure scheduled generation.
 

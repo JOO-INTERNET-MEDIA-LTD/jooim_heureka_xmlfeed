@@ -66,7 +66,7 @@ $module = new Jooim_Heureka_Xmlfeed();
 function cleanup($path) { foreach (new FilesystemIterator($path) as $f) { if ($f->isDir()) { cleanup($f->getPathname()); } else { unlink($f->getPathname()); } } rmdir($path); }
 try {
 foreach ([1,2] as $shop) { Configuration::$values[$shop] = ['PS_CURRENCY_DEFAULT' => 1, 'PS_LANG_DEFAULT' => 1, 'PS_STOCK_MANAGEMENT' => 1]; }
-check($module->version === '1.01.00', 'Version');
+check($module->version === '1.01.01', 'Version');
 $policy = ['ONLY_STOCK'=>1,'BACKORDER'=>0,'IN_STOCK_DAYS'=>'0','OUT_STOCK_DAYS'=>'7'];
 check(JooboxHeurekaAvailability::delivery(1,2,true,true,$policy) === null, 'Minimum order quantity respected');
 check(JooboxHeurekaAvailability::delivery(0,1,false,false,$policy) === '0', 'Disabled stock management');

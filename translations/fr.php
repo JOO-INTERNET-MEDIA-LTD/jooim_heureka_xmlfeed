@@ -91,8 +91,8 @@ $_MODULE['<{jooim_heureka_xmlfeed}prestashop>jooim_heureka_xmlfeed_2aea6b4d640a8
 $_MODULE['<{jooim_heureka_xmlfeed}prestashop>jooim_heureka_xmlfeed_14a2592766f50818853db915cfe01915'] = 'Impossible d’enregistrer l’état de génération.';
 $_MODULE['<{jooim_heureka_xmlfeed}prestashop>jooim_heureka_xmlfeed_189797bb7c7c6b6ffecb05ab1583781a'] = 'Obtenir l’assistance Joobox';
 $_MODULE['<{jooim_heureka_xmlfeed}prestashop>jooim_heureka_xmlfeed_6dabfef1a6d991cdeac77c8c63682d43'] = 'GitHub n’a pas fourni de version publiée. Le dernier résultat réussi est conservé.';
-$_MODULE['<{jooim_heureka_xmlfeed}prestashop>jooim_heureka_xmlfeed_01c94eeffc2e7e0989ba7fa59fe44fa0'] = 'Heureka XML feed';
-$_MODULE['<{jooim_heureka_xmlfeed}prestashop>jooim_heureka_xmlfeed_4c141485500adaadf79178aeb331b288'] = 'Flux Heureka avec paramètres par boutique et délais d’expédition.';
+$_MODULE['<{jooim_heureka_xmlfeed}prestashop>jooim_heureka_xmlfeed_01310a27a142cd517cc292c5f0b58c8c'] = 'Flux de produits pour les comparateurs de prix';
+$_MODULE['<{jooim_heureka_xmlfeed}prestashop>jooim_heureka_xmlfeed_3fa166a976c760b41a640607ff2b2350'] = 'Générez des flux XML de produits distincts pour Heureka.sk et Heureka.cz avec mappage de catégories et mises à jour programmées.';
 $_MODULE['<{jooim_heureka_xmlfeed}prestashop>jooim_heureka_xmlfeed_4c4ebffdeee11782891c99b97f7a16b1'] = 'Heureka nécessite EUR ou CZK comme devise de boutique.';
 $_MODULE['<{jooim_heureka_xmlfeed}prestashop>jooim_heureka_xmlfeed_37451c3ca79ad2f15c1f6f416ea451ef'] = 'Langue Heureka.cz';
 $_MODULE['<{jooim_heureka_xmlfeed}prestashop>jooim_heureka_xmlfeed_5056e21902cd7cd716002a55f57eeb44'] = 'Langue Heureka.sk';
