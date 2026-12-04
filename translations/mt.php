@@ -91,8 +91,8 @@ $_MODULE['<{jooim_heureka_xmlfeed}prestashop>jooim_heureka_xmlfeed_2aea6b4d640a8
 $_MODULE['<{jooim_heureka_xmlfeed}prestashop>jooim_heureka_xmlfeed_14a2592766f50818853db915cfe01915'] = 'L-istatus tal-ġenerazzjoni ma setax jiġi ssejvjat.';
 $_MODULE['<{jooim_heureka_xmlfeed}prestashop>jooim_heureka_xmlfeed_189797bb7c7c6b6ffecb05ab1583781a'] = 'Ikseb appoġġ minn Joobox';
 $_MODULE['<{jooim_heureka_xmlfeed}prestashop>jooim_heureka_xmlfeed_6dabfef1a6d991cdeac77c8c63682d43'] = 'GitHub ma pprovdiex rilaxx ippubblikat. Ir-riżultat preċedenti b’suċċess jinżamm.';
-$_MODULE['<{jooim_heureka_xmlfeed}prestashop>jooim_heureka_xmlfeed_01c94eeffc2e7e0989ba7fa59fe44fa0'] = 'Heureka XML feed';
-$_MODULE['<{jooim_heureka_xmlfeed}prestashop>jooim_heureka_xmlfeed_4c141485500adaadf79178aeb331b288'] = 'Feed Heureka b’settings għal kull ħanut u ħinijiet tad-dispaċċ.';
+$_MODULE['<{jooim_heureka_xmlfeed}prestashop>jooim_heureka_xmlfeed_01310a27a142cd517cc292c5f0b58c8c'] = 'Feed tal-prodotti għat-tqabbil tal-prezzijiet';
+$_MODULE['<{jooim_heureka_xmlfeed}prestashop>jooim_heureka_xmlfeed_3fa166a976c760b41a640607ff2b2350'] = 'Iġġenera feeds XML separati tal-prodotti għal Heureka.sk u Heureka.cz b’immappjar tal-kategoriji u aġġornamenti skedati.';
 $_MODULE['<{jooim_heureka_xmlfeed}prestashop>jooim_heureka_xmlfeed_4c4ebffdeee11782891c99b97f7a16b1'] = 'Heureka jeħtieġ EUR jew CZK bħala munita tal-ħanut.';
 $_MODULE['<{jooim_heureka_xmlfeed}prestashop>jooim_heureka_xmlfeed_37451c3ca79ad2f15c1f6f416ea451ef'] = 'Lingwa Heureka.cz';
 $_MODULE['<{jooim_heureka_xmlfeed}prestashop>jooim_heureka_xmlfeed_5056e21902cd7cd716002a55f57eeb44'] = 'Lingwa Heureka.sk';

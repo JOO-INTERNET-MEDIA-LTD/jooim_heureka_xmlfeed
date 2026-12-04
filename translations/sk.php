@@ -91,8 +91,8 @@ $_MODULE['<{jooim_heureka_xmlfeed}prestashop>jooim_heureka_xmlfeed_2aea6b4d640a8
 $_MODULE['<{jooim_heureka_xmlfeed}prestashop>jooim_heureka_xmlfeed_14a2592766f50818853db915cfe01915'] = 'Stav generovania sa nepodarilo uložiť.';
 $_MODULE['<{jooim_heureka_xmlfeed}prestashop>jooim_heureka_xmlfeed_189797bb7c7c6b6ffecb05ab1583781a'] = 'Získať joobox podporu';
 $_MODULE['<{jooim_heureka_xmlfeed}prestashop>jooim_heureka_xmlfeed_6dabfef1a6d991cdeac77c8c63682d43'] = 'GitHub neposkytol publikované vydanie. Predchádzajúci úspešný výsledok zostáva zachovaný.';
-$_MODULE['<{jooim_heureka_xmlfeed}prestashop>jooim_heureka_xmlfeed_01c94eeffc2e7e0989ba7fa59fe44fa0'] = 'Produktový XML feed pre Heureku';
-$_MODULE['<{jooim_heureka_xmlfeed}prestashop>jooim_heureka_xmlfeed_4c141485500adaadf79178aeb331b288'] = 'Heureka feed s nastaveniami pre jednotlivé obchody a dodacou dobou.';
+$_MODULE['<{jooim_heureka_xmlfeed}prestashop>jooim_heureka_xmlfeed_01310a27a142cd517cc292c5f0b58c8c'] = 'Produktový feed pre porovnávač cien';
+$_MODULE['<{jooim_heureka_xmlfeed}prestashop>jooim_heureka_xmlfeed_3fa166a976c760b41a640607ff2b2350'] = 'Generujte samostatné produktové XML feedy pre Heureka.sk a Heureka.cz s mapovaním kategórií a plánovanými aktualizáciami.';
 $_MODULE['<{jooim_heureka_xmlfeed}prestashop>jooim_heureka_xmlfeed_4c4ebffdeee11782891c99b97f7a16b1'] = 'Heureka vyžaduje menu obchodu EUR alebo CZK.';
 $_MODULE['<{jooim_heureka_xmlfeed}prestashop>jooim_heureka_xmlfeed_37451c3ca79ad2f15c1f6f416ea451ef'] = 'Jazyk Heureka.cz';
 $_MODULE['<{jooim_heureka_xmlfeed}prestashop>jooim_heureka_xmlfeed_5056e21902cd7cd716002a55f57eeb44'] = 'Jazyk Heureka.sk';

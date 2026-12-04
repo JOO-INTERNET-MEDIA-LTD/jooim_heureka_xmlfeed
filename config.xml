@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <module>
   <name>jooim_heureka_xmlfeed</name>
-  <displayName><![CDATA[Heureka Product XML Feed]]></displayName>
-  <version><![CDATA[1.01.00]]></version>
-  <description><![CDATA[Heureka product feed with shop-specific settings and delivery information.]]></description>
+  <displayName><![CDATA[Comparison Shopping Product Feed]]></displayName>
+  <version><![CDATA[1.01.01]]></version>
+  <description><![CDATA[Generate separate product XML feeds for Heureka.sk and Heureka.cz with category mapping and scheduled updates.]]></description>
   <author><![CDATA[JOO INTERNET MEDIA LTD]]></author>
   <tab><![CDATA[advertising_marketing]]></tab>
   <is_configurable>1</is_configurable>
